@@ -2,7 +2,174 @@
  "id": "32",
  "slug": "hotel_silent",
  "fuentes": {
-  "hotel4.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/33794e94-6166-4346-81d1-30ff477ef8b3.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796498327&Signature=LjzMmK9DtTSu7vzSr%2BpPXlA%2BhAoECvtyWBSMRKDjvcdxUM%2Fb0t%2F9XkhpzLqBm%2FWq9F4S%2Fsb%2F2kI5StcDyH6uqJC6wpEPUbqXuXTBsgO%2Fskc49n%2FYeQPxBSpk4Oigd9Q1y1Ve9n8HzZ4Np9%2FJVX89bBFJ6yc00mjbJH037PNEYtOPABwktrun29MkqvDgenn74c8w8FsBtFl8w261lKBF%2FLap5VGN40lNXV%2BYJJuccTuQfE61%2FX%2BIRPm88PYs944QwA8WOXVGtqaR23ysXRRmRiYXGr3LmK%2BU7vsB5C%2FBctDP9HGjrdbCl12GPVTnFiCzq2e%2FGNZJ615HOLHnShZBkw%3D%3D",
   "hotel6.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/71582f8b-d0df-4864-8bf8-1d5cc90337c7.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796498582&Signature=YA4BTbH71hDr3JxBOUcadyyX8v7EOoWTVCnsKbFbZMVMQrWB7rinEaFStxs82FoOBeZdkyeOFZay95dD91Tzjxz%2B7Ab4HHBAPUxi6GTeh5pZD5LcBcoRinaQ1MJaptgzzKirb3DKJ%2Brm3iARxd5%2BGLwqHaO1OjnrXv0yLa03ClWs7J%2BoCPrFp6Xo3VbTdJmKBIeo2O%2FkT2hy9gSnqVc%2BB8RwMYcF7YWd%2FrxvcH3A%2BBw1E1SuDsCa8xhGbEni8WBuCHwZxJLHSFff5KSKpLHC2OlhgHEpXPeRNhutDG%2FyseETDc5pyJRcryBYvUGYY0KYMqVzn10coyqdoEtS6QKbMA%3D%3D"
- }
+ },
+ "cancion_url": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/98f10e9b-ad39-416a-a653-4ec4b1f942d2.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796498581&Signature=RqBo7YSJsKu8Tpne8pR%2Ft1JJ8IN32enLPere6DWsk19PprkPOsrj5tEcUQttxet0Qxtcg5SSUGtiWsha9bCtF%2Bm%2BqjqXrnDVh%2FhSK%2FvCsR2Je%2Fva5KEIq6D4tcbVc35gybRKlrviQmSbrHj4SfDbLtSJ1aSy9W%2BDt22Vzs8Tk3p2J8y8nFRlK3u6e65da0qcKKvhHS19WaY5nIJLy7b1Yv43lFUZ2SVTMrkG%2BL41U%2FgfzL6JlFA7ObhUaSs7XvO8%2FuDEdBvlVXrPCl1pRXocNSPKd0XfSszfqMBpZ%2F35k5YEP7I%2BBsrzGa%2BqGpDxx9NwSqBjscpwOw0%2FJXq%2BOd%2Buyw%3D%3D",
+ "song_start": 6.0,
+ "texto": "Este hotel de GTA 6 te manda directo a Silent Hill. Es el Hotel Marbelle, en Crosstown, Vice City. Entra por la puerta de atrás y sube al tercer piso. Una puerta se abre sola… las paredes se pintan de rojo… y toda la ciudad se llena de niebla. Hasta las notas del vendedor dicen: no subas a la azotea. ¿Te atreves a entrar de noche?",
+ "hook": [
+  [
+   "TE MANDA A",
+   "white"
+  ],
+  [
+   "SILENT HILL",
+   "yellow"
+  ]
+ ],
+ "clips": {
+  "rojo": [
+   "hotel6.mp4",
+   108.5,
+   0.5,
+   1.0
+  ],
+  "niebla": [
+   "hotel6.mp4",
+   246.0,
+   0.5,
+   1.1
+  ],
+  "rojo2": [
+   "hotel6.mp4",
+   112.5,
+   0.45,
+   1.0
+  ],
+  "fachada": [
+   "hotel6.mp4",
+   346.0,
+   0.45,
+   1.0
+  ],
+  "venta": [
+   "hotel6.mp4",
+   350.5,
+   0.45,
+   1.0
+  ],
+  "atras": [
+   "hotel6.mp4",
+   30.0,
+   0.5,
+   1.0
+  ],
+  "escaleras": [
+   "hotel6.mp4",
+   38.5,
+   0.5,
+   1.0
+  ],
+  "puerta": [
+   "hotel6.mp4",
+   123.5,
+   0.45,
+   1.0
+  ],
+  "rojo3": [
+   "hotel6.mp4",
+   114.0,
+   0.5,
+   1.0
+  ],
+  "ciudad": [
+   "hotel6.mp4",
+   266.0,
+   0.5,
+   1.0
+  ],
+  "libreta": [
+   "hotel6.mp4",
+   230.0,
+   0.2,
+   1.6
+  ],
+  "linterna": [
+   "hotel6.mp4",
+   284.0,
+   0.5,
+   1.0
+  ],
+  "final": [
+   "hotel6.mp4",
+   308.5,
+   0.5,
+   1.0
+  ]
+ },
+ "montage": [
+  "clip:rojo@0",
+  "clip:niebla@0",
+  "clip:rojo2@0"
+ ],
+ "shots": [
+  [
+   "Es el Hotel Marbelle",
+   "clip:fachada@0",
+   "push"
+  ],
+  [
+   "en Crosstown, Vice City",
+   "clip:venta@0",
+   "hold"
+  ],
+  [
+   "Entra por la puerta de atrás",
+   "clip:atras@0",
+   "push"
+  ],
+  [
+   "sube al tercer piso",
+   "clip:escaleras@0",
+   "push"
+  ],
+  [
+   "Una puerta se abre sola",
+   "clip:puerta@0",
+   "punch"
+  ],
+  [
+   "las paredes se pintan de rojo",
+   "clip:rojo3@0",
+   "punch"
+  ],
+  [
+   "toda la ciudad se llena de niebla",
+   "clip:ciudad@0",
+   "push"
+  ],
+  [
+   "Hasta las notas del vendedor",
+   "clip:libreta@0",
+   "hold"
+  ],
+  [
+   "no subas a la azotea",
+   "clip:linterna@0",
+   "punch"
+  ],
+  [
+   "¿Te atreves a entrar de noche?",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "kw": [
+  [
+   "se abre sola",
+   "SE ABRE SOLA",
+   "cyan"
+  ],
+  [
+   "no subas a la azotea",
+   "¡NO SUBAS!",
+   "yellow"
+  ]
+ ],
+ "hits": [
+  "sola",
+  "niebla",
+  "azotea"
+ ],
+ "audio_juego": []
 }
