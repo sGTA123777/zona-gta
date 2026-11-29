@@ -115,13 +115,26 @@
    "titulo": "El túnel del Coyote está en GTA 6 😂🧱 #gta6",
    "postId": "742daf7f-3f62-4d49-8140-dbc307785e5d",
    "revision": "75cd9eaf",
-   "estado": "borrador, esperando el sí de Pulines",
+   "estado": "reemplazado por 34c (voz ElevenLabs), no publicado",
    "comentario": "¿Tú eras más del Correcaminos 🐦💨 o del Coyote 🐺? ¡Bip bip! 😂",
    "cancion": "Looney Tunes - Merry Go Round Broke Down (Main Title)",
    "clips": "Postmode (KzBVIf9tgbI), SimDEX (e0-DxxJnsYs)",
    "video": "https://github.com/sGTA123777/zona-gta/releases/download/short-34b/short.mp4",
    "url": null,
    "vistas": null
+  },
+  {
+   "id": "34c",
+   "fecha": "2026-11-29",
+   "hora": "ahora",
+   "tema": "Túnel falso del Coyote (Looney Tunes), mismo que 34b con voz ElevenLabs Daniel Virgen",
+   "tipo": "icono",
+   "titulo": "El túnel del Coyote está en GTA 6 😂🧱 #gta6",
+   "postId": "86fd607b-7e19-41d2-8245-84ac0ae828c0",
+   "estado": "borrador, esperando el sí de Pulines",
+   "comentario": "¿Correcaminos 🐦💨 o Coyote 🐺💥?",
+   "voz": "elevenlabs",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-34c/short.mp4"
   }
  ],
  "28": {
