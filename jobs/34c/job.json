@@ -1,0 +1,143 @@
+{
+ "id": "34c",
+ "slug": "tunel_coyote",
+ "fuentes": {
+  "guia.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/15366f53-ce1c-4e13-8e7f-ee44c18762dc.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796584844&Signature=QG4Mhx5%2BMqWNYE3hqi5qAyibPLmsswc2cGba4rMSDM0OqlFPuVb0Au4YrnWVgCE50hhK0YYBW6zxmcXYBgx%2BeVdGqWujSadfAqBuHqnKOi3pAT05uGvM7XGAr2ejZXGiOhm2O0B4l3hp3WPn39DmNYtU4haXF3e7w0FPLmSfyTlfXaRMT8VRS6DwJyhVWo3wQkO2RiYpfktjgat8FiSFoCO6xM7iC4mh0bVXjTpvQVhlfh3tJw84A5C9oKdM0Wfi2dcdyL1YWSWL9CyNq%2BqK%2BOkdxkXkkIaHt41tOLtxOBsnntFrNXYM1qawPzy39U1DyjdvOwnbaYFPk6tt3NFgFg%3D%3D",
+  "m.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/e4530c2a-5bc5-4fe2-969d-5f0a819309b5.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796585284&Signature=BeUUb%2Bl2N0U1%2Bf1FFXoOAoFWZivrebX1%2FJopLViZnLwTMjd%2BWcNRHV7X8Ksxy78LUzT6d2aKp0m1M%2F5nt2nYjf1kBUWH%2B2Y2gYDP79RN%2BN8fQYzGOpCaQatTVoWEwB6bqPRe3olsBKn9sqzx4DgCJs%2FKdPg1x7BtU1QrjRFmhA1pbkx9us4u8%2BTbzbyET1IqTm3U8k2jpvVsNlmLvlgN00lVDRjL5kANj80kkPxPI6oZFWRa9zKU8roo9CUyQdD8RlAnNzqjZlXW3VOmgMln6ut7eZJyPD4iEYcWLNIu6ym5hNqAma0KV3%2BT5kazGvhsyGPJhOpMsjIrxjpY%2F0UjBw%3D%3D"
+ },
+ "cancion_url": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/64d8757b-8e28-4b44-806b-7326676d4b75.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796584844&Signature=cJXGTfOGwEFx54b3edZiUCIj8SyqyZ7mMHXSHKcqSTiWGE%2BDUsJ79XWNrsFmOjMwVDMBez%2BlutyBE9JLJXx6sFFXZ7kh6iPvQlvLAcgoU3ySuI%2F65SKtLjblleOjTch9JWymt4grGFOzKxsQhxnokwb%2F%2FWAeCQlsS6t%2BeBIxrzoj0Z9%2F532D9YNBMf%2Bxawx9lvkDINN5OnrptQ2rpf5kDef0ktmgmOzexJfu31Zu08Ess9c35HzHPjDxXdknpudyXzDusPYhBAirG1zxPoVBfFWQS%2FeiBIPIgSi0w1cRbNOYpVAeC2TmXPEU576CSf4JiGcUIZ%2FgxfnsqSVJ9O%2BBxw%3D%3D",
+ "song_start": 0.0,
+ "texto": "El túnel del Coyote está en GTA 6. Lo pintaron en un muro del Decor District, en Vice City. Desde la calle se ve tan real que la gente se mete con todo… y se estrella igualito que el Coyote. ¿Tú eras más del Correcaminos o del Coyote?",
+ "hook": [
+  [
+   "TÚNEL DEL COYOTE",
+   "white"
+  ],
+  [
+   "EN GTA 6",
+   "yellow"
+  ]
+ ],
+ "clips": {
+  "choque": [
+   "guia.mp4",
+   37.9,
+   0.5,
+   1.0
+  ],
+  "auto_muro": [
+   "m.mp4",
+   2.0,
+   0.45,
+   1.0,
+   "auto",
+   0.13
+  ],
+  "mural": [
+   "guia.mp4",
+   11.0,
+   0.5,
+   1.0
+  ],
+  "mural2": [
+   "m.mp4",
+   15.0,
+   0.5,
+   1.0,
+   "auto",
+   0.13
+  ],
+  "tunel_lejos": [
+   "guia.mp4",
+   36.0,
+   0.5,
+   1.0
+  ],
+  "entrada": [
+   "m.mp4",
+   20.5,
+   0.5,
+   1.0,
+   "auto",
+   0.13
+  ],
+  "choque2": [
+   "guia.mp4",
+   37.6,
+   0.5,
+   1.0
+  ],
+  "suelo": [
+   "guia.mp4",
+   39.0,
+   0.5,
+   1.0
+  ],
+  "mareado": [
+   "guia.mp4",
+   53.5,
+   0.5,
+   1.0
+  ]
+ },
+ "montage": [
+  "clip:choque@0",
+  "clip:auto_muro@0"
+ ],
+ "shots": [
+  [
+   "Lo pintaron en un muro",
+   "clip:mural@0",
+   "push"
+  ],
+  [
+   "del Decor District",
+   "clip:mural2@0",
+   "left"
+  ],
+  [
+   "Desde la calle se ve tan real",
+   "clip:tunel_lejos@0",
+   "push"
+  ],
+  [
+   "que la gente se mete con todo",
+   "clip:entrada@0",
+   "hold"
+  ],
+  [
+   "y se estrella",
+   "clip:choque2@0",
+   "punch"
+  ],
+  [
+   "igualito que el Coyote",
+   "clip:suelo@0",
+   "push"
+  ],
+  [
+   "¿Tú eras más del Correcaminos o del Coyote?",
+   "clip:mareado@0",
+   "hold"
+  ]
+ ],
+ "kw": [
+  [
+   "Lo pintaron en un muro",
+   "ES PINTURA",
+   "cyan"
+  ],
+  [
+   "y se estrella",
+   "¡PUM!",
+   "yellow"
+  ]
+ ],
+ "hits": [
+  "coyote",
+  "estrella",
+  "muro"
+ ],
+ "audio_juego": [],
+ "voz_url": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/w9hOxYCDAJjUmpR1t4YB/QSrqPO969NSuyH1AhudA/content.mp3?Expires=1795996800&KeyName=assets-cdn-key-1&Signature=2DyOxyFMcsGhtDBW5srYsnj-r60="
+}
