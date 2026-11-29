@@ -12,9 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: pip install -q requests && (pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts || echo "sin chatterbox")
-      - run: mkdir -p out && python motor/voces_prueba.py 2>&1 | tee out/log.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: pip install -q requests && pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "kokoro>=0.9" soundfile piper-tts "misaki[es]" || true
+      - run: mkdir -p out && python motor/voces_prueba2.py 2>&1 | tee out/log.txt
         env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
-      - run: gh release delete voces-prueba -y --cleanup-tag || true; gh release create voces-prueba out/* -t "voces prueba" -n "muestras"
+      - run: gh release delete voces-prueba2 -y --cleanup-tag || true; gh release create voces-prueba2 out/* -t "voces prueba" -n "muestras"
         env: {GH_TOKEN: '${{ github.token }}'}
