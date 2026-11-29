@@ -1,4 +1,5 @@
-# Clips del trabajo actual (ZG_JOB): jobs/<id>/job.json -> "clips": {nombre: [archivo, inicio, centro_x, zoom]}
+# Clips del trabajo actual (ZG_JOB): jobs/<id>/job.json -> "clips": {nombre: [archivo, inicio, centro_x, zoom, (modo), (cortar_abajo 0-0.3)]}
+# cortar_abajo (opcional, solo videos horizontales en banda): fracción de la altura que se quita abajo (p. ej. subtítulos de otro canal).
 import subprocess, os, sys, json
 from concurrent.futures import ThreadPoolExecutor
 S = "src_in/"
@@ -19,7 +20,9 @@ def run(name):
           f"tpad=stop_mode=clone:stop_duration=9,eq=contrast=1.04:saturation=1.06")
     if modo == "banda" or (modo == "auto" and horizontal(src)):
         # Video horizontal: NO se agranda. Franja nítida (se reduce 1920->1440, se ven 3/4 del ancho) sobre fondo desenfocado.
-        vf = (f"fps=30,split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=36:2,eq=brightness=-0.13:saturation=1.15[bg];"
+        cb = float(C[name][5]) if len(C[name]) > 5 else 0.0
+        pre = f"crop=iw:trunc(ih*{1 - cb:.3f}/2)*2:0:0," if cb > 0 else ""
+        vf = (f"fps=30,{pre}split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=36:2,eq=brightness=-0.13:saturation=1.15[bg];"
               f"[b]scale={int(1600*z)}:-2:flags=lanczos,crop=1080:ih:'max(0,min(iw-1080,iw*{cx}-540))':0,eq=contrast=1.04:saturation=1.06[fg];"
               f"[bg][fg]overlay=0:(H-h)/2,tpad=stop_mode=clone:stop_duration=9")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-i", S + src, "-t", "9", "-filter_complex" if "[bg]" in vf else "-vf", vf, "-frames:v", "270", "-q:v", "2", f"{d}/f%04d.jpg"], check=True)

@@ -311,7 +311,7 @@ def game_audio(tl, n):
     for s_ in tl["shots"]:
         c = s_.get("clip")
         if not c or c not in C: continue
-        src, st, _, _ = C[c]; a0 = st + float(s_.get("cs", 0)); d = s_["t1"] - s_["t0"]
+        src, st = C[c][:2]; a0 = st + float(s_.get("cs", 0)); d = s_["t1"] - s_["t0"]
         if d <= 0.05: continue
         tmp = tempfile.mktemp(suffix=".wav")
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a0), "-i", "src_in/" + src, "-t", str(d + 0.05), "-vn", "-ac", "2", "-ar", str(SR), tmp])
