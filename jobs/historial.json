@@ -131,10 +131,23 @@
    "tipo": "icono",
    "titulo": "El túnel del Coyote está en GTA 6 😂🧱 #gta6",
    "postId": "86fd607b-7e19-41d2-8245-84ac0ae828c0",
-   "estado": "borrador, esperando el sí de Pulines",
+   "estado": "no publicado (se eligió la fusión 34d)",
    "comentario": "¿Correcaminos 🐦💨 o Coyote 🐺💥?",
    "voz": "elevenlabs",
    "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-34c/short.mp4"
+  },
+  {
+   "id": "34d",
+   "fecha": "2026-11-29",
+   "hora": "14:27",
+   "tema": "Túnel falso del Coyote (Looney Tunes) — voz fusión Gemini→Daniel Virgen",
+   "tipo": "icono",
+   "titulo": "El túnel del Coyote está en GTA 6 😂🧱 #gta6",
+   "postId": "c9060da7-b51e-48ae-bbeb-a45154fa3d23",
+   "estado": "publicado",
+   "comentario": "¿Correcaminos 🐦💨 o Coyote 🐺💥?",
+   "voz": "fusion",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-34d/short.mp4"
   }
  ],
  "28": {
