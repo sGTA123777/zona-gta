@@ -20,7 +20,7 @@ def run(name):
     if modo == "banda" or (modo == "auto" and horizontal(src)):
         # Video horizontal: NO se agranda. Franja nítida (se reduce 1920->1440, se ven 3/4 del ancho) sobre fondo desenfocado.
         vf = (f"fps=30,split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=36:2,eq=brightness=-0.13:saturation=1.15[bg];"
-              f"[b]scale={int(1440*z)}:-2:flags=lanczos,crop=1080:ih:'max(0,min(iw-1080,iw*{cx}-540))':0,eq=contrast=1.04:saturation=1.06[fg];"
+              f"[b]scale={int(1600*z)}:-2:flags=lanczos,crop=1080:ih:'max(0,min(iw-1080,iw*{cx}-540))':0,eq=contrast=1.04:saturation=1.06[fg];"
               f"[bg][fg]overlay=0:(H-h)/2,tpad=stop_mode=clone:stop_duration=9")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-i", S + src, "-t", "9", "-filter_complex" if "[bg]" in vf else "-vf", vf, "-frames:v", "270", "-q:v", "2", f"{d}/f%04d.jpg"], check=True)
     print(name, len(os.listdir(d)))

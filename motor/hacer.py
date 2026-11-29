@@ -33,7 +33,7 @@ os.makedirs("voces_ext", exist_ok=True)
 key = os.environ["GEMINI_KEY"].strip()
 body = {"model": "gemini-3.8-flash-tts",
         "input": [{"type": "user_input", "content": [{"type": "text", "text": job["texto"], "annotations": [{"type": "speech_metadata",
-                   "style": "Native Mexican Spanish speaker, energetic young gaming YouTuber narrating a viral Short: fast-paced, confident, conversational"}]}]}],
+                   "style": job.get("voz_estilo", "Native Mexican Spanish speaker (Mexico, northern accent ok), a real 20-something gamer telling a friend something wild he just saw in GTA 6. Natural storytelling, NOT an announcer, NOT a commercial: relaxed but excited, genuine surprise on the reveal, small natural pauses before the twist, slightly faster on connectors like 'así que', 'pero', 'y luego', a little laugh in the voice when something is funny, lower and slower on the final question. Casual Mexican intonation, imperfect and human.")}]}]}],
         "response_format": {"type": "audio"},
         "generation_config": {"temperature": 1.75, "speech_config": [{"voice": "Sadaltager"}]}}
 def buscar(o):

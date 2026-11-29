@@ -1,0 +1,161 @@
+{
+ "id": "33h",
+ "slug": "tortugas_humano",
+ "fuentes": {
+  "tortuga1.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/137ffef5-b083-4d7c-8452-8eec8cc23f30.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796498633&Signature=QBQXH81RIt3lh05PCbocTu8ahHsK%2BNdqjnEZw1IYlkHA7sdzz9jkcR2h41L2NCMGQa25rTh5miNyIUsIXD482Tcb8XVvQd6AVA%2FsZPsvWDxmVKY5apBSsHLq5wAK1m5w798Y%2BmL62F6Yj5XuguKups19J%2FzjslDAsvZcnGMEGvhwQnGQkzZ8qUdUADY0TEbGlXyBwQmjRBb4aQrZy6%2BpiDOZ5bJNpFza3Ac5l9zsxGP4ZSMt19xXcpDOlb8k0UyYQKphd%2FQ%2Fy1iMrKoDS7urG18IaNAH29YiV525MdiUzT2O47t5vYek5CBQG1z1WXTejYtPA97%2Fik%2FXvXVf04RMzg%3D%3D",
+  "tortuga4.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/7e58ced1-3e78-40c4-84b8-cdd5f738df65.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796498634&Signature=LtYHRtlMuQv8RHo878HNKgSHnXV0RoeucpvtR1DNSfw8NxcCN8A%2B72SU7FvVGs%2Bds3jqcnQTBecZUM0tGrTUWOmC4cu4GlX2Mry4lbK9CwoEFGCBDlPJf20SJ91kLJCFa%2BgNdMKD0a%2FnDOOqqE3y5Sww7h6DhdjqK%2B%2BVxIG8HL4vvHJEUbSlfnm0fY54j88UIP6DcynLviqrbH5GQkn%2F3VYd3zHci9TQIacgjuN1eqlErfVNiu4EzOg%2FgQNGy7JXXniDCh%2FQroT94xvjXF6aAPUgJck0dzsyjFGYRdwHVpLhUANesT16I1iV31pRwlguuBdPgnwIgNo6D0CTQnc3fw%3D%3D"
+ },
+ "cancion_url": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/e7cca594-e4dd-4c07-bfdb-6ab0c3e76127.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796498994&Signature=LxB84xF%2FzCT4d3%2BB4jROn9YgOdmWh4UaKKRiAWntVO3tQezHlnwQCvrCNmwHmn5guG0hPQtowY2YTJDn8K5wkBNeUoNERa0UVpfmfYo9Q3CF5kbPPNOaUDlOo52VzZFz1ObjF%2BYncHVkbzQXwcLDDyF75fDCOX%2BHAtN7QpTkkAcIGeY7SUJC099MQM%2FH9MomklxclUYjORQtM2REZ13EoHnuCYHYBtq%2FieP22sD9Oj7nXlKZWbW634ChVMPTgps%2Bo3Wkbqw6HuDrFR%2FAzTVkbCvq16g0MM7zg47fPVgyAPS%2B6zoV5IlWU3FqUo%2FiB7Duqr2n%2Bre8yJ61XxH%2BYaTetQ%3D%3D",
+ "song_start": 0.5,
+ "texto": "GTA 6 escondió a las Tortugas Ninja, y casi nadie lo ha visto. Mira. Si vas de noche al canal junto al lago Tallaloko, al norte de Millport, el agua empieza a brillar verde… igualito que el mutágeno. Y hay cajas de pizza tiradas por todos lados. Así que te quedas esperando un rato… y de repente, salen cuatro tortuguitas caminando en fila. ¿Cuál era tu favorita?",
+ "hook": [
+  [
+   "Tortugas Ninja",
+   "white"
+  ],
+  [
+   "en GTA 6",
+   "yellow"
+  ]
+ ],
+ "clips": {
+  "tortugas": [
+   "tortuga1.mp4",
+   36.0,
+   0.45,
+   1.3
+  ],
+  "pizza": [
+   "tortuga4.mp4",
+   20.5,
+   0.4,
+   1.2
+  ],
+  "fila": [
+   "tortuga1.mp4",
+   44.5,
+   0.45,
+   1.3
+  ],
+  "noche": [
+   "tortuga1.mp4",
+   15.0,
+   0.5,
+   1.0
+  ],
+  "canal": [
+   "tortuga4.mp4",
+   11.0,
+   0.5,
+   1.0
+  ],
+  "verde": [
+   "tortuga4.mp4",
+   13.0,
+   0.5,
+   1.0
+  ],
+  "presa": [
+   "tortuga4.mp4",
+   25.0,
+   0.5,
+   1.0
+  ],
+  "pizza2": [
+   "tortuga1.mp4",
+   21.0,
+   0.5,
+   1.1
+  ],
+  "linterna": [
+   "tortuga1.mp4",
+   27.0,
+   0.5,
+   1.0
+  ],
+  "tortugas2": [
+   "tortuga1.mp4",
+   38.0,
+   0.5,
+   1.25
+  ],
+  "binoculares": [
+   "tortuga4.mp4",
+   40.0,
+   0.45,
+   1.2
+  ],
+  "final": [
+   "tortuga1.mp4",
+   31.0,
+   0.5,
+   1.1
+  ]
+ },
+ "montage": [
+  "clip:pizza@0",
+  "clip:tortugas2@0",
+  "clip:fila@0"
+ ],
+ "shots": [
+  [
+   "Si vas de noche",
+   "clip:noche@0",
+   "push"
+  ],
+  [
+   "al norte de Millport",
+   "clip:canal@0",
+   "hold"
+  ],
+  [
+   "el agua empieza a brillar",
+   "clip:verde@0",
+   "push"
+  ],
+  [
+   "igualito que el mutágeno",
+   "clip:presa@0",
+   "push"
+  ],
+  [
+   "Y hay cajas de pizza",
+   "clip:pizza2@0",
+   "punch"
+  ],
+  [
+   "Así que te quedas",
+   "clip:linterna@0",
+   "hold"
+  ],
+  [
+   "salen cuatro tortuguitas",
+   "clip:tortugas@0",
+   "punch"
+  ],
+  [
+   "caminando en fila",
+   "clip:binoculares@0",
+   "push"
+  ],
+  [
+   "¿Cuál era tu favorita?",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "kw": [
+  [
+   "cuatro tortuguitas",
+   "4 TORTUGAS",
+   "cyan"
+  ]
+ ],
+ "hits": [
+  "pizza",
+  "tortuguitas",
+  "verde"
+ ],
+ "audio_juego": [],
+ "estilo": "humano"
+}

@@ -15,7 +15,7 @@ def find(words, phrase, start=0):
         if nw[i:i + len(toks)] == toks: return i
     raise SystemExit(f"ancla no encontrada: {phrase!r} desde {start}")
 
-def captions(words, kwidx):
+def captions(words, kwidx, maxw=3, maxc=15):
     caps = []; cur = []
     def flush():
         if cur: caps.append(cur.copy()); cur.clear()
@@ -24,7 +24,7 @@ def captions(words, kwidx):
         clean = re.sub(r"[¿¡]", "", txt)
         if not cur and caps and len(re.sub(r"\W", "", clean)) <= 2 and len(caps[-1]) < 4 and re.search(r"[.?!…:,]$", txt):
             caps[-1].append({"w": clean.rstrip(",:;.").replace("…", ""), "t": w["t"], "k": i in kwidx}); continue
-        if cur and (len(cur) >= 3 or sum(len(c["w"]) for c in cur) + len(clean) > 15): flush()
+        if cur and (len(cur) >= maxw or sum(len(c["w"]) for c in cur) + len(clean) > maxc): flush()
         cur.append({"w": clean.rstrip(",:;.").replace("…", ""), "t": w["t"], "k": i in kwidx or bool(re.search(r"\d", clean))})
         if re.search(r"[.?!…:,]$", txt): flush()
     flush()
@@ -58,7 +58,7 @@ def plan(vid):
         t1 = anchors[j + 1][0] if j + 1 < len(anchors) else dur
         tr = "cut" if (mv == "punch" or lay) else rnd.choice(TRS)
         if v.get("v5"):
-            tr = "flash" if (j % 5 == 4 and not lay) else "cut"
+            tr = "cut" if v.get("v8") else ("flash" if (j % 5 == 4 and not lay) else "cut")
             if not lay and mv not in ("punch", "hold"): mv = rnd.choice(["snap", "snap", "push"])
         shots.append(dict(t0=t0, t1=t1, img=img, move=mv, tr=tr, lay=lay))
     for s in shots:
@@ -95,7 +95,9 @@ def plan(vid):
     hits = []
     for i, w in enumerate(words):
         if norm(w["w"]) in v["hits"] and (not hits or w["t"] - hits[-1] > 0.7): hits.append(round(w["t"], 3))
-    caps = captions(words, kwidx)
+    caps = captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx)
+    if v.get("v8"):  # humano: solo se quedan los letreros con números (contadores, kilos, precios)
+        kws = [k for k in kws if k.get("list") or re.search(r"\d", k.get("text", ""))]
     # efectos de sonido
     rnd = random.Random((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) * 13 + 5)
     sfx = [{"k": "boom", "t": 0.0, "v": rnd.randrange(3)}, {"k": "riser", "t": max(0, hook_end - 0.9), "v": rnd.randrange(3)}]
@@ -127,7 +129,7 @@ def plan(vid):
         strong = [k["t"] for k in kws if not k.get("list") and k.get("c") in ("yellow", "cyan", "green")]
         sfx = []
     tl = dict(id=vid, slug=v["slug"], tone=v.get("tone", "#22E3D6"), duration=dur, hook=v["hook"], hookEnd=round(hook_end + 0.25, 3),
-              shots=shots, kw=kws, hits=hits, caps=caps, sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')))
+              shots=shots, kw=kws, hits=hits, caps=caps, sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')))
     json.dump(tl, open(f"{d}/timeline.json", "w"), ensure_ascii=False, indent=1)
     print(f"{vid}: {dur:.1f}s  tomas={len(shots)} (cada {dur/len(shots):.1f}s)  claves={len(kws)}  golpes={len(hits)}  subtítulos={len(caps)}")
 
