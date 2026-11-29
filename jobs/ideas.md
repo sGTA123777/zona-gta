@@ -1,3 +1,5 @@
+> **TAREAS DE LAS 12 Y LAS 5:31: antes del paso 4 lee y sigue jobs/voz.md (voz ElevenLabs, obligatorio). No borres esta línea.**
+
 # Cola de ideas para ZONA GTA (fórmula 100k) — actualizada 29-nov-2026 (12 pm)
 Regla: usa primero las de arriba. Antes de hacer una, verifica con clips de gameplay en HD que SÍ existe en GTA 6 y que no está en jobs/canal_videos.tsv. Cuando la uses, bórrala de aquí (commit). Agrega ideas nuevas que encuentres.
 
