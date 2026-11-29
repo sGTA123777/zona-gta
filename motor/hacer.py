@@ -28,35 +28,44 @@ if job.get("cancion_url"):
     job["song"] = f"musica/{vid}.mp3"
     p = AQUI.parent / "jobs" / vid / "job.json"; j2 = json.load(open(p, encoding="utf-8")); j2["song"] = job["song"]; json.dump(j2, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-# 3) Voz con Gemini TTS
+# 3) Voz: ElevenLabs (voz_url) si viene; si falla, Gemini TTS
 os.makedirs("voces_ext", exist_ok=True)
-key = os.environ["GEMINI_KEY"].strip()
-body = {"model": "gemini-3.8-flash-tts",
-        "input": [{"type": "user_input", "content": [{"type": "text", "text": job["texto"], "annotations": [{"type": "speech_metadata",
-                   "style": job.get("voz_estilo", "Native Mexican Spanish speaker (Mexico, northern accent ok), a real 20-something gamer telling a friend something wild he just saw in GTA 6. Natural storytelling, NOT an announcer, NOT a commercial: relaxed but excited, genuine surprise on the reveal, small natural pauses before the twist, slightly faster on connectors like 'así que', 'pero', 'y luego', a little laugh in the voice when something is funny, lower and slower on the final question. Casual Mexican intonation, imperfect and human.")}]}]}],
-        "response_format": {"type": "audio"},
-        "generation_config": {"temperature": 1.75, "speech_config": [{"voice": "Sadaltager"}]}}
-def buscar(o):
-    if isinstance(o, dict):
-        d = o.get("data")
-        if isinstance(d, str) and len(d) > 1000: return d
-        o = list(o.values())
-    if isinstance(o, list):
-        for x in o:
-            v = buscar(x)
-            if v: return v
-data = None
-for intento in range(4):
-    r = requests.post("https://generativelanguage.googleapis.com/v1beta/interactions", headers={"x-goog-api-key": key, "Content-Type": "application/json"}, data=json.dumps(body), timeout=300)
-    if r.status_code == 200:
-        data = buscar(r.json())
-        if data: break
-    print("voz: intento", intento, r.status_code, r.text[:300], flush=True)
-    if "temperature" in r.text: body["generation_config"].pop("temperature", None)
-    time.sleep(20)
-if not data: raise SystemExit("No se pudo generar la voz")
-raw = base64.b64decode(data); open("/tmp/voz.bin", "wb").write(raw)
-sh(f"ffmpeg -v error -y -i /tmp/voz.bin -ac 1 -ar 24000 voces_ext/{vid}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/voz.bin voces_ext/{vid}.wav")
+ok = False
+if job.get("voz_url"):
+    try:
+        sh(f'curl -sSfL --retry 3 -o /tmp/voz_el.mp3 "{job["voz_url"]}"')
+        sh(f"ffmpeg -v error -y -i /tmp/voz_el.mp3 -ac 1 -ar 24000 voces_ext/{vid}.wav")
+        ok = True; print("voz: ElevenLabs OK", flush=True)
+    except Exception as e: print("voz: ElevenLabs falló, uso Gemini:", e, flush=True)
+if not ok:
+    os.makedirs("voces_ext", exist_ok=True)
+    key = os.environ["GEMINI_KEY"].strip()
+    body = {"model": "gemini-3.8-flash-tts",
+            "input": [{"type": "user_input", "content": [{"type": "text", "text": job["texto"], "annotations": [{"type": "speech_metadata",
+                       "style": job.get("voz_estilo", "Native Mexican Spanish speaker (Mexico, northern accent ok), a real 20-something gamer telling a friend something wild he just saw in GTA 6. Natural storytelling, NOT an announcer, NOT a commercial: relaxed but excited, genuine surprise on the reveal, small natural pauses before the twist, slightly faster on connectors like 'así que', 'pero', 'y luego', a little laugh in the voice when something is funny, lower and slower on the final question. Casual Mexican intonation, imperfect and human.")}]}]}],
+            "response_format": {"type": "audio"},
+            "generation_config": {"temperature": 1.75, "speech_config": [{"voice": "Sadaltager"}]}}
+    def buscar(o):
+        if isinstance(o, dict):
+            d = o.get("data")
+            if isinstance(d, str) and len(d) > 1000: return d
+            o = list(o.values())
+        if isinstance(o, list):
+            for x in o:
+                v = buscar(x)
+                if v: return v
+    data = None
+    for intento in range(4):
+        r = requests.post("https://generativelanguage.googleapis.com/v1beta/interactions", headers={"x-goog-api-key": key, "Content-Type": "application/json"}, data=json.dumps(body), timeout=300)
+        if r.status_code == 200:
+            data = buscar(r.json())
+            if data: break
+        print("voz: intento", intento, r.status_code, r.text[:300], flush=True)
+        if "temperature" in r.text: body["generation_config"].pop("temperature", None)
+        time.sleep(20)
+    if not data: raise SystemExit("No se pudo generar la voz")
+    raw = base64.b64decode(data); open("/tmp/voz.bin", "wb").write(raw)
+    sh(f"ffmpeg -v error -y -i /tmp/voz.bin -ac 1 -ar 24000 voces_ext/{vid}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/voz.bin voces_ext/{vid}.wav")
 sh(f"cp voces_ext/{vid}.wav {OUT}/voz.wav")
 
 # 4) Alinear, clips, plan, video
