@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
-      - run: pip install -q requests && pip install -q requests edge-tts && (pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts || true)
+      - run: pip install -q requests && pip install -q requests edge-tts && (pip install -q --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/resemble-ai/chatterbox || pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts || true)
       - run: mkdir -p out && python motor/voces_prueba3.py 2>&1 | tee out/log.txt
         env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
       - run: gh release delete voces-prueba3 -y --cleanup-tag || true; gh release create voces-prueba3 out/* -t "voces prueba" -n "muestras"

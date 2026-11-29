@@ -17,9 +17,9 @@ def buscar(o):
             if v: return v
 STY = "Speak like a real Latin American guy casually telling a friend a crazy thing he found in a game: relaxed, natural rhythm, genuine curiosity, small breaths and pauses, not an announcer."
 for m in tts:
-    if "flash" in m and "3.8" in m: continue
-    for v in ["Puck", "Charon"]:
-        body = {"model": m, "input": [{"type": "user_input", "content": [{"type": "text", "text": TXT, "annotations": [{"type": "speech_metadata", "style": STY}]}]}], "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": v}]}}
+    if "3.8" in m: continue
+    for v in ["Puck", "Charon", "Fenrir"]:
+        body = {"model": m, "input": [{"type": "user_input", "content": [{"type": "text", "text": STY + " Say: " + TXT}]}], "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": v}]}}
         rr = requests.post("https://generativelanguage.googleapis.com/v1beta/interactions", headers={"x-goog-api-key": key, "Content-Type": "application/json"}, data=json.dumps(body), timeout=300)
         d = buscar(rr.json()) if rr.status_code == 200 else None
         print(m, v, rr.status_code, "" if d else rr.text[:150], flush=True)
@@ -27,18 +27,18 @@ for m in tts:
             open("/tmp/v.bin", "wb").write(base64.b64decode(d))
             subprocess.run(f"ffmpeg -v error -y -i /tmp/v.bin -ac 1 -ar 24000 out/{m}_{v}.mp3 || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/v.bin out/{m}_{v}.mp3", shell=True)
 # 2) Edge neural voices (gratis)
-for v in ["es-MX-JorgeNeural", "es-US-AlonsoNeural", "es-CO-GonzaloNeural"]:
+for v in []:
     subprocess.run(["edge-tts", "--voice", v, "--rate=+8%", "--text", TXT, "--write-media", f"out/edge_{v}.mp3"]); print("edge", v, flush=True)
 # 3) Chatterbox fine-tune latino
 try:
     import torchaudio as ta
     from huggingface_hub import snapshot_download
     p = snapshot_download("ResembleAI/Chatterbox-Multilingual-es-mx-latam")
+    print(open(p + "/README.md").read()[:3000], flush=True)
     print("files:", [os.path.relpath(f, p) for f in glob.glob(p + "/**", recursive=True)][:40], flush=True)
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-    try: m = ChatterboxMultilingualTTS.from_local(p, device="cpu")
-    except Exception as e:
-        print("from_local fallo", repr(e)[:300]); m = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+    import inspect; print(inspect.signature(ChatterboxMultilingualTTS.from_pretrained), inspect.signature(ChatterboxMultilingualTTS.from_local), flush=True)
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     for ex in (0.5, 0.7):
         w = m.generate(TXT, language_id="es", exaggeration=ex, cfg_weight=0.5)
         ta.save("/tmp/c.wav", w, m.sr); subprocess.run(f"ffmpeg -v error -y -i /tmp/c.wav out/chatterbox_latam_{ex}.mp3", shell=True); print("cb ok", ex, flush=True)
