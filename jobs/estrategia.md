@@ -25,3 +25,25 @@ El canal es de GTA en general, pero mientras dure el boom, los Shorts son de GTA
 4. El Short cuenta UNA historia corta: gancho con el personaje + qué pasa + giro + pregunta con bandos ("¿Team Lucía o Team Mandy?").
 5. No repitas tema del canal (jobs/canal_videos.tsv). Una SERIE sí se vale si pegó: Mandy parte 2, Lucía parte 2… (seguir la ola).
 6. Música: la canción famosa que vaya con la emoción (celos → Shakira BZRP 53; ya usada en 37), sin repetir las de historial.json.
+
+## CÓMO EDITAN LOS QUE MÁS VISTAS SACAN (analizado 30-nov con jobs/top1: cuadros + transcripción)
+- "Can you romance Mandy" (Apex Films, 1.8M) — NARRADO, como nosotros, pero con estructura de historia:
+  0-5 s: cara de Mandy en primer plano y de día + gancho con DOS PREGUNTAS ("¿Jason puede andar con Mandy a espaldas de Lucía? ¿Y qué secreto escondió Rockstar en su casa?").
+  5-45 s: la historia en orden (quién es, qué pasa, qué hace Jason), una toma nueva cada 5-6 s, gameplay limpio, solo una etiqueta chica ("CAPÍTULO 1 · MISTERIO DE MANDY"), sin letreros grandes.
+  ~45 s: "suscríbete antes de ver lo que Jason encontró bajo el fregadero" (CTA justo ANTES del momento fuerte).
+  45-90 s: la revelación + cierre con PARTE 2 ("sale más tarde hoy") y "comenta qué crees que esconde Mandy".
+- "What happens when Lucia finds out about Mandy" (Player7, 1.4M esta semana) — SIN narración: la escena completa con el AUDIO REAL del juego
+  (los gritos y la pelea son el gancho) + un letrero arriba que da contexto en 3 pasos. 82 s.
+- Policía con IA (VLDL, 1.5M) y "GTA 6 demasiado detallado" (Jaden Williams, 1M): sketches de comedia con voces actuadas, 2-3 min.
+- iShowSpeed (5.1M): clip crudo del streamer reaccionando.
+
+## Reglas de edición para nuestros Shorts (cada parte con su porqué)
+1. Primer cuadro: la CARA del personaje o el momento del conflicto, iluminado (de día si existe). Nunca una toma oscura o lejana.
+2. Gancho (0-3 s): personaje + pregunta o conflicto ("Lucía se topó con Mandy… y se armó"). Que el que mira quiera saber "¿y qué pasó?".
+3. Cada frase del guion tiene SU toma: si dices "Mandy", se ve Mandy; si dices "Lucía va directo", se ve a Lucía caminando hacia ella.
+4. El momento fuerte se OYE: pon el audio real del juego (audio_juego + "juego_vol": 0.12-0.18) en las tomas del clímax.
+5. Música = la emoción del tema, bajita: acoso/obsesión → "Every Breath You Take"; miedo → tensión; risa → algo chistoso.
+   Una canción pop famosa que no tiene que ver con la escena distrae (Pulines: "la de Shakira no pega").
+6. Historias de personajes: se vale 25-45 s si cada 5-8 s pasa algo nuevo. Datos sueltos: 13-16 s.
+7. Final: pregunta con bandos + adelanto de "parte 2" cuando el tema da para serie.
+8. (Pendiente de que Pulines decida) Los videos top piden suscribirse justo antes del momento fuerte; la regla actual es no pedirlo.
