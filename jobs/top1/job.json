@@ -1,0 +1,22 @@
+{
+ "id": "top1",
+ "slug": "analisis_top",
+ "fuentes": {
+  "t1_detallado.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/b8706c6f-eca7-4a7e-b87a-14035d3e7b71.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796675293&Signature=BPoaN7LdvySn6xKsW1gJzBv7BCO43iBpBL5rdIxqmq48DxIZCXP6Pd4OQV%2Fp8U2bE9TT7eAoEiG94aS18Igeul%2BHrLfywaH6O2NoXcU6ZDwyBhhlK4urOLXUC1qQgNEaKtAbTLsRk73weDZV5xrc65c%2BAA4zWEZpvi%2FJjCirngtMA%2FzorgcZiA7POocskN3XbcuifxwHcWKc%2FPN9c1Hr3pvlclo32ZPJtTfbFNWMiJOOvLIAMIdl8JJiUf10vgFWkXTmWnkExLo5FbDiasRocSpumE1fVWtd5iIWOcoG2TthpEzAdKmCjw%2FYHWS%2BgS8Mn8w46bu89eVyTkiFmt9g4w%3D%3D",
+  "t2_mandy.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/47e887fd-ae55-4115-8cdb-b206d314fea5.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796675293&Signature=Qo2LbolCbL4R2NvJoSAAWUy4%2FYh5tJKlcbM5IaHsmgTq0KJTbAYBHFjZX9dhxCpuaahmoKw912Bx5w%2FuSLLMTrb86aSHFyZNKtHk4auvmJXqZGO0%2FDTxWUOpqPAukSUSLozJMBFttEeEcZOKwkDs6348S4F7rL%2BFeFlYfT%2BADNQRYDkKaO07xhLG3JNp%2BBGHEruvvvxFzDxkiYvkgAZt%2BfUXinkG3U0rsgQ%2F5WaOoPO28X4Xgz6gHdEX17jbdQaYNNUH0bJmRu4AQxhXghlG6qeV6w9JFeb8tlB3AEo5obDSTejBXwTBg3u90TlsAYR1eru%2FOgN%2FUC3%2BMiMnRBPRZg%3D%3D",
+  "t3_speed.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/283ef220-4832-4f57-b56c-210a38fe6bed.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796675294&Signature=LGkl2uE0yLYNDe0KOTH8iqYYEg9w1pYWaOcZv99KcaPkBGvl8f7tGks9vST0gmKP9p03y7nhODR7BXzdw2JxuUcFZsGjONslaBX%2F66HrL%2FmQvIK04g%2BuK85Trdk2u4wAiQ6SpuUabglCo9uae6vxrm6W4vbprr%2F8MsFSq9pg1b%2Bc9k6%2BL9sSN7mTSsvh53%2BRRKvSz3rInXuJKoflKr262qcu1RZn35taGZwRsoiQWll%2FrorOpGJZmBXQbQIkY94GTT6T4KPtagWVW1kCGx0L7SyvQ8w9uXnGelmgrzfbDEWdzIugp7p1k%2FVp3BCKXyThpoqESbRvRyei0%2F4tiyYMsg%3D%3D",
+  "t4_policia.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/f457f39f-0c8e-4d19-a8e9-eadc3bd92095.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796675293&Signature=nYIlWT3%2F6JwRi7a0M3%2FesWAhbOC0h4FtJhXMEuOT8zt9WHMSm2K8MJ5BuJwI3n4n4OEbnL8wvC%2B11YBearxLf%2FGZDV3L5vUmGi4tjmY99XrpO9cW1LhxyTdlnXC0dAluy2qGh8Mj3o%2Bm2yXuxV5D749l6gND4VEzK5CIYHX6pFqkI%2FWv6efLvMKwgHc5wVHw%2FD3KOH9W4wQHRfDgAeofpEIy78HEN9aiOFNmX964jy0%2Fb8e2H4Hj%2BILfo8hkPaLE2HynsE3KFoE875a6vk2W8NxPY9lfd7Zj1AJABlXMVU8FtpFCzTjfoZNFJAoSV%2F6S5LcI2SJHLkvR%2BiIS3KPEJA%3D%3D"
+ },
+ "audio": [
+  "t1_detallado.mp4",
+  "t2_mandy.mp4",
+  "t3_speed.mp4",
+  "t4_policia.mp4"
+ ],
+ "transcribir": [
+  "t1_detallado.mp4",
+  "t2_mandy.mp4",
+  "t3_speed.mp4",
+  "t4_policia.mp4"
+ ]
+}

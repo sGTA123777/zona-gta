@@ -9,9 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
       - name: Herramientas
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q -U "yt-dlp[default]"
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q -U "yt-dlp[default]" sherpa-onnx soundfile numpy
+      - name: Modelo de voz a texto (cache)
+        id: asr
+        uses: actions/cache@v4
+        with: {path: asr, key: parakeet-v3-int8}
+      - name: Bajar modelo
+        if: steps.asr.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p asr && cd asr
+          curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2 | tar xj
       - name: Hojas
+        env: {ASR_DIR: '${{ github.workspace }}/asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8'}
         run: |
           ID=$(tr -d '[:space:]' < jobs/ver.txt); echo "ID=$ID" >> $GITHUB_ENV
           python motor/ver.py "$ID" 2>&1 | tee log_ver.txt

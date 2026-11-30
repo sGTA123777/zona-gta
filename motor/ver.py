@@ -26,3 +26,14 @@ for nombre in job.get("audio", []):
         seg = a[s*n:(s+1)*n]; rms = math.sqrt(sum(x*x for x in seg[::4]) / (n/4)) or 1
         filas.append(f"{s:4d}s {20*math.log10(rms/32768):6.1f} dB " + "#" * max(0, int(60 + 20*math.log10(rms/32768))))
     open(f"{out}/audio_{nombre.rsplit('.', 1)[0]}.txt", "w").write("\n".join(filas)); print("audio", nombre, len(filas), "s")
+# Opcional: transcribir lo que se dice (voz/diálogos) con marca de tiempo: "transcribir": ["archivo.mp4", ...]
+if job.get("transcribir"):
+    import sys as _s; _s.path.insert(0, str(R / "motor"))
+    import asr, numpy as np, soundfile as sf
+    for nombre in job["transcribir"]:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"/tmp/src/{nombre}", "-vn", "-ac", "1", "-ar", "16000", "/tmp/a.wav"], check=True)
+        a, sr = sf.read("/tmp/a.wav", dtype="float32"); filas = []
+        for i0 in range(0, len(a), sr * 20):   # trozos de 20 s
+            txt, tok, ts = asr.transcribe(a[i0:i0 + sr * 20], sr)
+            if txt.strip(): filas.append(f"[{i0 // sr:4d}s] {txt.strip()}")
+        open(f"{out}/texto_{nombre.rsplit('.', 1)[0]}.txt", "w").write("\n".join(filas) or "(sin voz)"); print("texto", nombre, len(filas))
