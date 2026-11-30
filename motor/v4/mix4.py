@@ -325,7 +325,7 @@ def game_audio(tl, n):
         out[i0:i0 + L] += x; got = True
     if not got: return None
     r = np.sqrt(np.mean(out ** 2)) + 1e-9
-    return out / r * 0.06
+    return out / r * float(M._j.get("juego_vol", 0.06))   # job.json "juego_vol": volumen del audio del juego (0.06 bajito)
 
 def build(vid):
     d = f"build4/{vid}"; tl = json.load(open(f"{d}/timeline.json")); dur = tl["duration"]
