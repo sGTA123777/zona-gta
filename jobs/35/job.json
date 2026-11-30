@@ -7,5 +7,162 @@
   "m3.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/0bb283e3-812b-491d-bafb-70a3d9694a49.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796603575&Signature=T%2B%2FCm1mGDQl2AuGXMeHgywQxIu%2FB1FH9ggpauyMFIOQMZFRzD2l%2BSXP378iJRs9PFpJXztdkmuINV6V7JjOK2gcaVIBRca4VGp2GlXOE7efsu4iqYwrJVLPL8SAUlwy8fE1PwbIKP4szhqsxbvPCXw8l6tLG87WpsP81PqQa2SEaaIV166Hn7rDBSk2VmxU5XFxNnUdPUUlPidxhFLSmwgko0hfxpyb88j0IauVAe6OmSf2Uu7DdEPGe%2FVQIYfBDppxa1Pk1pzsUF%2Fe9Yrkc78dxDKTxtTuIvqpoSjHaqKSgua8z4jAXIr%2FEy1wJpQTECs9OdUQj1bZyM%2FccAZNLww%3D%3D",
   "m4.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/7bdf0155-73f3-4240-aa92-62f8a4252904.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796603575&Signature=hLeygn8hr0FNQYN%2FqXYvA1uYm%2BwvLpcDz%2Fb52u4bD6s1l0%2B0GNCn7R5BmrnRm61W3%2FQXR69wL5UkZfcoj%2BuEOHtaEG3uEJ5tuwx3Yoq2KRuAr9Idw8YJy2BJHJnkeQQtogu8%2BAjpbM4uUkFF0Tx29oJiocdKo623TYQntZSKT4%2B7fN1qRD%2BGRvYDdHcuq%2F0qtc44Y3pFWNHXwcDdEQx7juPHyNAnbYUD9TWvofPAiSsIj6BJ5q3yGNFYZpMM413Vu6PXPhUcS8lg4IHMWsqnOVYPjZiDoeJQMJ1hr6frdOWZ7JBV1hGfMrcpsk03%2BOJ72keAdRnLRVCcUd3cV52AsA%3D%3D",
   "m5.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/208080cf-3f3d-4823-b34f-0cb686705a15.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796603575&Signature=dcaQOEfk%2BrCilu%2FmBt85rW9KMQeYZFnmkUEsSUZAiqO9RHTpggejduNj2CGuISz8e1bPw00maSsX1FYGb6HEc%2BMMLbp7IlGeC4pA8Nm%2FUVbQjc0MzsEZXy75qQBEYrdFBkt4CgPcb14VcYL92hxGk1te1qhua3K71nm5oNNVNncpiINLloKb1TI%2FGATrlPAKgR9VpI6dX3Zni4zUxs8gx9rSznb3fnSRRrgG8YiFjt2ALYyy2n6%2BygdZBOaV2D%2FjOncrouUorhau3ULqSFqb9yyVKwh8kxXfHKK1BQJyaMqFFXvRXFi82XPBnVTmcrvSEPiH0X9vixfZ0Q0XNhKDdA%3D%3D"
- }
+ },
+ "cancion_url": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/16282af9-c682-4fa4-8573-84f56cc808f4.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796603575&Signature=qFyYG1C1QM0%2BSF30pCchchPKMYXxkYyrzhCxVIBgvz2hOsWN0X9JUKsUwkoCYTPklOx8A8x3SiMvqAbvWFrvgtD1suFIvxWcd24EnVCQzuMj8YCFN6rxzVruukTs8gow%2Bh7FIXVOLSdn79NOXjCkwWvQD4YmKvN54eghNEpjrlxiqW8Y5eG%2FevdoMdLsVCEChNokY2XKXHua5Hbm5YKmQ5LomhnB14lUGOQMfP7uz3hyC5TmtxvWfKRDbxRTOYVhHFUrvk%2Fb3iZ2oopTxT9PYeTDzEfx7cjIoP%2FEdwcwny8lJtJBKZq9m7Nc0VzAqq67tl7PQRS1hu%2BUDAQIxtDT8g%3D%3D",
+ "song_start": 0.0,
+ "texto": "Mario Bros está escondido en GTA 6. Ve al molino de papel abandonado de Lummox County y revisa la mesita. Arriba aparece un bloque flotando. Pégale desde abajo, como Mario… ¡y caen dos gorras! J de Jason y L de Lucía. ¿Tú eres más de Mario o de Luigi?",
+ "hook": [
+  [
+   "MARIO BROS",
+   "white"
+  ],
+  [
+   "EN GTA 6",
+   "yellow"
+  ]
+ ],
+ "clips": {
+  "salto": [
+   "m1.mp4",
+   63.0,
+   0.5,
+   1.0,
+   "banda",
+   0.3
+  ],
+  "gorra": [
+   "m1.mp4",
+   71.0,
+   0.5,
+   1.0,
+   "banda",
+   0.3
+  ],
+  "ruinas": [
+   "m1.mp4",
+   30.5,
+   0.5,
+   1.0,
+   "banda",
+   0.3
+  ],
+  "mesa": [
+   "m1.mp4",
+   35.5,
+   0.5,
+   1.0,
+   "banda",
+   0.3
+  ],
+  "bloque": [
+   "m1.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "banda",
+   0.3
+  ],
+  "golpe": [
+   "m4.mp4",
+   80.8,
+   0.4,
+   1.0,
+   "auto"
+  ],
+  "gorras": [
+   "m1.mp4",
+   69.5,
+   0.5,
+   1.0,
+   "banda",
+   0.3
+  ],
+  "jason": [
+   "m4.mp4",
+   162.0,
+   0.35,
+   1.0,
+   "auto"
+  ],
+  "lucia": [
+   "m3.mp4",
+   61.5,
+   0.4,
+   1.0,
+   "banda",
+   0.15
+  ],
+  "final": [
+   "m1.mp4",
+   76.5,
+   0.5,
+   1.0,
+   "banda",
+   0.3
+  ]
+ },
+ "montage": [
+  "clip:salto@0",
+  "clip:gorra@0"
+ ],
+ "shots": [
+  [
+   "Ve al molino de papel abandonado",
+   "clip:ruinas@0",
+   "push"
+  ],
+  [
+   "y revisa la mesita",
+   "clip:mesa@0",
+   "hold"
+  ],
+  [
+   "Arriba aparece un bloque flotando",
+   "clip:bloque@0~0.75",
+   "push"
+  ],
+  [
+   "Pégale desde abajo",
+   "clip:golpe@0",
+   "punch"
+  ],
+  [
+   "¡y caen dos gorras!",
+   "clip:gorras@0",
+   "punch"
+  ],
+  [
+   "J de Jason",
+   "clip:jason@0",
+   "push"
+  ],
+  [
+   "y L de Lucía",
+   "clip:lucia@0",
+   "hold"
+  ],
+  [
+   "¿Tú eres más de Mario o de Luigi?",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "kw": [
+  [
+   "Pégale desde abajo",
+   "¡COMO MARIO!",
+   "yellow"
+  ],
+  [
+   "¡y caen dos gorras!",
+   "2 GORRAS",
+   "cyan"
+  ]
+ ],
+ "hits": [
+  "mario",
+  "bloque",
+  "gorras"
+ ],
+ "audio_juego": []
 }
