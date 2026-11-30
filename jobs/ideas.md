@@ -1,3 +1,4 @@
+> **TAREAS DE LAS 12 Y LAS 5:31: ANTES DEL PASO 1 lee y sigue jobs/estrategia.md (qué da vistas y cómo escoger el tema; manda sobre la fórmula de abajo). No borres esta línea.**
 > **TAREAS DE LAS 12 Y LAS 5:31: antes del paso 4 lee y sigue jobs/voz.md (voz ElevenLabs, obligatorio). No borres esta línea.**
 
 # Cola de ideas para ZONA GTA (fórmula 100k) — actualizada 30-nov-2026 (12 pm)
@@ -12,6 +13,11 @@ Regla: usa primero las de arriba. Antes de hacer una, verifica con clips de game
 - Lo que NO jaló: Silent Hill (1.1k): ícono de nicho, canción que no era la del ícono, pregunta de sí/no.
 
 ## Cola (de más a menos potencial)
+A1. Lucía engorda si come mucho (sistema de peso tipo San Andreas): "Si Lucía come mucho en GTA 6… pasa esto". Muchos Shorts en inglés ("Fat Lucia is going to break the internet"). Clips ya importados (1080 vertical): Y7gSwrtAFyo, k8nsj68azYk, S80fs481U0U, sF9BTs7wCh4, 6YgmN08eQHE, Pg7SctxSDQs. Pregunta: "¿Lucía gordita o Lucía fit?"
+A2. Mandy parte 2 (si el 37 pega): qué pasa si regresas a casa de Mandy / Mandy te manda mensajes / su cajuela (cuchillo, cloro, cinta: ¿es asesina?). Clips: irkDFMkiNNc, 1E9YemxjVCs, kB5MeJWLH_U. Pregunta: "¿Mandy está loca o enamorada?"
+A3. ¿Qué pasa si ignoras las llamadas de Lucía? (sistema de relación; verificar con gameplay). Pregunta: "¿Contestas o la dejas en visto?"
+A4. La policía de GTA 6 es demasiado lista (IA de policía, 1.5M afuera: jnGD9i8ppGY). Pregunta: "¿GTA 5 o GTA 6?"
+A5. Protagonistas de GTA 5, RDR2 y GTA 6 cayendo del punto más alto (2.2M: X936GUcBZMc) → "¿Quién cae mejor?" (conecta la saga).
 0a. Scarface / Tony Montana: cinemática easter egg (Short BaVMCh3BdIU; guía 6Rw2ztsaNPU de Tarzonny con 21k) + el baño de la motosierra. Canción: "Push It to the Limit" (Paul Engemann). Pregunta: "¿Tony Montana o Tommy Vercetti?" Puntos: ícono 4, nuevo 2, viral 3, visual 4 = 13.
 0b. Charger de Toretto (Rápidos y Furiosos) atrás de una casa en Grayson — SEGUIR LA OLA si el 36 (Eclipse de Brian) pega. VERIFICAR que exista con clip HD. Canción: Danza Kuduro ya se usó → "Tokyo Drift" (Teriyaki Boyz). Pregunta: "¿Charger o Eclipse?"
 0b2. Breaking Bad: easter eggs (guía gta6.house/guides/gta-6-breaking-bad-easter-eggs-locations). Verificar qué son y que haya clips HD. Canción: tema de Breaking Bad. Pregunta: "¿Walter o Jesse?" Ícono 4.
