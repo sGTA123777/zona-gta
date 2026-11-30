@@ -14,12 +14,17 @@ Q = {
  "fr": ["gta 6", "gta 6 astuce"], "de": ["gta 6", "gta 6 geheimnis"], "it": ["gta 6 segreti"], "ru": ["гта 6"],
  "ar": ["قراند 6"], "hi": ["gta 6 hindi"], "tr": ["gta 6 türkçe"], "id": ["gta 6 indonesia"], "pl": ["gta 6 polska"],
  "ja": ["gta6 小ネタ"], "ko": ["gta6"], "vi": ["gta 6 việt"], "th": ["gta 6 ไทย"]}
+import urllib.parse
 def buscar(q):
-    out = []
-    for modo in ("ytsearchdate40", "ytsearch25"):
-        r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", f"{modo}:{q} #shorts"], capture_output=True, text=True, timeout=120)
-        try: ents = json.loads(r.stdout).get("entries", []) or []
-        except Exception: print("fallo", q, r.stderr[-200:]); continue
+    out = []; qq = urllib.parse.quote_plus(q + " #shorts")
+    fuentes = [f"ytsearch30:{q} #shorts",
+               f"https://www.youtube.com/results?search_query={qq}&sp=CAMSAggD",   # esta semana, más vistos
+               f"https://www.youtube.com/results?search_query={qq}&sp=CAMSAggC",   # hoy, más vistos
+               f"https://www.youtube.com/results?search_query={qq}&sp=CAI%253D"]   # más nuevos
+    for u in fuentes:
+        r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", "40", u], capture_output=True, text=True, timeout=120)
+        try: ents = (json.loads(r.stdout) or {}).get("entries", []) or []
+        except Exception: print("fallo", q, u[-12:], r.stderr[-160:]); continue
         for e in ents:
             if e and e.get("id"): e["_q"] = q; out.append(e)
     return out
@@ -38,6 +43,7 @@ def detalle(v):
     r = subprocess.run(["yt-dlp", "-J", "--skip-download", "--no-warnings", f"https://www.youtube.com/shorts/{v['id']}"], capture_output=True, text=True, timeout=90)
     try: d = json.loads(r.stdout)
     except Exception: return v
+    if not isinstance(d, dict): return v
     ts = d.get("timestamp") or (time.mktime(datetime.datetime.strptime(d["upload_date"], "%Y%m%d").timetuple()) + 43200 if d.get("upload_date") else None)
     v.update(vistas=d.get("view_count") or v["vistas"], likes=d.get("like_count") or 0, coment=d.get("comment_count") or 0,
              subs=d.get("channel_follower_count") or 0, dur=d.get("duration"), titulo=d.get("title") or v["titulo"], canal=d.get("channel") or v["canal"])
