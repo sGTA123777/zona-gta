@@ -12,7 +12,6 @@ Regla: usa primero las de arriba. Antes de hacer una, verifica con clips de game
 - Lo que NO jaló: Silent Hill (1.1k): ícono de nicho, canción que no era la del ícono, pregunta de sí/no.
 
 ## Cola (de más a menos potencial)
-0a. Mario Bros: gorras de Mario y Luigi (gorra roja con 'J') en las ruinas del molino de papel Lawton Co. (Moreau); hay bloque tipo Mario. Encontrado 19-nov. Canción: tema de Super Mario Bros. Pregunta: "¿Mario o Luigi?" Clips: G1VJUtWOzlg, KW8OXtVTybk, 54U90nwRe74 (revisar 1080p y sin textos). Puntos: ícono 5, nuevo 3, viral 3, visual 4.
 0b. Rápidos y Furiosos: el Eclipse verde de Brian/Paul Walker (Maibatsu Penumbra FF, placa HAD YOU) en un garage de una casa blanca en Vespucci Island, gratis; y el Charger de Toretto atrás de una casa en Grayson. Extra: al abrir la cajuela del Eclipse sale una serpiente (Toy Story: "¡Hay una serpiente en mi bota!"). Canción: Danza Kuduro (NO See You Again: bloquea en México). Pregunta: "¿Toretto o Brian?" Clips: tWl5WqKLIEs, Z1OJcfGsVqw, zk4mEE4JLC0. Puntos: ícono 5, nuevo 2, viral 4, visual 4.
 0c. Cazafantasmas: carro tipo Ecto-1 "Ghosts Exposed" en Fortuna Street, Capri. Canción: Ghostbusters (Ray Parker Jr.). Pregunta: "¿Slimer o el Hombre de Malvavisco?" Clip: IUJPu-lFO70.
 0d. Náufrago (Cast Away): tumba de "Wilson" con un balón de voleibol en South Vice Dale County (no confirmado, 26-nov).
