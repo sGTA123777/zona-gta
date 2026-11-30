@@ -17,3 +17,12 @@ for nombre, seg in job.get("fotos", []):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(seg), "-i", f"/tmp/src/{nombre}", "-frames:v", "1", "-q:v", "1",
                     f"{out}/foto_{nombre.rsplit('.', 1)[0]}_{seg}.jpg"], check=True)
     print("foto", nombre, seg)
+# Opcional: volumen por segundo de una canción (para escoger song_start): "audio": ["archivo.mp4", ...]
+for nombre in job.get("audio", []):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", f"/tmp/src/{nombre}", "-vn", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True)
+    import array, math
+    a = array.array("h", r.stdout); n = 8000; filas = []
+    for s in range(len(a) // n):
+        seg = a[s*n:(s+1)*n]; rms = math.sqrt(sum(x*x for x in seg[::4]) / (n/4)) or 1
+        filas.append(f"{s:4d}s {20*math.log10(rms/32768):6.1f} dB " + "#" * max(0, int(60 + 20*math.log10(rms/32768))))
+    open(f"{out}/audio_{nombre.rsplit('.', 1)[0]}.txt", "w").write("\n".join(filas)); print("audio", nombre, len(filas), "s")
