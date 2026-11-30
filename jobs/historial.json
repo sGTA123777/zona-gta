@@ -14,7 +14,7 @@
    "clips": "Dan Allen Gaming",
    "url": "https://www.youtube.com/watch?v=8NUcpyqoLGs",
    "publicado": "2026-11-26 13:59 -07:00",
-   "vistas": 4100
+   "vistas": 4200
   },
   {
    "id": "27",
@@ -47,7 +47,7 @@
    "video": "https://github.com/sGTA123777/zona-gta/releases/download/short-29/short.mp4",
    "url": "https://www.youtube.com/watch?v=VLmrccZLmcA",
    "publicado": "2026-11-27 18:15 -07:00 (aprobado tarde, salió al momento)",
-   "vistas": 9300
+   "vistas": 10000
   },
   {
    "id": "30",
@@ -64,7 +64,7 @@
    "video": "https://github.com/sGTA123777/zona-gta/releases/download/short-30/short.mp4",
    "url": "https://www.youtube.com/watch?v=j6YE60rwkGQ",
    "publicado": "2026-11-27 18:15 -07:00 (enviado)",
-   "vistas": 12000
+   "vistas": 16000
   },
   {
    "id": "32",
@@ -83,7 +83,7 @@
    "video": "https://github.com/sGTA123777/zona-gta/releases/download/short-32/short.mp4",
    "url": "https://www.youtube.com/watch?v=ge2rwSCZVag",
    "publicado": "2026-11-28 12:55 -07:00 (enviado)",
-   "vistas": 1200
+   "vistas": 1300
   },
   {
    "id": "33b",
@@ -147,7 +147,8 @@
    "estado": "publicado",
    "comentario": "¿Correcaminos 🐦💨 o Coyote 🐺💥?",
    "voz": "fusion",
-   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-34d/short.mp4"
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-34d/short.mp4",
+   "vistas": 6400
   },
   {
    "id": "35c",
@@ -186,7 +187,8 @@
    "voz": "gemini",
    "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-35d/short.mp4",
    "youtube": "https://www.youtube.com/watch?v=y4I7ZqtlilY",
-   "nota": "Pulines: 'no me gustó casi la voz' de la fusión en este Short; eligió Gemini original"
+   "nota": "Pulines: 'no me gustó casi la voz' de la fusión en este Short; eligió Gemini original",
+   "vistas": 1700
   }
  ],
  "28": {
