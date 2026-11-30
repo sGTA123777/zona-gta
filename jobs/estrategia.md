@@ -24,7 +24,7 @@ El canal es de GTA en general, pero mientras dure el boom, los Shorts son de GTA
    Gana el de más puntos. En el mensaje di los puntos y las vistas totales del tema afuera.
 4. El Short cuenta UNA historia corta: gancho con el personaje + qué pasa + giro + pregunta con bandos ("¿Team Lucía o Team Mandy?").
 5. No repitas tema del canal (jobs/canal_videos.tsv). Una SERIE sí se vale si pegó: Mandy parte 2, Lucía parte 2… (seguir la ola).
-6. Música: la canción famosa que vaya con la emoción (celos → Shakira BZRP 53; ya usada en 37), sin repetir las de historial.json.
+6. Música: ver "Reglas de edición" abajo (la canción tiene que ir con la escena; Shakira en una pelea de celos NO pegó), sin repetir las de historial.json.
 
 ## CÓMO EDITAN LOS QUE MÁS VISTAS SACAN (analizado 30-nov con jobs/top1: cuadros + transcripción)
 - "Can you romance Mandy" (Apex Films, 1.8M) — NARRADO, como nosotros, pero con estructura de historia:
