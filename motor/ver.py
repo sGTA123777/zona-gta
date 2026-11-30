@@ -12,3 +12,8 @@ for nombre, url in job["fuentes"].items():
     vf = f"fps=1/{paso},scale=320:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{{eif\\:t\\:d}}s':x=6:y=6:fontsize=26:fontcolor=yellow:box=1:boxcolor=black@0.6"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", dst, "-vf", vf + ",tile=6x5", f"{out}/hoja_{base}_%02d.jpg"], check=True)
     print(nombre, round(dur, 1), "s")
+# Opcional: cuadros sueltos en resolución completa (para miniaturas): "fotos": [["archivo.mp4", segundo], ...]
+for nombre, seg in job.get("fotos", []):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(seg), "-i", f"/tmp/src/{nombre}", "-frames:v", "1", "-q:v", "1",
+                    f"{out}/foto_{nombre.rsplit('.', 1)[0]}_{seg}.jpg"], check=True)
+    print("foto", nombre, seg)
