@@ -46,4 +46,6 @@ El canal es de GTA en general, pero mientras dure el boom, los Shorts son de GTA
    Una canción pop famosa que no tiene que ver con la escena distrae (Pulines: "la de Shakira no pega").
 6. Historias de personajes: se vale 25-45 s si cada 5-8 s pasa algo nuevo. Datos sueltos: 13-16 s.
 7. Final: pregunta con bandos + adelanto de "parte 2" cuando el tema da para serie.
-8. (Pendiente de que Pulines decida) Los videos top piden suscribirse justo antes del momento fuerte; la regla actual es no pedirlo.
+8. Pulines (30-nov): "prueba todo lo que sí genere vistas, likes y suscripciones". Desde el 37e SÍ se pide suscribirse, una sola vez y justo ANTES del momento fuerte
+   ("Suscríbete y mira lo que pasa cuando…"); esto reemplaza la regla vieja de "no pidas suscribirse". Compara las suscripciones de los Shorts con y sin esa frase.
+9. Prueba también: series ("parte 2"), Shorts de historia de 25-45 s y dejar que se oiga el diálogo real del juego. Anota en historial.json qué se probó en cada uno (clave "prueba").
