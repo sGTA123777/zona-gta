@@ -6,5 +6,187 @@
   "b.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/cc418fcf-578c-4475-ad67-4a255ddb23f9.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796691501&Signature=L%2BCkIXmMohAWIH8hh0IBABbiZthhCZZsGcR3EImM%2BL4wCPSqV0Cp16eaXUTBMuJu8nTpMR%2FdfV4Bz%2B%2FlZdGWiUypvldj9%2FGtcCY8NEPQCbIsDuy0a4astBhgCN0A5Z3zTweo2oUKy34ViUa5%2FnySaKUbVF7TsiIqLsZFU4zH7DCqBRZUsrSS3Dd0yxIy%2F9eaJlwFZ%2FeJDCUCus0%2BzqTkjhiI7WOyz74Q8mWDN62PrxF3DBC4PQxNT4Hy71OBM1u3ia4nd%2Bp7nWE1xjq3l6ChDk2WNF0c%2FImDr3%2FBThdVUPLJb%2BXSvMx9Od1YyA%2BzGiS09ZZ8a4q%2FgGMbO8%2F44I8BmA%3D%3D",
   "c.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/cedfecd4-de50-4e0c-8d6b-412927daeb52.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796691501&Signature=kLakvflNh%2Fkbgegh%2FxIFFF17Lsk1XxPVJXpTAfSsoc9PjAnC9dBbKvcu%2FEe%2FUZjTzO2NRZlKGXwS8FT9Hg1TYDjfZIIhjJPQknnj1SMqi0ZROzke3hllf06aHVFNM2fQZ4e9pNTPOipO12%2FW0iuHEThGZjhdy4RIreiqHAFtgFkSd35MKyNXFSGkwqJSks8QLzhCh9Gf8WTgwC8IMWSWYUFGDPdBJx4v2VcmpZtzxl537cFXD2Em%2Fx9RcetZ%2B%2Bv%2Bk465dg8C%2BJZ04GHLNkXZWWsp4GPAo2ObNRpKarfC13ExJ6eLXSXTeoso2LyCiQHg77LP0hENVQkdGLC1YWvrZw%3D%3D",
   "d.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/6fae2ea4-5c87-4cfe-ab60-1d978b7badf4.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796691501&Signature=Ub3WhKTDPjTNncqHfLm2Nf6n5EU0XTYRsfZSmm3avKk2KZxNYjkN3EaydUJ%2FdHEDy6cmDH1lMBNHoZ0uH0ptkW2HvOyr4uqmy18Y1u4suw8%2FRizWH%2BrEsboimfKeGQfML1%2BmjJ7p1%2FEjbEW8ox9Tib3UPtBov8sUfuygV%2FvHUr%2BfLf0QtMG1oPdXuGeA3uFV3PKUVFrKQ7z8YyWhcly0Zhs7tDwa67Y93nNjnMFmXfYYmpAFE3dBeBoQcEIy4VqaF0uCSCWi9ZYM1w0Eik9a2rZJfzlJohvnfyffW%2Fmf%2B5FJ8UWNqAw5YkwMZRDCZzEzTdDcuV7JmLvLgkdfu8QF5w%3D%3D"
- }
+ },
+ "texto": "¿Qué pasa si dejas a Lucía en la cárcel en GTA 6? Lucía sale de prisión y te pide que vayas por ella. Pero tú te vas a pescar. Te llama y te dice que mejor agarra el camión. Luego te escribe: ¿Jay? ¿Sigues vivo? Suscríbete y mira cómo termina: Esto duele, pero olvídalo. Que tengas una bonita vida, Jay. Y el juego te lo dice en la cara: abandonaste a Lucía. ¿Tú la hubieras dejado? ¿Team Jason o Team Lucía?",
+ "hook": [
+  [
+   "¿DEJAR A LUCÍA",
+   "white"
+  ],
+  [
+   "EN LA CÁRCEL?",
+   "yellow"
+  ]
+ ],
+ "clips": {
+  "cara": [
+   "c.mp4",
+   0.2,
+   0.5,
+   1.0
+  ],
+  "prision": [
+   "a.mp4",
+   9.0,
+   0.5,
+   1.0
+  ],
+  "pesca": [
+   "d.mp4",
+   3.0,
+   0.5,
+   1.0
+  ],
+  "llama": [
+   "d.mp4",
+   12.0,
+   0.5,
+   1.0
+  ],
+  "camion": [
+   "a.mp4",
+   5.5,
+   0.5,
+   1.0
+  ],
+  "escribe": [
+   "c.mp4",
+   10.6,
+   0.5,
+   1.0
+  ],
+  "vivo": [
+   "d.mp4",
+   26.0,
+   0.5,
+   1.0
+  ],
+  "bici": [
+   "a.mp4",
+   15.0,
+   0.5,
+   1.0
+  ],
+  "duele": [
+   "d.mp4",
+   28.0,
+   0.5,
+   1.0
+  ],
+  "failed": [
+   "d.mp4",
+   33.0,
+   0.5,
+   1.0
+  ],
+  "jason": [
+   "d.mp4",
+   38.0,
+   0.5,
+   1.0
+  ],
+  "lucia": [
+   "c.mp4",
+   1.0,
+   0.5,
+   1.0
+  ]
+ },
+ "tapar": {
+  "a.mp4": [
+   [
+    0.635,
+    0.725
+   ]
+  ],
+  "c.mp4": [
+   [
+    0.315,
+    0.395
+   ]
+  ],
+  "d.mp4": [
+   [
+    0.705,
+    0.785
+   ]
+  ]
+ },
+ "montage": [
+  "clip:cara@0"
+ ],
+ "shots": [
+  [
+   "Lucía sale de prisión y te pide que vayas por ella",
+   "clip:prision@0",
+   "push"
+  ],
+  [
+   "Pero tú te vas a pescar",
+   "clip:pesca@0",
+   "hold"
+  ],
+  [
+   "Te llama y te dice",
+   "clip:llama@0",
+   "push"
+  ],
+  [
+   "que mejor agarra el camión",
+   "clip:camion@0",
+   "hold"
+  ],
+  [
+   "Luego te escribe",
+   "clip:escribe@0",
+   "push"
+  ],
+  [
+   "¿Jay? ¿Sigues vivo?",
+   "clip:vivo@0",
+   "hold"
+  ],
+  [
+   "Suscríbete y mira cómo termina",
+   "clip:bici@0",
+   "push"
+  ],
+  [
+   "Esto duele, pero olvídalo",
+   "clip:duele@0",
+   "hold"
+  ],
+  [
+   "abandonaste a Lucía",
+   "clip:failed@0",
+   "punch"
+  ],
+  [
+   "¿Tú la hubieras dejado?",
+   "clip:jason@0",
+   "push"
+  ],
+  [
+   "¿Team Jason o Team Lucía?",
+   "clip:lucia@0",
+   "hold"
+  ]
+ ],
+ "kw": [
+  [
+   "abandonaste a Lucía",
+   "ABANDONASTE A LUCÍA",
+   "yellow"
+  ]
+ ],
+ "hits": [
+  "carcel",
+  "pescar",
+  "camion",
+  "vivo",
+  "abandonaste"
+ ],
+ "audio_juego": [],
+ "formato": "qué pasa si (drama de personajes) — replica del trend en inglés",
+ "referencia": "ia2cwSGseMI, eFlA1XhpW_k, 9V2x039mJFg, -3rIB5S3anQ (1-8 días, trend 'leave Lucia in jail')"
 }

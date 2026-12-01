@@ -12,6 +12,7 @@ def horizontal(src):
         wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", S + src], capture_output=True, text=True).stdout.strip().split(",")
         _asp[src] = int(wh[0]) > int(wh[1])
     return _asp[src]
+TAPAR = _j.get("tapar", {})   # {archivo: [[y0,y1],...]} franjas (0-1 de alto) que se desenfocan: textos de otros canales
 LIMPIO = set(_j.get("audio_juego", []))   # fuentes sin música encima (se usa su audio bajito)
 def run(name):
     src, st, cx, z = C[name][:4]; modo = C[name][4] if len(C[name]) > 4 else ENC; d = f"clips/{name}"; os.makedirs(d, exist_ok=True)
@@ -25,7 +26,14 @@ def run(name):
         vf = (f"fps=30,{pre}split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=36:2,eq=brightness=-0.13:saturation=1.15[bg];"
               f"[b]scale={int(1600*z)}:-2:flags=lanczos,crop=1080:ih:'max(0,min(iw-1080,iw*{cx}-540))':0,eq=contrast=1.04:saturation=1.06[fg];"
               f"[bg][fg]overlay=0:(H-h)/2,tpad=stop_mode=clone:stop_duration=9")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-i", S + src, "-t", "9", "-filter_complex" if "[bg]" in vf else "-vf", vf, "-frames:v", "270", "-q:v", "2", f"{d}/f%04d.jpg"], check=True)
+    bandas = TAPAR.get(src, []) if "[bg]" not in vf else []
+    if bandas:
+        g = f"[0:v]{vf}[v0]"
+        for i, (y0, y1) in enumerate(bandas):
+            Y, Hh = int(1920 * y0) // 2 * 2, max(2, int(1920 * (y1 - y0)) // 2 * 2)
+            g += f";[v{i}]split[m{i}][c{i}];[c{i}]crop=1080:{Hh}:0:{Y},boxblur=28:3[b{i}];[m{i}][b{i}]overlay=0:{Y}[v{i+1}]"
+        vf = g + f";[v{len(bandas)}]null"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-i", S + src, "-t", "9", "-filter_complex" if ("[bg]" in vf or bandas) else "-vf", vf, "-frames:v", "270", "-q:v", "2", f"{d}/f%04d.jpg"], check=True)
     print(name, len(os.listdir(d)))
 if __name__ == "__main__":
     with ThreadPoolExecutor(4) as ex: list(ex.map(run, sys.argv[1:] or list(C)))
