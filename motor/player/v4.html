@@ -54,6 +54,16 @@ body.v8 #capin span.k,body.v8 #capin span.on{color:#fff}
 .mc{display:block;width:900px;background:rgba(12,10,18,.86);border-left:14px solid #FF4FA3;border-radius:16px;padding:26px 36px 24px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 .mc .mt{font-family:Mont;font-weight:900;font-size:60px;line-height:1.05;color:#fff;text-transform:uppercase;letter-spacing:-1px}
 .mc .ms{font-family:Mont;font-weight:800;font-size:48px;color:#FF7BC0;margin-top:12px}
+/* v9: edición PRO */
+body.v9 #capin span{font-size:78px;font-weight:900}
+body.v9 #capin span.on{color:#FFE14D}
+body.v9 #capin span.k{color:#3DFF6E}
+#emo,#pics,#mk{position:absolute;inset:0;pointer-events:none}
+#emo .em{position:absolute;font-size:240px;line-height:1;transform-origin:50% 60%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+#pics .pc{position:absolute;top:300px;width:500px;background:#fff;padding:14px 14px 14px;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#pics .pc img{display:block;width:100%;height:560px;object-fit:cover;border-radius:10px}
+#pics .pc.der{right:60px}#pics .pc.izq{left:60px}
+#mk svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
 /* subtítulos */
 #cap{position:absolute;left:60px;right:60px;top:1130px;height:330px;display:flex;align-items:center;justify-content:center}
 #capin{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 46px;max-width:980px}
@@ -105,6 +115,7 @@ svg.defs{position:absolute;width:0;height:0}
 <canvas id="grain" width="360" height="640"></canvas>
 <div id="tag"></div><div id="credit">Imágenes: Rockstar Games</div>
 <div id="prog"></div><div id="banner" style="display:none"></div><div id="hook"></div><div id="kw"></div>
+<div id="mk"></div><div id="pics"></div><div id="emo"></div>
 <div id="cap"><div id="capin"></div></div>
 <div id="flash"></div>
 <script>
@@ -118,7 +129,7 @@ const CW=1160,CH=2060;
 function build(tl){
   T=tl;curCap=-1;curKw=-1;curLay=-1;
   document.documentElement.style.setProperty('--tone',tl.tone||'#22E3D6');
-  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);
+  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);document.body.classList.toggle('v9',!!tl.v9);curPro='';
   // una imagen por toma (dos copias extra para el glitch)
   $('#photos').innerHTML=tl.shots.map((s,i)=>s.clip?`<img class="ph" id="p${i}" data-clip="${s.clip}" src="../clips/${s.clip}/f0001.jpg"><img class="ph" id="r${i}" src="../clips/${s.clip}/f0001.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../clips/${s.clip}/f0001.jpg">`:`<canvas class="ph" id="p${i}" data-img="${s.img}"></canvas><img class="ph" id="r${i}" src="../imgs/${s.img}.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../imgs/${s.img}.jpg">`).join('');
   if(tl.banner){const b=$('#banner');b.style.display='block';b.innerHTML=esc(tl.banner).replace(/\*(.+?)\*/g,'<b>$1</b>');$('#kw').style.top='520px';$('#tag').style.display='none';$('#credit').style.top='1560px'}
@@ -179,10 +190,14 @@ function seek(t){
   }
   {const vis=[...document.querySelectorAll('canvas.ph')].filter(c=>c.style.display==='block');vis.forEach(c=>{const k=+c.id.slice(1);if(T.parallax===false){drawFlat(c,T.shots[k])}else drawPar(c,T.shots[k],t)})}
   const waits=[];document.querySelectorAll('img.ph[data-clip]').forEach(el=>{if(el.style.display!=='block')return;const k=+el.id.slice(1),sh=T.shots[k];
-    const n=Math.min(270,Math.max(1,Math.floor((t-sh.t0+(sh.cs||0))*30*(sh.speed||1))+1));const src=`../clips/${sh.clip}/f${String(n).padStart(4,'0')}.jpg`;
+    let tt=t;for(const fz of (T.freeze||[])){if(t>=fz.t&&t<fz.t+fz.d)tt=fz.t}const n=Math.min(270,Math.max(1,Math.floor((tt-sh.t0+(sh.cs||0))*30*(sh.speed||1))+1));const src=`../clips/${sh.clip}/f${String(n).padStart(4,'0')}.jpg`;
     if(!el.src.endsWith(src.slice(2))){el.src=src;waits.push(el.decode().catch(()=>0))}});
   T._focus=null;layout(t,ci);
-  {const ph=$('#photos');if(T._focus){const F=T._focus;const z=1+(F.z-1)*F.q;ph.style.transformOrigin=`${(F.fx*1080+40).toFixed(0)}px ${(F.fy*1920+70).toFixed(0)}px`;ph.style.transform=`scale(${z.toFixed(4)})`}else ph.style.transform=''}
+  {const ph=$('#photos');if(T._focus){const F=T._focus;const z=1+(F.z-1)*F.q;ph.style.transformOrigin=`${(F.fx*1080+40).toFixed(0)}px ${(F.fy*1920+70).toFixed(0)}px`;ph.style.transform=`scale(${z.toFixed(4)})`}else ph.style.transform=''
+    if(T.v9){let zf=1;for(const z of (T.zooms||[])){const d=t-z.t;if(d>=0&&d<1.1){const a=E.out5(cl(d/.12)),b=E.io(cl((d-.7)/.4));zf=Math.max(zf,1+(z.z-1)*a*(1-b))}}
+      if(zf>1.001){ph.style.transformOrigin='540px 900px';ph.style.transform=(ph.style.transform||'')+` scale(${zf.toFixed(4)})`}
+      let fr=null;for(const fz of (T.freeze||[])){if(t>=fz.t&&t<fz.t+fz.d)fr=fz}
+      if(fr)ph.style.filter='saturate(.25) contrast(1.25) brightness(1.05)';if(fr&&t-fr.t<.12)flash=Math.max(flash,(1-(t-fr.t)/.12)*.7)}}
   // cámara: deriva de mano + golpes
   let k=0;for(const h of T.hits){const d=t-h;if(d>=0&&d<.38)k=Math.max(k,1-d/.38)}
   const kk=k*k,R=rng(Math.floor(t*30)*13+5);
@@ -190,7 +205,8 @@ function seek(t){
   const SH=T.v8?.35:1;const sx=(R()*2-1)*22*kk*SH,sy=(R()*2-1)*22*kk*SH;
   $('#cam').style.transform=`translate(${(hx+sx).toFixed(1)}px,${(hy+sy).toFixed(1)}px) rotate(${(hr+(R()*2-1)*.9*kk).toFixed(3)}deg) scale(${(1+.075*E.out(k)).toFixed(4)})`;
   for(const h of T.hits){const d=t-h;if(d>=0&&d<.1)flash=Math.max(flash,(1-d/.1)*.12)}
-  $('#flash').style.opacity=(T.v8?0:flash).toFixed(3);
+  $('#flash').style.opacity=((T.v8&&!T.v9)?0:(T.v9?flash*.7:flash)).toFixed(3);
+  if(T.v9)proTick(t);
   // grano
   {const R2=rng(Math.floor(t*30)*31+1),D=GD.data;for(let i=0;i<D.length;i+=4){const v=(R2()*255)|0;D[i]=D[i+1]=D[i+2]=v;D[i+3]=255}GR.putImageData(GD,0,0)}
   // titular del gancho
@@ -355,6 +371,23 @@ function animTick(L,box,dt,d){
       const y=dt>=stop?-fin:-(pos%1200);e.setAttribute('transform',`translate(0,${y.toFixed(0)})`)});break;
     case 'calendar':{const a=L.from,b=L.to;const p=E.out(q((dt-.1)/Math.max(.7,d-.4)));box.querySelector('.yr').textContent=Math.round(a+(b-a)*p);break}
   }
+}
+// ---------- modo PRO: emojis, fotos, marcas ----------
+let curPro='';
+function proTick(t){
+  const act=(a)=>(a||[]).map((e,i)=>[e,i]).filter(([e])=>t>=e.t&&t<e.end);
+  const E1=act(T.emo),P1=act(T.pics),M1=act(T.marks);
+  const key=E1.map(x=>'e'+x[1]).join()+'|'+P1.map(x=>'p'+x[1]).join()+'|'+M1.map(x=>'m'+x[1]).join();
+  if(key!==curPro){curPro=key;
+    $('#emo').innerHTML=E1.map(([e,i])=>`<div class="em" data-i="${i}" style="left:${(e.x*1080-120).toFixed(0)}px;top:${(e.y*1920-120).toFixed(0)}px">${e.e}</div>`).join('');
+    $('#pics').innerHTML=P1.map(([p,i])=>`<div class="pc ${p.side}" data-i="${i}"><img src="${p.src}"></div>`).join('');
+    $('#mk').innerHTML=M1.map(([m,i])=>{const x=m.fx*1080,y=m.fy*1920,l=m.fx<.5;return `<svg data-i="${i}" viewBox="0 0 1080 1920"><ellipse cx="${x}" cy="${y}" rx="170" ry="150" fill="none" stroke="#FF2D45" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="rg"/><path d="M${x+(l?360:-360)} ${y-330} L${x+(l?190:-190)} ${y-170}" stroke="#FF2D45" stroke-width="18" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="ar"/></svg>`}).join('');}
+  document.querySelectorAll('#emo .em').forEach(el=>{const e=T.emo[+el.dataset.i],d=t-e.t;const p=E.back(cl(d/.25)),o=cl((e.end-t)/.18);
+    el.style.opacity=Math.min(cl(d/.06),o);el.style.transform=`scale(${(.2+.8*p)*(1+.05*Math.sin(d*12))}) rotate(${(Math.sin(d*9)*10).toFixed(1)}deg) translateY(${(-40*E.out(cl(d/1))).toFixed(1)}px)`});
+  document.querySelectorAll('#pics .pc').forEach(el=>{const p=T.pics[+el.dataset.i],d=t-p.t,sg=p.side==='der'?1:-1;const q=E.back(cl(d/.3)),o=E.io(cl((t-(p.end-.2))/.2));
+    el.style.transform=`translateX(${(sg*700*(1-q)+sg*700*o).toFixed(0)}px) rotate(${(sg*(7-3*E.out(cl(d/1.5)))).toFixed(2)}deg) scale(${(1+.03*cl(d/1.5)).toFixed(3)})`});
+  document.querySelectorAll('#mk svg').forEach(el=>{const m=T.marks[+el.dataset.i],d=t-m.t;
+    el.querySelector('.rg').style.strokeDashoffset=1-E.out(cl(d/.35));el.querySelector('.ar').style.strokeDashoffset=1-E.out(cl((d-.3)/.2));el.style.opacity=cl((m.end-t)/.15)});
 }
 window.build=build;window.seek=seek;
 </script></body></html>

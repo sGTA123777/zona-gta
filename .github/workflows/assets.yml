@@ -13,7 +13,7 @@ jobs:
       - name: Bajar sonidos y música (nombre url por renglón; "musica/x" va a motor/musica_lib)
         run: |
           set +e
-          sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1
+          mkdir -p motor/sfx motor/musica_lib
           while read -r n u; do
             [ -z "$n" ] && continue
             case "$n" in musica/*) dst="motor/musica_lib/${n#musica/}.mp3";; *) dst="motor/sfx/$n.mp3";; esac

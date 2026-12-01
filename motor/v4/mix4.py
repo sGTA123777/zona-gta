@@ -213,6 +213,28 @@ def SFX2(kind, rng, v):
         return x * env(n, 0.25) * 0.8
     return None
 
+# --- efectos reales (biblioteca motor/sfx, generada con ElevenLabs) para el modo PRO ---
+REAL = {"whoosh": "whoosh", "whip": "whoosh", "zoom_in": "whoosh", "swoosh": "swoosh", "swoosh_up": "swoosh", "swish": "swoosh", "pop": "pop",
+        "boom": "boom", "bass_drop": "boom", "boom_soft": "boom", "impact": "impact", "thump": "impact", "riser": "riser", "ding": "ding", "counter": "ding",
+        "scratch": "scratch", "camera": "camera", "cash": "cash", "glitch": "glitch", "laugh": "laugh", "heart": "heart"}
+GREAL = {"whoosh": .32, "swoosh": .30, "pop": .38, "boom": .55, "impact": .42, "riser": .30, "ding": .30, "scratch": .45, "camera": .32, "cash": .35, "glitch": .28, "laugh": .32, "heart": .38}
+_RC = {}
+def real_sfx(kind):
+    nm = REAL.get(kind)
+    if not nm: return None
+    if nm in _RC: return _RC[nm]
+    fp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sfx", nm + ".mp3")
+    if not os.path.exists(fp): _RC[nm] = None; return None
+    import subprocess, tempfile
+    tmp = tempfile.mktemp(suffix=".wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", fp, "-ac", "2", "-ar", str(SR), tmp])
+    x, _ = sf.read(tmp, dtype="float64"); os.remove(tmp)
+    if x.ndim == 1: x = np.stack([x, x], 1)
+    nz = np.where(np.abs(x).max(1) > 0.01)[0]                 # recorta silencio inicial
+    if len(nz): x = x[max(0, nz[0] - int(0.005 * SR)):]
+    x = x / (np.abs(x).max() + 1e-9) * 0.9
+    _RC[nm] = (x, GREAL.get(nm, .3)); return _RC[nm]
+
 def make_sfx(kind, rng, v):
     x = SFX2(kind, rng, v)
     if x is None:
@@ -355,7 +377,13 @@ def build(vid):
         mus = mus * (duck * pre)[:, None] * 0.30
     fx = np.zeros((n, 2)); rng = np.random.default_rng((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000))
     for ev in tl["sfx"]:
-        k = ev["k"]; x = make_sfx(k, rng, ev.get("v", 0))
+        k = ev["k"]
+        if tl.get("v9"):
+            r = real_sfx(k)
+            if r is not None:
+                add(fx, r[0], ev["t"], r[1] / 0.75); continue
+            if k in ("laugh", "heart"): continue
+        x = make_sfx(k, rng, ev.get("v", 0))
         add(fx, x, ev["t"], G.get(k, 0.2) * (0.85 + 0.3 * rng.random()), pan=(rng.random() - 0.5) * 0.5 if x.ndim == 1 else 0)
     am = np.zeros(n) if tl.get("v7") else amb_track(tl, n, np.random.default_rng((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) + 7)) * (10 ** (-31 / 20))     # ambiente de la escena, ~13 dB bajo la voz
     # pequeña sala en la voz para que no suene 'en el vacío'

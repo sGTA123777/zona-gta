@@ -39,6 +39,44 @@ def captions(words, kwidx, maxw=3, maxc=15):
         out.append({"t": g[0]["t"], "end": round(end, 3), "words": g})
     return out
 
+def pro_extras(v, words, shots, kws, dur, hook_end, rnd):
+    """Modo PRO: emojis, fotos emergentes, zooms de golpe, congelar, marcas y diseño de sonido con efectos reales."""
+    J = v["job"]
+    def at(ph, pos=0):
+        i = find(words, ph, pos); return i, round(words[i]["t"], 3)
+    out = dict(emo=[], pics=[], zooms=[], freeze=[], marks=[])
+    sfx = [{"k": "boom", "t": 0.0, "v": 0}]
+    pos = 0
+    for j, e in enumerate(J.get("emojis", [])):           # [frase, "😂", x?, y?]
+        i, t = at(e[0]); side = j % 2
+        out["emo"].append(dict(t=t, end=round(t + 1.15, 3), e=e[1], x=e[2] if len(e) > 2 else (.78 if side else .22), y=e[3] if len(e) > 3 else .50))
+        sfx.append({"k": "pop", "t": t, "v": j})
+    for j, f in enumerate(J.get("fotos", [])):            # [frase, "clip:nombre@seg", "der|izq", dur?]
+        i, t = at(f[0]); nm, cs = f[1][5:].split("@"); n = int(float(cs) * 30) + 1
+        out["pics"].append(dict(t=t, end=round(t + (f[3] if len(f) > 3 else 1.8), 3), src=f"../clips/{nm}/f{n:04d}.jpg", side=f[2] if len(f) > 2 else ("der" if j % 2 == 0 else "izq")))
+        sfx.append({"k": "camera", "t": t, "v": j}); sfx.append({"k": "swoosh", "t": round(t + .02, 3), "v": j})
+    for z in J.get("zooms", []):                          # [frase, escala?]
+        i, t = at(z[0]); out["zooms"].append(dict(t=t, z=z[1] if len(z) > 1 else 1.3)); sfx.append({"k": "boom", "t": t, "v": 1})
+    for fz in J.get("congelar", []):                      # [frase, segundos?]
+        i, t = at(fz[0]); out["freeze"].append(dict(t=t, d=fz[1] if len(fz) > 1 else .8)); sfx.append({"k": "scratch", "t": t, "v": 0})
+    for m in J.get("marcas", []):                         # [frase, fx, fy]
+        i, t = at(m[0]); out["marks"].append(dict(t=t, end=round(t + 1.6, 3), fx=m[1], fy=m[2])); sfx.append({"k": "ding", "t": round(t + .5, 3), "v": 0})
+    for r in J.get("risas", []):
+        i, t = at(r); sfx.append({"k": "laugh", "t": t, "v": 0})
+    for r in J.get("tension", []):                        # riser que termina justo en la frase
+        i, t = at(r); sfx.append({"k": "riser", "t": max(0, round(t - 1.4, 3)), "v": 0})
+    for s_ in shots[1:]:
+        if s_.get("lay"): continue
+        k = {"whip": "whoosh", "zoom": "whoosh", "flash": "camera", "glitch": "glitch", "cut": None}[s_["tr"]]
+        if k: sfx.append({"k": k, "t": round(max(0, s_["t0"] - .1), 3), "v": 0})
+    for k in kws:
+        sfx.append({"k": "heart" if k.get("mision") else "impact", "t": k["t"], "v": 0})
+    for w in words:
+        if norm(w["w"]) in MONEY: sfx.append({"k": "cash", "t": w["t"], "v": 0})
+    sfx.sort(key=lambda e: e["t"]); out["sfx"] = sfx
+    out["hits"] = sorted(set([z["t"] for z in out["zooms"]] + [k["t"] for k in kws]))
+    return out
+
 def plan(vid):
     v = content4.V[vid]; d = f"build4/{vid}"
     W = json.load(open(f"{d}/words.json")); words = W["words"]; dur = W["duration"]
@@ -59,6 +97,7 @@ def plan(vid):
         tr = "cut" if (mv == "punch" or lay) else rnd.choice(TRS)
         if v.get("v5"):
             tr = "cut" if v.get("v8") else ("flash" if (j % 5 == 4 and not lay) else "cut")
+            if v.get("v9"): tr = "cut" if (mv == "punch" or lay) else rnd.choice(["whip", "zoom", "whip", "zoom", "flash", "cut"])
             if not lay and mv not in ("punch", "hold"): mv = rnd.choice(["snap", "snap", "push"])
         shots.append(dict(t0=t0, t1=t1, img=img, move=mv, tr=tr, lay=lay))
     for s in shots:
@@ -97,7 +136,7 @@ def plan(vid):
     for i, w in enumerate(words):
         if norm(w["w"]) in v["hits"] and (not hits or w["t"] - hits[-1] > 0.7): hits.append(round(w["t"], 3))
     caps = captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx)
-    if v.get("v8"):  # humano: solo se quedan los letreros con números (contadores, kilos, precios)
+    if v.get("v8") and not v.get("v9"):  # humano: solo se quedan los letreros con números (contadores, kilos, precios)
         kws = [k for k in kws if k.get("list") or k.get("mision") or re.search(r"\d", k.get("text", ""))]
     # efectos de sonido
     rnd = random.Random((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) * 13 + 5)
@@ -129,8 +168,10 @@ def plan(vid):
     if v.get("v7"):
         strong = [k["t"] for k in kws if not k.get("list") and k.get("c") in ("yellow", "cyan", "green")]
         sfx = []
+    extra = pro_extras(v, words, shots, kws, dur, hook_end, rnd) if v.get("v9") else {}
+    if v.get("v9"): sfx = extra.pop("sfx"); hits = extra.pop("hits", hits)
     tl = dict(id=vid, slug=v["slug"], tone=v.get("tone", "#22E3D6"), duration=dur, hook=v["hook"], hookEnd=round(hook_end + 0.25, 3),
-              shots=shots, kw=kws, hits=hits, caps=caps, sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')))
+              shots=shots, kw=kws, hits=hits, caps=caps, sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')), v9=bool(v.get('v9')), **extra)
     json.dump(tl, open(f"{d}/timeline.json", "w"), ensure_ascii=False, indent=1)
     print(f"{vid}: {dur:.1f}s  tomas={len(shots)} (cada {dur/len(shots):.1f}s)  claves={len(kws)}  golpes={len(hits)}  subtítulos={len(caps)}")
 
