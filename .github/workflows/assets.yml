@@ -1,0 +1,25 @@
+name: assets
+on:
+  push:
+    paths: ['jobs/assets.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar sonidos y música (nombre url por renglón; "musica/x" va a motor/musica_lib)
+        run: |
+          set +e
+          sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1
+          while read -r n u; do
+            [ -z "$n" ] && continue
+            case "$n" in musica/*) dst="motor/musica_lib/${n#musica/}.mp3";; *) dst="motor/sfx/$n.mp3";; esac
+            [ -f "$dst" ] && continue
+            curl -sSfL --retry 3 -o "$dst" "$u" && echo "ok $dst" || echo "FALLO $n"
+          done < jobs/assets.txt
+          ls -la motor/sfx motor/musica_lib
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add motor/sfx motor/musica_lib && git commit -m "Sonidos/música bajados" && git push
