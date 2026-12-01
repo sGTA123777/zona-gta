@@ -29,8 +29,8 @@ jobs:
                 echo "## VODs de $a" >> out/twitch_log.md
                 yt-dlp --flat-playlist --playlist-end 40 --print "%(id)s | %(upload_date)s | %(duration_string)s | %(view_count)s vistas | %(title)s" "https://www.twitch.tv/$a/videos?filter=archives&sort=time" >> out/twitch_log.md 2>&1 ;;
               clips)
-                echo "## Clips top de $a (7 días)" >> out/twitch_log.md
-                yt-dlp --flat-playlist --playlist-end 40 --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(title)s" "https://www.twitch.tv/$a/clips?filter=clips&range=7d" >> out/twitch_log.md 2>&1 ;;
+                echo "## Clips top de $a (${b:-7d})" >> out/twitch_log.md
+                yt-dlp --flat-playlist --playlist-end 40 --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(title)s" "https://www.twitch.tv/$a/clips?filter=clips&range=${b:-7d}" >> out/twitch_log.md 2>&1 ;;
               bajar)
                 echo "## bajar $a ($c-$d)" >> out/twitch_log.md
                 yt-dlp -f "best[height<=1080]" --download-sections "*$c-$d" --force-keyframes-at-cuts -o "out/$a.%(ext)s" "$b" >> out/twitch_log.md 2>&1
