@@ -63,7 +63,7 @@ def pro_extras(v, words, shots, kws, dur, hook_end, rnd):
         i, t = at(m[0]); out["marks"].append(dict(t=t, end=round(t + 1.6, 3), fx=m[1], fy=m[2])); sfx.append({"k": "ding", "t": round(t + .5, 3), "v": 0})
     out.update(counters=[], z3d=[], grid=[], tags=[], black=[], leak=[])
     for c in J.get("contadores", []):                     # [frase, desde, hasta, sufijo?]
-        i, t = at(c[0]); out["counters"].append(dict(t=t, end=round(t + 1.7, 3), a=c[1], b=c[2], suf=c[3] if len(c) > 3 else ""))
+        i, t = at(c[0]); out["counters"].append(dict(t=t, end=round(t + 1.25, 3), a=c[1], b=c[2], suf=c[3] if len(c) > 3 else ""))
         sfx.append({"k": "whoosh", "t": round(max(0, t - .08), 3), "v": 0}); sfx.append({"k": "ding", "t": round(t + .9, 3), "v": 0})
     for z in J.get("zoom3d", []):                         # [frase, fx, fy, escala, duración?]
         i, t = at(z[0]); out["z3d"].append(dict(t=t, end=round(t + (z[4] if len(z) > 4 else 1.6), 3), fx=z[1], fy=z[2], z=z[3]))
