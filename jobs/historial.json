@@ -241,13 +241,28 @@
    "tipo": "drama/qué pasa si",
    "titulo": "¿Qué pasa si dejas a Lucía en la cárcel? 💔 #gta6",
    "postId": "cc8b745d-9c9d-4f4c-9846-6a997db76064",
-   "estado": "borrador, esperando el sí de Pulines",
+   "estado": "no publicado (Pulines: voz sin emoción, suscríbete mal puesto, muy rápido) → 39c",
    "comentario": "¿Team Jason 🎣 o Team Lucía 💔? 👇",
    "voz": "fusion",
    "formato": "qué pasa si (replica de trend)",
    "referencia": "ia2cwSGseMI, 9V2x039mJFg, -3rIB5S3anQ",
    "prueba": "abre con la pantalla FAILED (el desenlace primero) + tapar textos de otros canales con franjas desenfocadas + suscríbete antes del final",
    "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-39b/short.mp4"
+  },
+  {
+   "id": "39c",
+   "fecha": "2026-11-30",
+   "tema": "¿Qué pasa si dejas a Lucía en la cárcel? (mismo que 39b)",
+   "tipo": "drama/qué pasa si",
+   "titulo": "¿Qué pasa si dejas a Lucía en la cárcel? 💔 #gta6",
+   "postId": "81e98038-ecc8-4efd-889f-44147616bf04",
+   "estado": "borrador, esperando el sí de Pulines",
+   "comentario": "¿Team Jason 🎣 o Team Lucía 💔? 👇",
+   "voz": "gemini enérgica (temp 2.0, 0.92x)",
+   "formato": "qué pasa si (replica de trend)",
+   "referencia": "ia2cwSGseMI, 9V2x039mJFg, -3rIB5S3anQ",
+   "prueba": "voz Gemini enérgica + guion corto con pausas + CTA 'sígueme' al final con promesa de parte 2 (qué pasa si SÍ vas por ella)",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-39c/short.mp4"
   }
  ],
  "28": {
