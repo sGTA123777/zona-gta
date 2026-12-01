@@ -75,4 +75,5 @@ Nunca interrumpas la historia antes del momento fuerte. Esto reemplaza la regla 
 ## FUENTES LIMPIAS (Pulines, 30-nov 19:07): las franjas borrosas para tapar subtítulos de otros canales "se ven como censura" → evitarlas.
 1. Busca primero clips SIN texto encima: gameplay crudo (videos de 'no commentary', 'full mission', 'gameplay walkthrough' de hasta ~4 min o 1080p horizontales),
    clips de streamers o el propio juego. Revisa las hojas de cuadros: si una fuente trae subtítulos/letreros de otro canal en la mayoría de los cuadros, descártala.
-2. "tapar" (franja borrosa) solo como último recurso y en pocas tomas; nunca sobre caras.
+2. Si una buena fuente trae subtítulos de otro canal, BÓRRALOS con IA: en job.json "quitar_texto": {"archivo.mp4": [[y0, y1]]} (franja de 0 a 1 de alto donde están sus letras, con margen; míralo en las hojas de cuadros). Rellena las letras con la imagen de alrededor, sin franja borrosa. Revisa los cuadros del render.
+3. "tapar" (franja borrosa) ya NO se usa: Pulines dijo que se ve como censura.

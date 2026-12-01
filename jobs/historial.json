@@ -263,6 +263,16 @@
    "referencia": "ia2cwSGseMI, 9V2x039mJFg, -3rIB5S3anQ",
    "prueba": "voz Gemini enérgica + guion corto con pausas + CTA 'sígueme' al final con promesa de parte 2 (qué pasa si SÍ vas por ella)",
    "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-39c/short.mp4"
+  },
+  {
+   "id": "39f",
+   "fecha": "2026-11-30",
+   "tema": "Lucía en la cárcel (39c sin franjas: subtítulos ajenos borrados con inpainting)",
+   "titulo": "¿Qué pasa si dejas a Lucía en la cárcel? 💔 #gta6",
+   "postId": "3d770e16-da92-475f-9266-f03c5a18a308",
+   "estado": "borrador, esperando el sí de Pulines",
+   "voz": "gemini enérgica",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-39f/short.mp4"
   }
  ],
  "28": {
