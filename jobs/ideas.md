@@ -13,9 +13,8 @@ Regla: usa primero las de arriba. Antes de hacer una, verifica con clips de game
 - Lo que NO jaló: Silent Hill (1.1k): ícono de nicho, canción que no era la del ícono, pregunta de sí/no.
 
 ## Cola (de más a menos potencial)
-A0. **HOY 30-nov 7 pm (PROMETIDO en el 37e): MANDY PARTE 2 — lo que Mandy esconde en su carro.** En la cajuela de su carro verde (frente a su casa en Key Lento) los jugadores encontraron herramientas pesadas, cloro, cinta, alambre y tijeras de podar; en la misión Pipework Jason saca algo raro del fregadero y Mandy se lo arrebata; hay un montículo de tierra recién removida en su patio. VERIFICA con gameplay (fuentes: kB5MeJWLH_U de Apex Films en 60-90 s, gta6.house). Gancho: "Esto es lo que Mandy esconde en su carro…". Di "parte 2" en el hook. Pregunta: "¿Mandy está loca o es asesina?" Música de suspenso, no pop.
 A1. Lucía engorda si come mucho (sistema de peso tipo San Andreas): "Si Lucía come mucho en GTA 6… pasa esto". Muchos Shorts en inglés ("Fat Lucia is going to break the internet"). Clips ya importados (1080 vertical): Y7gSwrtAFyo, k8nsj68azYk, S80fs481U0U, sF9BTs7wCh4, 6YgmN08eQHE, Pg7SctxSDQs. Pregunta: "¿Lucía gordita o Lucía fit?"
-A2. Mandy parte 2 (si el 37 pega): qué pasa si regresas a casa de Mandy / Mandy te manda mensajes / su cajuela (cuchillo, cloro, cinta: ¿es asesina?). Clips: irkDFMkiNNc, 1E9YemxjVCs, kB5MeJWLH_U. Pregunta: "¿Mandy está loca o enamorada?"
+A2. Mandy parte 3 (si el 38 pega): el mensaje de Mandy a Jason ("si no fueras tan guapo te cortaba los dedos") y la foto de ella abrazando a Jason en su escritorio / qué pasa si regresas después del capítulo 1. Clips: irkDFMkiNNc, 1E9YemxjVCs, kB5MeJWLH_U. Pregunta: "¿Mandy está loca o enamorada?"
 A3. ¿Qué pasa si ignoras las llamadas de Lucía? (sistema de relación; verificar con gameplay). Pregunta: "¿Contestas o la dejas en visto?"
 A4. La policía de GTA 6 es demasiado lista (IA de policía, 1.5M afuera: jnGD9i8ppGY). Pregunta: "¿GTA 5 o GTA 6?"
 A5. Protagonistas de GTA 5, RDR2 y GTA 6 cayendo del punto más alto (2.2M: X936GUcBZMc) → "¿Quién cae mejor?" (conecta la saga).
