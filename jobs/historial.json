@@ -270,9 +270,24 @@
    "tema": "Lucía en la cárcel (39c sin franjas: subtítulos ajenos borrados con inpainting)",
    "titulo": "¿Qué pasa si dejas a Lucía en la cárcel? 💔 #gta6",
    "postId": "3d770e16-da92-475f-9266-f03c5a18a308",
-   "estado": "borrador, esperando el sí de Pulines",
+   "estado": "no publicado (Pulines pidió algo mejor; el CTA \"mañana qué pasa si sí vas\" no tenía sentido)",
    "voz": "gemini enérgica",
    "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-39f/short.mp4"
+  },
+  {
+   "id": "40b",
+   "fecha": "2026-11-30",
+   "tema": "Jason mandilón: meme 'Lucia will appreciate this' (NFL Vikings 29-nov, Jaguars, Thuram) en versión mexicana",
+   "tipo": "meme/chistoso",
+   "titulo": "Jason es el más mandilón de GTA 6 😂 #gta6",
+   "postId": "fe94dda4-521b-4466-a19e-8cf7bd71d4d6",
+   "estado": "borrador, esperando el sí de Pulines",
+   "comentario": "¿Y a ti qué te mandan? 👇 A mí por las tortillas 🫓😂",
+   "voz": "gemini enérgica",
+   "formato": "meme del momento",
+   "referencia": "Lucia will appreciate this; fuentes qbd5dJG2m48, PMdS3MmEpt0",
+   "prueba": "tarjetas de misión animadas en español + humor mexicano + CTA coherente",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-40b/short.mp4"
   }
  ],
  "28": {

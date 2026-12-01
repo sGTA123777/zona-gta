@@ -77,3 +77,8 @@ Nunca interrumpas la historia antes del momento fuerte. Esto reemplaza la regla 
    clips de streamers o el propio juego. Revisa las hojas de cuadros: si una fuente trae subtítulos/letreros de otro canal en la mayoría de los cuadros, descártala.
 2. Si una buena fuente trae subtítulos de otro canal, BÓRRALOS con IA: en job.json "quitar_texto": {"archivo.mp4": [[y0, y1]]} (franja de 0 a 1 de alto donde están sus letras, con margen; míralo en las hojas de cuadros). Rellena las letras con la imagen de alrededor, sin franja borrosa. Revisa los cuadros del render.
 3. "tapar" (franja borrosa) ya NO se usa: Pulines dijo que se ve como censura.
+
+## COHERENCIA DEL CIERRE (Pulines, 30-nov 19:54)
+El CTA final tiene que tener sentido: nunca prometas una "parte 2" obvia que todos ya saben (p. ej. "qué pasa si SÍ vas por Lucía").
+Mejor: una pregunta que la gente quiera contestar + un "sígueme si…" chistoso que conecte con el tema (ej. "Sígueme si a ti también te traen cortito").
+Herramienta nueva: tarjeta de misión estilo GTA 6 → kw [frase, "TÍTULO", "pink", {"mision": "Lucía lo va a apreciar"}] (se ve en v8).
