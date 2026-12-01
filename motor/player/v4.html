@@ -58,6 +58,16 @@ body.v8 #capin span.k,body.v8 #capin span.on{color:#fff}
 body.v9 #capin span{font-size:78px;font-weight:900}
 body.v9 #capin span.on{color:#FFE14D}
 body.v9 #capin span.k{color:#3DFF6E}
+body.v9 #capin span{font-size:62px;font-weight:800;-webkit-text-stroke:8px #000;text-shadow:0 4px 10px rgba(0,0,0,.6)}
+body.v9 #capin span.on,body.v9 #capin span.k{color:#fff}
+body.v9 #cap{top:1200px}
+#grid{position:absolute;inset:0;display:none;background:#000;gap:6px;padding:0;pointer-events:none}
+#grid img{width:100%;height:100%;object-fit:cover;display:block}
+#cnt{position:absolute;left:0;right:0;top:360px;text-align:center;font-family:Mont;font-weight:900;font-size:230px;line-height:1;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 14px 30px rgba(0,0,0,.6);pointer-events:none;letter-spacing:-6px}
+#tags{position:absolute;left:56px;top:320px;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+#tags .tg{background:rgba(92,52,150,.92);color:#fff;font-family:Mont;font-weight:800;font-size:46px;padding:12px 22px 10px;border-radius:6px;letter-spacing:.5px;box-shadow:0 8px 24px rgba(0,0,0,.45);text-transform:uppercase}
+#blk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#leak{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 80% 60% at 70% 30%,rgba(255,170,60,.95),rgba(255,80,20,.5) 40%,rgba(0,0,0,0) 75%)}
 #emo,#pics,#mk{position:absolute;inset:0;pointer-events:none}
 #emo .em{position:absolute;font-size:240px;line-height:1;transform-origin:50% 60%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 #pics .pc{position:absolute;top:300px;width:500px;background:#fff;padding:14px 14px 14px;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.65)}
@@ -115,7 +125,7 @@ svg.defs{position:absolute;width:0;height:0}
 <canvas id="grain" width="360" height="640"></canvas>
 <div id="tag"></div><div id="credit">Imágenes: Rockstar Games</div>
 <div id="prog"></div><div id="banner" style="display:none"></div><div id="hook"></div><div id="kw"></div>
-<div id="mk"></div><div id="pics"></div><div id="emo"></div>
+<div id="grid"></div><div id="blk"></div><div id="leak"></div><div id="tags"></div><div id="cnt"></div><div id="mk"></div><div id="pics"></div><div id="emo"></div>
 <div id="cap"><div id="capin"></div></div>
 <div id="flash"></div>
 <script>
@@ -129,7 +139,7 @@ const CW=1160,CH=2060;
 function build(tl){
   T=tl;curCap=-1;curKw=-1;curLay=-1;
   document.documentElement.style.setProperty('--tone',tl.tone||'#22E3D6');
-  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);document.body.classList.toggle('v9',!!tl.v9);curPro='';
+  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);document.body.classList.toggle('v9',!!tl.v9);curPro='';curGrid=-1;curTags='';
   // una imagen por toma (dos copias extra para el glitch)
   $('#photos').innerHTML=tl.shots.map((s,i)=>s.clip?`<img class="ph" id="p${i}" data-clip="${s.clip}" src="../clips/${s.clip}/f0001.jpg"><img class="ph" id="r${i}" src="../clips/${s.clip}/f0001.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../clips/${s.clip}/f0001.jpg">`:`<canvas class="ph" id="p${i}" data-img="${s.img}"></canvas><img class="ph" id="r${i}" src="../imgs/${s.img}.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../imgs/${s.img}.jpg">`).join('');
   if(tl.banner){const b=$('#banner');b.style.display='block';b.innerHTML=esc(tl.banner).replace(/\*(.+?)\*/g,'<b>$1</b>');$('#kw').style.top='520px';$('#tag').style.display='none';$('#credit').style.top='1560px'}
@@ -196,6 +206,8 @@ function seek(t){
   {const ph=$('#photos');if(T._focus){const F=T._focus;const z=1+(F.z-1)*F.q;ph.style.transformOrigin=`${(F.fx*1080+40).toFixed(0)}px ${(F.fy*1920+70).toFixed(0)}px`;ph.style.transform=`scale(${z.toFixed(4)})`}else ph.style.transform=''
     if(T.v9){let zf=1;for(const z of (T.zooms||[])){const d=t-z.t;if(d>=0&&d<1.1){const a=E.out5(cl(d/.12)),b=E.io(cl((d-.7)/.4));zf=Math.max(zf,1+(z.z-1)*a*(1-b))}}
       if(zf>1.001){ph.style.transformOrigin='540px 900px';ph.style.transform=(ph.style.transform||'')+` scale(${zf.toFixed(4)})`}
+      for(const z of (T.z3d||[])){if(t>=z.t&&t<z.end){const q=E.io(cl((t-z.t)/.45)),o=E.io(cl((t-(z.end-.3))/.3)),k=q*(1-o);
+        ph.style.transformOrigin=`${(z.fx*1080+40).toFixed(0)}px ${(z.fy*1920+70).toFixed(0)}px`;ph.style.transform=`perspective(1600px) rotateY(${(-11*k).toFixed(2)}deg) rotateX(${(5*k).toFixed(2)}deg) scale(${(1+(z.z-1)*k).toFixed(4)})`}}
       let fr=null;for(const fz of (T.freeze||[])){if(t>=fz.t&&t<fz.t+fz.d)fr=fz}
       if(fr)ph.style.filter='saturate(.25) contrast(1.25) brightness(1.05)';if(fr&&t-fr.t<.12)flash=Math.max(flash,(1-(t-fr.t)/.12)*.7)}}
   // cámara: deriva de mano + golpes
@@ -206,7 +218,7 @@ function seek(t){
   $('#cam').style.transform=`translate(${(hx+sx).toFixed(1)}px,${(hy+sy).toFixed(1)}px) rotate(${(hr+(R()*2-1)*.9*kk).toFixed(3)}deg) scale(${(1+.075*E.out(k)).toFixed(4)})`;
   for(const h of T.hits){const d=t-h;if(d>=0&&d<.1)flash=Math.max(flash,(1-d/.1)*.12)}
   $('#flash').style.opacity=((T.v8&&!T.v9)?0:(T.v9?flash*.7:flash)).toFixed(3);
-  if(T.v9)proTick(t);
+  if(T.v9){proTick(t);proTick2(t)}
   // grano
   {const R2=rng(Math.floor(t*30)*31+1),D=GD.data;for(let i=0;i<D.length;i+=4){const v=(R2()*255)|0;D[i]=D[i+1]=D[i+2]=v;D[i+3]=255}GR.putImageData(GD,0,0)}
   // titular del gancho
@@ -388,6 +400,26 @@ function proTick(t){
     el.style.transform=`translateX(${(sg*700*(1-q)+sg*700*o).toFixed(0)}px) rotate(${(sg*(7-3*E.out(cl(d/1.5)))).toFixed(2)}deg) scale(${(1+.03*cl(d/1.5)).toFixed(3)})`});
   document.querySelectorAll('#mk svg').forEach(el=>{const m=T.marks[+el.dataset.i],d=t-m.t;
     el.querySelector('.rg').style.strokeDashoffset=1-E.out(cl(d/.35));el.querySelector('.ar').style.strokeDashoffset=1-E.out(cl((d-.3)/.2));el.style.opacity=cl((m.end-t)/.15)});
+}
+let curGrid=-1,curTags='';
+function proTick2(t){
+  // collage de clips
+  const G=$('#grid');let gi=-1;(T.grid||[]).forEach((g,i)=>{if(t>=g.t&&t<g.end)gi=i});
+  if(gi!==curGrid){curGrid=gi;if(gi<0){G.style.display='none';G.innerHTML=''}else{const g=T.grid[gi],n=g.cells.length,cols=n>6?3:2,rows=Math.ceil(n/cols);
+    G.style.display='grid';G.style.gridTemplateColumns=`repeat(${cols},1fr)`;G.style.gridTemplateRows=`repeat(${rows},1fr)`;G.innerHTML=g.cells.map((c,k)=>`<img data-k="${k}">`).join('')}}
+  if(gi>=0){const g=T.grid[gi],d=t-g.t;[...G.children].forEach((im,k)=>{const c=g.cells[k];const n=Math.min(270,Math.max(1,Math.floor((d+c.cs)*30)+1));const src=`../clips/${c.clip}/f${String(n).padStart(4,'0')}.jpg`;
+      if(!im.src.endsWith(src.slice(2)))im.src=src;const q=E.out5(cl((d-k*.06)/.22));im.style.opacity=q;im.style.transform=`scale(${(1.25-.25*q).toFixed(3)})`})}
+  // contador gigante
+  const C=$('#cnt');let ci=null;for(const c of (T.counters||[])){if(t>=c.t&&t<c.end)ci=c}
+  if(ci){const d=t-ci.t,p=E.out(cl(d/.9)),v=Math.round(ci.a+(ci.b-ci.a)*p),o=cl((ci.end-t)/.2);C.textContent=v.toLocaleString('en-US')+ci.suf;C.style.opacity=o*cl(d/.06);
+    C.style.transform=`scale(${(1+.12*Math.sin(Math.min(1,d/.9)*Math.PI)+(d>.9?.08*Math.max(0,1-(d-.9)/.25):0)).toFixed(3)})`}else C.style.opacity=0;
+  // etiquetas estilo menú del juego
+  const A=(T.tags||[]).map((g,i)=>[g,i]).filter(([g])=>t>=g.t&&t<g.end),key=A.map(x=>x[1]).join();
+  if(key!==curTags){curTags=key;$('#tags').innerHTML=A.map(([g,i])=>`<div class="tg" data-i="${i}">${esc(g.text)}</div>`).join('')}
+  document.querySelectorAll('#tags .tg').forEach(el=>{const g=T.tags[+el.dataset.i],d=t-g.t;const q=E.out5(cl(d/.25)),o=cl((g.end-t)/.2);el.style.opacity=Math.min(q,o);el.style.transform=`translateX(${(-80*(1-q)).toFixed(0)}px)`});
+  // corte a negro y destello
+  let b=0;for(const x of (T.black||[])){if(t>=x.t&&t<x.t+x.d)b=1-cl((t-(x.t+x.d-.12))/.12)}$('#blk').style.opacity=b;
+  let l=0;for(const x of (T.leak||[])){const d=t-x;if(d>=0&&d<.7)l=Math.max(l,Math.sin(Math.PI*d/.7))}$('#leak').style.opacity=l.toFixed(3);
 }
 window.build=build;window.seek=seek;
 </script></body></html>

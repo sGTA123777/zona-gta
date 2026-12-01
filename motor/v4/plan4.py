@@ -61,6 +61,25 @@ def pro_extras(v, words, shots, kws, dur, hook_end, rnd):
         i, t = at(fz[0]); out["freeze"].append(dict(t=t, d=fz[1] if len(fz) > 1 else .8)); sfx.append({"k": "scratch", "t": t, "v": 0})
     for m in J.get("marcas", []):                         # [frase, fx, fy]
         i, t = at(m[0]); out["marks"].append(dict(t=t, end=round(t + 1.6, 3), fx=m[1], fy=m[2])); sfx.append({"k": "ding", "t": round(t + .5, 3), "v": 0})
+    out.update(counters=[], z3d=[], grid=[], tags=[], black=[], leak=[])
+    for c in J.get("contadores", []):                     # [frase, desde, hasta, sufijo?]
+        i, t = at(c[0]); out["counters"].append(dict(t=t, end=round(t + 1.7, 3), a=c[1], b=c[2], suf=c[3] if len(c) > 3 else ""))
+        sfx.append({"k": "whoosh", "t": round(max(0, t - .08), 3), "v": 0}); sfx.append({"k": "ding", "t": round(t + .9, 3), "v": 0})
+    for z in J.get("zoom3d", []):                         # [frase, fx, fy, escala, duración?]
+        i, t = at(z[0]); out["z3d"].append(dict(t=t, end=round(t + (z[4] if len(z) > 4 else 1.6), 3), fx=z[1], fy=z[2], z=z[3]))
+        sfx.append({"k": "whoosh", "t": round(max(0, t - .05), 3), "v": 0})
+    for g in J.get("collage", []):                        # [frase, ["clip:a@s", ...], duración?]
+        i, t = at(g[0]); cl_ = []
+        for c in g[1]:
+            nm, cs = c[5:].split("@"); cl_.append(dict(clip=nm, cs=float(cs)))
+        out["grid"].append(dict(t=t, end=round(t + (g[2] if len(g) > 2 else 2.0), 3), cells=cl_))
+        sfx.append({"k": "impact", "t": t, "v": 0})
+    for e in J.get("etiquetas", []):                      # [frase, "TEXTO"]  (estilo menú del juego)
+        i, t = at(e[0]); out["tags"].append(dict(t=t, end=round(t + (e[2] if len(e) > 2 else 2.2), 3), text=e[1])); sfx.append({"k": "ding", "t": t, "v": 0})
+    for b in J.get("negro", []):                          # [frase, segundos]
+        i, t = at(b[0]); out["black"].append(dict(t=t, d=b[1] if len(b) > 1 else .6)); sfx.append({"k": "boom", "t": t, "v": 0})
+    for l in J.get("destello", []):
+        i, t = at(l); out["leak"].append(t); sfx.append({"k": "whoosh", "t": round(max(0, t - .1), 3), "v": 0})
     for r in J.get("risas", []):
         i, t = at(r); sfx.append({"k": "laugh", "t": t, "v": 0})
     for r in J.get("tension", []):                        # riser que termina justo en la frase
