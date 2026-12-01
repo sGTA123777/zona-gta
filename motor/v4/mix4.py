@@ -232,6 +232,8 @@ def real_sfx(kind):
     if x.ndim == 1: x = np.stack([x, x], 1)
     nz = np.where(np.abs(x).max(1) > 0.01)[0]                 # recorta silencio inicial
     if len(nz): x = x[max(0, nz[0] - int(0.005 * SR)):]
+    L = int({"boom": 1.6, "impact": 1.0, "ding": 1.2, "cash": 1.4, "scratch": 1.0, "heart": 1.5, "laugh": 2.0, "camera": .8, "swoosh": .8, "glitch": .9}.get(nm, 2.0) * SR)
+    if len(x) > L: x = x[:L].copy(); f = int(0.15 * SR); x[-f:] *= np.linspace(1, 0, f)[:, None]
     x = x / (np.abs(x).max() + 1e-9) * 0.9
     _RC[nm] = (x, GREAL.get(nm, .3)); return _RC[nm]
 
