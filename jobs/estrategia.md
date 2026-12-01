@@ -66,3 +66,8 @@ LECCIÓN del 37f: el tema era enorme (1.4M) pero ya tenía una semana y decenas 
    comparación con la saga (GTA 5/SA/VC vs 6) > meme de la vida real ("las novias de los que juegan GTA 6", "GTA 6 pero en México", "¿puedo jugar GTA 6 en mi…?") > ícono escondido.
 5. ÍCONO ESCONDIDO = PISO SEGURO (8-30k), no el objetivo: úsalo solo si no hay un candidato fresco de los formatos de arriba.
 6. Cada Short anota en historial.json "formato" y "referencia" (id del video original y sus vistas) para comparar qué replica sí llega a 100k.
+
+## CTA (Pulines, 30-nov 18:16): el "suscríbete" a media historia se oye MAL → va AL FINAL.
+Lo que dicen las guías de Shorts: el CTA funciona mejor en los últimos 3-5 s, directo y con una razón para seguir.
+Formato: pregunta con bandos + "Sígueme, que mañana te enseño <la continuación concreta>" (promesa de parte 2 real, que luego se cumple).
+Nunca interrumpas la historia antes del momento fuerte. Esto reemplaza la regla 8 de arriba.
