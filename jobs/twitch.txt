@@ -1,10 +1,11 @@
-cand1
-bajar grefg_tranquilo https://www.twitch.tv/thegrefg/clip/TangibleBlatantCrabSuperVinlin-LvUVIxqU_ 00:00:00 00:01:00
-bajar illo_coche https://www.twitch.tv/illojuan/clip/CrackyApatheticMeatloafShadyLulu-JehvNaPWimJCSHE3 00:00:00 00:01:00
-bajar illo_llega https://www.twitch.tv/illojuan/clip/SpotlessIgnorantMomPunchTrees-REkZts3DCZZYQgW3 00:00:00 00:01:00
-bajar rivers_susto https://www.twitch.tv/rivers_gg/clip/AntsySweetCrabCorgiDerp-MBA5GwnP5IFPjrdw 00:00:00 00:01:00
-bajar guarnizo_salado https://www.twitch.tv/juansguarnizo/clip/SmellySpicyMetalNotLikeThis-EO5dqjlBSBdl 00:00:00 00:01:00
-bajar kai_lol https://www.twitch.tv/kaicenat/clip/MistyFastChickpeaBatChest-1l50Cnz_nbghKx 00:00:00 00:01:00
-bajar moist_handsy https://www.twitch.tv/moistcr1tikal/clip/BreakableDignifiedOwlNononoCat-9DqFo8SET 00:00:00 00:01:00
-bajar caseoh_keys https://www.twitch.tv/caseoh_/clip/ProudAbnegatePandaDxAbomb-G6a4OqB58Z2_a7 00:00:00 00:01:00
-bajar summit_snipers https://www.twitch.tv/summit1g/clip/HyperEnchantingBubbleteaWTRuck-1gWddqvIi 00:00:00 00:01:00
+cand2
+bajar illo_empenos https://www.twitch.tv/illojuan/clip/CleverFairCroquetteFrankerZ-UQrk056P6sHmUWK3 00:00:00 00:01:00
+bajar illo_jason https://www.twitch.tv/illojuan/clip/CharmingShyVampireDxAbomb-6_UAd-H_bBFN59dY 00:00:00 00:01:00
+bajar guarnizo_salado https://www.twitch.tv/juansguarnizo/clip/SmellySpicyMetalNotLikeThis-EO5dqjlBSBdlzXV7 00:00:00 00:01:00
+bajar grefg_tranquilo https://www.twitch.tv/thegrefg/clip/TangibleBlatantCrabSuperVinlin-LvUVIxqU_zb_ZKvq 00:00:00 00:01:00
+bajar grefg_barco https://www.twitch.tv/thegrefg/clip/PhilanthropicSaltyGrasshopperPJSalt-aspCUpweQUw2j52Y 00:00:00 00:01:00
+bajar kai_lol https://www.twitch.tv/kaicenat/clip/MistyFastChickpeaBatChest-1l50Cnz_nbghKxmh 00:00:00 00:01:00
+bajar caseoh_keys https://www.twitch.tv/caseoh_/clip/ProudAbnegatePandaDxAbomb-G6a4OqB58Z2_a779 00:00:00 00:01:00
+bajar summit_snipers https://www.twitch.tv/summit1g/clip/HyperEnchantingBubbleteaWTRuck-1gWddqvIijy9Qpxg 00:00:00 00:01:00
+bajar moist_handsy https://www.twitch.tv/moistcr1tikal/clip/BreakableDignifiedOwlNononoCat-9DqFo8SETPO5BY7C 00:00:00 00:01:00
+bajar moist_terror https://www.twitch.tv/moistcr1tikal/clip/SpicyUnusualRaisinWutFace-Yz679hAdfT-EIqi3 00:00:00 00:01:00
