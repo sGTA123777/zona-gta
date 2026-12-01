@@ -383,7 +383,7 @@ def build(vid):
         if tl.get("v9"):
             r = real_sfx(k)
             if r is not None:
-                add(fx, r[0], ev["t"], r[1] / 0.75); continue
+                add(fx, r[0], ev["t"], r[1] * 0.95); continue
             if k in ("laugh", "heart"): continue
         x = make_sfx(k, rng, ev.get("v", 0))
         add(fx, x, ev["t"], G.get(k, 0.2) * (0.85 + 0.3 * rng.random()), pan=(rng.random() - 0.5) * 0.5 if x.ndim == 1 else 0)
