@@ -13,6 +13,7 @@ def horizontal(src):
         _asp[src] = int(wh[0]) > int(wh[1])
     return _asp[src]
 TAPAR = _j.get("tapar", {})   # {archivo: [[y0,y1],...]} franjas (0-1 de alto) que se desenfocan: textos de otros canales
+QUITAR = _j.get("quitar_texto", {})   # {archivo: [[y0,y1],...]} borra con IA (inpainting) subtítulos de otros canales
 LIMPIO = set(_j.get("audio_juego", []))   # fuentes sin música encima (se usa su audio bajito)
 def run(name):
     src, st, cx, z = C[name][:4]; modo = C[name][4] if len(C[name]) > 4 else ENC; d = f"clips/{name}"; os.makedirs(d, exist_ok=True)
@@ -34,6 +35,10 @@ def run(name):
             g += f";[v{i}]split[m{i}][c{i}];[c{i}]crop=1080:{Hh}:0:{Y},boxblur=28:3[b{i}];[m{i}][b{i}]overlay=0:{Y}[v{i+1}]"
         vf = g + f";[v{len(bandas)}]null"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-i", S + src, "-t", "9", "-filter_complex" if ("[bg]" in vf or bandas) else "-vf", vf, "-frames:v", "270", "-q:v", "2", f"{d}/f%04d.jpg"], check=True)
+    if QUITAR.get(src):
+        import cv2; from limpiar import limpiar
+        for f in sorted(os.listdir(d)):
+            fp = os.path.join(d, f); cv2.imwrite(fp, limpiar(cv2.imread(fp), QUITAR[src]), [cv2.IMWRITE_JPEG_QUALITY, 95])
     print(name, len(os.listdir(d)))
 if __name__ == "__main__":
     with ThreadPoolExecutor(4) as ex: list(ex.map(run, sys.argv[1:] or list(C)))
