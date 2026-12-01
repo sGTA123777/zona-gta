@@ -49,3 +49,20 @@ El canal es de GTA en general, pero mientras dure el boom, los Shorts son de GTA
 8. Pulines (30-nov): "prueba todo lo que sí genere vistas, likes y suscripciones". Desde el 37e SÍ se pide suscribirse, una sola vez y justo ANTES del momento fuerte
    ("Suscríbete y mira lo que pasa cuando…"); esto reemplaza la regla vieja de "no pidas suscribirse". Compara las suscripciones de los Shorts con y sin esa frase.
 9. Prueba también: series ("parte 2"), Shorts de historia de 25-45 s y dejar que se oiga el diálogo real del juego. Anota en historial.json qué se probó en cada uno (clave "prueba").
+
+## ACTUALIZACIÓN 30-nov 17:50 (Pulines): META = UN SHORT DE 100K+. 10-30k ya no es suficiente.
+Datos reales de YouTube Studio (30-nov 17:48): Tortugas 31.7k, Huevo 16.8k, Bigfoot 10.4k, Coyote 8.3k (1 día), Mario 2.8k,
+Aliens 1.7k, Silent Hill 1.3k, **Lucía vs Mandy (37f) 60 vistas en ~4 h**.
+LECCIÓN del 37f: el tema era enorme (1.4M) pero ya tenía una semana y decenas de copias → llegamos tarde. Un tema grande pero viejo = 0 vistas.
+1. FRESCURA MANDA: solo replica un formato/tema si su pico es de las últimas 48 h (o el video original sigue subiendo fuerte HOY).
+   Antes de escogerlo, busca en YouTube el mismo tema EN ESPAÑOL: si ya hay 3+ Shorts en español con 50k+ vistas, está saturado → descártalo.
+2. REPLICA EL FORMATO, NO SOLO EL TEMA: mira cómo está hecho el original (con el workflow "ver": cuadros + transcripción) y haz la versión
+   en español con la misma estructura, duración, tipo de audio y ritmo. Si el original no tiene narración y vive del audio real, el nuestro tampoco debe taparlo con voz.
+3. CLIPS DE STREAMERS: Pulines autorizó usarlos (30-nov) — con su cara, su audio y su reacción, porque eso es lo que se comparte.
+   Prioridad: streamers de habla hispana (IlloJuan, Rubius, Ibai, Spreen, Rivers, Juan Guarnizo, AuronPlay, ElXokas, Westcol, Adrity) y los gigantes
+   en inglés (iShowSpeed, Kai Cenat, xQc) con subtítulos en español. Gancho de 1 frase con voz (o solo texto) y luego que se OIGA el clip
+   (audio_juego con juego_vol alto; prueba y revisa en el render que se entienda). Corta justo después del remate. Crédito al streamer en la descripción.
+4. FORMATOS A PROBAR (por orden de vistas afuera): reacción de streamer famoso > drama de personajes FRESCO (con audio real) > "demasiado realista"/IA de la policía >
+   comparación con la saga (GTA 5/SA/VC vs 6) > meme de la vida real ("las novias de los que juegan GTA 6", "GTA 6 pero en México", "¿puedo jugar GTA 6 en mi…?") > ícono escondido.
+5. ÍCONO ESCONDIDO = PISO SEGURO (8-30k), no el objetivo: úsalo solo si no hay un candidato fresco de los formatos de arriba.
+6. Cada Short anota en historial.json "formato" y "referencia" (id del video original y sus vistas) para comparar qué replica sí llega a 100k.
