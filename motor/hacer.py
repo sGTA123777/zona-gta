@@ -44,7 +44,7 @@ if not ok:
             "input": [{"type": "user_input", "content": [{"type": "text", "text": job["texto"], "annotations": [{"type": "speech_metadata",
                        "style": job.get("voz_estilo", "Native Mexican Spanish speaker (Mexico, northern accent ok), a real 20-something gamer telling a friend something wild he just saw in GTA 6. Natural storytelling, NOT an announcer, NOT a commercial: relaxed but excited, genuine surprise on the reveal, small natural pauses before the twist, slightly faster on connectors like 'así que', 'pero', 'y luego', a little laugh in the voice when something is funny, lower and slower on the final question. Casual Mexican intonation, imperfect and human.")}]}]}],
             "response_format": {"type": "audio"},
-            "generation_config": {"temperature": 1.75, "speech_config": [{"voice": "Sadaltager"}]}}
+            "generation_config": {"temperature": float(job.get("voz_temp", 1.75)), "speech_config": [{"voice": job.get("voz_nombre", "Sadaltager")}]}}
     def buscar(o):
         if isinstance(o, dict):
             d = o.get("data")
@@ -66,6 +66,8 @@ if not ok:
     if not data: raise SystemExit("No se pudo generar la voz")
     raw = base64.b64decode(data); open("/tmp/voz.bin", "wb").write(raw)
     sh(f"ffmpeg -v error -y -i /tmp/voz.bin -ac 1 -ar 24000 voces_ext/{vid}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/voz.bin voces_ext/{vid}.wav")
+if job.get("voz_vel") and float(job["voz_vel"]) != 1.0:   # <1 = más lento sin cambiar el tono
+    sh(f"ffmpeg -v error -y -i voces_ext/{vid}.wav -filter:a atempo={float(job['voz_vel'])} /tmp/voz_v.wav && mv /tmp/voz_v.wav voces_ext/{vid}.wav")
 sh(f"cp voces_ext/{vid}.wav {OUT}/voz.wav")
 
 # 4) Alinear, clips, plan, video
