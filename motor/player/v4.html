@@ -50,6 +50,10 @@ body.v8 #capin span.k,body.v8 #capin span.on{color:#fff}
 .kb.yellow{background:#FFE14D;color:#0b0b0b}.kb.red{background:#FF2D45;color:#fff}.kb.white{background:#fff;color:#0b0b0b}.kb.cyan{background:#22E3D6;color:#0b0b0b}.kb.green{background:#3DFF6E;color:#0b0b0b}
 .kb.title{font-size:70px;background:#0b0b0b;color:var(--tone);padding:14px 28px 10px;box-shadow:0 10px 0 rgba(0,0,0,.35)}
 .kb.item{font-size:74px;padding:16px 30px 12px}
+/* tarjeta de misión estilo GTA 6 */
+.mc{display:block;width:900px;background:rgba(12,10,18,.86);border-left:14px solid #FF4FA3;border-radius:16px;padding:26px 36px 24px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.mc .mt{font-family:Mont;font-weight:900;font-size:60px;line-height:1.05;color:#fff;text-transform:uppercase;letter-spacing:-1px}
+.mc .ms{font-family:Mont;font-weight:800;font-size:48px;color:#FF7BC0;margin-top:12px}
 /* subtítulos */
 #cap{position:absolute;left:60px;right:60px;top:1130px;height:330px;display:flex;align-items:center;justify-content:center}
 #capin{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 46px;max-width:980px}
@@ -199,13 +203,14 @@ function seek(t){
     if(ki<0)box.innerHTML='';
     else{const g=T.kw[ki];
       if(g.list){box.innerHTML=`<div class="kb title" data-t="${g.t}">${esc(g.list)}</div>`+g.items.map(it=>`<div class="kb item ${it.c}" data-t="${it.t}">${esc(it.text)}</div>`).join('')}
+      else if(g.mision)box.innerHTML=`<div class="mc" data-t="${g.t}"><div class="mt">${esc(g.text)}</div><div class="ms">+♥ ${esc(g.mision)}</div></div>`;
       else box.innerHTML=`<div class="kb ${g.c}" data-t="${g.t}">${esc(g.text)}</div>`;
       [...box.children].forEach(el=>{el.style.display='inline-block';const w=el.offsetWidth;if(w>990){const fs=parseFloat(getComputedStyle(el).fontSize)*990/w;el.style.fontSize=fs.toFixed(1)+'px'}})}
   }
   if(ki>=0){const g=T.kw[ki];const out=E.io(cl((t-(g.end-.14))/.14));
     [...box.children].forEach((el,i)=>{const t0=+el.dataset.t;const p=cl((t-t0)/.2);const q=E.out5(p);const on=t>=t0;
       el.style.opacity=on?cl(p*3)*(1-out):0;
-      el.style.transform=`rotate(${i%2?1.5:-2.5}deg) scale(${((2.1-1.1*q)*(1-.15*out)).toFixed(4)})`;})}
+      el.style.transform=el.classList.contains('mc')?`translateX(${((1-q)*-700+out*-700).toFixed(1)}px)`:`rotate(${i%2?1.5:-2.5}deg) scale(${((2.1-1.1*q)*(1-.15*out)).toFixed(4)})`;})}
   // subtítulos
   let c=-1;for(let i=0;i<T.caps.length;i++){if(t>=T.caps[i].t&&t<T.caps[i].end){c=i;break}}
   const cb=$('#capin');

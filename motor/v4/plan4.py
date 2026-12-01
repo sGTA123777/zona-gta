@@ -81,13 +81,14 @@ def plan(vid):
         if ex.get("list") and kws and kws[-1].get("list") == ex["list"]:
             kws[-1]["items"].append(dict(text=text, c=c, t=t)); continue
         if ex.get("list"): kws.append(dict(list=ex["list"], t=t, items=[dict(text=text, c=c, t=t)]))
+        elif ex.get("mision"): kws.append(dict(text=text, c=c, t=t, mision=ex["mision"]))
         else: kws.append(dict(text=text, c=c, t=t))
     blockers = [s_["t0"] for s_ in shots if s_.get("lay") and s_["lay"]["k"] in (("news", "count", "slam", "split", "card", "anim", "shot") if v.get("v7") else ("news", "count", "slam", "split", "card", "focus", "anim", "shot"))]
     for j, k in enumerate(kws):
         last = k["items"][-1]["t"] if k.get("list") else k["t"]
         nxt = kws[j + 1]["t"] if j + 1 < len(kws) else dur
         nxt = min([nxt] + [b for b in blockers if b > k["t"] + 0.05])
-        k["end"] = round(min(nxt - 0.02, last + (2.4 if k.get("list") else 2.0)), 3)
+        k["end"] = round(min(nxt - 0.02, last + (2.4 if (k.get("list") or k.get("mision")) else 2.0)), 3)
         if v.get("v7"):
             nb = [s_["t0"] for s_ in shots if s_["t0"] > last + 0.5]
             k["end"] = round(min([k["end"], last + 1.4] + ([nb[0] - 0.02] if nb and not k.get("list") else [])), 3)
@@ -97,7 +98,7 @@ def plan(vid):
         if norm(w["w"]) in v["hits"] and (not hits or w["t"] - hits[-1] > 0.7): hits.append(round(w["t"], 3))
     caps = captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx)
     if v.get("v8"):  # humano: solo se quedan los letreros con números (contadores, kilos, precios)
-        kws = [k for k in kws if k.get("list") or re.search(r"\d", k.get("text", ""))]
+        kws = [k for k in kws if k.get("list") or k.get("mision") or re.search(r"\d", k.get("text", ""))]
     # efectos de sonido
     rnd = random.Random((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) * 13 + 5)
     sfx = [{"k": "boom", "t": 0.0, "v": rnd.randrange(3)}, {"k": "riser", "t": max(0, hook_end - 0.9), "v": rnd.randrange(3)}]
