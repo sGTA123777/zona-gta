@@ -82,3 +82,12 @@ Nunca interrumpas la historia antes del momento fuerte. Esto reemplaza la regla 
 El CTA final tiene que tener sentido: nunca prometas una "parte 2" obvia que todos ya saben (p. ej. "qué pasa si SÍ vas por Lucía").
 Mejor: una pregunta que la gente quiera contestar + un "sígueme si…" chistoso que conecte con el tema (ej. "Sígueme si a ti también te traen cortito").
 Herramienta nueva: tarjeta de misión estilo GTA 6 → kw [frase, "TÍTULO", "pink", {"mision": "Lucía lo va a apreciar"}] (se ve en v8).
+
+## INVESTIGACIÓN DE EDICIÓN (1-dic-2026, PENDIENTE de aprobación de Pulines — NO usar todavía en las tareas)
+Analizados cuadro por cuadro: el reel de Lucía que le gustó (W0apa4jBXAA) y top en inglés (Apex Films 1.8M, Player7 1.4M, Muaxh03 626k).
+- Los top en inglés casi no editan: gameplay propio + texto chico. Ganan por el MOMENTO (exclusivo, grabado por ellos).
+- El reel en español sí edita, con técnicas (no adornos): contador gigante, zoom 3D al menú del juego, collage de clips, etiquetas con estilo del menú del juego,
+  cortes a negro, destellos, subtítulos chicos y limpios, historia en primera persona tipo experimento.
+- A Pulines NO le gustan los emojis animados ni las fotos tipo polaroid.
+Modo "estilo": "pro" (motor v9): contadores, zoom3d, collage, etiquetas, negro, destello, zooms, risas, tension, musica (funny|hype), efectos reales en motor/sfx.
+Demo: short-40t.
