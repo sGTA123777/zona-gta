@@ -9,12 +9,149 @@
   "t6.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/3d031377-8808-49b2-b57f-8b08482eb53a.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796689977&Signature=F4g9ST2kgOy0bQLxyo1NAU5fOVKIPIOtQATanK2%2FhCBwLsQZ%2BFsSX8xnPV4Atsyc1uZQc5Dt3YsE%2FNirEzp2mtNFp%2FDqIKy6F6qAyRMdN3cAkNQV3vue5Za5nFiYTQOEojTX7Z0vNL3St6LIrS%2BzqqaKIDsfkbp6ngnZchSK7egxA8i3hJYbZgAxsVLczWhPjZpDbpZ8NCXiirJ2aHh3%2B5dDWZnxbVYNOZjOtahvp2wVsTHc7qoJZkj009aKj4x%2FJwuvYxZLdpqz20LGeMod6tH%2FnSJ4r0dTG1MfQGzV3%2FtX7qTZiA823fs12cv5HTxqLifCBbI5Y3OB9SUXYyHLDQ%3D%3D",
   "m5.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/47e887fd-ae55-4115-8cdb-b206d314fea5.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796675293&Signature=Qo2LbolCbL4R2NvJoSAAWUy4%2FYh5tJKlcbM5IaHsmgTq0KJTbAYBHFjZX9dhxCpuaahmoKw912Bx5w%2FuSLLMTrb86aSHFyZNKtHk4auvmJXqZGO0%2FDTxWUOpqPAukSUSLozJMBFttEeEcZOKwkDs6348S4F7rL%2BFeFlYfT%2BADNQRYDkKaO07xhLG3JNp%2BBGHEruvvvxFzDxkiYvkgAZt%2BfUXinkG3U0rsgQ%2F5WaOoPO28X4Xgz6gHdEX17jbdQaYNNUH0bJmRu4AQxhXghlG6qeV6w9JFeb8tlB3AEo5obDSTejBXwTBg3u90TlsAYR1eru%2FOgN%2FUC3%2BMiMnRBPRZg%3D%3D"
  },
- "transcribir": [
-  "t1.mp4",
-  "t2.mp4",
-  "t4.mp4",
-  "t5.mp4",
-  "t6.mp4",
-  "m5.mp4"
- ]
+ "texto": "Mandy parte dos: lo que esconde en su carro. Jason saca del fregadero algo que parece un dedo humano… y Mandy se lo arrebata. Suscríbete y mira su cajuela: un cuchillo de carnicero, cinta, alambre y ácido. Y en su patio, tierra recién removida. ¿Mandy está loca o es asesina?",
+ "hook": [
+  [
+   "MANDY PARTE 2",
+   "white"
+  ],
+  [
+   "¿QUÉ ESCONDE?",
+   "yellow"
+  ]
+ ],
+ "clips": {
+  "cara": [
+   "m5.mp4",
+   92.0,
+   0.47,
+   1.3,
+   "banda",
+   0.17
+  ],
+  "cuchillo": [
+   "t1.mp4",
+   0.0,
+   0.5,
+   1.45,
+   "recorte"
+  ],
+  "dedo": [
+   "m5.mp4",
+   70.0,
+   0.5,
+   1.1,
+   "banda",
+   0.17
+  ],
+  "arrebata": [
+   "t1.mp4",
+   23.0,
+   0.5,
+   1.45,
+   "recorte"
+  ],
+  "cajuela": [
+   "t1.mp4",
+   31.0,
+   0.5,
+   1.45,
+   "recorte"
+  ],
+  "cosas": [
+   "t1.mp4",
+   36.0,
+   0.5,
+   1.45,
+   "recorte"
+  ],
+  "acido": [
+   "t1.mp4",
+   33.0,
+   0.5,
+   1.45,
+   "recorte"
+  ],
+  "tierra": [
+   "t1.mp4",
+   29.3,
+   0.5,
+   1.45,
+   "recorte"
+  ],
+  "final": [
+   "m5.mp4",
+   93.0,
+   0.47,
+   1.3,
+   "banda",
+   0.17
+  ]
+ },
+ "montage": [
+  "clip:cara@0"
+ ],
+ "shots": [
+  [
+   "lo que esconde en su carro",
+   "clip:cuchillo@0",
+   "punch"
+  ],
+  [
+   "Jason saca del fregadero algo que parece un dedo humano",
+   "clip:dedo@0",
+   "push"
+  ],
+  [
+   "y Mandy se lo arrebata",
+   "clip:arrebata@0",
+   "punch"
+  ],
+  [
+   "Suscríbete y mira su cajuela",
+   "clip:cajuela@0",
+   "push"
+  ],
+  [
+   "un cuchillo de carnicero, cinta, alambre",
+   "clip:cosas@0",
+   "punch"
+  ],
+  [
+   "y ácido",
+   "clip:acido@0",
+   "punch"
+  ],
+  [
+   "Y en su patio, tierra recién removida",
+   "clip:tierra@0",
+   "push"
+  ],
+  [
+   "¿Mandy está loca o es asesina?",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "kw": [
+  [
+   "un cuchillo de carnicero, cinta, alambre",
+   "CUCHILLO Y ÁCIDO",
+   "yellow"
+  ],
+  [
+   "Y en su patio, tierra recién removida",
+   "¿UNA TUMBA?",
+   "cyan"
+  ]
+ ],
+ "hits": [
+  "mandy",
+  "dedo",
+  "cuchillo",
+  "asesina"
+ ],
+ "audio_juego": [],
+ "cancion_url": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/aa379bbb-1bd2-4381-8aef-7823c1e66af5.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796690134&Signature=Mb7cGw8foMLqcvJqRHrmQ2RpPCwHnvX%2BAFeN15g1oRgkdyaTZf6hh70Dh7F7KRaAJ3ZS6aKMMsB91wlTBqnqx2Q3%2FOUf9GMqiRvRD6IsfEnVzxKGlwmdQP55SLucXBgIa7WMF%2F4ljOs8DXe9is8Ry6kS0SO%2BG3CXFbjpcmx3%2FOqhaEEn86eX5oIFPglhRMfyaO0RMtl9r0zSDstVDIbMFzI%2FC4D0uELsIlnOjJ%2BjIcEnCJvUj3GKmwhZUBgg8RcLZAnNkzMI1ZVVyZ729Sn90JQ4QDQ56paebQbCBEkpVebpYcIiw2A6hPuISWA1W9MvsXEf5R%2F9LDnrDxZeLFknzyA%3D%3D",
+ "song_start": 0.0
 }
