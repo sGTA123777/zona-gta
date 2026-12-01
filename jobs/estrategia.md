@@ -71,3 +71,8 @@ LECCIÓN del 37f: el tema era enorme (1.4M) pero ya tenía una semana y decenas 
 Lo que dicen las guías de Shorts: el CTA funciona mejor en los últimos 3-5 s, directo y con una razón para seguir.
 Formato: pregunta con bandos + "Sígueme, que mañana te enseño <la continuación concreta>" (promesa de parte 2 real, que luego se cumple).
 Nunca interrumpas la historia antes del momento fuerte. Esto reemplaza la regla 8 de arriba.
+
+## FUENTES LIMPIAS (Pulines, 30-nov 19:07): las franjas borrosas para tapar subtítulos de otros canales "se ven como censura" → evitarlas.
+1. Busca primero clips SIN texto encima: gameplay crudo (videos de 'no commentary', 'full mission', 'gameplay walkthrough' de hasta ~4 min o 1080p horizontales),
+   clips de streamers o el propio juego. Revisa las hojas de cuadros: si una fuente trae subtítulos/letreros de otro canal en la mayoría de los cuadros, descártala.
+2. "tapar" (franja borrosa) solo como último recurso y en pocas tomas; nunca sobre caras.
