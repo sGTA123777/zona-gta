@@ -18,7 +18,8 @@ LIMPIO = set(_j.get("audio_juego", []))   # fuentes sin música encima (se usa s
 def run(name):
     src, st, cx, z = C[name][:4]; modo = C[name][4] if len(C[name]) > 4 else ENC; d = f"clips/{name}"; os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
-    vf = (f"fps=30,scale=-2:{int(1920*z)}:flags=lanczos,crop=1080:1920:'max(0,min(iw-1080,iw*{cx}-540))':'(ih-1920)/2',"
+    cb0 = float(C[name][5]) if len(C[name]) > 5 else 0.0
+    vf = (f"fps=30,{'crop=iw:trunc(ih*%.3f/2)*2:0:0,' % (1 - cb0) if cb0 > 0 else ''}scale=-2:{int(1920*z)}:flags=lanczos,crop=1080:1920:'max(0,min(iw-1080,iw*{cx}-540))':'(ih-1920)/2',"
           f"tpad=stop_mode=clone:stop_duration=9,eq=contrast=1.04:saturation=1.06")
     if modo == "banda" or (modo == "auto" and horizontal(src)):
         # Video horizontal: NO se agranda. Franja nítida (se reduce 1920->1440, se ven 3/4 del ancho) sobre fondo desenfocado.

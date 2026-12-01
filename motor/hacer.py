@@ -76,6 +76,8 @@ sh("python v4/mkclips21.py")
 sh(f"python v4/plan4.py {vid}")
 sh(f"python v4/make4.py {vid}")
 final = next(pathlib.Path("out/v4").glob(f"ZONA_GTA_{vid}_*.mp4"))
+if job.get("insertos"):   # momentos reales del streamer (su audio) dentro del Short narrado
+    sh(f'python v4/insertos.py "{final}" build4/{vid}/words.json ../jobs/{vid}/job.json src_in /tmp/con_insertos.mp4 && cp /tmp/con_insertos.mp4 "{final}"')
 sh(f'cp "{final}" {OUT}/short.mp4')
 sh(f"cp build4/{vid}/words.json build4/{vid}/timeline.json {OUT}/")
 tl = json.load(open(f"build4/{vid}/timeline.json"))

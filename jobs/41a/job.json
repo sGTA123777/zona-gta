@@ -22,49 +22,65 @@
    "u.mp4",
    16.2,
    0.5,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ],
   "agua": [
    "g.mp4",
    3.0,
    0.55,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ],
   "muelle": [
    "g.mp4",
    0.0,
    0.5,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ],
   "coche": [
    "u.mp4",
    0.5,
    0.5,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ],
   "coche2": [
    "u.mp4",
    4.0,
    0.5,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ],
   "moto": [
    "i.mp4",
    29.0,
    0.5,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ],
   "moto2": [
    "i.mp4",
    44.0,
    0.5,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ],
   "barco": [
    "g.mp4",
    27.0,
    0.5,
-   1.0
+   1.0,
+   "recorte",
+   0.14
   ]
  },
  "montage": [
@@ -138,20 +154,6 @@
  "formato": "compilado de fails de streamers en GTA 6 con su reacción real (formato clips de Twitch que más vistas da)",
  "estilo": "pro",
  "musica": "funny",
- "quitar_texto": {
-  "g.mp4": [
-   [
-    0.88,
-    0.97
-   ]
-  ],
-  "u.mp4": [
-   [
-    0.88,
-    0.97
-   ]
-  ]
- },
  "collage": [
   [
    "¿Quién lo hizo peor?",
@@ -187,10 +189,10 @@
    2.0,
    11.5,
    [
-    0.0,
-    0.37,
-    0.2,
-    0.35
+    0.005,
+    0.378,
+    0.186,
+    0.333
    ],
    "THEGREFG"
   ],
@@ -200,10 +202,10 @@
    6.8,
    17.9,
    [
-    0.0,
-    0.0,
-    0.21,
-    0.33
+    0.009,
+    0.016,
+    0.198,
+    0.317
    ],
    "GUARNIZO"
   ],
@@ -213,12 +215,13 @@
    51.0,
    60.0,
    [
-    0.02,
-    0.41,
-    0.16,
-    0.3
+    0.024,
+    0.424,
+    0.154,
+    0.283
    ],
    "ILLOJUAN"
   ]
- ]
+ ],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/releases/download/short-41a/voz.wav"
 }

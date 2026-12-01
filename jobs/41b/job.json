@@ -1,0 +1,227 @@
+{
+ "id": "41b",
+ "slug": "streamers-no-saben-jugar",
+ "fuentes": {
+  "g.mp4": "https://github.com/sGTA123777/zona-gta/releases/download/tw-cand2/grefg_barco.mp4",
+  "u.mp4": "https://github.com/sGTA123777/zona-gta/releases/download/tw-cand2/guarnizo_salado.mp4",
+  "i.mp4": "https://github.com/sGTA123777/zona-gta/releases/download/tw-cand2/illo_jason.mp4"
+ },
+ "texto": "Los streamers más famosos ya jugaron GTA 6… y no saben jugar. TheGrefg no se puede ni subir a un barco. Guarnizo gastó treinta mil dólares tuneando su coche… y le duró esto. Y IlloJuan se llevó a Lucía de paseo en moto. ¿Quién lo hizo peor? ¿Uno, dos o tres? Sígueme para más fails de GTA 6.",
+ "hook": [
+  [
+   "LOS STREAMERS",
+   "white"
+  ],
+  [
+   "NO SABEN JUGAR GTA 6",
+   "yellow"
+  ]
+ ],
+ "clips": {
+  "choque": [
+   "u.mp4",
+   16.2,
+   0.5,
+   1.0,
+   "recorte",
+   0.14
+  ],
+  "agua": [
+   "g.mp4",
+   3.0,
+   0.55,
+   1.0,
+   "recorte",
+   0.14
+  ],
+  "muelle": [
+   "g.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.14
+  ],
+  "coche": [
+   "u.mp4",
+   0.5,
+   0.5,
+   1.0,
+   "recorte",
+   0.14
+  ],
+  "coche2": [
+   "u.mp4",
+   4.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.14
+  ],
+  "moto": [
+   "i.mp4",
+   29.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.14
+  ],
+  "moto2": [
+   "i.mp4",
+   44.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.14
+  ],
+  "barco": [
+   "g.mp4",
+   27.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.14
+  ]
+ },
+ "montage": [
+  "clip:choque@0~0.6"
+ ],
+ "shots": [
+  [
+   "Los streamers más famosos",
+   "clip:choque@0",
+   "punch"
+  ],
+  [
+   "y no saben jugar",
+   "clip:agua@0",
+   "push"
+  ],
+  [
+   "TheGrefg no se puede ni subir",
+   "clip:muelle@0",
+   "push"
+  ],
+  [
+   "Guarnizo gastó treinta mil dólares",
+   "clip:coche@0",
+   "push"
+  ],
+  [
+   "y le duró esto",
+   "clip:coche2@0",
+   "hold"
+  ],
+  [
+   "Y IlloJuan se llevó a Lucía",
+   "clip:moto@0",
+   "push"
+  ],
+  [
+   "¿Quién lo hizo peor?",
+   "clip:agua@1",
+   "hold"
+  ],
+  [
+   "Sígueme para más fails",
+   "clip:barco@0",
+   "hold"
+  ]
+ ],
+ "kw": [
+  [
+   "treinta mil dólares",
+   "$30,000",
+   "yellow"
+  ],
+  [
+   "Uno, dos o tres",
+   "¿1, 2 o 3?",
+   "yellow"
+  ]
+ ],
+ "hits": [
+  "streamers",
+  "grefg",
+  "guarnizo",
+  "illojuan",
+  "peor"
+ ],
+ "audio_juego": [],
+ "voz_temp": 2.0,
+ "voz_vel": 1.0,
+ "voz_estilo": "Energetic, funny Mexican gamer YouTuber roasting famous streamers with a big grin: LOUD playful energy, teasing, a little laugh in the voice. 'y no saben jugar' as a mocking punchline. Build suspense on 'y le duró esto…' (slow, deadpan). Final question playful and direct to the viewer. NOT rushed: clear diction, short pauses between sentences. Natural Mexican Spanish, never robotic, never an announcer.",
+ "formato": "compilado de fails de streamers en GTA 6 con su reacción real (formato clips de Twitch que más vistas da)",
+ "estilo": "pro",
+ "musica": "funny",
+ "collage": [
+  [
+   "¿Quién lo hizo peor?",
+   [
+    "clip:agua@0.5",
+    "clip:choque@0.2",
+    "clip:moto2@0.5"
+   ],
+   1.6
+  ]
+ ],
+ "etiquetas": [
+  [
+   "TheGrefg no se puede",
+   "STREAMER #1 · THEGREFG",
+   1.4
+  ],
+  [
+   "Guarnizo gastó",
+   "STREAMER #2 · GUARNIZO",
+   1.4
+  ],
+  [
+   "Y IlloJuan",
+   "STREAMER #3 · ILLOJUAN",
+   1.4
+  ]
+ ],
+ "insertos": [
+  [
+   "subir a un barco",
+   "g.mp4",
+   2.0,
+   11.5,
+   [
+    0.005,
+    0.378,
+    0.186,
+    0.333
+   ],
+   "THEGREFG"
+  ],
+  [
+   "y le duró esto",
+   "u.mp4",
+   6.8,
+   17.9,
+   [
+    0.009,
+    0.016,
+    0.198,
+    0.317
+   ],
+   "GUARNIZO"
+  ],
+  [
+   "paseo en moto",
+   "i.mp4",
+   51.0,
+   60.0,
+   [
+    0.024,
+    0.424,
+    0.154,
+    0.283
+   ],
+   "ILLOJUAN"
+  ]
+ ],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/releases/download/short-41a/voz.wav"
+}
