@@ -17,6 +17,8 @@ jobs:
         run: |
           sudo apt-get -qq install -y --no-install-recommends ffmpeg || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg) >/dev/null
           pip install -q -U "yt-dlp[default]" faster-whisper requests numpy
+      - name: Videos subidos (rama ref-videos)
+        run: git fetch -q --depth 1 origin ref-videos && mkdir -p rama && git --work-tree=rama checkout origin/ref-videos -- . && git reset -q && ls rama || true
       - name: Ver y escuchar videos de jobs/oido.txt
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
