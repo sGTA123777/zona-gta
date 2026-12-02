@@ -32,7 +32,9 @@ for n, url in enumerate(lines[1:], 1):
     if whisper is None:
         from faster_whisper import WhisperModel
         whisper = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, info = whisper.transcribe(f"{d}/a.wav", word_timestamps=True, vad_filter=True)
+    import wave, numpy as np
+    with wave.open(f"{d}/a.wav") as wf: audio = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
+    segs, info = whisper.transcribe(audio, language=None, word_timestamps=True, vad_filter=True)
     palabras, frases = [], []
     for s in segs:
         frases.append(f"[{mmss(s.start)}-{mmss(s.end)}] {s.text.strip()}")

@@ -10,10 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Herramientas
         run: |
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
-          pip install -q -U "yt-dlp[default]" faster-whisper requests
+          pip install -q -U "yt-dlp[default]" faster-whisper requests numpy
       - name: Ver y escuchar videos de jobs/oido.txt
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
