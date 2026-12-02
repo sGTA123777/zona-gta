@@ -102,3 +102,10 @@ Referencias: Tortugas Ninja AngelOB 1.2M (el nuestro 31k, mismo tema y antes), P
 - Formato "qué pasa si... en cada GTA": misma prueba en GTA 3, VC, SA, IV, V y 6, remate en GTA 6.
 - Formato comparativa sin voz: pantalla dividida en 3 (GTA 6 2026 / GTA 5 2013 / GTA 4 2008), misma acción, 12-13 s, loop. 25M de vistas.
 - EDICIÓN: gameplay a pantalla completa SIEMPRE sobre lo que se dice; subtítulo de UNA palabra gigante al centro (blanca, cursiva gruesa, borde negro); logo GTA VI fijo arriba; flecha roja y círculo rojo señalando el objeto exacto; captura del mapa con flecha para la ubicación. Sin tarjetas, sin collages, sin etiquetas de "UI".
+
+## Filtro obligatorio antes de enseñar o subir CUALQUIER Short (pedido del usuario, siempre)
+Responder con honestidad, sin optimismo:
+1. ¿Este video va a conseguir muchas vistas, likes y suscripciones? ¿Por qué sí o por qué no? (compararlo con los virales de referencia y con lo que ya funcionó en el canal: easter eggs reconocibles como Tortugas 31k, Coyote 17k, Huevo 17k).
+2. ¿Engancha en el primer segundo? ¿Qué ve y oye la gente en 0-1 s que la hace quedarse?
+3. ¿Hay razón para verlo hasta el final (giro/revelación) y para comentar o suscribirse?
+Si alguna respuesta es "no", se corrige ANTES de enseñarlo (mejor tema, gancho visual más fuerte, mejor clip), o se dice claramente.
