@@ -50,7 +50,7 @@ for n, url in enumerate(lines[1:], 1):
         step = dur / len(vals); top = sorted(range(len(vals)), key=lambda i: -vals[i])[:8]
         md.append("### Picos de volumen\n" + ", ".join(f"{mmss(i*step)} ({vals[i]:.0f} dB)" for i in sorted(top)) + "\n")
     # 3) Hojas de fotogramas (1 por segundo, con tiempo)
-    sh(f'ffmpeg -v error -y -i "{v}" -vf "fps=1,scale=320:-2,tile=6x5" "{d}/hoja_%02d.jpg"')  # 1 cuadro por segundo, 30 por hoja
+    sh(f'ffmpeg -v error -y -i "{v}" -vf "fps=1,scale=320:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=%{{eif\\:t\\:d}}:x=4:y=4:fontsize=22:fontcolor=yellow:box=1:boxcolor=black,tile=6x5" "{d}/hoja_%02d.jpg" || ffmpeg -v error -y -i "{v}" -vf "fps=1,scale=320:-2,tile=6x5" "{d}/hoja_%02d.jpg"')  # 1 cuadro por segundo, 30 por hoja
     # 4) Gemini mira y escucha el video completo
     if KEY:
         sh(f'ffmpeg -v error -y -i "{v}" -t 900 -vf "scale=-2:360,fps=1" -c:v libx264 -crf 32 -preset veryfast -c:a aac -b:a 64k -ac 1 "{d}/chico.mp4"')
