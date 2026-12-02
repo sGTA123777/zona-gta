@@ -22,7 +22,7 @@ md = [f"# Análisis: {lines[0]}\n"]
 for n, url in enumerate(lines[1:], 1):
     d = f"{OUT}/v{n}"; os.makedirs(d, exist_ok=True); v = f"{d}/video.mp4"
     try:
-        sh(f'yt-dlp -q --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -o "{v}" "{url}"')
+        sh(f'yt-dlp -q --no-playlist --extractor-args "youtube:player_client=default,mweb" -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -o "{v}" "{url}"')
     except subprocess.CalledProcessError:
         sh(f'curl -sSfL -o "{v}" "{url}"')
     dur = float(sh(f'ffprobe -v error -show_entries format=duration -of csv=p=0 "{v}"'))
