@@ -20,7 +20,7 @@ for p in lines[1:]:
         if url in inp.get("urls", []) and rr["status"] in ("SUCCEEDED", "RUNNING", "READY"): run = rr; break
     if not run:
         rq = requests.post(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN},
-                            json={"urls": [url], "quality": cal, "format": "video", "residentialProxyMode": os.environ.get("APIFY_PROXY", "off")}).json()
+                            json={"urls": [url], "quality": cal, "format": "video", "residentialProxyMode": os.environ.get("APIFY_PROXY", "disabled")}).json()
         if "data" not in rq: log.append(f"## {nombre}: ERROR Apify {json.dumps(rq)[:400]}"); continue
         run = rq["data"]
     import time
