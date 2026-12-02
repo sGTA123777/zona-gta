@@ -1,0 +1,208 @@
+{
+ "id": "44b",
+ "slug": "ovni-abduccion-gta6",
+ "fuentes": {
+  "u.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/6a0d669c-ad17-44db-9819-d18b7c5b05f0.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796859898&Signature=eG1ghljSKdqEiaPg169dHdQGxfnMLorc9nMz8pLPLa5JIK1v%2FgaIFze8Fu%2FayWbu6zUxTYaBdQh3I2%2FK3RiRv108JtMrwELiOWrv13fRSaHMGutmRmpHTnrIA5lsfBbd7M3AXD%2BqBR4Yh4lmsHYbvaPv5Ah7fr9ueSdjTQqGKqE0HjcEdyz4o6AmNOGnTWSRvBba9nC%2BYJWT4hSriXMWDERya8n4wOAff0wq9GKLArj5OXz5rdG5u4QVGGY7ddiXOX6E68GixtieWUYEyqSBki0Z2kUFlX%2BTpFsstSFgn%2FQU3iaFtM1Hprh0uGwfCTHQbC%2BlhYXY8WJBgexPrskacA%3D%3D"
+ },
+ "texto": "No mucha gente lo sabe, pero en GTA 6 te pueden abducir los aliens. Si de noche encuentras un carro abandonado en medio del bosque… y sigues el camino… vas a ver una luz entre los árboles. Y ahí está: un ovni… levantando a una persona. Si te acercas… te lleva a ti también. Despiertas, corres a tu carro… y cuando por fin llegas… te vuelven a abducir. Despiertas en otro lugar, ya de día. Llamas a Lucía… y te dice que llevas tres días desaparecido.",
+ "clips": {
+  "hook": [
+   "u.mp4",
+   66,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "ovni0": [
+   "u.mp4",
+   56,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "carro": [
+   "u.mp4",
+   16,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "camino": [
+   "u.mp4",
+   31,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "luz": [
+   "u.mp4",
+   43,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "ovni": [
+   "u.mp4",
+   60,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "cerca": [
+   "u.mp4",
+   68,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "lleva": [
+   "u.mp4",
+   71.3,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "corre": [
+   "u.mp4",
+   152,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "llega": [
+   "u.mp4",
+   158,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "otra": [
+   "u.mp4",
+   162,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "dia": [
+   "u.mp4",
+   171,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "tel": [
+   "u.mp4",
+   181,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ]
+ },
+ "montage": [
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "en GTA 6 te pueden abducir",
+   "clip:ovni0@0",
+   "push"
+  ],
+  [
+   "Si de noche encuentras",
+   "clip:carro@0",
+   "push"
+  ],
+  [
+   "y sigues el camino",
+   "clip:camino@0",
+   "push"
+  ],
+  [
+   "vas a ver una luz",
+   "clip:luz@0",
+   "push"
+  ],
+  [
+   "Y ahí está",
+   "clip:ovni@0",
+   "hold"
+  ],
+  [
+   "Si te acercas",
+   "clip:cerca@0",
+   "push"
+  ],
+  [
+   "te lleva a ti también",
+   "clip:lleva@0",
+   "hold"
+  ],
+  [
+   "Despiertas, corres",
+   "clip:corre@0",
+   "push"
+  ],
+  [
+   "y cuando por fin llegas",
+   "clip:llega@0",
+   "push"
+  ],
+  [
+   "te vuelven a abducir",
+   "clip:otra@0",
+   "hold"
+  ],
+  [
+   "Despiertas en otro lugar",
+   "clip:dia@0",
+   "push"
+  ],
+  [
+   "Llamas a Lucía",
+   "clip:tel@0",
+   "push"
+  ]
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [
+  [
+   "levantando a una persona",
+   "circulo",
+   0.5,
+   0.47,
+   1.5
+  ]
+ ],
+ "audio_juego": [],
+ "voz_temp": 1.5,
+ "voz_vel": 1.0,
+ "voz_estilo": "Narrador intrigante de misterio de videojuegos, voz masculina mexicana, como contando una historia de terror a un amigo. Frases cortas con pausas de suspenso antes de cada revelación. 'te vuelven a abducir' con sorpresa y algo de risa. Final 'tres días desaparecido' lento y misterioso. Nada de gritos ni locutor de radio.",
+ "formato": "misterio/easter egg reconocible (ovni) en cadena con doble giro final",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [
+  [
+   "te vuelven a abducir",
+   1.25
+  ]
+ ],
+ "destello": [
+  "te lleva a ti también",
+  "te vuelven a abducir"
+ ],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/releases/download/short-44a/voz.wav"
+}
