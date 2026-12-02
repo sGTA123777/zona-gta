@@ -1,0 +1,30 @@
+name: oido
+on:
+  push:
+    paths: ['jobs/oido.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  oido:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q -U "yt-dlp[default]" faster-whisper requests
+      - name: Ver y escuchar videos de jobs/oido.txt
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          python motor/oido.py jobs/oido.txt out
+          mkdir -p pub && cp out/analisis.md pub/
+          for d in out/v*; do n=$(basename $d); for f in $d/*; do cp "$f" "pub/${n}_$(basename $f)"; done; done
+          echo "TAG=oido-$(head -1 jobs/oido.txt | tr -dc 'a-zA-Z0-9_-')" >> $GITHUB_ENV
+      - name: Publicar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: ${{ env.TAG }}
+          files: pub/*
