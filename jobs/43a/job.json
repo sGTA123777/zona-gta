@@ -1,0 +1,210 @@
+{
+ "id": "43a",
+ "slug": "rapido-y-furioso-gta6",
+ "fuentes": {
+  "f.mp4": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/740bc611-3781-4be6-961f-cb17088bbee0.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796859032&Signature=RNZmUuapX9l2c%2BHoDuurAy2hrMjNgSaSbWHbm%2Bv8iy%2FOTEk2PCrsiwZ4bKjtJGymKDZ%2Fo6H6N%2FEutaxwURX%2Bp5jnzq3IUjmGRZIniL5fJfUvZIv%2FUpmzkhR0Mcq7J8awjhOQ8jkqtIoS7M5RhrbCjRI1Oa7n%2BoLPftiBeWvczRLYvabh61lgMJ21t3TAAqr%2FvTCJEqgx4qjoKHJ33f%2Fc8RQVl96vk%2FihCCIuj17rc4DSkr%2Fa2rfr2KOSwBalBoFvwpPiVecco5PWgvtizdCoPqlF86wFBHzGUIl6gtfd6gwYivEyuO4JS%2FEYVPqyqRXFM%2Fk6Xd3FSwhxlaspELC%2B6g%3D%3D"
+ },
+ "texto": "No mucha gente lo sabe, pero los autos de Rápido y Furioso están escondidos en GTA 6. Si vas a este garaje en la isla Vespucci… vas a encontrar el Eclipse verde de Brian, con sus calcomanías y su alerón, igualito al de la primera película. Y si vas atrás de una casa de madera en Grayson… está el Charger negro de Toretto, con el motor saliendo del cofre. Pero hay un tercero que da miedo. En un garaje del norte hay un auto rojo y blanco… igualito a Christine, el auto asesino de la película. ¿Cuál te llevarías?",
+ "clips": {
+  "sale": [
+   "f.mp4",
+   72.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "sale2": [
+   "f.mp4",
+   73.5,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "charger1": [
+   "f.mp4",
+   33.0,
+   0.55,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "mapa": [
+   "f.mp4",
+   11.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "eclipse": [
+   "f.mp4",
+   1.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "eclipse2": [
+   "f.mp4",
+   4.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "casa": [
+   "f.mp4",
+   35.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "charger2": [
+   "f.mp4",
+   44.0,
+   0.55,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "charger3": [
+   "f.mp4",
+   45.5,
+   0.55,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "noche": [
+   "f.mp4",
+   54.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "christine": [
+   "f.mp4",
+   60.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "christine2": [
+   "f.mp4",
+   63.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ],
+  "final": [
+   "f.mp4",
+   74.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.17
+  ]
+ },
+ "montage": [
+  "clip:sale@0"
+ ],
+ "shots": [
+  [
+   "los autos de Rápido y Furioso",
+   "clip:sale2@0",
+   "push"
+  ],
+  [
+   "están escondidos en GTA 6",
+   "clip:charger1@0",
+   "push"
+  ],
+  [
+   "Si vas a este garaje",
+   "clip:mapa@0",
+   "hold"
+  ],
+  [
+   "vas a encontrar el Eclipse",
+   "clip:eclipse@0",
+   "push"
+  ],
+  [
+   "con sus calcomanías",
+   "clip:eclipse2@0",
+   "push"
+  ],
+  [
+   "Y si vas atrás",
+   "clip:casa@0",
+   "push"
+  ],
+  [
+   "está el Charger negro",
+   "clip:charger2@0",
+   "push"
+  ],
+  [
+   "con el motor saliendo",
+   "clip:charger3@0",
+   "push"
+  ],
+  [
+   "Pero hay un tercero",
+   "clip:noche@0",
+   "push"
+  ],
+  [
+   "un auto rojo y blanco",
+   "clip:christine@0",
+   "push"
+  ],
+  [
+   "el auto asesino",
+   "clip:christine2@0",
+   "push"
+  ],
+  [
+   "¿Cuál te llevarías?",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [
+  [
+   "vas a encontrar el Eclipse",
+   "circulo",
+   0.5,
+   0.62,
+   1.4
+  ],
+  [
+   "con el motor saliendo",
+   "flecha",
+   0.5,
+   0.5,
+   1.2
+  ]
+ ],
+ "audio_juego": [],
+ "voz_temp": 1.5,
+ "voz_vel": 1.0,
+ "voz_estilo": "Narrador intrigante de curiosidades de videojuegos, voz masculina mexicana, tono de secreto, como contando algo increíble a un amigo. Frases cortas, pequeñas pausas antes de cada revelación. 'Pero hay un tercero que da miedo' más bajo y misterioso. Pregunta final directa y cercana. Nada de gritos ni locutor de radio.",
+ "formato": "easter eggs reconocibles (autos de películas) en cadena con giro final",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [
+  [
+   "igualito a Christine",
+   1.2
+  ]
+ ]
+}
