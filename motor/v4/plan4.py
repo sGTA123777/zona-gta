@@ -61,7 +61,10 @@ def pro_extras(v, words, shots, kws, dur, hook_end, rnd):
         i, t = at(fz[0]); out["freeze"].append(dict(t=t, d=fz[1] if len(fz) > 1 else .8)); sfx.append({"k": "scratch", "t": t, "v": 0})
     for m in J.get("marcas", []):                         # [frase, fx, fy]
         i, t = at(m[0]); out["marks"].append(dict(t=t, end=round(t + 1.6, 3), fx=m[1], fy=m[2])); sfx.append({"k": "ding", "t": round(t + .5, 3), "v": 0})
-    out.update(counters=[], z3d=[], grid=[], tags=[], black=[], leak=[])
+    out.update(counters=[], z3d=[], grid=[], tags=[], black=[], leak=[], sen=[])
+    for sg in J.get("senales", []):                       # [frase, "flecha"|"circulo", fx, fy, dur?]  señala el objeto exacto
+        i, t = at(sg[0]); out["sen"].append(dict(t=t, end=round(t + (sg[4] if len(sg) > 4 else 1.8), 3), k=sg[1], fx=sg[2], fy=sg[3]))
+        sfx.append({"k": "pop", "t": t, "v": 0})
     for c in J.get("contadores", []):                     # [frase, desde, hasta, sufijo?]
         i, t = at(c[0]); out["counters"].append(dict(t=t, end=round(t + 1.25, 3), a=c[1], b=c[2], suf=c[3] if len(c) > 3 else ""))
         sfx.append({"k": "whoosh", "t": round(max(0, t - .08), 3), "v": 0}); sfx.append({"k": "ding", "t": round(t + .9, 3), "v": 0})
@@ -116,7 +119,8 @@ def plan(vid):
         tr = "cut" if (mv == "punch" or lay) else rnd.choice(TRS)
         if v.get("v5"):
             tr = "cut" if v.get("v8") else ("flash" if (j % 5 == 4 and not lay) else "cut")
-            if v.get("v9"): tr = "cut" if (mv == "punch" or lay) else rnd.choice(["whip", "zoom", "whip", "zoom", "flash", "cut"])
+            if v.get("v10"): tr = "cut"
+            elif v.get("v9"): tr = "cut" if (mv == "punch" or lay) else rnd.choice(["whip", "zoom", "whip", "zoom", "flash", "cut"])
             if not lay and mv not in ("punch", "hold"): mv = rnd.choice(["snap", "snap", "push"])
         shots.append(dict(t0=t0, t1=t1, img=img, move=mv, tr=tr, lay=lay))
     for s in shots:
@@ -154,7 +158,7 @@ def plan(vid):
     hits = []
     for i, w in enumerate(words):
         if norm(w["w"]) in v["hits"] and (not hits or w["t"] - hits[-1] > 0.7): hits.append(round(w["t"], 3))
-    caps = captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx)
+    caps = captions(words, kwidx, 1, 30) if v.get("v10") else (captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx))
     if v.get("v8") and not v.get("v9"):  # humano: solo se quedan los letreros con números (contadores, kilos, precios)
         kws = [k for k in kws if k.get("list") or k.get("mision") or re.search(r"\d", k.get("text", ""))]
     # efectos de sonido
@@ -190,7 +194,7 @@ def plan(vid):
     extra = pro_extras(v, words, shots, kws, dur, hook_end, rnd) if v.get("v9") else {}
     if v.get("v9"): sfx = extra.pop("sfx"); hits = extra.pop("hits", hits)
     tl = dict(id=vid, slug=v["slug"], tone=v.get("tone", "#22E3D6"), duration=dur, hook=v["hook"], hookEnd=round(hook_end + 0.25, 3),
-              shots=shots, kw=kws, hits=hits, caps=caps, sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')), v9=bool(v.get('v9')), **extra)
+              shots=shots, kw=kws, hits=hits, caps=caps, sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')), v9=bool(v.get('v9')), v10=bool(v.get('v10')), **extra)
     json.dump(tl, open(f"{d}/timeline.json", "w"), ensure_ascii=False, indent=1)
     print(f"{vid}: {dur:.1f}s  tomas={len(shots)} (cada {dur/len(shots):.1f}s)  claves={len(kws)}  golpes={len(hits)}  subtítulos={len(caps)}")
 

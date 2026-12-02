@@ -73,6 +73,11 @@ body.v9 #cap{top:1200px}
 #pics .pc{position:absolute;top:300px;width:500px;background:#fff;padding:14px 14px 14px;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.65)}
 #pics .pc img{display:block;width:100%;height:560px;object-fit:cover;border-radius:10px}
 #pics .pc.der{right:60px}#pics .pc.izq{left:60px}
+#sen{position:absolute;inset:0;pointer-events:none}#sen svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+/* v10: estilo viral (una palabra gigante al centro, cortes secos, flechas y círculos rojos) */
+body.v10 #cap{top:820px;height:280px}
+body.v10 #capin span{font-family:Mont;font-weight:900;font-style:italic;font-size:118px;text-transform:uppercase;letter-spacing:-1px;color:#fff!important;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.55)}
+body.v10 #hook,body.v10 #kw,body.v10 #tags{display:none!important}
 #mk svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
 /* subtítulos */
 #cap{position:absolute;left:60px;right:60px;top:1130px;height:330px;display:flex;align-items:center;justify-content:center}
@@ -125,7 +130,7 @@ svg.defs{position:absolute;width:0;height:0}
 <canvas id="grain" width="360" height="640"></canvas>
 <div id="tag"></div><div id="credit">Imágenes: Rockstar Games</div>
 <div id="prog"></div><div id="banner" style="display:none"></div><div id="hook"></div><div id="kw"></div>
-<div id="grid"></div><div id="blk"></div><div id="leak"></div><div id="tags"></div><div id="cnt"></div><div id="mk"></div><div id="pics"></div><div id="emo"></div>
+<div id="grid"></div><div id="blk"></div><div id="leak"></div><div id="tags"></div><div id="cnt"></div><div id="mk"></div><div id="sen"></div><div id="pics"></div><div id="emo"></div>
 <div id="cap"><div id="capin"></div></div>
 <div id="flash"></div>
 <script>
@@ -139,7 +144,7 @@ const CW=1160,CH=2060;
 function build(tl){
   T=tl;curCap=-1;curKw=-1;curLay=-1;
   document.documentElement.style.setProperty('--tone',tl.tone||'#22E3D6');
-  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);document.body.classList.toggle('v9',!!tl.v9);curPro='';curGrid=-1;curTags='';
+  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);document.body.classList.toggle('v9',!!tl.v9);document.body.classList.toggle('v10',!!tl.v10);curSen='';curPro='';curGrid=-1;curTags='';
   // una imagen por toma (dos copias extra para el glitch)
   $('#photos').innerHTML=tl.shots.map((s,i)=>s.clip?`<img class="ph" id="p${i}" data-clip="${s.clip}" src="../clips/${s.clip}/f0001.jpg"><img class="ph" id="r${i}" src="../clips/${s.clip}/f0001.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../clips/${s.clip}/f0001.jpg">`:`<canvas class="ph" id="p${i}" data-img="${s.img}"></canvas><img class="ph" id="r${i}" src="../imgs/${s.img}.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../imgs/${s.img}.jpg">`).join('');
   if(tl.banner){const b=$('#banner');b.style.display='block';b.innerHTML=esc(tl.banner).replace(/\*(.+?)\*/g,'<b>$1</b>');$('#kw').style.top='520px';$('#tag').style.display='none';$('#credit').style.top='1560px'}
@@ -401,7 +406,7 @@ function proTick(t){
   document.querySelectorAll('#mk svg').forEach(el=>{const m=T.marks[+el.dataset.i],d=t-m.t;
     el.querySelector('.rg').style.strokeDashoffset=1-E.out(cl(d/.35));el.querySelector('.ar').style.strokeDashoffset=1-E.out(cl((d-.3)/.2));el.style.opacity=cl((m.end-t)/.15)});
 }
-let curGrid=-1,curTags='',PW=[];
+let curGrid=-1,curTags='',PW=[],curSen='';
 function proTick2(t){
   // collage de clips
   const G=$('#grid');let gi=-1;(T.grid||[]).forEach((g,i)=>{if(t>=g.t&&t<g.end)gi=i});
@@ -417,6 +422,14 @@ function proTick2(t){
   const A=(T.tags||[]).map((g,i)=>[g,i]).filter(([g])=>t>=g.t&&t<g.end),key=A.map(x=>x[1]).join();
   if(key!==curTags){curTags=key;$('#tags').innerHTML=A.map(([g,i])=>`<div class="tg" data-i="${i}">${esc(g.text)}</div>`).join('')}
   document.querySelectorAll('#tags .tg').forEach(el=>{const g=T.tags[+el.dataset.i],d=t-g.t;const q=E.out5(cl(d/.25)),o=cl((g.end-t)/.2);el.style.opacity=Math.min(q,o);el.style.transform=`translateX(${(-80*(1-q)).toFixed(0)}px)`});
+  // flechas y círculos rojos que señalan el objeto exacto
+  const S=(T.sen||[]).map((g,i)=>[g,i]).filter(([g])=>t>=g.t&&t<g.end),sk=S.map(x=>x[1]).join();
+  if(sk!==curSen){curSen=sk;$('#sen').innerHTML=S.map(([g,i])=>{const x=g.fx*1080,y=g.fy*1920;
+    if(g.k==='circulo')return `<svg data-i="${i}" viewBox="0 0 1080 1920"><circle cx="${x}" cy="${y}" r="130" fill="none" stroke="#000" stroke-width="26" pathLength="1" stroke-dasharray="1" class="c1"/><circle cx="${x}" cy="${y}" r="130" fill="none" stroke="#FF1E1E" stroke-width="15" pathLength="1" stroke-dasharray="1" class="c2"/></svg>`;
+    return `<svg data-i="${i}" viewBox="0 0 1080 1920"><g class="ar" transform="translate(${x},${y-40})"><path d="M-38 -330 L38 -330 L38 -120 L105 -120 L0 0 L-105 -120 L-38 -120 Z" fill="#FF1E1E" stroke="#000" stroke-width="14" stroke-linejoin="round"/></g></svg>`}).join('')}
+  document.querySelectorAll('#sen svg').forEach(el=>{const g=T.sen[+el.dataset.i],d=t-g.t,o=cl((g.end-t)/.15);el.style.opacity=o;
+    if(g.k==='circulo'){const q=E.out(cl(d/.3));el.querySelectorAll('circle').forEach(c=>c.style.strokeDashoffset=1-q)}
+    else{const q=E.back(cl(d/.22)),b=Math.sin(d*9)*14*cl(d/.3);const a=el.querySelector('.ar');const x=g.fx*1080,y=g.fy*1920-40;a.setAttribute('transform',`translate(${x},${(y-260*(1-q)+b).toFixed(1)}) scale(${(.6+.4*q).toFixed(3)})`)}});
   // corte a negro y destello
   let b=0;for(const x of (T.black||[])){if(t>=x.t&&t<x.t+x.d)b=1-cl((t-(x.t+x.d-.12))/.12)}$('#blk').style.opacity=b;
   let l=0;for(const x of (T.leak||[])){const d=t-x;if(d>=0&&d<.7)l=Math.max(l,Math.sin(Math.PI*d/.7))}$('#leak').style.opacity=l.toFixed(3);
