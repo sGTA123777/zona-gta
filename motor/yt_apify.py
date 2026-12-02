@@ -10,10 +10,21 @@ log = [f"# yt {lines[0][0]}\n"]
 for p in lines[1:]:
     nombre, url = p[0], p[1]; ini = p[2] if len(p) > 3 else None; fin = p[3] if len(p) > 3 else None
     cal = p[4] if len(p) > 4 else "1080"
-    r = requests.post("https://api.apify.com/v2/acts/solidcode~youtube-video-downloader/run-sync-get-dataset-items",
-                      params={"token": TOKEN, "timeout": 1500}, json={"urls": [url], "quality": cal, "format": "video"}, timeout=1600)
-    if not r.ok:
-        log.append(f"## {nombre}: ERROR Apify {r.status_code} {r.text[:300]}"); continue
+    A = "https://api.apify.com/v2"
+    # si ya hay una corrida reciente con el mismo video, reusarla (no volver a pagar)
+    run = None
+    for rr in requests.get(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN, "desc": 1, "limit": 10}).json()["data"]["items"]:
+        inp = requests.get(f"{A}/key-value-stores/{rr['defaultKeyValueStoreId']}/records/INPUT", params={"token": TOKEN}).json()
+        if url in inp.get("urls", []) and rr["status"] in ("SUCCEEDED", "RUNNING", "READY"): run = rr; break
+    if not run:
+        run = requests.post(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN},
+                            json={"urls": [url], "quality": cal, "format": "video"}).json()["data"]
+    import time
+    while run["status"] in ("READY", "RUNNING"):
+        time.sleep(15); run = requests.get(f"{A}/actor-runs/{run['id']}", params={"token": TOKEN}).json()["data"]
+    if run["status"] != "SUCCEEDED":
+        log.append(f"## {nombre}: ERROR corrida Apify {run['status']}"); continue
+    r = requests.get(f"{A}/datasets/{run['defaultDatasetId']}/items", params={"token": TOKEN})
     it = (r.json() or [{}])[0]
     if it.get("status") not in (None, "success", "SUCCEEDED") or not it.get("downloadUrl"):
         log.append(f"## {nombre}: FALLÓ {json.dumps({k: it.get(k) for k in ('status','failureReason','failureDetail')}, ensure_ascii=False)}"); continue
