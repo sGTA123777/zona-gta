@@ -18,7 +18,7 @@ for p in lines[1:]:
         if url in inp.get("urls", []) and rr["status"] in ("SUCCEEDED", "RUNNING", "READY"): run = rr; break
     if not run:
         run = requests.post(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN},
-                            json={"urls": [url], "quality": cal, "format": "video"}).json()["data"]
+                            json={"urls": [url], "quality": cal, "format": "video", "residentialProxyMode": os.environ.get("APIFY_PROXY", "off")}).json()["data"]
     import time
     while run["status"] in ("READY", "RUNNING"):
         time.sleep(15); run = requests.get(f"{A}/actor-runs/{run['id']}", params={"token": TOKEN}).json()["data"]
