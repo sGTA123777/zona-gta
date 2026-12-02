@@ -1,7 +1,2 @@
-fuentes1
-probar https://www.twitch.tv/directory/category/grand-theft-auto-vi/clips?range=7d 40
-probar https://www.twitch.tv/directory/category/grand-theft-auto-vi/videos/all 20
-probar https://www.tiktok.com/tag/gta6easteregg 20
-probar https://www.reddit.com/r/GTA6/top/?t=week 20
-probar ytsearch20:GTA 6 easter egg 20
-probar https://www.youtube.com/@GameForensics/shorts 10
+buscar1
+probar ytsearch15:GTA 6 easter eggs secrets 15

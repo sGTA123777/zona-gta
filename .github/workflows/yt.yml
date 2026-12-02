@@ -1,0 +1,29 @@
+name: yt
+on:
+  push:
+    paths: ['jobs/yt.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  yt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: |
+          sudo apt-get -qq install -y --no-install-recommends ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+          pip install -q requests
+      - name: Bajar de YouTube con Apify
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          python motor/yt_apify.py jobs/yt.txt out
+          echo "TAG=yt-$(head -1 jobs/yt.txt | tr -dc 'a-zA-Z0-9_-')" >> $GITHUB_ENV
+      - name: Publicar
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: ${{ env.TAG }}
+          files: out/*
