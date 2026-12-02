@@ -13,7 +13,7 @@ jobs:
       - name: Herramientas
         run: |
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
-          pip install -q -U "yt-dlp[default]"
+          pip install -q -U "yt-dlp[default,curl-cffi]"
       - name: Procesar jobs/twitch.txt
         # Renglones:
         #   lista <canal>                      -> lista los directos (VODs) del canal con título, fecha y duración
@@ -31,6 +31,9 @@ jobs:
               clips)
                 echo "## Clips top de $a (${b:-7d})" >> out/twitch_log.md
                 yt-dlp --flat-playlist --playlist-end 40 --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(title)s" "https://www.twitch.tv/$a/clips?filter=clips&range=${b:-7d}" >> out/twitch_log.md 2>&1 ;;
+              probar)
+                echo "## probar $a" >> out/twitch_log.md
+                yt-dlp --flat-playlist --playlist-end ${b:-30} --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(title)s" "$a" >> out/twitch_log.md 2>&1 ;;
               bajar)
                 echo "## bajar $a ($c-$d)" >> out/twitch_log.md
                 yt-dlp -f "best[height<=1080]" --download-sections "*$c-$d" --force-keyframes-at-cuts -o "out/$a.%(ext)s" "$b" >> out/twitch_log.md 2>&1
