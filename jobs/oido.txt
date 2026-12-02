@@ -1,6 +1,2 @@
-virales1
-rama/tortugas.mp4
-rama/lucia_problema.mp4
-rama/crouch_pool.mp4
-rama/fix13.mp4
-rama/fisicas.mp4
+tgg
+https://github.com/sGTA123777/zona-gta/releases/download/yt-prueba2/tgg_mecanicas.mp4

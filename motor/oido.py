@@ -53,7 +53,7 @@ for n, url in enumerate(lines[1:], 1):
     sh(f'ffmpeg -v error -y -i "{v}" -vf "fps=1,scale=320:-2,tile=6x5" "{d}/hoja_%02d.jpg"')  # 1 cuadro por segundo, 30 por hoja
     # 4) Gemini mira y escucha el video completo
     if KEY:
-        sh(f'ffmpeg -v error -y -i "{v}" -t 600 -vf "scale=-2:360,fps=2" -c:v libx264 -crf 32 -preset veryfast -c:a aac -b:a 64k -ac 1 "{d}/chico.mp4"')
+        sh(f'ffmpeg -v error -y -i "{v}" -t 900 -vf "scale=-2:360,fps=1" -c:v libx264 -crf 32 -preset veryfast -c:a aac -b:a 64k -ac 1 "{d}/chico.mp4"')
         b64 = base64.b64encode(open(f"{d}/chico.mp4", "rb").read()).decode()
         body = {"contents": [{"parts": [{"inline_data": {"mime_type": "video/mp4", "data": b64}}, {"text": PROMPT}]}]}
         txt = "(Gemini no respondió)"
