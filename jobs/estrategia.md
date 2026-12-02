@@ -91,3 +91,7 @@ Analizados cuadro por cuadro: el reel de Lucía que le gustó (W0apa4jBXAA) y to
 - A Pulines NO le gustan los emojis animados ni las fotos tipo polaroid.
 Modo "estilo": "pro" (motor v9): contadores, zoom3d, collage, etiquetas, negro, destello, zooms, risas, tension, musica (funny|hype), efectos reales en motor/sfx.
 Demo: short-40t.
+
+## Oído y vista (oido.yml)
+- Para entender cualquier video: escribir en jobs/oido.txt (1a línea etiqueta, luego URLs) y hacer push → release oido-<etiqueta> con analisis.md (Whisper palabra por palabra + Gemini 3.8 flash que ve y escucha: sonidos, tono, mejores momentos, texto en pantalla) + hojas de fotogramas + video.
+- YouTube bloquea la descarga desde Actions: importar primero con vidiq_video_upload (gratis) y usar el videoUrl de storage.
