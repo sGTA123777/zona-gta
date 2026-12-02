@@ -10,3 +10,4 @@ En job.json pon siempre:
   énfasis en las palabras clave, leer los mensajes de los personajes más despacio, explotar en el momento fuerte).
 - Guion: frases CORTAS separadas por puntos (cada punto = una pausa). Máximo ~300 caracteres para 20-25 s. Nada de frases largas con comas.
 - En la descripción ya NO va "Voz: ElevenLabs".
+- "GTA" se pronuncia en español: "ge te a" (nunca "yi ti ei"). hacer.py lo convierte solo para la voz; en el texto se escribe "GTA 6" normal.

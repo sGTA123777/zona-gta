@@ -4,6 +4,11 @@ vid = sys.argv[1]; os.environ["ZG_JOB"] = vid
 AQUI = pathlib.Path(__file__).resolve().parent; os.chdir(AQUI)
 job = json.load(open(AQUI.parent / "jobs" / vid / "job.json", encoding="utf-8"))
 OUT = AQUI.parent / "out"; OUT.mkdir(exist_ok=True)
+import re as _re
+def pron(t):  # solo para la voz: se pronuncia en español; subtítulos siguen diciendo "GTA"
+    t = _re.sub(r"\bGTA\s*VI\b", "ge te a seis", t)
+    t = _re.sub(r"\bGTA\s*(\d+)", lambda m: "ge te a " + {"5":"cinco","6":"seis","4":"cuatro","3":"tres"}.get(m.group(1), m.group(1)), t)
+    return _re.sub(r"\bGTA\b", "ge te a", t)
 def sh(c): print("+", c[:160], flush=True); subprocess.run(c, shell=True, check=True)
 
 # 1) Fuentes: links de vidIQ (storage) o de X/otros con yt-dlp
@@ -41,7 +46,7 @@ if not ok:
     os.makedirs("voces_ext", exist_ok=True)
     key = os.environ["GEMINI_KEY"].strip()
     body = {"model": "gemini-3.8-flash-tts",
-            "input": [{"type": "user_input", "content": [{"type": "text", "text": job["texto"], "annotations": [{"type": "speech_metadata",
+            "input": [{"type": "user_input", "content": [{"type": "text", "text": pron(job["texto"]), "annotations": [{"type": "speech_metadata",
                        "style": job.get("voz_estilo", "Native Mexican Spanish speaker (Mexico, northern accent ok), a real 20-something gamer telling a friend something wild he just saw in GTA 6. Natural storytelling, NOT an announcer, NOT a commercial: relaxed but excited, genuine surprise on the reveal, small natural pauses before the twist, slightly faster on connectors like 'así que', 'pero', 'y luego', a little laugh in the voice when something is funny, lower and slower on the final question. Casual Mexican intonation, imperfect and human.")}]}]}],
             "response_format": {"type": "audio"},
             "generation_config": {"temperature": float(job.get("voz_temp", 1.75)), "speech_config": [{"voice": job.get("voz_nombre", "Sadaltager")}]}}
