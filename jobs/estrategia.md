@@ -95,3 +95,10 @@ Demo: short-40t.
 ## Oído y vista (oido.yml)
 - Para entender cualquier video: escribir en jobs/oido.txt (1a línea etiqueta, luego URLs) y hacer push → release oido-<etiqueta> con analisis.md (Whisper palabra por palabra + Gemini 3.8 flash que ve y escucha: sonidos, tono, mejores momentos, texto en pantalla) + hojas de fotogramas + video.
 - YouTube bloquea la descarga desde Actions: importar primero con vidiq_video_upload (gratis) y usar el videoUrl de storage.
+
+## Análisis virales 02-dic (PENDIENTE de aprobación del usuario; no aplicar aún en automático)
+Referencias: Tortugas Ninja AngelOB 1.2M (el nuestro 31k, mismo tema y antes), Problema de Lucía EdgarFtw 2.6M, Crouch pool todas las GTA, Física GTA 6 vs 5 vs 4 Game Forensics 25M, Fix 13 años 341k.
+- GUION: arranca con "No mucha gente lo sabe, pero..." + afirmación concreta. Luego cadena de PRUEBAS, un dato nuevo cada 3 s ("si venimos a esta ubicación de noche..." + mapa, "veremos...", "si te acercas verás..."). Termina con TEORÍA/GIRO que explica todo (el mutágeno los convierte), nunca con "¿cuál era tu favorita?" ni "sígueme". Tono: narrador intrigante y tranquilo, no gritón.
+- Formato "qué pasa si... en cada GTA": misma prueba en GTA 3, VC, SA, IV, V y 6, remate en GTA 6.
+- Formato comparativa sin voz: pantalla dividida en 3 (GTA 6 2026 / GTA 5 2013 / GTA 4 2008), misma acción, 12-13 s, loop. 25M de vistas.
+- EDICIÓN: gameplay a pantalla completa SIEMPRE sobre lo que se dice; subtítulo de UNA palabra gigante al centro (blanca, cursiva gruesa, borde negro); logo GTA VI fijo arriba; flecha roja y círculo rojo señalando el objeto exacto; captura del mapa con flecha para la ubicación. Sin tarjetas, sin collages, sin etiquetas de "UI".
