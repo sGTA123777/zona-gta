@@ -13,12 +13,16 @@ for p in lines[1:]:
     A = "https://api.apify.com/v2"
     # si ya hay una corrida reciente con el mismo video, reusarla (no volver a pagar)
     run = None
-    for rr in requests.get(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN, "desc": 1, "limit": 10}).json()["data"]["items"]:
+    lst = requests.get(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN, "desc": 1, "limit": 10}).json()
+    print(json.dumps(lst)[:300])
+    for rr in lst.get("data", {}).get("items", []):
         inp = requests.get(f"{A}/key-value-stores/{rr['defaultKeyValueStoreId']}/records/INPUT", params={"token": TOKEN}).json()
         if url in inp.get("urls", []) and rr["status"] in ("SUCCEEDED", "RUNNING", "READY"): run = rr; break
     if not run:
-        run = requests.post(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN},
-                            json={"urls": [url], "quality": cal, "format": "video", "residentialProxyMode": os.environ.get("APIFY_PROXY", "off")}).json()["data"]
+        rq = requests.post(f"{A}/acts/solidcode~youtube-video-downloader/runs", params={"token": TOKEN},
+                            json={"urls": [url], "quality": cal, "format": "video", "residentialProxyMode": os.environ.get("APIFY_PROXY", "off")}).json()
+        if "data" not in rq: log.append(f"## {nombre}: ERROR Apify {json.dumps(rq)[:400]}"); continue
+        run = rq["data"]
     import time
     while run["status"] in ("READY", "RUNNING"):
         time.sleep(15); run = requests.get(f"{A}/actor-runs/{run['id']}", params={"token": TOKEN}).json()["data"]
