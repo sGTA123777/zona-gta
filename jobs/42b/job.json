@@ -1,0 +1,218 @@
+{
+ "id": "42b",
+ "slug": "grabar-policia-gta6",
+ "fuentes": {
+  "t.mp4": "https://github.com/sGTA123777/zona-gta/releases/download/yt-prueba2/tgg_mecanicas.mp4"
+ },
+ "texto": "No mucha gente lo sabe, pero en GTA 6 puedes salvar a alguien de la policía… sin disparar una sola bala. Si ves a dos policías revisando a alguien contra la pared, saca tu celular… y ponte a grabarlos. Los policías se dan cuenta de que los estás grabando… y se ponen nerviosos. Y en vez de arrestarlo, lo dejan ir. ¿Por qué funciona? Porque en Estados Unidos grabar a la policía en la calle es legal… y Rockstar lo metió al juego.",
+ "clips": {
+  "cara": [
+   "t.mp4",
+   265.0,
+   0.4,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "pared": [
+   "t.mp4",
+   258.5,
+   0.42,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "llega": [
+   "t.mp4",
+   271.8,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "pared2": [
+   "t.mp4",
+   260.0,
+   0.42,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "cel": [
+   "t.mp4",
+   253.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "graba": [
+   "t.mp4",
+   256.6,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "voltea": [
+   "t.mp4",
+   262.5,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "nerv": [
+   "t.mp4",
+   263.8,
+   0.42,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "suelta": [
+   "t.mp4",
+   264.6,
+   0.4,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "sevan": [
+   "t.mp4",
+   271.0,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "libre": [
+   "t.mp4",
+   272.0,
+   0.48,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "camina": [
+   "t.mp4",
+   276.0,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "final": [
+   "t.mp4",
+   278.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ]
+ },
+ "montage": [
+  "clip:cara@0"
+ ],
+ "shots": [
+  [
+   "puedes salvar a alguien",
+   "clip:pared@0",
+   "push"
+  ],
+  [
+   "sin disparar una sola bala",
+   "clip:llega@0",
+   "push"
+  ],
+  [
+   "Si ves a dos policías",
+   "clip:pared2@0",
+   "push"
+  ],
+  [
+   "saca tu celular",
+   "clip:cel@0",
+   "hold"
+  ],
+  [
+   "y ponte a grabarlos",
+   "clip:graba@0",
+   "push"
+  ],
+  [
+   "Los policías se dan cuenta",
+   "clip:voltea@0",
+   "push"
+  ],
+  [
+   "y se ponen nerviosos",
+   "clip:nerv@0",
+   "push"
+  ],
+  [
+   "Y en vez de arrestarlo",
+   "clip:suelta@0",
+   "hold"
+  ],
+  [
+   "lo dejan ir",
+   "clip:sevan@0",
+   "push"
+  ],
+  [
+   "¿Por qué funciona?",
+   "clip:libre@0",
+   "hold"
+  ],
+  [
+   "Porque en Estados Unidos",
+   "clip:camina@0",
+   "push"
+  ],
+  [
+   "y Rockstar lo metió",
+   "clip:final@0",
+   "push"
+  ]
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [
+  [
+   "revisando a alguien",
+   "flecha",
+   0.42,
+   0.42,
+   1.2
+  ],
+  [
+   "saca tu celular",
+   "flecha",
+   0.5,
+   0.4,
+   0.9
+  ],
+  [
+   "se dan cuenta",
+   "flecha",
+   0.45,
+   0.45,
+   1.2
+  ]
+ ],
+ "audio_juego": [],
+ "voz_temp": 1.5,
+ "voz_vel": 1.0,
+ "voz_estilo": "Narrador intrigante de curiosidades de videojuegos, voz masculina mexicana, tono de secreto y misterio, tranquilo pero con ganas de contar algo increíble. Ritmo claro, frases cortas, pequeñas pausas antes de cada revelación. Remate final con seguridad. Nada de gritos, nada de locutor de radio.",
+ "formato": "secreto de GTA 6 en cadena de pruebas con giro final (estilo virales Tortugas/Lucía)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "congelar": [],
+ "zooms": [
+  [
+   "se ponen nerviosos",
+   1.25
+  ]
+ ]
+}

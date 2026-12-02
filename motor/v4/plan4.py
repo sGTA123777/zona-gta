@@ -22,7 +22,7 @@ def captions(words, kwidx, maxw=3, maxc=15):
     for i, w in enumerate(words):
         txt = w["w"]
         clean = re.sub(r"[¿¡]", "", txt)
-        if not cur and caps and len(re.sub(r"\W", "", clean)) <= 2 and len(caps[-1]) < 4 and re.search(r"[.?!…:,]$", txt):
+        if maxw > 1 and not cur and caps and len(re.sub(r"\W", "", clean)) <= 2 and len(caps[-1]) < 4 and re.search(r"[.?!…:,]$", txt):
             caps[-1].append({"w": clean.rstrip(",:;.").replace("…", ""), "t": w["t"], "k": i in kwidx}); continue
         if cur and (len(cur) >= maxw or sum(len(c["w"]) for c in cur) + len(clean) > maxc): flush()
         cur.append({"w": clean.rstrip(",:;.").replace("…", ""), "t": w["t"], "k": i in kwidx or bool(re.search(r"\d", clean))})
@@ -30,7 +30,7 @@ def captions(words, kwidx, maxw=3, maxc=15):
     flush()
     merged = []
     for g in caps:
-        if merged and len(g) == 1 and len(re.sub(r"\W", "", g[0]["w"])) <= 2 and len(merged[-1]) < 4: merged[-1].append(g[0])
+        if maxw > 1 and merged and len(g) == 1 and len(re.sub(r"\W", "", g[0]["w"])) <= 2 and len(merged[-1]) < 4: merged[-1].append(g[0])
         else: merged.append(g)
     caps = merged
     out = []
