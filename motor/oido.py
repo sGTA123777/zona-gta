@@ -55,13 +55,13 @@ for n, url in enumerate(lines[1:], 1):
         b64 = base64.b64encode(open(f"{d}/chico.mp4", "rb").read()).decode()
         body = {"contents": [{"parts": [{"inline_data": {"mime_type": "video/mp4", "data": b64}}, {"text": PROMPT}]}]}
         txt = "(Gemini no respondió)"
-        for m in ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]:
+        for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                               headers={"x-goog-api-key": KEY}, json=body, timeout=600)
             if r.ok:
                 try: txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]; break
                 except Exception: pass
-            print(m, r.status_code, r.text[:200], flush=True)
+            print(m, r.status_code, r.text[:200], flush=True); __import__("time").sleep(20)
         md.append(f"### Gemini (vio y escuchó el video)\n{txt}\n")
     for f in ("a.wav", "chico.mp4"):
         if os.path.exists(f"{d}/{f}"): os.remove(f"{d}/{f}")
