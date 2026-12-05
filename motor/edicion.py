@@ -35,12 +35,18 @@ for n, u in enumerate(L[1:], 1):
     if os.path.exists(u): sh(f'cp "{u}" {v}')
     else: sh(f'curl -sSfL -o {v} "{u}"')
     dur = float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {v}") or 0)
-    sc = sh(f"ffmpeg -i {v} -vf \"select='gt(scene,0.30)',showinfo\" -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*'")
-    cuts = [round(float(x.split(':')[1]), 2) for x in sc.split()]
+    try:   # PySceneDetect (librería probada) detecta cortes, incluso con mucho movimiento
+        from scenedetect import detect, AdaptiveDetector
+        cuts = [round(a.get_seconds(), 2) for a, b in detect(v, AdaptiveDetector())][1:]
+    except Exception as e:
+        print("scenedetect falló, uso ffmpeg:", e, flush=True)
+        sc = sh(f"ffmpeg -i {v} -vf \"select='gt(scene,0.30)',showinfo\" -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*'")
+        cuts = [round(float(x.split(':')[1]), 2) for x in sc.split()]
+    tomas = sorted(b - a for a, b in zip([0.0] + cuts, cuts + [dur])) or [dur]
     lv = sh(f"ffmpeg -i {v} -af ebur128 -f null - 2>&1 | grep -o 'I: *-[0-9.]* LUFS' | tail -1")
     sh(f"ffmpeg -v error -y -i {v} -vf scale=-2:960 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k /tmp/c{n}.mp4")
     g = gem([{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open(f'/tmp/c{n}.mp4', 'rb').read()).decode()}}, {"text": P}])
-    med = f"Duración {dur:.1f}s · {len(cuts)} cortes · 1 corte cada {dur/max(1,len(cuts)):.2f}s · volumen {lv.strip()}\nCortes en: {cuts}"
+    med = f"Duración {dur:.1f}s · {len(cuts)} cortes · 1 corte cada {dur/max(1,len(cuts)):.2f}s · tomas: mín {tomas[0]:.1f}s, mediana {tomas[len(tomas)//2]:.1f}s, máx {tomas[-1]:.1f}s · volumen {lv.strip()}\nCortes en: {cuts}"
     f = f"## Video {n}: {u.split('/')[-1][:80]}\n**Medido:** {med}\n\n{g}\n"
     fichas.append(f); open(f"{OUT}/video_{n}.md", "w").write(f); print(med, flush=True)
 resumen = gem([{"text": "Estos son análisis de edición de Shorts de GTA 6. Los primeros son virales (de 200 mil a 25 millones de vistas); EL ÚLTIMO es el nuestro (ZONA GTA).\n\n" + "\n\n".join(fichas) +
