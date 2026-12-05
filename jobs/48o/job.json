@@ -1,0 +1,183 @@
+{
+ "id": "48o",
+ "slug": "npc-consciente",
+ "fuentes": {
+  "v1.mp4": "https://github.com/sGTA123777/zona-gta/releases/download/oido-npcconsciente/v1_video.mp4"
+ },
+ "texto": "En GTA 6 hay un NPC que sabe que está dentro de un videojuego. Vive en Belville, y en su garaje tiene un tablero lleno de pistas. Hay gente idéntica por todos lados. ¿Por qué no puedo irme? No hay nada detrás de las puertas cerradas. Y esta… es para ti: Si puedes leer esto… déjame ser libre. ¿Tú lo dejarías libre?",
+ "clips": {
+  "hook": [
+   "v1.mp4",
+   63,
+   0.6,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "tablero": [
+   "v1.mp4",
+   60,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "puerta": [
+   "v1.mp4",
+   3,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "garaje": [
+   "v1.mp4",
+   15,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "pistas": [
+   "v1.mp4",
+   21,
+   0.6,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "identica": [
+   "v1.mp4",
+   90,
+   0.37,
+   1.0,
+   "recorte",
+   0
+  ],
+  "irme": [
+   "v1.mp4",
+   90.6,
+   0.55,
+   1.0,
+   "recorte",
+   0
+  ],
+  "puertas": [
+   "v1.mp4",
+   51,
+   0.53,
+   1.0,
+   "recorte",
+   0
+  ],
+  "esta": [
+   "v1.mp4",
+   63.5,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "libre": [
+   "v1.mp4",
+   54.9,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "pared": [
+   "v1.mp4",
+   186,
+   0.55,
+   1.0,
+   "recorte",
+   0.12
+  ]
+ },
+ "montage": [
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "hay un NPC que sabe que está dentro de un videojuego",
+   "clip:tablero@0",
+   "push"
+  ],
+  [
+   "Vive en Belville",
+   "clip:puerta@0",
+   "push"
+  ],
+  [
+   "y en su garaje",
+   "clip:garaje@0",
+   "push"
+  ],
+  [
+   "tiene un tablero lleno de pistas",
+   "clip:pistas@0",
+   "push"
+  ],
+  [
+   "Hay gente idéntica por todos lados",
+   "clip:identica@0",
+   "push"
+  ],
+  [
+   "Por qué no puedo irme",
+   "clip:irme@0",
+   "push"
+  ],
+  [
+   "No hay nada detrás de las puertas cerradas",
+   "clip:puertas@0",
+   "push"
+  ],
+  [
+   "Y esta",
+   "clip:esta@0",
+   "push"
+  ],
+  [
+   "Si puedes leer esto",
+   "clip:libre@0",
+   "hold"
+  ],
+  [
+   "Tú lo dejarías libre",
+   "clip:pared@0",
+   "push"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "sabe",
+  "videojuego",
+  "idéntica",
+  "irme",
+  "nada",
+  "libre"
+ ],
+ "senales": [],
+ "audio_juego": [
+  "v1.mp4"
+ ],
+ "juego_vol": 0.12,
+ "voz_temp": 1.5,
+ "voz_vel": 1.12,
+ "voz_gapless": true,
+ "lufs": -9,
+ "whoosh_cortes": true,
+ "voz_estilo": "Narrador de misterio de videojuegos, voz masculina mexicana, grave y seria, como contando algo inquietante a un amigo de noche. Frases cortas, ritmo ágil. Las notas entre comillas leídas más bajo y lento, como si las leyera en voz alta en el garaje. 'Y esta… es para ti' con pausa tensa. Final directo al espectador. Nada de locutor de radio ni gritos.",
+ "formato": "NPC consciente (tema 7M+ vistas en inglés/español largo; Short en español)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [
+  [
+   "Si puedes leer esto",
+   1.12
+  ]
+ ],
+ "destello": []
+}
