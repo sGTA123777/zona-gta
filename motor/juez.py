@@ -7,7 +7,7 @@ tag, ctx, urls = L[0], L[1], L[2:]
 KEY = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True)
 ops = []
 for i, u in enumerate(urls):
-    n = os.path.basename(u.split("?")[0]); f = f"/tmp/o{i}_{n}"
+    n = os.path.basename(u.split("?")[0]); f = f"/tmp/o{i}_{n}"; n = u.split("/download/")[-1].replace("/", "_") if "/download/" in u else n
     subprocess.run(["curl", "-sSfL", "-o", f, u], check=True)
     if n.endswith(".mp4"):
         g = f"/tmp/o{i}.mp4"; subprocess.run(f'ffmpeg -v error -y -i "{f}" -vf "scale=-2:480,fps=2" -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k "{g}"', shell=True, check=True); mime = "video/mp4"
