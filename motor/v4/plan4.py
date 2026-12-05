@@ -91,6 +91,7 @@ def pro_extras(v, words, shots, kws, dur, hook_end, rnd):
         if s_.get("lay"): continue
         k = {"whip": "whoosh", "zoom": "whoosh", "flash": "camera", "glitch": "glitch", "cut": None}[s_["tr"]]
         if k: sfx.append({"k": k, "t": round(max(0, s_["t0"] - .1), 3), "v": 0})
+        elif J.get("whoosh_cortes"): sfx.append({"k": "whoosh", "t": round(max(0, s_["t0"] - .06), 3), "v": 2})
     for k in kws:
         sfx.append({"k": "heart" if k.get("mision") else "impact", "t": k["t"], "v": 0})
     for w in words:

@@ -73,6 +73,8 @@ if not ok:
     sh(f"ffmpeg -v error -y -i /tmp/voz.bin -ac 1 -ar 24000 voces_ext/{vid}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/voz.bin voces_ext/{vid}.wav")
 if job.get("voz_vel") and float(job["voz_vel"]) != 1.0:   # <1 = más lento sin cambiar el tono
     sh(f"ffmpeg -v error -y -i voces_ext/{vid}.wav -filter:a atempo={float(job['voz_vel'])} /tmp/voz_v.wav && mv /tmp/voz_v.wav voces_ext/{vid}.wav")
+if job.get("voz_gapless"):   # recorta pausas largas (>0.25 s) a ~0.12 s, como los editores de Shorts
+    sh(f"ffmpeg -v error -y -i voces_ext/{vid}.wav -af silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-38dB:stop_silence=0.12 /tmp/voz_g.wav && mv /tmp/voz_g.wav voces_ext/{vid}.wav")
 sh(f"cp voces_ext/{vid}.wav {OUT}/voz.wav")
 
 # 4) Alinear, clips, plan, video
