@@ -1,0 +1,30 @@
+# Método viral de ZONA GTA (aprobado por Pulines el 4-dic-2026 con el Short 45d del diablo)
+
+## 1. Tema (lo que está explotando AHORA)
+- Tendencias: escribe en jobs/twitch.txt (1a línea = etiqueta nueva, p. ej. tendSAB) líneas `reciente GTA 6 easter egg`, `reciente GTA 6 secret`, `reciente GTA 6` (= lo más visto de la semana en YouTube) y `buscar <frase>`; commit+push; el workflow publica https://github.com/sGTA123777/zona-gta/releases/download/tw-<etiqueta>/twitch_log.md (~2 min). Complementa con WebSearch.
+- Gana: algo reconocible o impactante, que esté en tendencia esta semana (sobre todo en español: TheGrefg, Vegetta, Rubius, iShowSpeed), con un momento visual fuerte. NO repetir temas de jobs/historial.json ni de jobs/canal_videos.tsv (ya salió: diablo/Satán, ovni, tortugas, coyote, huevo, bigfoot, mario, silent hill, streamers, policía).
+- Evita gore explícito (cuerpos desmembrados): YouTube restringe y mata el alcance.
+
+## 2. Clip limpio en 1080p (obligatorio)
+- Prefiere canales de gameplay limpio SIN letreros ni narración encima (Perfect Score, Dan Allen Gaming, gameplay "no commentary"). NUNCA compilaciones de otros canales con textos/títulos encima.
+- Bajar: jobs/yt.txt (1a línea etiqueta; luego `<nombre> <url_youtube>`), commit+push → release yt-<etiqueta>/<nombre>.mp4 en 1080p vía Apify (límite 230 MB ≈ videos de hasta ~12 min). Alternativa gratis para videos ≤4 min: vidiq_video_upload (1080p).
+- Ver y oír el video: jobs/oido.txt (1a línea etiqueta; luego URLs) → release oido-<etiqueta>/analisis.md (Whisper + Gemini: qué pasa, sonidos, mejores momentos, textos en pantalla) + v1_hoja_NN.jpg (1 cuadro/seg con el segundo marcado). También puedes bajar el mp4 y sacar cuadros con ffmpeg.
+
+## 3. Guion (estilo de los virales de 1-25M)
+- Abre con "No mucha gente lo sabe, pero en GTA 6 ..." + la afirmación más fuerte.
+- Cadena de pruebas: un dato nuevo cada ~3 s, cada frase con SU clip exacto (lo que se dice = lo que se ve). Si se dice un lugar ("si vas a este garaje"), muestra el MAPA del juego con flecha roja (`senales` tipo flecha en el punto del mapa).
+- Termina con un giro/recompensa ("...y vida máxima para siempre"), nada de "sígueme". 25-35 s.
+- Voz: narrador intrigante de misterio, mexicano, pausas antes de cada revelación (ver voz_estilo de jobs/45d/job.json). "GTA" se lee "ge te a" (lo hace hacer.py solo).
+
+## 4. Edición (estilo "viral")
+- Copia jobs/45d/job.json como plantilla: "estilo":"viral", "musica":"misterio", clips `["archivo", segundo, centro_x, 1.0, "recorte", 0.12]` (0.12 recorta subtítulos de abajo; súbelo a 0.15-0.17 si hay textos), "montage":["clip:<el momento más fuerte>@0"], shots [frase_exacta_del_texto, "clip:x@0", "push|hold"], senales [[frase, "flecha"|"circulo", fx, fy, dur]] en coordenadas del video vertical final (0-1), "zooms", "destello".
+- PRIMER CUADRO = el momento más impactante. Sin cuadros negros ni tomas oscuras largas.
+- Render: jobs/<id>/job.json + id en jobs/actual.txt, commit+push → release short-<id>/short.mp4 (~7 min). Ids nuevos: 46a, 47a... (con letra si rehaces).
+- Revisa: ffmpeg -i short.mp4 -vf "fps=1,scale=180:320,tile=12x3" -frames:v 1 hoja.jpg y míralo: coherencia voz/imagen, nada negro, sin textos de otros canales, flechas en su lugar. Corrige y re-renderiza (con "voz_url": ".../short-<id>/voz.wav" para no regenerar la voz).
+
+## 5. Filtro obligatorio (responder con honestidad)
+1) ¿Va a conseguir vistas, likes y suscripciones? 2) ¿Engancha en el primer segundo? 3) ¿Hay razón para verlo completo y comentar? Si algo es "no", corrige o no lo publiques.
+
+## 6. Publicar
+- vidiq_video_upload url=https://github.com/sGTA123777/zona-gta/releases/download/short-<id>/short.mp4 → vidiq_social_post_draft_create (YOUTUBE, platformAccountId UCGqoHKZfjCa0TL2ULDzI1CQ, title <55 caracteres + emoji + #gta6, text con descripción + "Clips: <canal>" + "GTA 6 © Rockstar Games" + hashtags, tags, privacyStatus "public", categoryId 20, publishAt) → vidiq_social_post_publish.
+- Guarda en jobs/historial.json (id, fecha, hora, tema, título, postId, url, estado).
