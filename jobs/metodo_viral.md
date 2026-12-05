@@ -49,3 +49,7 @@
 - jobs/investigar.txt: 1a línea etiqueta, resto la pregunta → release inv-<etiqueta>/investigacion.md.
 - La búsqueda en Google de Gemini (grounding) da 429 sin cuota en la llave gratis; el respaldo responde SIN internet. Por eso: Claude investiga en la web y pega lo que encontró dentro de la pregunta para que Gemini lo critique y complete por su lado.
 - Voz: a Pulines le gustó más la de 46c ("voz_gapless": true, voz de 46b sin pausas largas, "lufs": -9, "whoosh_cortes": true).
+
+## 11. Rayos X con PySceneDetect (rayosx3, 5-dic)
+- Virales medidos: lucia_problema 61s, corte cada 1.5s, -11.5 LUFS; crouch_pool 56s, tomas de 3.2s; fix13 13s, 2 cortes; fisicas 13s, 0 cortes (clip continuo + loop). Nuestro 45d: corte cada 2.6s, -14 LUFS.
+- Conclusión: no hay un solo ritmo; el formato manda. Narrado/misterio = cortes de 1.5-2 s. Clip corto de 12-15 s sin voz = una sola toma impactante que hace loop.
