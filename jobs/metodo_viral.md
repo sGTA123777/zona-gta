@@ -40,3 +40,7 @@
 - Voz más ágil: "voz_vel": 1.12. Si la fuente tiene diálogos en inglés o groserías, quítala de "audio_juego".
 - Textos de créditos/carteles: centra cx en el texto (recorte = 32% del ancho) o no los uses.
 - Antes de publicar: mira la hoja de cuadros (sin grises/negros) y la revision.md de Gemini.
+
+## 9. Juez para escoger (voces, Shorts, ganchos)
+- jobs/juez.txt: 1a línea etiqueta, 2a contexto, luego URLs (mp3/wav/mp4) → release juez-<etiqueta>/juez.md. Gemini juzga 3 veces con el orden revuelto y suma puntos; úsalo antes de elegir entre opciones.
+- Resultado voces1 (5-dic): ganó "creepypasta" con voz Charon (3 de 3 rondas) para temas de terror/misterio; los susurros pierden fuerza en celular. Pendiente que Pulines la apruebe.
