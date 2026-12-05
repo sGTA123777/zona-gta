@@ -28,3 +28,8 @@
 ## 6. Publicar
 - vidiq_video_upload url=https://github.com/sGTA123777/zona-gta/releases/download/short-<id>/short.mp4 → vidiq_social_post_draft_create (YOUTUBE, platformAccountId UCGqoHKZfjCa0TL2ULDzI1CQ, title <55 caracteres + emoji + #gta6, text con descripción + "Clips: <canal>" + "GTA 6 © Rockstar Games" + hashtags, tags, privacyStatus "public", categoryId 20, publishAt) → vidiq_social_post_publish.
 - Guarda en jobs/historial.json (id, fecha, hora, tema, título, postId, url, estado).
+
+## 7. Revisión con Gemini (automática) y menos "IA"
+- Cada render deja short-<id>/revision.md: Gemini ve y escucha el Short y lo califica (gancho, retención, coherencia, "se siente IA", veredicto). Para re-revisar uno ya hecho: escribe el id en jobs/revisar.txt y push. Léela ANTES de publicar y corrige lo que tenga razón. OJO: Gemini no conoce bien las imágenes reales de GTA 6 y a veces dice que el clip "no es de GTA"; si el clip viene de gameplay real verificado, ignora eso.
+- Diseño de sonido (lo que más quita lo "IA"): pon la fuente principal en "audio_juego" con "juego_vol": 0.18 para que se oigan fuego, golpes, rugidos y ambiente del juego debajo de la voz (si la fuente tiene diálogos con groserías fuertes, baja a 0.08).
+- Evita tomas oscuras largas y cualquier letrero de botones (prompts de UI); súbele "cb" o cambia el segundo del clip.
