@@ -31,6 +31,9 @@ jobs:
               clips)
                 echo "## Clips top de $a (${b:-7d})" >> out/twitch_log.md
                 yt-dlp --flat-playlist --playlist-end 40 --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(title)s" "https://www.twitch.tv/$a/clips?filter=clips&range=${b:-7d}" >> out/twitch_log.md 2>&1 ;;
+              reciente)
+                echo "## reciente $rest" >> out/twitch_log.md
+                yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(upload_date)s | %(uploader)s | %(title)s" "ytsearchdate40:$rest" >> out/twitch_log.md 2>&1 ;;
               buscar)
                 echo "## buscar $rest" >> out/twitch_log.md
                 yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(title)s" "ytsearch25:$rest" >> out/twitch_log.md 2>&1 ;;
