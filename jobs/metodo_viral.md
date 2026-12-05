@@ -56,3 +56,8 @@
 
 ## 12. Formato comparación (47b, 5-dic)
 - 3 paneles apilados 1080x560 (GTA IV 2008 / V 2013 / VI 2026) + encabezado negro de 240px con pregunta (Montserrat 900, blanco y amarillo #FFE600); impactos sincronizados al segundo 9; al final el encabezado cambia a "COMENTA ¿IV, V O VI?"; 12 s; sin voz; audio del juego (GTA VI) + otro a 0.55; -10 LUFS. Hecho con ffmpeg directo (receta en este historial). El juez lo eligió 3 de 3 contra el del diablo.
+
+## 13. NO usar (Pulines, 5-dic)
+- NO poner textos grandes en bloque arriba del video (titulares de varias líneas tipo "UN JAPONÉS TOMÓ LA BASE..."). No le gustan; no repetirlo.
+- NO cámara lenta en repeticiones: la siente innecesaria.
+- 48a (base militar japonés) y 47c (caídas uno por uno) rechazados; 47b (caídas 3 pantallas) tampoco lo convence.
