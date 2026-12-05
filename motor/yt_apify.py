@@ -27,7 +27,9 @@ for p in lines[1:]:
     while run["status"] in ("READY", "RUNNING"):
         time.sleep(15); run = requests.get(f"{A}/actor-runs/{run['id']}", params={"token": TOKEN}).json()["data"]
     if run["status"] != "SUCCEEDED":
-        log.append(f"## {nombre}: ERROR corrida Apify {run['status']}"); continue
+        lg = requests.get(f"{A}/actor-runs/{run['id']}/log", params={"token": TOKEN}).text[-1500:]
+        us = requests.get(f"{A}/users/me/limits", params={"token": TOKEN}).text[:600]
+        log.append(f"## {nombre}: ERROR corrida Apify {run['status']} {run.get('statusMessage')}\n```\n{lg}\n```\nlimits: {us}"); continue
     r = requests.get(f"{A}/datasets/{run['defaultDatasetId']}/items", params={"token": TOKEN})
     it = (r.json() or [{}])[0]
     if it.get("status") not in (None, "success", "SUCCEEDED") or not it.get("downloadUrl"):
