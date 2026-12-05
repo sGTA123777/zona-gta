@@ -1,0 +1,23 @@
+# Investigación con Gemini + Google Search. jobs/investigar.txt: 1a línea etiqueta, resto = pregunta.
+import os, json, time, requests
+L = open("jobs/investigar.txt", encoding="utf-8").read().strip().split("\n", 1)
+tag, q = L[0].strip(), L[1].strip()
+KEY = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True)
+P = ("Investiga en internet con Google, con información actual (fecha de hoy: " + time.strftime("%Y-%m-%d") + "). Responde en español de México, "
+     "claro y práctico: primero la respuesta directa, luego los detalles con datos concretos, y di qué es seguro y qué es rumor o no confirmado. "
+     "Pregunta:\n" + q)
+out = "(Gemini no respondió)"; fuentes = []
+for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
+    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": KEY},
+                      json={"contents": [{"parts": [{"text": P}]}], "tools": [{"google_search": {}}]}, timeout=600)
+    print(m, r.status_code, flush=True)
+    if r.ok:
+        c = r.json().get("candidates", [{}])[0]
+        t = "".join(p.get("text", "") for p in c.get("content", {}).get("parts", []))
+        for ch in c.get("groundingMetadata", {}).get("groundingChunks", []):
+            w = ch.get("web", {}); fuentes.append(f"- [{w.get('title','')}]({w.get('uri','')})")
+        if t.strip(): out = t; break
+    else: print(r.text[:300], flush=True)
+    time.sleep(15)
+open("out/investigacion.md", "w").write(f"# {tag}\n\n**Pregunta:** {q}\n\n{out}\n\n## Fuentes (Google)\n" + "\n".join(dict.fromkeys(fuentes)))
+print(out[:3000])

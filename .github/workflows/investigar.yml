@@ -1,0 +1,22 @@
+name: investigar
+on:
+  push:
+    paths: ['jobs/investigar.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  investigar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gemini investiga con Google
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q requests
+          python motor/investigar.py
+          T=$(head -1 jobs/investigar.txt | tr -d '[:space:]')
+          gh release delete inv-$T -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create inv-$T out/* -t "investigación $T" -n "Gemini + Google" -R ${{ github.repository }}
