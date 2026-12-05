@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+"""Gemini ve y escucha el Short terminado como si fuera un espectador exigente y lo califica.
+python motor/revisar.py <short.mp4> <job.json> <salida.md>"""
+import sys, os, json, base64, subprocess, time, requests
+v, jj, out = sys.argv[1:4]; KEY = os.environ.get("GEMINI_KEY", "")
+if not KEY: open(out, "w").write("(sin GEMINI_KEY)"); sys.exit()
+job = json.load(open(jj))
+subprocess.run(f'ffmpeg -v error -y -i "{v}" -vf scale=-2:960 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k /tmp/rev.mp4', shell=True, check=True)
+P = f"""Eres el mejor editor de YouTube Shorts de videojuegos en español (canales de 1M+ suscriptores) y un espectador exigente de 16-25 años.
+Mira y escucha este Short COMPLETO de GTA 6. Guion previsto: "{job.get('texto','')}"
+Responde en español, corto y concreto:
+1. CALIFICACIÓN 1-10 de: gancho (0-2 s), retención, coherencia voz/imagen, calidad de imagen, qué tan "hecho por IA" se siente (10 = parece editor humano), probabilidad de 100k vistas.
+2. PROBLEMAS con segundo exacto [m:ss]: imagen que no coincide con lo que dice la voz, cuadros negros/oscuros/borrosos, textos o marcas de otros canales, flechas mal puestas, palabras mal pronunciadas, partes aburridas, audio raro.
+3. LO QUE LO HACE SENTIR "IA" y cómo lo haría un editor humano (máx 5 puntos).
+4. VEREDICTO: PUBLICAR o CORREGIR (y qué corregir primero)."""
+body = {"contents": [{"parts": [{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open("/tmp/rev.mp4", "rb").read()).decode()}}, {"text": P}]}]}
+txt = "(Gemini no respondió)"
+for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
+    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": KEY}, json=body, timeout=600)
+    if r.ok:
+        try: txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]; break
+        except Exception: pass
+    print(m, r.status_code, r.text[:200]); time.sleep(20)
+open(out, "w").write(f"# Revisión de Gemini ({job.get('id')})\n\n{txt}\n"); print(txt)

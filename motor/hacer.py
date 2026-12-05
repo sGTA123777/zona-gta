@@ -85,6 +85,7 @@ if job.get("insertos"):   # momentos reales del streamer (su audio) dentro del S
     sh(f'python v4/insertos.py "{final}" build4/{vid}/words.json ../jobs/{vid}/job.json src_in /tmp/con_insertos.mp4 && cp /tmp/con_insertos.mp4 "{final}"')
 sh(f'cp "{final}" {OUT}/short.mp4')
 sh(f"cp build4/{vid}/words.json build4/{vid}/timeline.json {OUT}/")
+subprocess.run(f"python revisar.py {OUT}/short.mp4 ../jobs/{vid}/job.json {OUT}/revision.md", shell=True)  # Gemini lo revisa como espectador
 tl = json.load(open(f"build4/{vid}/timeline.json"))
 dur = tl["duration"]; ts = [0.3, 1.2] + [round(s["t0"] + 0.4, 2) for s in tl["shots"]][:10] + [round(dur - 0.5, 2)]
 for i, t in enumerate(ts):

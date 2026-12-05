@@ -1,0 +1,23 @@
+name: revisar
+on:
+  push:
+    paths: ['jobs/revisar.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Gemini revisa el Short
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q requests
+          ID=$(head -1 jobs/revisar.txt | tr -d '[:space:]')
+          curl -sSfL -o s.mp4 https://github.com/sGTA123777/zona-gta/releases/download/short-$ID/short.mp4
+          python motor/revisar.py s.mp4 jobs/$ID/job.json revision.md
+          gh release upload short-$ID revision.md --clobber -R ${{ github.repository }}
