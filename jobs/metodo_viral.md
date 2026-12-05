@@ -44,3 +44,8 @@
 ## 9. Juez para escoger (voces, Shorts, ganchos)
 - jobs/juez.txt: 1a línea etiqueta, 2a contexto, luego URLs (mp3/wav/mp4) → release juez-<etiqueta>/juez.md. Gemini juzga 3 veces con el orden revuelto y suma puntos; úsalo antes de elegir entre opciones.
 - Resultado voces1 (5-dic): ganó "creepypasta" con voz Charon (3 de 3 rondas) para temas de terror/misterio; los susurros pierden fuerza en celular. Pendiente que Pulines la apruebe.
+
+## 10. Investigar con Gemini (pedido de Pulines: en preguntas de investigación, investigar también con Gemini)
+- jobs/investigar.txt: 1a línea etiqueta, resto la pregunta → release inv-<etiqueta>/investigacion.md.
+- La búsqueda en Google de Gemini (grounding) da 429 sin cuota en la llave gratis; el respaldo responde SIN internet. Por eso: Claude investiga en la web y pega lo que encontró dentro de la pregunta para que Gemini lo critique y complete por su lado.
+- Voz: a Pulines le gustó más la de 46c ("voz_gapless": true, voz de 46b sin pausas largas, "lufs": -9, "whoosh_cortes": true).
