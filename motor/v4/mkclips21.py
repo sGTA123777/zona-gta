@@ -20,7 +20,7 @@ def run(name):
     for f in os.listdir(d): os.remove(os.path.join(d, f))
     cb0 = float(C[name][5]) if len(C[name]) > 5 else 0.0
     vf = (f"fps=30,{'crop=iw:trunc(ih*%.3f/2)*2:0:0,' % (1 - cb0) if cb0 > 0 else ''}scale=-2:{int(1920*z)}:flags=lanczos,crop=1080:1920:'max(0,min(iw-1080,iw*{cx}-540))':'(ih-1920)/2',"
-          f"tpad=stop_mode=clone:stop_duration=9,eq=contrast=1.04:saturation=1.06")
+          f"tpad=stop_mode=clone:stop_duration=9,eq=contrast=1.04:saturation=1.06" + (",eq=gamma=%.2f:brightness=0.03" % float(C[name][6]) if len(C[name]) > 6 else ""))
     if modo == "banda" or (modo == "auto" and horizontal(src)):
         # Video horizontal: NO se agranda. Franja nítida (se reduce 1920->1440, se ven 3/4 del ancho) sobre fondo desenfocado.
         cb = float(C[name][5]) if len(C[name]) > 5 else 0.0
