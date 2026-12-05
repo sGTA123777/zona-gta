@@ -53,3 +53,6 @@
 ## 11. Rayos X con PySceneDetect (rayosx3, 5-dic)
 - Virales medidos: lucia_problema 61s, corte cada 1.5s, -11.5 LUFS; crouch_pool 56s, tomas de 3.2s; fix13 13s, 2 cortes; fisicas 13s, 0 cortes (clip continuo + loop). Nuestro 45d: corte cada 2.6s, -14 LUFS.
 - Conclusión: no hay un solo ritmo; el formato manda. Narrado/misterio = cortes de 1.5-2 s. Clip corto de 12-15 s sin voz = una sola toma impactante que hace loop.
+
+## 12. Formato comparación (47b, 5-dic)
+- 3 paneles apilados 1080x560 (GTA IV 2008 / V 2013 / VI 2026) + encabezado negro de 240px con pregunta (Montserrat 900, blanco y amarillo #FFE600); impactos sincronizados al segundo 9; al final el encabezado cambia a "COMENTA ¿IV, V O VI?"; 12 s; sin voz; audio del juego (GTA VI) + otro a 0.55; -10 LUFS. Hecho con ffmpeg directo (receta en este historial). El juez lo eligió 3 de 3 contra el del diablo.

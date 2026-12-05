@@ -298,9 +298,22 @@
    "tipo": "secreto",
    "titulo": "En GTA 6 puedes pelear contra el DIABLO 😈 #gta6",
    "postId": "5b61b50d-524c-45cf-834f-da5b49908035",
-   "estado": "programado",
+   "estado": "cancelado (privado, reemplazado por 47b)",
    "url": "https://www.youtube.com/watch?v=2Fdvv7KnPk8",
    "estilo": "viral"
+  },
+  {
+   "id": "47b",
+   "fecha": "2026-12-05",
+   "hora": "13:00 -07:00",
+   "tema": "Caída desde lo más alto GTA IV vs V vs VI (comparación sin voz, 12 s, loop)",
+   "tipo": "comparacion",
+   "titulo": "¿Cuál cae más REAL? GTA IV vs V vs VI 😳 #gta6",
+   "postId": "8f6f686d-1905-46f9-8bbf-7696b7b83705",
+   "estado": "programado",
+   "url": "https://www.youtube.com/watch?v=0nKtDi3xzAU",
+   "estilo": "comparacion-3-paneles",
+   "video": "ref-videos/caida47b.mp4"
   }
  ],
  "28": {
