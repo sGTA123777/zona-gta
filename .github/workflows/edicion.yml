@@ -1,0 +1,28 @@
+name: edicion
+on:
+  push:
+    paths: ['jobs/edicion.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edicion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Videos subidos (rama ref-videos)
+        run: git fetch -q --depth 1 origin ref-videos && mkdir -p rama && git --work-tree=rama checkout origin/ref-videos -- . && git reset -q || true
+      - name: Rayos X de edición
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          pip install -q requests
+          python motor/edicion.py jobs/edicion.txt out
+          echo "TAG=edicion-$(head -1 jobs/edicion.txt | tr -dc 'a-zA-Z0-9_-')" >> $GITHUB_ENV
+      - name: Publicar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: ${{ env.TAG }}
+          files: out/*
