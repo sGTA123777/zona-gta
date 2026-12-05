@@ -109,7 +109,7 @@ def plan(vid):
         i = find(words, ph, pos); pos = i + 1; anchors.append((max(0.0, words[i]["t"] - 0.04), img, mv, lay))
     hook_end = anchors[0][0]
     shots = []
-    mont = v["montage"]; n = len(mont)
+    mont = v["montage"][:1] if v.get("v10") else v["montage"]; n = len(mont)
     seg = [0.0] + [hook_end * (0.32 + 0.30 * k) for k in range(n - 1)] + [hook_end]   # cortes rápidos en el gancho
     for k, img in enumerate(mont):
         shots.append(dict(t0=seg[k], t1=seg[k + 1], img=img, move="punch" if k == 0 else ("push" if k % 2 else "right"), tr="cut" if k == 0 else "flash"))
@@ -123,6 +123,18 @@ def plan(vid):
             elif v.get("v9"): tr = "cut" if (mv == "punch" or lay) else rnd.choice(["whip", "zoom", "whip", "zoom", "flash", "cut"])
             if not lay and mv not in ("punch", "hold"): mv = rnd.choice(["snap", "snap", "push"])
         shots.append(dict(t0=t0, t1=t1, img=img, move=mv, tr=tr, lay=lay))
+    if v.get("v10"):
+        cut = []
+        for s in shots:
+            L = s["t1"] - s["t0"]
+            if L > 2.6 and s["img"].startswith("clip:") and not s.get("lay"):
+                k = int(L // 2.0) + (1 if L % 2.0 > 0.6 else 0); k = max(2, k); step = L / k
+                nm, _, off = s["img"][5:].partition("@"); off = float(off or 0)
+                for q in range(k):
+                    cut.append(dict(s, t0=s["t0"] + q * step, t1=s["t0"] + (q + 1) * step, img=f"clip:{nm}@{off + q * step:.2f}",
+                                    move=(s["move"] if q == 0 else ("punch" if q % 2 else "snap")), tr="cut"))
+            else: cut.append(s)
+        shots = cut
     for s in shots:
         if s["img"].startswith("clip:"):
             nm = s["img"][5:]; cs = 0.0
@@ -139,6 +151,12 @@ def plan(vid):
         ph, text, c = item[:3]; ex = item[3] if len(item) > 3 else {}
         i = find(words, ph, pos); pos = i + 1
         for j in range(i, i + len(ph.split())): kwidx.add(j)
+    if v.get("v10"):
+        import unicodedata as _u
+        _n = lambda x: _u.normalize("NFD", x.lower()).encode("ascii", "ignore").decode().strip(".,;:¿?¡!…")
+        H = {_n(h) for h in (v.get("job") or {}).get("hits", [])}
+        for idx, w in enumerate(words):
+            if _n(w["w"]) in H: kwidx.add(idx)
         t = round(words[i]["t"], 3)
         if ex.get("list") and kws and kws[-1].get("list") == ex["list"]:
             kws[-1]["items"].append(dict(text=text, c=c, t=t)); continue

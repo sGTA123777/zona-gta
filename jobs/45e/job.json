@@ -1,0 +1,259 @@
+{
+ "id": "45e",
+ "slug": "diablo-gta6",
+ "fuentes": {
+  "p.mp4": "https://github.com/sGTA123777/zona-gta/releases/download/yt-satan/perfectscore_satan.mp4"
+ },
+ "texto": "No mucha gente lo sabe, pero en GTA 6 puedes pelear contra el mismísimo diablo. Si vas a este garaje en Port Gellhorn después de la una de la mañana… vas a encontrar a dos metaleros satánicos. Te invitan a su ritual… y te dan algo raro de tomar. Y de repente… estás en el infierno. Pero el diablo no está en su trono… hay un impostor. Y te toca pelear contra él. Si lo derrotas… despiertas al otro día en medio del bosque… con una escopeta del infierno, y vida máxima para siempre.",
+ "clips": {
+  "ojos": [
+   "p.mp4",
+   167.5,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "ojos2": [
+   "p.mp4",
+   170.5,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "garaje": [
+   "p.mp4",
+   26.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "metal": [
+   "p.mp4",
+   39.0,
+   0.45,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "ritual": [
+   "p.mp4",
+   76.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.15
+  ],
+  "van": [
+   "p.mp4",
+   87.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "infierno": [
+   "p.mp4",
+   158.5,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "trono": [
+   "p.mp4",
+   162.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "impostor": [
+   "p.mp4",
+   165.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "pelea": [
+   "p.mp4",
+   207.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "pelea2": [
+   "p.mp4",
+   234.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "derrota": [
+   "p.mp4",
+   296.5,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "bosque": [
+   "p.mp4",
+   313.0,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "escopeta": [
+   "p.mp4",
+   326.5,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ],
+  "mapa": [
+   "p.mp4",
+   16.8,
+   0.5,
+   1.0,
+   "recorte",
+   0.12
+  ]
+ },
+ "montage": [
+  "clip:ojos@0"
+ ],
+ "shots": [
+  [
+   "puedes pelear contra el mismísimo diablo",
+   "clip:ojos2@0",
+   "push"
+  ],
+  [
+   "Si vas a este garaje",
+   "clip:mapa@0",
+   "hold"
+  ],
+  [
+   "después de la una de la mañana",
+   "clip:garaje@0",
+   "push"
+  ],
+  [
+   "vas a encontrar a dos metaleros",
+   "clip:metal@0",
+   "push"
+  ],
+  [
+   "Te invitan a su ritual",
+   "clip:ritual@0",
+   "push"
+  ],
+  [
+   "y te dan algo raro",
+   "clip:van@0",
+   "push"
+  ],
+  [
+   "Y de repente",
+   "clip:infierno@0",
+   "hold"
+  ],
+  [
+   "Pero el diablo no está",
+   "clip:trono@0",
+   "push"
+  ],
+  [
+   "hay un impostor",
+   "clip:impostor@0",
+   "hold"
+  ],
+  [
+   "Y te toca pelear",
+   "clip:pelea@0",
+   "push"
+  ],
+  [
+   "contra él",
+   "clip:pelea2@0",
+   "push"
+  ],
+  [
+   "Si lo derrotas",
+   "clip:derrota@0",
+   "push"
+  ],
+  [
+   "despiertas al otro día",
+   "clip:bosque@0",
+   "push"
+  ],
+  [
+   "con una escopeta del infierno",
+   "clip:escopeta@0",
+   "push"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "diablo",
+  "infierno",
+  "impostor",
+  "escopeta",
+  "garaje",
+  "ritual",
+  "satanicos",
+  "vida"
+ ],
+ "senales": [
+  [
+   "este garaje",
+   "flecha",
+   0.5,
+   0.57,
+   1.25
+  ],
+  [
+   "hay un impostor",
+   "flecha",
+   0.5,
+   0.3,
+   1.0
+  ],
+  [
+   "con una escopeta",
+   "flecha",
+   0.5,
+   0.55,
+   1.0
+  ]
+ ],
+ "audio_juego": [
+  "p.mp4"
+ ],
+ "voz_temp": 1.5,
+ "voz_vel": 1.0,
+ "voz_estilo": "Narrador de misterio y terror de videojuegos, voz masculina mexicana, tono de secreto oscuro como contando una leyenda a un amigo. Frases cortas, pausas de suspenso antes de cada revelación ('Y de repente… estás en el infierno'). 'hay un impostor' bajito y tenso. Final con emoción: 'y vida máxima para siempre'. Nada de gritos ni locutor de radio.",
+ "formato": "easter egg del momento (jefe Satán, trending esta semana en español: TheGrefg 1M, Vegetta 580k) en cadena con recompensa final",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [
+  [
+   "estás en el infierno",
+   1.2
+  ]
+ ],
+ "destello": [
+  "estás en el infierno"
+ ],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/releases/download/short-45a/voz.wav",
+ "juego_vol": 0.18
+}
