@@ -8,7 +8,7 @@ todos contra el nuestro (el último de la lista) y escribe las reglas de edició
 import sys, os, re, json, base64, subprocess, time, requests
 L = [l.strip() for l in open(sys.argv[1]) if l.strip() and not l.startswith("#")]
 OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True); KEY = os.environ["GEMINI_KEY"]
-def sh(c): return subprocess.run(c, shell=True, capture_output=True, text=True).stdout + subprocess.run("true", shell=True).stdout
+def sh(c): return subprocess.run(c, shell=True, capture_output=True, text=True).stdout or ""
 def gem(parts, tries=("gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"), tools=None):
     body = {"contents": [{"parts": parts}]}
     if tools: body["tools"] = tools
