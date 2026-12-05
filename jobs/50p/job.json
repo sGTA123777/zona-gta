@@ -1,0 +1,153 @@
+{
+ "id": "50p",
+ "slug": "perro-dueno",
+ "fuentes": {
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/hook.mp4",
+  "pasea.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/pasea.mp4",
+  "nosva.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/nosva.mp4",
+  "acerca.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/acerca.mp4",
+  "queda.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/queda.mp4",
+  "acuesta.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/acuesta.mp4",
+  "espera.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/espera.mp4",
+  "culpa.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/p50/culpa.mp4"
+ },
+ "texto": "En GTA 6, si matas a alguien que paseaba a su perro… el perro no se va. Se acerca despacio… baja la cabeza… y se queda junto a él. Luego se acuesta a su lado, como esperando a que despierte. Rockstar logró que un perro te haga sentir culpable.",
+ "clips": {
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "pasea": [
+   "pasea.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "nosva": [
+   "nosva.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "acerca": [
+   "acerca.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "queda": [
+   "queda.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "acuesta": [
+   "acuesta.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "espera": [
+   "espera.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "culpa": [
+   "culpa.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "si matas a alguien que paseaba a su perro",
+   "clip:pasea@0",
+   "push"
+  ],
+  [
+   "el perro no se va",
+   "clip:nosva@0",
+   "push"
+  ],
+  [
+   "Se acerca despacio",
+   "clip:acerca@0",
+   "push"
+  ],
+  [
+   "y se queda junto a él",
+   "clip:queda@0",
+   "push"
+  ],
+  [
+   "Luego se acuesta a su lado",
+   "clip:acuesta@0",
+   "push"
+  ],
+  [
+   "como esperando a que despierte",
+   "clip:espera@0",
+   "hold"
+  ],
+  [
+   "Rockstar logró que un perro",
+   "clip:culpa@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "perro",
+  "no",
+  "despacio",
+  "junto",
+  "despierte",
+  "culpable"
+ ],
+ "senales": [],
+ "audio_juego": [
+  "hook",
+  "pasea",
+  "nosva",
+  "acerca",
+  "queda",
+  "acuesta",
+  "espera",
+  "culpa"
+ ],
+ "juego_vol": 0.18,
+ "voz_temp": 1.3,
+ "voz_vel": 1.05,
+ "voz_gapless": true,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "voz_estilo": "Voz masculina mexicana suave y cercana, triste, como contándole a un amigo algo que te rompió el corazón. Ritmo pausado pero sin arrastrar, pausas cortas en los puntos suspensivos. Final dicho bajito y sincero. Nada de locutor ni de drama exagerado.",
+ "formato": "momento emotivo viral 48 h (perro que no deja a su dueño, clip original @tmr6dlr en X, 5M+ vistas)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": []
+}
