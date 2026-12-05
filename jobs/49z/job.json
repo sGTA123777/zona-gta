@@ -1,0 +1,227 @@
+{
+ "id": "49z",
+ "slug": "yate-reloj",
+ "fuentes": {
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/hook.mp4",
+  "yate.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/yate.mp4",
+  "mapa1.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/mapa1.mp4",
+  "mapa2.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/mapa2.mp4",
+  "orilla.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/orilla.mp4",
+  "cuarto.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/cuarto.mp4",
+  "cuadro.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/cuadro.mp4",
+  "codigo.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/codigo.mp4",
+  "teclado.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/teclado.mp4",
+  "abre.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/abre.mp4",
+  "reloj.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/reloj.mp4",
+  "fin.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/y49/fin.mp4"
+ },
+ "texto": "En GTA 6 hay un reloj de más de un millón de dólares escondido en un yate hundido, y casi nadie lo ha encontrado. Ve a Belpoint, al oeste de Capri, y busca el yate volteado en la orilla. Métete al cuarto inundado y busca el cuadro. Junto al cuadro está escrito el código: siete, tres, uno, nueve, nueve, siete. Ábrelo… y llévate el reloj y el dinero. Guarda este video para que no se te olvide el código.",
+ "clips": {
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "yate": [
+   "yate.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "mapa1": [
+   "mapa1.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "mapa2": [
+   "mapa2.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "orilla": [
+   "orilla.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "cuarto": [
+   "cuarto.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "cuadro": [
+   "cuadro.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "codigo": [
+   "codigo.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "teclado": [
+   "teclado.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "abre": [
+   "abre.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "fin": [
+   "fin.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "botin": [
+   "reloj.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "escondido en un yate hundido",
+   "clip:yate@0",
+   "push"
+  ],
+  [
+   "Ve a Belpoint",
+   "clip:mapa1@0",
+   "push"
+  ],
+  [
+   "al oeste de Capri",
+   "clip:mapa2@0",
+   "push"
+  ],
+  [
+   "busca el yate volteado en la orilla",
+   "clip:orilla@0",
+   "push"
+  ],
+  [
+   "Métete al cuarto inundado",
+   "clip:cuarto@0",
+   "push"
+  ],
+  [
+   "busca el cuadro",
+   "clip:cuadro@0",
+   "push"
+  ],
+  [
+   "Junto al cuadro está escrito el código",
+   "clip:codigo@0",
+   "push"
+  ],
+  [
+   "siete, tres, uno",
+   "clip:teclado@0",
+   "hold"
+  ],
+  [
+   "Ábrelo",
+   "clip:abre@0",
+   "push"
+  ],
+  [
+   "llévate el reloj y el dinero",
+   "clip:botin@0",
+   "push"
+  ],
+  [
+   "Guarda este video",
+   "clip:fin@0",
+   "push"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "millón",
+  "yate",
+  "Belpoint",
+  "Capri",
+  "código",
+  "reloj",
+  "dinero"
+ ],
+ "senales": [
+  [
+   "Junto al cuadro está escrito el código",
+   "flecha",
+   0.56,
+   0.4,
+   1.4
+  ]
+ ],
+ "audio_juego": [
+  "yate.mp4",
+  "mapa1.mp4",
+  "mapa2.mp4",
+  "orilla.mp4",
+  "cuarto.mp4",
+  "cuadro.mp4",
+  "codigo.mp4",
+  "teclado.mp4",
+  "abre.mp4",
+  "reloj.mp4",
+  "fin.mp4"
+ ],
+ "juego_vol": 0.12,
+ "voz_temp": 1.4,
+ "voz_vel": 1.0,
+ "voz_gapless": true,
+ "lufs": -9,
+ "whoosh_cortes": true,
+ "voz_estilo": "Gamer mexicano de 20 y tantos contándole a un amigo un secreto de dinero que acaba de encontrar: emocionado pero natural, rápido, con energía de 'no lo vas a creer'. Los números del código dichos claros y separados. Nada de locutor ni de voz de misterio.",
+ "formato": "secreto con dinero de las últimas 24 h (yate hundido Belpoint, en tendencia en X 5-dic)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [
+  [
+   "siete, tres, uno",
+   1.12
+  ]
+ ],
+ "destello": [],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/releases/download/short-49y/voz.wav"
+}
