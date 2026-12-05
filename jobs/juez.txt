@@ -1,0 +1,8 @@
+voces1
+Voz en off (TTS) para un YouTube Short de 30 s de GTA 6 en español mexicano, tema de misterio/terror (un juego de terror escondido dentro de GTA 6). Público gamer joven de México y Latam. Cuál tono y voz hará que más gente se quede hasta el final, dé like y se suscriba.
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/1_susurro_Sadaltager.mp3
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/1_susurro_Charon.mp3
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/2_amigo_miedo_Sadaltager.mp3
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/2_amigo_miedo_Charon.mp3
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/3_creepypasta_Sadaltager.mp3
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/3_creepypasta_Charon.mp3

@@ -1,0 +1,23 @@
+name: juez
+on:
+  push:
+    paths: ['jobs/juez.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  juez:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Gemini juzga las opciones
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q requests
+          python motor/juez.py
+          T=$(head -1 jobs/juez.txt | tr -d '[:space:]')
+          gh release delete juez-$T -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create juez-$T out/* -t "juez $T" -n "ranking" -R ${{ github.repository }}
