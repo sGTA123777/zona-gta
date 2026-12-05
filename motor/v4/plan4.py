@@ -151,18 +151,18 @@ def plan(vid):
         ph, text, c = item[:3]; ex = item[3] if len(item) > 3 else {}
         i = find(words, ph, pos); pos = i + 1
         for j in range(i, i + len(ph.split())): kwidx.add(j)
-    if v.get("v10"):
-        import unicodedata as _u
-        _n = lambda x: _u.normalize("NFD", x.lower()).encode("ascii", "ignore").decode().strip(".,;:¿?¡!…")
-        H = {_n(h) for h in (v.get("job") or {}).get("hits", [])}
-        for idx, w in enumerate(words):
-            if _n(w["w"]) in H: kwidx.add(idx)
         t = round(words[i]["t"], 3)
         if ex.get("list") and kws and kws[-1].get("list") == ex["list"]:
             kws[-1]["items"].append(dict(text=text, c=c, t=t)); continue
         if ex.get("list"): kws.append(dict(list=ex["list"], t=t, items=[dict(text=text, c=c, t=t)]))
         elif ex.get("mision"): kws.append(dict(text=text, c=c, t=t, mision=ex["mision"]))
         else: kws.append(dict(text=text, c=c, t=t))
+    if v.get("v10"):
+        import unicodedata as _u
+        _n = lambda x: _u.normalize("NFD", x.lower()).encode("ascii", "ignore").decode().strip(".,;:¿?¡!…")
+        H = {_n(h) for h in (v.get("job") or {}).get("hits", [])}
+        for idx, w in enumerate(words):
+            if _n(w["w"]) in H: kwidx.add(idx)
     blockers = [s_["t0"] for s_ in shots if s_.get("lay") and s_["lay"]["k"] in (("news", "count", "slam", "split", "card", "anim", "shot") if v.get("v7") else ("news", "count", "slam", "split", "card", "focus", "anim", "shot"))]
     for j, k in enumerate(kws):
         last = k["items"][-1]["t"] if k.get("list") else k["t"]
