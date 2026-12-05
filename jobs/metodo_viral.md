@@ -33,3 +33,10 @@
 - Cada render deja short-<id>/revision.md: Gemini ve y escucha el Short y lo califica (gancho, retención, coherencia, "se siente IA", veredicto). Para re-revisar uno ya hecho: escribe el id en jobs/revisar.txt y push. Léela ANTES de publicar y corrige lo que tenga razón. OJO: Gemini no conoce bien las imágenes reales de GTA 6 y a veces dice que el clip "no es de GTA"; si el clip viene de gameplay real verificado, ignora eso.
 - Diseño de sonido (lo que más quita lo "IA"): pon la fuente principal en "audio_juego" con "juego_vol": 0.18 para que se oigan fuego, golpes, rugidos y ambiente del juego debajo de la voz (si la fuente tiene diálogos con groserías fuertes, baja a 0.08).
 - Evita tomas oscuras largas y cualquier letrero de botones (prompts de UI); súbele "cb" o cambia el segundo del clip.
+
+## 8. Aprendido el 5-dic (Short 46b, Tenebrae Lux)
+- Si Apify falla ("YouTube asked to verify"), importa videos ≤4:30 con vidiq_video_upload (gratis, 1080p) y pásale los videoUrl a jobs/oido.txt: el release oido-<etiqueta> deja vN_video.mp4 que sirve directo como "fuentes".
+- Clip con 7o valor = brillo (gamma, p. ej. 1.3-2.0) para tomas oscuras: ["v1.mp4", 30, 0.5, 1.0, "recorte", 0.15, 2.0].
+- Voz más ágil: "voz_vel": 1.12. Si la fuente tiene diálogos en inglés o groserías, quítala de "audio_juego".
+- Textos de créditos/carteles: centra cx en el texto (recorte = 32% del ancho) o no los uses.
+- Antes de publicar: mira la hoja de cuadros (sin grises/negros) y la revision.md de Gemini.
