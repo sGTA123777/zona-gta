@@ -34,6 +34,12 @@ jobs:
               reciente)
                 echo "## reciente $rest" >> out/twitch_log.md
                 yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(upload_date)s | %(uploader)s | %(title)s" --playlist-end 40 "https://www.youtube.com/results?search_query=$(echo $rest | tr " " "+")&sp=CAMSAggD" >> out/twitch_log.md 2>&1 ;;
+              cortos)
+                echo "## cortos $rest" >> out/twitch_log.md
+                yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(upload_date)s | %(uploader)s | %(title)s" --playlist-end 40 "https://www.youtube.com/results?search_query=$(echo $rest | tr " " "+")&sp=CAMSBAgDGAE%253D" >> out/twitch_log.md 2>&1 ;;
+              hoy)
+                echo "## hoy $rest" >> out/twitch_log.md
+                yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(upload_date)s | %(uploader)s | %(title)s" --playlist-end 40 "https://www.youtube.com/results?search_query=$(echo $rest | tr " " "+")&sp=CAMSAggC" >> out/twitch_log.md 2>&1 ;;
               buscar)
                 echo "## buscar $rest" >> out/twitch_log.md
                 yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(title)s" "ytsearch25:$rest" >> out/twitch_log.md 2>&1 ;;
