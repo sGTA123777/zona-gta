@@ -19,5 +19,10 @@ for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini
         if t.strip(): out = t; break
     else: print(r.text[:300], flush=True)
     time.sleep(15)
+if out.startswith("(Gemini"):
+    r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", headers={"x-goog-api-key": KEY},
+                      json={"contents": [{"parts": [{"text": P}]}]}, timeout=600)
+    print("sin google", r.status_code, r.text[:200], flush=True)
+    if r.ok: out = "(Búsqueda en Google sin cuota hoy; respuesta SIN internet, puede estar desactualizada)\n\n" + "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
 open("out/investigacion.md", "w").write(f"# {tag}\n\n**Pregunta:** {q}\n\n{out}\n\n## Fuentes (Google)\n" + "\n".join(dict.fromkeys(fuentes)))
 print(out[:3000])
