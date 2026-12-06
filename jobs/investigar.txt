@@ -1,2 +1,2 @@
-comp1
-Canal de YouTube Shorts de GTA 6 en español (ZONA GTA, pocos suscriptores), hoy 5 de diciembre de 2026, el juego salió el 19 de noviembre de 2026. Opción A: Shorts de 30-35 s narrados con voz de IA sobre secretos/easter eggs del juego. Opción B: Shorts de 12-15 s SIN voz comparando GTA VI vs GTA V/IV (pantalla dividida, logos con año, flechas, sonido del juego, loop). Con lo que sabes de cómo funciona el algoritmo de Shorts y de qué pega con el público gamer latino, ¿cuál dará más vistas HOY, dos semanas después del lanzamiento? Sé honesto y concreto, di riesgos de cada uno (saturación de comparaciones, etc.) y qué harías tú.
+investigar_pin
+¿Hay alguna forma (API oficial, herramienta gratis o automatización en la nube sin PC encendida) de fijar un comentario en un video de YouTube automáticamente y de leer vistas/likes/comentarios de mis Shorts gratis? Da métodos concretos.
