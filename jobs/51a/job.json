@@ -1,0 +1,169 @@
+{
+ "id": "51a",
+ "slug": "tren-big-smoke",
+ "fuentes": {
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/hook.mp4",
+  "sa_chase.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/sa_chase.mp4",
+  "sa_tren.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/sa_tren.mp4",
+  "g6_persigue.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/g6_persigue.mp4",
+  "g6_escapa.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/g6_escapa.mp4",
+  "g6_camina.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/g6_camina.mp4",
+  "g6_failed.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/g6_failed.mp4",
+  "split.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/split.mp4"
+ },
+ "texto": "Rockstar metió la frase más famosa de Big Smoke en GTA 6. ¿Te acuerdas? En San Andreas, si se te iba el tren, Big Smoke te gritaba esto. Pues en GTA 6, Lucía persigue un tren a pie… se le escapa… y le dicen esto. Veintidós años después, y el tren nos sigue ganando. ¿Quién la regó más: CJ o Lucía?",
+ "clips": {
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "sa_chase": [
+   "sa_chase.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "sa_tren": [
+   "sa_tren.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "g6_persigue": [
+   "g6_persigue.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "g6_escapa": [
+   "g6_escapa.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "g6_camina": [
+   "g6_camina.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "g6_failed": [
+   "g6_failed.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "split": [
+   "split.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "Te acuerdas",
+   "clip:sa_chase@0",
+   "push"
+  ],
+  [
+   "si se te iba el tren",
+   "clip:sa_tren@0",
+   "push"
+  ],
+  [
+   "Pues en GTA 6",
+   "clip:g6_persigue@0",
+   "push"
+  ],
+  [
+   "se le escapa",
+   "clip:g6_escapa@0",
+   "push"
+  ],
+  [
+   "y le dicen esto",
+   "clip:g6_camina@0",
+   "hold"
+  ],
+  [
+   "Veintidós años después",
+   "clip:g6_failed@0",
+   "push"
+  ],
+  [
+   "Quién la regó más",
+   "clip:split@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "Big",
+  "Smoke",
+  "San",
+  "Andreas",
+  "Lucía",
+  "escapa",
+  "Veintidós",
+  "tren",
+  "CJ",
+  "regó"
+ ],
+ "senales": [],
+ "audio_juego": [
+  "hook.mp4",
+  "sa_chase.mp4",
+  "sa_tren.mp4",
+  "g6_persigue.mp4",
+  "g6_escapa.mp4",
+  "g6_camina.mp4",
+  "g6_failed.mp4",
+  "split.mp4"
+ ],
+ "juego_vol": 0.15,
+ "voz_temp": 1.4,
+ "voz_vel": 1.0,
+ "voz_gapless": true,
+ "lufs": -9,
+ "whoosh_cortes": false,
+ "voz_estilo": "Gamer mexicano de 20 y tantos contándole a un amigo un easter egg que le dio mucha risa y nostalgia: tono divertido y cómplice, rápido y natural. '¿Te acuerdas?' con nostalgia, como recordando cuando jugaba San Andreas de niño. 'Big Smoke te gritaba esto' y 'le dicen esto' con picardía, bajando la voz al final como anticipando el chiste. 'y el tren nos sigue ganando' con risa contenida. La pregunta final retadora y divertida. Nada de locutor ni de voz de misterio.",
+ "formato": "comparación GTA San Andreas vs GTA 6 con el audio real de las dos frases (referencia de Big Smoke 'All you had to do was get on the damn train, Lucia', viral en <24 h)",
+ "referencia": "DarkViperAU Clips LSJZihxr1Ck 'CJ Reference In GTA 6' (205k en <24 h, 5-6 dic); clips: AFGuidesHD q8vEq67TqWc (GTA 6), 7BucksGaming G4sW0IFHHzA (GTA SA)",
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "insertos_locales": {
+  "tras": [
+   "Big Smoke te gritaba esto",
+   "y le dicen esto"
+  ],
+  "clips": [
+   "ref-videos/t51/ins1.mp4",
+   "ref-videos/t51/ins2.mp4"
+  ],
+  "nota": "se insertan después del render con splice (audio original a -10 LUFS + subtítulo en inglés palabra por palabra)"
+ }
+}

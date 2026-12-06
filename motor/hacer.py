@@ -8,6 +8,7 @@ import re as _re
 def pron(t):  # solo para la voz: se pronuncia en español; subtítulos siguen diciendo "GTA"
     t = _re.sub(r"\bGTA\s*VI\b", "ge te a seis", t)
     t = _re.sub(r"\bGTA\s*(\d+)", lambda m: "ge te a " + {"5":"cinco","6":"seis","4":"cuatro","3":"tres"}.get(m.group(1), m.group(1)), t)
+    t = _re.sub(r"\bCJ\b", "Si Yei", t)
     return _re.sub(r"\bGTA\b", "ge te a", t)
 def sh(c): print("+", c[:160], flush=True); subprocess.run(c, shell=True, check=True)
 
