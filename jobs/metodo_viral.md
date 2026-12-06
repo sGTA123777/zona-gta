@@ -61,3 +61,9 @@
 - NO poner textos grandes en bloque arriba del video (titulares de varias líneas tipo "UN JAPONÉS TOMÓ LA BASE..."). No le gustan; no repetirlo.
 - NO cámara lenta en repeticiones: la siente innecesaria.
 - 48a (base militar japonés) y 47c (caídas uno por uno) rechazados; 47b (caídas 3 pantallas) tampoco lo convence.
+
+## 14. Notas del 6-dic (53b, cajera selfie)
+- FedericoCarboni/setup-ffmpeg@v3 dejó de funcionar ("Failed to read version from readme"): oido/yt/revisar/juez/edicion ahora instalan ffmpeg con apt.
+- vidIQ quedó con 4 créditos: las herramientas de búsqueda (trending, outliers, youtube_search: 5 c/u) no corren; usa jobs/twitch.txt (hoy/cortos/reciente/buscar) + WebSearch. Subir y publicar sigue gratis, pero el plan gratis da 3 subidas a YouTube por día.
+- Al cancelar un programado con replaceScheduled hay que mandar también "title"; el primer intento puede dar temporarilyUnavailable y el reintento sí entra.
+- Revisar la voz con Whisper local (sherpa-onnx whisper-small, bajado de los releases de GitHub): frases como "de puro coraje, te comes" se traban; usa frases cortas y fáciles.
