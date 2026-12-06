@@ -1,4 +1,4 @@
-dom53
-Dos YouTube Shorts de GTA 6 para un canal chico en español (México/Latam), para el mismo horario del domingo 6 de diciembre de 2026 a las 10 am; solo uno se publica. GTA 6 salió el 19 de noviembre de 2026. Imagina que te aparecen en el feed: ¿cuál te detiene, ves completo, repites y comentas? ¿cuál dará más vistas, likes y suscriptores? Sé muy crítico.
-https://github.com/sGTA123777/zona-gta/raw/ref-videos/final/yate49.mp4
-https://github.com/sGTA123777/zona-gta/releases/download/short-53b/short.mp4
+voz51
+Dos tomas de la MISMA voz en off (español de México) para un Short de GTA 6 sobre la frase de Big Smoke del tren. Juzga solo la voz: ¿cuál suena más humana y natural, se entiende claro (que diga bien "Rockstar", "GTA 6" como "ge te a seis", "nos sigue ganando"), tiene el tono divertido/nostálgico correcto y NO tiene risas falsas o cosas raras? Señala cualquier palabra mal dicha con su segundo.
+https://github.com/sGTA123777/zona-gta/releases/download/short-51a/voz.wav
+https://github.com/sGTA123777/zona-gta/releases/download/short-51b/voz.wav
