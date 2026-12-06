@@ -325,7 +325,37 @@
    "id": "49w",
    "tema": "código caja fuerte yate 731997",
    "yt": "KqvvL6QFJkg",
-   "publicado": "2026-12-06 10:00 (programado)"
+   "publicado": "no salió (iba 2026-12-06 10:00; cancelado)",
+   "estado": "cancelado (privado, sin fecha): reemplazado por 53b el 6-dic",
+   "postId": "82bb643b-08eb-46dc-9e8c-afe011fad56f"
+  },
+  {
+   "id": "53a",
+   "fecha": "2026-12-06",
+   "tema": "cajera con vidrio blindado que se toma selfies (GTA 5 vs GTA 6)",
+   "estado": "no publicado: la voz se trabó en 'de puro coraje' → 53b",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-53a/short.mp4"
+  },
+  {
+   "id": "53b",
+   "fecha": "2026-12-06",
+   "hora_salida": "10:00 -07:00",
+   "tema": "Asaltar una tienda GTA 5 vs GTA 6: en GTA 5 el cajero te da el dinero; en GTA 6 la cajera tiene vidrio blindado, se burla y se toma selfies; entras por la puerta de atrás, se arrodilla pidiendo perdón y Jason se toma la selfie con ella",
+   "tipo": "comparación + momento gracioso",
+   "formato": "comparación GTA 5 vs GTA 6 + clip viral de 24 h, narrado (voz Gemini burlona), estilo viral",
+   "referencia": "Player7 n9Ol506oG-Y 'When the developers have a sense of humor..' (213k en <24 h, 5-6 dic); en español solo copias de 1-2k",
+   "titulo": "Nunca te burles de un asaltante en GTA 6 😂 #gta6",
+   "postId": "68314670-eb66-464f-a801-e121181175d0",
+   "url": "https://www.youtube.com/watch?v=JrrDLPDWKPc",
+   "yt": "JrrDLPDWKPc",
+   "estado": "publicado (programado 10:00, público) sin aprobación de Pulines por su permiso del 5-dic; reemplazó al yate 49w",
+   "comentario": "¿Team cajera 📸 o Team Jason 🔫? 👇",
+   "cancion": "musica_lib/funny.mp3",
+   "clips": "Player7 (n9Ol506oG-Y), AmericanWarfare (eLvfddg5Ls8, GTA 5)",
+   "video": "https://github.com/sGTA123777/zona-gta/releases/download/short-53b/short.mp4",
+   "juez": "juez-dom53: 53b ganó 3 de 3 rondas al yate (retención 9 vs 6-7)",
+   "revision": "Gemini 6/10 en gancho, retención y 100k (yate: 4/10 en 100k); críticas: voz TTS, clip de GTA 5 más viejo, flecha",
+   "prueba": "primer cuadro = desenlace a medias (cajera de rodillas) + comparación entre GTA + remate de venganza"
   }
  ],
  "28": {
