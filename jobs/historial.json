@@ -356,6 +356,41 @@
    "juez": "juez-dom53: 53b ganó 3 de 3 rondas al yate (retención 9 vs 6-7)",
    "revision": "Gemini 6/10 en gancho, retención y 100k (yate: 4/10 en 100k); críticas: voz TTS, clip de GTA 5 más viejo, flecha",
    "prueba": "primer cuadro = desenlace a medias (cajera de rodillas) + comparación entre GTA + remate de venganza"
+  },
+  {
+   "id": "51a",
+   "fecha": "2026-12-06",
+   "tema": "Referencia a Big Smoke en GTA 6: si Lucía pierde el tren en la misión del metro, Raúl le grita 'All you had to do was get on the damn train, Lucia!' (homenaje a 'All we had to do, was follow the damn train, CJ!' de GTA San Andreas); comparación SA 2004 vs GTA 6",
+   "estado": "no publicado: render de prueba (FAILED gigante tapaba subtítulos, voz con risa falsa) → 51b",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-51a/short.mp4"
+  },
+  {
+   "id": "51b",
+   "fecha": "2026-12-06",
+   "tema": "Referencia a Big Smoke en GTA 6: si Lucía pierde el tren en la misión del metro, Raúl le grita 'All you had to do was get on the damn train, Lucia!' (homenaje a 'All we had to do, was follow the damn train, CJ!' de GTA San Andreas); comparación SA 2004 vs GTA 6",
+   "estado": "render base del 51c (sin insertos); su voz ganó al juez voz51 3 de 3",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-51b/short.mp4"
+  },
+  {
+   "id": "51c",
+   "fecha": "2026-12-06",
+   "hora_salida": "14:00 -07:00",
+   "tema": "Referencia a Big Smoke en GTA 6: si Lucía pierde el tren en la misión del metro, Raúl le grita 'All you had to do was get on the damn train, Lucia!' (homenaje a 'All we had to do, was follow the damn train, CJ!' de GTA San Andreas); comparación SA 2004 vs GTA 6",
+   "tipo": "comparación entre GTA + referencia/meme",
+   "formato": "comparación GTA San Andreas vs GTA 6 narrada (voz Gemini divertida/nostálgica) + 2 insertos con el AUDIO ORIGINAL de las frases (subtítulo en inglés palabra por palabra + traducción chica) + final en pantalla dividida",
+   "referencia": "DarkViperAU Clips LSJZihxr1Ck 'CJ Reference In GTA 6' (205k en <24 h, 5-6 dic); en español solo una copia de 22 vistas",
+   "titulo": "El tren de Big Smoke volvió en GTA 6 🚂 #gta6",
+   "postId": "8b2d0a7c-3f58-498d-a27b-b5a1147610ed",
+   "url": "https://www.youtube.com/watch?v=KdxQwpdpmms",
+   "yt": "KdxQwpdpmms",
+   "estado": "publicado (programado 14:00, público) sin aprobación de Pulines por su permiso del 5-dic",
+   "comentario": "¿Team CJ 🏍️ o Team Lucía 🚂? ¿Quién la regó más? 👇",
+   "cancion": "musica_lib/funny.mp3",
+   "clips": "AFGuidesHD q8vEq67TqWc (GTA 6), 7BucksGaming G4sW0IFHHzA (GTA SA)",
+   "video": "ref-videos/final/tren51c.mp4",
+   "juez": "juez-voz51: voz de 51b 3 de 3 contra 51a",
+   "revision": "rev-51c: Gemini PUBLICAR; gancho 9, retención 7, coherencia 8, imagen 6, 100k 8/10; críticas: voz TTS, imagen algo suave, pedir SFX/zoom en 'Excuse me?' (zoom agregado)",
+   "prueba": "audio original de los memes dentro del Short narrado (splice local) + traducción chica + pantalla dividida al final"
   }
  ],
  "28": {

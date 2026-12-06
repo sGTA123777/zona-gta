@@ -67,3 +67,10 @@
 - vidIQ quedó con 4 créditos: las herramientas de búsqueda (trending, outliers, youtube_search: 5 c/u) no corren; usa jobs/twitch.txt (hoy/cortos/reciente/buscar) + WebSearch. Subir y publicar sigue gratis, pero el plan gratis da 3 subidas a YouTube por día.
 - Al cancelar un programado con replaceScheduled hay que mandar también "title"; el primer intento puede dar temporarilyUnavailable y el reintento sí entra.
 - Revisar la voz con Whisper local (sherpa-onnx whisper-small, bajado de los releases de GitHub): frases como "de puro coraje, te comes" se traban; usa frases cortas y fáciles.
+
+## 15. Notas del 6-dic tarde (51c, tren de Big Smoke)
+- Formato "frase de un GTA viejo que regresa en GTA 6": narración corta + el AUDIO ORIGINAL de cada frase (SA y GTA 6) a pantalla completa. El motor no puede pausar la voz, así que los insertos se pegan después del render con splice.py (receta en jobs/51c/job.json → "insertos_locales"): corta en la palabra "esto", mete el clip con su audio a -10 LUFS, subtítulo en inglés palabra por palabra (Montserrat 900 itálica, como el motor) + traducción chica en 2 partes, y retoma en la palabra siguiente (no en el corte) para que no se vea la toma siguiente ni el subtítulo viejo.
+- Pre-recorte de GTA 6 con alto 0.86 (no 0.90): los subtítulos del juego quedan en y≈0.89-0.92 y con 0.90 se asoma media línea.
+- El motor hace "push" y un ~7% de zoom base: un letrero grande (FAILED) a casi todo el ancho del recorte se corta y choca con los subtítulos → usar pantalla dividida o dejar margen.
+- No se pueden crear releases desde la sesión (403): el video final va a ref-videos/final/<x>.mp4 y se importa con la URL fijada al commit (github.com/<repo>/raw/<sha>/final/x.mp4; la de rama puede servir la versión vieja en caché). revisar.txt acepta ahora una 2a línea con la URL del video final (publica en release rev-<id>).
+- hacer.py: la voz dice "CJ" como "Si Yei".
