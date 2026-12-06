@@ -19,6 +19,8 @@ jobs:
         run: |
           pip install -q requests
           ID=$(head -1 jobs/revisar.txt | tr -d '[:space:]')
-          curl -sSfL -o s.mp4 https://github.com/sGTA123777/zona-gta/releases/download/short-$ID/short.mp4
+          URL=$(sed -n 2p jobs/revisar.txt | tr -d '[:space:]')   # opcional: URL del video final (p. ej. ref-videos/final/x.mp4)
+          [ -z "$URL" ] && URL=https://github.com/sGTA123777/zona-gta/releases/download/short-$ID/short.mp4
+          curl -sSfL -o s.mp4 "$URL"
           python motor/revisar.py s.mp4 jobs/$ID/job.json revision.md
-          gh release upload short-$ID revision.md --clobber -R ${{ github.repository }}
+          gh release upload short-$ID revision.md --clobber -R ${{ github.repository }} || gh release create rev-$ID revision.md --title rev-$ID --notes "Revisión $ID" -R ${{ github.repository }} || gh release upload rev-$ID revision.md --clobber -R ${{ github.repository }}
