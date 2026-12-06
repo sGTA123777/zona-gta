@@ -1,0 +1,107 @@
+{
+ "lufs_ins": -10,
+ "inserts": [
+  {
+   "tras": "Big Smoke te gritaba esto",
+   "clip": "t51/ins1.mp4  (rama ref-videos)",
+   "ini": 0,
+   "fin": 4.25,
+   "caps": [
+    [
+     0.3,
+     1.12,
+     "ALL WE HAD TO DO",
+     "white"
+    ],
+    [
+     1.12,
+     1.8,
+     "WAS FOLLOW",
+     "white"
+    ],
+    [
+     1.8,
+     2.8,
+     "THE DAMN TRAIN",
+     "white"
+    ],
+    [
+     2.8,
+     3.75,
+     "CJ!",
+     "yellow"
+    ]
+   ],
+   "trad": [
+    [
+     0.3,
+     1.8,
+     "«Solo teníamos que seguir»"
+    ],
+    [
+     1.8,
+     3.9,
+     "«el maldito tren, CJ»"
+    ]
+   ]
+  },
+  {
+   "tras": "y le dicen esto",
+   "clip": "t51/ins2.mp4  (rama ref-videos)",
+   "ini": 0,
+   "fin": 4.5,
+   "caps": [
+    [
+     0.18,
+     1.23,
+     "ALL YOU HAD TO DO",
+     "white"
+    ],
+    [
+     1.23,
+     1.98,
+     "WAS GET ON",
+     "white"
+    ],
+    [
+     1.98,
+     2.85,
+     "THE DAMN TRAIN",
+     "white"
+    ],
+    [
+     2.85,
+     3.58,
+     "LUCIA!",
+     "yellow"
+    ],
+    [
+     3.62,
+     4.45,
+     "EXCUSE ME?",
+     "white"
+    ]
+   ],
+   "trad": [
+    [
+     0.18,
+     1.95,
+     "«Solo tenías que subirte»"
+    ],
+    [
+     1.95,
+     3.58,
+     "«al maldito tren, Lucía»"
+    ],
+    [
+     3.62,
+     4.45,
+     "«¿Perdón?»"
+    ]
+   ],
+   "zoom_at": 3.62,
+   "zoom": 1.18
+  }
+ ],
+ "uso": "python3 motor/splice.py short.mp4 words.json plan.json final.mp4 timeline.json  (short/words/timeline del release short-51b; clips de ref-videos/t51)"
+}
