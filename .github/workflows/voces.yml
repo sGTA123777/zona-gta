@@ -12,8 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
-      - run: pip install -q requests && pip install -q requests edge-tts && (pip install -q --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/resemble-ai/chatterbox || pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts || true)
+      - run: sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: pip install -q requests
       - run: mkdir -p out && python motor/voces_prueba4.py 2>&1 | tee out/log.txt
       - name: Calidad alta (normal 48k/192k + mejorada con IA resemble-enhance)
         run: |
