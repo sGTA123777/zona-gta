@@ -391,6 +391,45 @@
    "juez": "juez-voz51: voz de 51b 3 de 3 contra 51a",
    "revision": "rev-51c: Gemini PUBLICAR; gancho 9, retención 7, coherencia 8, imagen 6, 100k 8/10; críticas: voz TTS, imagen algo suave, pedir SFX/zoom en 'Excuse me?' (zoom agregado)",
    "prueba": "audio original de los memes dentro del Short narrado (splice local) + traducción chica + pantalla dividida al final"
+  },
+  {
+   "id": "52a",
+   "fecha": "2026-12-06",
+   "tema": "La Llorona (mujer fantasma) en GTA 6: de madrugada en Lummox County, si manejas solo, el carro se apaga en la niebla, ella se arrastra al parabrisas, llora afuera y aparece en el asiento del copiloto; el carro queda embrujado (cajuela, vidente Rita: 'She is in there'), arde con ella adentro; si no haces nada explota, si le disparas a la ventana liberas su alma (Focus +1%)",
+   "tipo": "detalle/curiosidad de terror (easter egg + historia con dos finales)",
+   "referencia": "Rifle Gaming dCvW-IuTeeA 'Here's Why You NEED TO SAVE THE GHOST WOMAN in GTA 6' (165k en <24 h, 6-dic); IGN x2jygdevpBQ 160k; Lootward _InNi3vF2QQ 322k; en español solo copias chicas (máx. 10k)",
+   "clips": "TheJizzy eZEaz6Uqy4Q, JackStarGaming BcjdFMBXsVc, SaKu 3NuyWe26b6k, MS Tech Tutorials nL1WKTFGtfM (mapa)",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-52a/short.mp4",
+   "estado": "no publicado: render base (franja negra arriba en el gancho, flecha se quedaba en la toma siguiente) → 52b"
+  },
+  {
+   "id": "52b",
+   "fecha": "2026-12-06",
+   "tema": "La Llorona (mujer fantasma) en GTA 6: de madrugada en Lummox County, si manejas solo, el carro se apaga en la niebla, ella se arrastra al parabrisas, llora afuera y aparece en el asiento del copiloto; el carro queda embrujado (cajuela, vidente Rita: 'She is in there'), arde con ella adentro; si no haces nada explota, si le disparas a la ventana liberas su alma (Focus +1%)",
+   "tipo": "detalle/curiosidad de terror (easter egg + historia con dos finales)",
+   "referencia": "Rifle Gaming dCvW-IuTeeA 'Here's Why You NEED TO SAVE THE GHOST WOMAN in GTA 6' (165k en <24 h, 6-dic); IGN x2jygdevpBQ 160k; Lootward _InNi3vF2QQ 322k; en español solo copias chicas (máx. 10k)",
+   "clips": "TheJizzy eZEaz6Uqy4Q, JackStarGaming BcjdFMBXsVc, SaKu 3NuyWe26b6k, MS Tech Tutorials nL1WKTFGtfM (mapa)",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-52b/short.mp4",
+   "estado": "no publicado: Gemini CORREGIR (carro distinto entre tomas: Jason rojo / Lucía plateado) → 52c",
+   "revision": "Gemini: gancho 6, retención 6, coherencia 6, imagen 5, 100k 6/10"
+  },
+  {
+   "id": "52c",
+   "fecha": "2026-12-06",
+   "tema": "La Llorona (mujer fantasma) en GTA 6: de madrugada en Lummox County, si manejas solo, el carro se apaga en la niebla, ella se arrastra al parabrisas, llora afuera y aparece en el asiento del copiloto; el carro queda embrujado (cajuela, vidente Rita: 'She is in there'), arde con ella adentro; si no haces nada explota, si le disparas a la ventana liberas su alma (Focus +1%)",
+   "tipo": "detalle/curiosidad de terror (easter egg + historia con dos finales)",
+   "referencia": "Rifle Gaming dCvW-IuTeeA 'Here's Why You NEED TO SAVE THE GHOST WOMAN in GTA 6' (165k en <24 h, 6-dic); IGN x2jygdevpBQ 160k; Lootward _InNi3vF2QQ 322k; en español solo copias chicas (máx. 10k)",
+   "clips": "TheJizzy eZEaz6Uqy4Q, JackStarGaming BcjdFMBXsVc, SaKu 3NuyWe26b6k, MS Tech Tutorials nL1WKTFGtfM (mapa)",
+   "hora_salida": "19:00 -07:00 (planeada)",
+   "formato": "narrado de terror (voz Gemini Charon estilo creepypasta, misma voz de 52a), 34 s, tomas 9:16 pre-recortadas (ref-videos/l52), mapa con flecha roja, audio del juego a 0.15 sin groserías",
+   "titulo": "La Llorona está en GTA 6… y se sube a tu carro 😱 #gta6",
+   "postId": "35b0c1d6-59fa-4246-8bdf-6c613e6d70a8",
+   "url": "https://github.com/sGTA123777/zona-gta/releases/download/short-52c/short.mp4",
+   "estado": "LISTO pero NO publicado: borrador de vidIQ creado (público, publishAt 19:00) y el permiso para publicar fue denegado en la sesión; falta que Pulines lo apruebe/publique",
+   "comentario": "¿La salvarías 🙏 o la dejarías arder 🔥? 👇",
+   "cancion": "musica_lib/misterio.mp3",
+   "revision": "rev 52c: Gemini gancho 9, retención 7, coherencia 8, imagen 6, 100k 7/10; CORREGIR por la vidente 'live-action' (es Rita del juego, gameplay real), flecha/mapa y subtítulos (estilo del canal) → ignorado según §7",
+   "prueba": "tema de terror con ícono mexicano (La Llorona) + historia con escalada y dos finales + pregunta con bandos"
   }
  ],
  "28": {
