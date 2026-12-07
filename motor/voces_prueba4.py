@@ -1,15 +1,14 @@
 # Muestras de TONO de voz para Shorts de terror/misterio (misma frase, distintos estilos y voces de Gemini)
 import os, json, base64, subprocess, requests
-TXT = "No mucha gente lo sabe, pero dentro de GTA 6 hay otro juego escondido… y es de terror. Si encuentras las once notas… se abre una puerta en el muelle… que no lleva a ningún lado. La cruzas… y apareces en la cabaña del creador."
+TXT = "En GTA 6, si matas a alguien que iba paseando a su perro… el perro no se va, eh. Se acerca despacito, le baja la cabeza… y ahí se queda. Luego se acuesta a su lado, como esperando a que se levante. Neta, Rockstar logró que un perro te haga sentir culpable."
 TXT = TXT.replace("GTA", "ge te a")
 key = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True)
 EST = {
- "1_susurro": "Native Mexican Spanish speaker. Half-whispering close to the microphone, like telling a scary secret at night so nobody else hears. Low, breathy, intimate, slow, tense pauses before each reveal. Not theatrical.",
- "2_amigo_miedo": "Native Mexican Spanish speaker, a 20-something guy telling his friend a creepy thing he found in a game, speaking quietly because it gives him chills. Natural, conversational, a bit nervous, genuine, not an announcer.",
- "3_creepypasta": "Native Mexican Spanish storyteller of horror stories (creepypasta narrator). Deep, calm, low voice, slow and steady, dark and serious, short dramatic pauses. No shouting.",
- "4_intriga_rapida": "Native Mexican Spanish speaker, quiet but energetic, like a gamer revealing a hidden secret fast to keep you hooked: low volume, quick rhythm, tension rises, slight awe at the end.",
+ "1_amigo": "A real 22-year-old guy from northern Mexico telling his friend, face to face, something that just happened to him in a game. Casual, imperfect, natural rhythm with real micro-pauses and breaths, slightly lower voice on the sad part. Not a narrator, not an announcer, not reading: just talking.",
+ "2_impactado": "A young Mexican gamer still a bit shocked by what he saw, talking quietly to a friend. Natural, sincere, a little emotional, uneven pacing like real speech, small breath before the last line. Zero radio voice.",
+ "3_tiktok": "Native Mexican Spanish content creator recording a quick voice note for TikTok, relaxed and conversational, warm, real intonation ups and downs, tiny hesitations. Sounds like a person, never like a text-to-speech.",
 }
-VOCES = ["Sadaltager", "Charon", "Enceladus", "Algenib"]
+VOCES = ["Puck", "Achird", "Umbriel", "Iapetus"]
 def buscar(o):
     if isinstance(o, dict):
         d = o.get("data")
@@ -19,7 +18,7 @@ def buscar(o):
         for x in o:
             v = buscar(x)
             if v: return v
-pares = [(e, v) for e in EST for v in VOCES[:2]] + [("1_susurro", "Enceladus"), ("3_creepypasta", "Algenib"), ("2_amigo_miedo", "Enceladus")]
+pares = [("1_amigo","Puck"),("1_amigo","Achird"),("2_impactado","Umbriel"),("2_impactado","Iapetus"),("3_tiktok","Puck"),("3_tiktok","Achird")]
 for e, v in pares:
     body = {"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": TXT, "annotations": [{"type": "speech_metadata", "style": EST[e]}]}]}],
             "response_format": {"type": "audio"}, "generation_config": {"temperature": 1.5, "speech_config": [{"voice": v}]}}
