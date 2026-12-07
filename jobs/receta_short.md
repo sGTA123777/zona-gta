@@ -38,13 +38,13 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Audio: J-cut (audio de la siguiente toma 0.2 s antes), sonido del juego bajo la voz, SFX suaves (-18 a -22 dB) solo en transiciones clave. Música: bajarla o cortarla en seco antes de la frase importante, no plana todo el video.
 - Voz: NO quitar todas las pausas (voz_gapless con cuidado): dejar respiración antes del remate. Tono que cambia, no entusiasmo constante.
 - Subtítulos: bloques de 2-4 palabras que formen idea (no cortar en "y/de/que"), tipografía sobria, resaltar solo 1 palabra clave por frase, sin neón ni rebote igual en todo.
-- Guion: frases cortas como habla la gente, con palabras generales (NO "chavas", "morras" ni modismos fuertes; sí "chicas", "personas"). Terminar con CTA corto: "Suscríbete para más secretos de GTA 6" (o cierre en loop). PROHIBIDO "¿Sabías que…?", "el 99 % no sabe", "nadie habla de esto", "brutal/impactante/secreto oculto", moraleja final de manual.
+- Guion: frases cortas como habla la gente, con palabras generales (NO "chavas", "morras" ni modismos fuertes; sí "chicas", "personas"). Terminar con CTA corto "Suscríbete para más GTA 6", enlazado en loop con el gancho. PROHIBIDO "¿Sabías que…?", "el 99 % no sabe", "nadie habla de esto", "brutal/impactante/secreto oculto", moraleja final de manual.
 - B-roll no literal: gameplay real que acompañe la historia, no ilustrar palabra por palabra.
 - Continuidad: misma corrección de color y grano sutil (3-5 %) en todas las tomas; no mezclar estilos.
 
 ## Retención y loop (7-dic, web + Gemini)
 - Primer 1-2 s decide todo: arrancar con movimiento/el momento más fuerte, nunca toma abierta ni contexto.
-- LOOP: la última frase conecta con la primera (el final se corta y "empieza" el gancho), corte limpio sin cuadro de cierre. La pregunta con opciones va en el comentario fijado, no al final del video.
+- LOOP: la última frase es el CTA "Suscríbete para más GTA 6" y debe sonar natural seguida de la primera (corte seco al gancho), sin cuadro de cierre. La pregunta con opciones va en el comentario fijado, no al final del video.
 - Duración corta (13-20 s); meta: >90 % visto y >1.5 repeticiones.
 - Cortes frecuentes (~1.5-2 s) cuando cambia la acción, pero sin mover la cámara artificialmente (cámara quieta dentro de la toma).
 - Voz: español de México natural, alguna expresión local suave ("neta") si va con el tema, sin exagerar.
