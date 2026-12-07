@@ -5,7 +5,7 @@
 set -e
 id=$1; R=sGTA123777/zona-gta; cd "$(dirname "$0")/.."
 git pull -q --rebase || true
-echo "$id" > jobs/actual.txt
+echo "$id $(date +%s)" > jobs/actual.txt
 git add "jobs/$id" jobs/actual.txt && git commit -qm "short $id" && git push -q
 sleep 60
 for i in $(seq 1 40); do

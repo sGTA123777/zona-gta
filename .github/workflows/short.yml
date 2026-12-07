@@ -2,6 +2,7 @@ name: short
 on:
   push:
     paths: ['jobs/actual.txt']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency: {group: short, cancel-in-progress: false}
@@ -30,7 +31,7 @@ jobs:
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
         run: |
-          ID=$(tr -d '[:space:]' < jobs/actual.txt)
+          ID=$(awk 'NR==1{print $1}' jobs/actual.txt)
           echo "ID=$ID" >> $GITHUB_ENV
           export ASR_DIR=$GITHUB_WORKSPACE/asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
           python motor/hacer.py "$ID" 2>&1 | tee out_log.txt
