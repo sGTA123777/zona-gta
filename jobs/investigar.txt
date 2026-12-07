@@ -1,2 +1,2 @@
-mejora_short
-Canal de YouTube Shorts de GTA 6 en español (voz IA, clips de gameplay recortados a vertical). Mejores Shorts: 31k y 18k vistas. ¿Qué técnicas concretas, poco conocidas y comprobadas aumentan retención, loop y vistas en Shorts en 2026 (primer segundo, loop, ritmo, título, audio, final)? Lista priorizada y breve.
+tts_humano
+¿Cuál es el modelo de voz IA (TTS) más humano y natural en español de México en 2026 que sea GRATIS (open source o plan gratis con uso comercial) y que se pueda correr automático en GitHub Actions sin GPU? Compara Chatterbox Multilingual, Higgs Audio, VibeVoice, F5-TTS, XTTS, Fish Speech, Gemini TTS. Licencias, calidad en español, velocidad en CPU. Breve y priorizado.
