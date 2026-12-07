@@ -7,6 +7,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Formatos que funcionan: emocional/curioso de tendencia (perro 18k), easter egg/referencia (Tortugas 31k, Coyote 17k, Mario 9k). Flojos medidos: "streamers" (2.2k), Silent Hill (1.3k). Solo anotar datos medidos, nunca suposiciones.
 - Voz según el tono del tema. Lo que se dice se ve (mapa con flecha si hay lugar; flecha roja, no círculo).
 - PROHIBIDO: bloques de texto grandes arriba, cámara lenta, emojis/polaroids en la edición, desnudos, gore, voces clonadas de creadores reales.
+- SOLO 2 Shorts por día: 2:00 pm y 7:00 pm (Hermosillo). Nada a las 10 am ni horarios extra.
 - Nunca publicar sin "sí" de Pulines, salvo tareas programadas que lo digan. Nunca entrar a su cuenta ni usar cookies.
 - NITIDEZ: cero tomas borrosas. Fuentes 1080p+ (ideal 4K tráiler/gameplay oficial). tomas.py marca BORROSO (fuente <1080, recorte <700 px o nitidez <2.4): reemplazar esa toma, no subirla así. Nunca usar clips re-subidos de X/TikTok de baja calidad (fallo del Short del perro).
 - Antes de enseñar/subir: responder ¿vistas/likes/subs? ¿engancha? ¿puntos débiles?
