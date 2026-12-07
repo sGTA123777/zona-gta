@@ -20,7 +20,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 5. Publicar: vidiq_video_upload (URL raw de ref-videos) → vidiq_social_post_draft_create → publish. Máx 3 subidas/día (vidIQ gratis).
 6. Anotar en jobs/historial.json y push. Avisar a Pulines con título + link.
 8. Miniatura: ver la hoja de cuadros del Short, escoger el cuadro más fuerte y nítido (personaje/momento clave; NO mapas, NO borrosos, NO etiquetas de otros) y escribir jobs/miniatura.txt "videoId|release_id|segundo" + push (API oficial).
-7. Cuando el Short ya esté PÚBLICO: escribir jobs/comentar.txt (línea 1 videoId, línea 2 comentario coherente con CTA) y push → workflow comentar publica el comentario del canal y manda aviso al celular (ntfy) para que Pulines lo fije.
+7. Cuando el Short ya esté PÚBLICO: escribir jobs/comentar.txt (línea 1 videoId, línea 2 comentario según "Comentario que no suene a IA") y push → workflow comentar publica el comentario del canal y manda aviso al celular (ntfy) para que Pulines lo fije.
 
 ## Ahorro de tokens (Pulines: lo mínimo posible, mismo rendimiento)
 - La BÚSQUEDA DEL TEMA la hace Gemini gratis: escribe jobs/investigar.txt (1a línea etiqueta, resto: "¿Qué es lo más viral de GTA 6 en las últimas 24 h? Top 5 con fecha/hora, vistas y links de YouTube Shorts 1080p"), push, y lee solo el resultado. Máximo 2 WebSearch propias para confirmar el ganador.
@@ -42,9 +42,16 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - B-roll no literal: gameplay real que acompañe la historia, no ilustrar palabra por palabra.
 - Continuidad: misma corrección de color y grano sutil (3-5 %) en todas las tomas; no mezclar estilos.
 
+## Comentario que no suene a IA (Pulines, 7-dic)
+- Escrito como en el celular: corto (máx. ~15 palabras), casi todo en minúsculas, sin puntuación perfecta ni "…".
+- PROHIBIDO: "👇", "Team X o Team Y", un emoji por opción, dos preguntas seguidas.
+- Máximo 1 emoji o "jaja", y muchas veces ninguno. No repetir la estructura de los últimos comentarios.
+- Una opinión o reacción concreta del tema y, si acaso, una pregunta suelta. Nunca inventar que jugamos o probamos algo.
+- Ejemplos de tono (no copiar): "yo sí me bajaba a ayudar a la llorona, aunque me quede sin carro" · "lo del tren no me lo esperaba jaja" · "la del yate o la del lodo? yo digo yate"
+
 ## Retención y loop (7-dic, web + Gemini)
 - Primer 1-2 s decide todo: arrancar con movimiento/el momento más fuerte, nunca toma abierta ni contexto.
-- LOOP: la última frase es el CTA "Suscríbete para más GTA 6" y debe sonar natural seguida de la primera (corte seco al gancho), sin cuadro de cierre. La pregunta con opciones va en el comentario fijado, no al final del video.
+- LOOP: la última frase es el CTA "Suscríbete para más GTA 6" y debe sonar natural seguida de la primera (corte seco al gancho), sin cuadro de cierre. La pregunta va en el comentario fijado, no al final del video.
 - Duración corta (13-20 s); meta: >90 % visto y >1.5 repeticiones.
 - Cortes frecuentes (~1.5-2 s) cuando cambia la acción, pero sin mover la cámara artificialmente (cámara quieta dentro de la toma).
 - Voz: español de México natural, alguna expresión local suave ("neta") si va con el tema, sin exagerar.

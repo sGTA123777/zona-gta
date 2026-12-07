@@ -28,6 +28,9 @@ for vid, texto in P:
  cid = j["id"]
  link = f"https://www.youtube.com/watch?v={vid}&lc={cid}"
  print("OK comentario", cid, link)
- requests.post("https://ntfy.sh/zonagta-pulines-7k3q", data=f"Fija el comentario: {texto[:80]}".encode(),
-               headers={"Title": "ZONA GTA: fija el comentario", "Click": link, "Tags": "pushpin"}, timeout=30)
+ # La app de YouTube abre con la cuenta que esté activa; Studio recuerda el canal ZONA GTA.
+ studio = f"https://studio.youtube.com/video/{vid}/comments"
+ requests.post("https://ntfy.sh/zonagta-pulines-7k3q", data=f"Fija el comentario (canal ZONA GTA): {texto[:80]}".encode(),
+               headers={"Title": "ZONA GTA: fija el comentario", "Click": studio, "Tags": "pushpin",
+                        "Actions": f"view, Abrir en Studio, {studio}; view, Ver en YouTube, {link}"}, timeout=30)
  print("OK aviso enviado")
