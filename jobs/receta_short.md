@@ -75,3 +75,8 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - "punch" SOLO en el remate (1–2 por Short); el resto "hold".
 - Tráiler 1: la del balcón limpia 37.45–38.75 s (antes de 37.3 es aérea).
 - job.json nuevo: cambiar "id" y "slug" (si no, align4 falla con KeyError). miniatura.txt usa el id ("57a"), no "short-57a".
+
+## Tema (manda sobre todo lo demás, 7-dic)
+- Solo lo MÁS viral de las ÚLTIMAS 24 h. Entre más reciente, mejor: lo de hace 3 h le gana a lo de hace 20 h si está pegando.
+- Busca primero: Reddit r/GTA6 (rising/top hoy), X, YouTube Shorts de hoy con muchas vistas por hora, noticias. Mide "vistas por hora" del video fuente.
+- Solo si no hay nada fuerte en 24 h, amplía a 48 h. Nunca easter eggs viejos ni temas ya hechos (jobs/canal_videos.tsv, historial.json).
