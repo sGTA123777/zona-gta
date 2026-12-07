@@ -4,7 +4,7 @@
 Uso:  python3 motor/tomas.py tomas.json [nombre ...]
 tomas.json = {"dir": "p51", "fuentes": {"v1": "/ruta/v1.mp4"},
               "tomas": {"hook": ["v1", 49.6, 1180, 0, 900, 4]}}
-  toma = [fuente, segundo, centro_x_px, y0, alto, duracion(opcional=4)]
+  toma = [fuente, segundo, centro_x_px, y0, alto, duracion(opcional=4), "seguir"(opcional)]
 Salida: /tmp/tomas/<dir>/hoja.jpg (hoja de cuadros) + URLs listas para job.json
 """
 import json, os, subprocess, sys
@@ -20,7 +20,29 @@ for n, v in cfg["tomas"].items():
     W, H = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                      "stream=width,height", "-of", "csv=p=0", src]).decode().split()[0].split(",")[:2])
     w = int(h * 9 / 16) // 2 * 2; h = h // 2 * 2; x = max(0, min(W - w, int(cx - w / 2)))
-    vf = f"crop={w}:{h}:{x}:{y0},scale=1080:1920:flags=lanczos,{Q},setsar=1,fps=30,format=yuv420p"
+    xs = str(x)
+    if len(v) > 6 and v[6] == "seguir":   # encuadre que sigue la acción (movimiento), suave
+        import numpy as np
+        pts = []
+        for k in np.arange(0, dur + 0.01, 0.5):
+            r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t + k:.2f}", "-i", src, "-frames:v", "2",
+                                "-vf", "scale=320:-2,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+            hh = len(r) // 640
+            if hh < 4: continue
+            a = np.frombuffer(r[:320 * hh * 2], np.uint8).reshape(2, hh, 320).astype(float)
+            e = np.abs(a[1] - a[0]).sum(0); e = np.convolve(e, np.ones(25) / 25, "same")
+            if e.sum() < 50: pts.append((k, cx)); continue
+            mx = float((e * np.arange(320)).sum() / e.sum()) * W / 320
+            pts.append((k, 0.6 * mx + 0.4 * cx))   # mezcla con el centro que escogí
+        if len(pts) > 1:
+            sm = [pts[0][1]]
+            for _, val in pts[1:]: sm.append(sm[-1] * 0.6 + val * 0.4)   # suavizado tipo camarógrafo
+            xs_ = [max(0, min(W - w, int(c - w / 2))) for c in sm]
+            ex = str(xs_[-1])
+            for (k, _), xa, xb in reversed(list(zip(pts[:-1], xs_[:-1], xs_[1:]))):
+                ex = f"if(lt(t,{k + 0.5:.2f}),{xa}+({xb}-{xa})*(t-{k:.2f})/0.5,{ex})"
+            xs = f"'{ex}'"
+    vf = f"crop={w}:{h}:{xs}:{y0},scale=1080:1920:flags=lanczos,{Q},setsar=1,fps=30,format=yuv420p"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-vf", vf,
                     "-c:a", "aac", "-b:a", "160k", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
                     f"{out}/{n}.mp4"], check=True)
@@ -49,7 +71,7 @@ if not os.path.isdir(rv):
     subprocess.run(["git", "-C", os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "worktree", "add", "-f", rv, "origin/ref-videos"], capture_output=True)
 os.makedirs(f"{rv}/{d}", exist_ok=True)
-subprocess.run(f"cp {out}/*.mp4 {rv}/{d}/ && cd {rv} && git add {d} && git commit -qm 'tomas {d}' "
+subprocess.run(f"cp {out}/*.mp4 {rv}/{d}/ && cd {rv} && git add {d} && git commit -qm 'tomas {d}' && git pull -q --rebase origin ref-videos "
                f"&& git push -q origin HEAD:ref-videos", shell=True)
 print(f"hoja: {out}/hoja.jpg")
 for n in cfg["tomas"]:

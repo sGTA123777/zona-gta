@@ -214,6 +214,7 @@ def plan(vid):
     if v.get("v9"): sfx = extra.pop("sfx"); hits = extra.pop("hits", hits)
     tl = dict(id=vid, slug=v["slug"], tone=v.get("tone", "#22E3D6"), duration=dur, hook=v["hook"], hookEnd=round(hook_end + 0.25, 3),
               shots=shots, kw=kws, hits=hits, caps=caps, sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')), v9=bool(v.get('v9')), v10=bool(v.get('v10')), **extra)
+    tl["loop"] = bool((v.get("job") or {}).get("loop"))
     json.dump(tl, open(f"{d}/timeline.json", "w"), ensure_ascii=False, indent=1)
     print(f"{vid}: {dur:.1f}s  tomas={len(shots)} (cada {dur/len(shots):.1f}s)  claves={len(kws)}  golpes={len(hits)}  subtítulos={len(caps)}")
 

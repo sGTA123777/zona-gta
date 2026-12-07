@@ -335,14 +335,16 @@ def game_audio(tl, n):
     for s_ in tl["shots"]:
         c = s_.get("clip")
         if not c or c not in C: continue
-        src, st = C[c][:2]; a0 = st + float(s_.get("cs", 0)); d = s_["t1"] - s_["t0"]
+        src, st = C[c][:2]; d = s_["t1"] - s_["t0"]
+        jc = float(M._j.get("jcut", 0)) if s_["t0"] > 0.3 else 0.0     # J-cut: el audio de la toma entra antes que la imagen
+        a0 = max(0.0, st + float(s_.get("cs", 0)) - jc); d += jc
         if d <= 0.05: continue
         tmp = tempfile.mktemp(suffix=".wav")
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a0), "-i", "src_in/" + src, "-t", str(d + 0.05), "-vn", "-ac", "2", "-ar", str(SR), tmp])
         if r.returncode != 0 or not os.path.exists(tmp): continue
         x, _ = sf.read(tmp, dtype="float64"); os.remove(tmp)
         if x.ndim == 1: x = np.stack([x, x], 1)
-        i0 = int(s_["t0"] * SR); L = min(len(x), n - i0)
+        i0 = max(0, int((s_["t0"] - jc) * SR)); L = min(len(x), n - i0)
         if L <= 0: continue
         x = x[:L]; f = min(int(0.03 * SR), L // 2)
         if f > 0: x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
@@ -370,7 +372,8 @@ def build(vid):
     # entrada: el beat cae después del gancho con un corte seco; ducking bajo la voz
     act = np.sqrt(np.maximum(lp(v * v, 6), 0)); duck = 0.55 + 0.45 * (1 - np.clip(act / 0.07, 0, 1))
     he = int(tl["hookEnd"] * SR); pre = np.ones(n); pre[:he] = 0.55
-    fo = int(0.8 * SR); pre[-fo:] *= np.linspace(1, 0.4, fo)
+    fo = int(0.8 * SR)
+    if not tl.get("loop"): pre[-fo:] *= np.linspace(1, 0.4, fo)       # loop: sin fade final, corte seco que regresa al inicio
     if tl.get("song"):
         pre[:he] = 1.0
         duck = 0.42 + 0.58 * (1 - np.clip(act / 0.07, 0, 1))
@@ -392,7 +395,7 @@ def build(vid):
     ir = np.random.default_rng(3).standard_normal(int(0.25 * SR)) * np.exp(-np.arange(int(0.25 * SR)) / (0.05 * SR)); ir = lp(ir, 5000)
     room = signal.fftconvolve(v, ir)[:n]; room = room / (np.sqrt(np.mean(room ** 2)) + 1e-9) * np.sqrt(np.mean(v ** 2)) * 0.12
     v = v + room
-    ga = game_audio(tl, n) if tl.get("v7") else None
+    ga = game_audio(tl, n)   # None si el job no tiene audio_juego
     if ga is not None:
         gd = 0.35 + 0.65 * (1 - np.clip(act / 0.07, 0, 1))
         ga = ga * gd[:, None]
