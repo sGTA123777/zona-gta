@@ -43,7 +43,12 @@ for n, v in cfg["tomas"].items():
                 ex = f"if(lt(t,{k + 0.5:.2f}),{xa}+({xb}-{xa})*(t-{k:.2f})/0.5,{ex})"
             xs = f"'{ex}'"
     vf = f"crop={w}:{h}:{xs}:{y0},scale=1080:1920:flags=lanczos,{Q},setsar=1,fps=30,format=yuv420p"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-vf", vf,
+    if cfg.get("panel"):   # menos zoom: panel 4:5 nítido al centro + fondo del mismo clip desenfocado
+        pw = int(h * 4 / 5) // 2 * 2; px = max(0, min(W - pw, int(cx - pw / 2)))
+        vf = (f"split[a][b];[a]crop={pw}:{h}:{px}:{y0},scale=1080:1350:flags=lanczos,{Q}[fg];"
+              f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
+              f"[bg][fg]overlay=0:285,setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-filter_complex" if cfg.get("panel") else "-vf", vf,
                     "-c:a", "aac", "-b:a", "160k", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
                     f"{out}/{n}.mp4"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1", "-i", f"{out}/{n}.mp4", "-frames:v", "1",
