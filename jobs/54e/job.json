@@ -1,0 +1,152 @@
+{
+ "id": "54e",
+ "slug": "chicas-trailer-gta6",
+ "fuentes": {
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/hook.mp4",
+  "lodotr.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/lodotr.mp4",
+  "encontr.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/encontr.mp4",
+  "yate.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/yate.mp4",
+  "lucia.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/lucia.mp4",
+  "club.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/club.mp4",
+  "dos.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/dos.mp4",
+  "npc.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/npc.mp4"
+ },
+ "texto": "¿Te acuerdas de las dos chavas virales del primer tráiler de GTA 6? Ya las encontraron dentro del juego. La del balcón sale en un yate, en la misión del jet ski… y si le hablas con Lucía, te dice que es modelo famosa. Y la del bikini de bandera está en el club de lodo de Kelly County… pero ahí es solo una NPC más.",
+ "clips": {
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "lodotr": [
+   "lodotr.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "encontr": [
+   "encontr.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "yate": [
+   "yate.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "lucia": [
+   "lucia.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "club": [
+   "club.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "dos": [
+   "dos.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "npc": [
+   "npc.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "las dos chavas virales",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "del primer tráiler de GTA 6",
+   "clip:lodotr@0",
+   "hold"
+  ],
+  [
+   "Ya las encontraron dentro del juego",
+   "clip:encontr@0",
+   "hold"
+  ],
+  [
+   "La del balcón sale en un yate",
+   "clip:yate@0",
+   "hold"
+  ],
+  [
+   "y si le hablas con Lucía",
+   "clip:lucia@0",
+   "hold"
+  ],
+  [
+   "Y la del bikini de bandera",
+   "clip:dos@0",
+   "hold"
+  ],
+  [
+   "está en el club de lodo",
+   "clip:club@0",
+   "hold"
+  ],
+  [
+   "pero ahí es solo una NPC más",
+   "clip:npc@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "tráiler",
+  "encontraron",
+  "balcón",
+  "famosa",
+  "bandera",
+  "NPC"
+ ],
+ "senales": [],
+ "audio_juego": [],
+ "juego_vol": 0.18,
+ "voz_temp": 1.3,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "voz_estilo": "",
+ "formato": "chicas virales del tráiler 2023 encontradas en GTA 6 (noticia 6-dic)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54e/voz.wav",
+ "jcut": 0,
+ "loop": true
+}
