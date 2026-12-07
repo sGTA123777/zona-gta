@@ -1,0 +1,18 @@
+name: comentar
+on:
+  push:
+    paths: ['jobs/comentar.txt']
+  workflow_dispatch:
+jobs:
+  comentar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comentario del canal + aviso al celular
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q requests
+          python3 motor/comentar.py
