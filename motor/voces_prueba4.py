@@ -1,6 +1,6 @@
 # Muestras de TONO de voz para Shorts de terror/misterio (misma frase, distintos estilos y voces de Gemini)
 import os, json, base64, subprocess, requests
-TXT = "¿Te acuerdas de las dos chicas virales del primer tráiler de GTA 6? Ya las encontraron dentro del juego. La del balcón sale en un yate, en la misión del jet ski… y si le hablas con Lucía, te dice que es modelo famosa. Y la del bikini de bandera está en el club de lodo de Kelly County… pero ahí es solo una NPC más. Suscríbete para más secretos de GTA 6."
+TXT = "Las dos chicas virales del primer tráiler de GTA 6… ya están dentro del juego. La del balcón sale en un yate, en la misión del jet ski, y si le hablas con Lucía, te dice que es modelo famosa. Y la del bikini de bandera está en el club de lodo de Kelly County… pero ahí es solo una NPC más. Suscríbete, porque…"
 TXT = TXT.replace("GTA", "ge te a").replace("NPC", "ene pe ce")
 key = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True); os.makedirs("raw", exist_ok=True)
 EST = {
