@@ -69,3 +69,9 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - audio_juego SOLO si la fuente es gameplay limpio: transcribir cada fuente (oido/Whisper); si tiene voz/narración/streamer → NO va en audio_juego.
 - Transcribir el short.mp4 final: solo debe oírse NUESTRA voz. Cualquier otra voz = rehacer.
 - Antes de editar: analizar 2-3 Shorts de GTA 6 de creadores grandes (vidiq_watch_shortform_content o Gemini con oido) y copiar su estilo de edición (duración de tomas, encuadre, texto, audio, final).
+
+## Encuadre por toma (desde 57a)
+- "full" = primer plano / una persona llena el cuadro. "panel" = escena abierta, grupo, vehículo, mapa (menos zoom, fondo desenfocado).
+- "punch" SOLO en el remate (1–2 por Short); el resto "hold".
+- Tráiler 1: la del balcón limpia 37.45–38.75 s (antes de 37.3 es aérea).
+- job.json nuevo: cambiar "id" y "slug" (si no, align4 falla con KeyError). miniatura.txt usa el id ("57a"), no "short-57a".
