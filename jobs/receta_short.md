@@ -19,6 +19,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 4. `motor/hacer_short.sh <id>` → render + revisión en un comando. Ver SOLO /tmp/hoja_<id>.jpg. Corregir una vez si hace falta.
 5. Publicar: vidiq_video_upload (URL raw de ref-videos) → vidiq_social_post_draft_create → publish. Máx 3 subidas/día (vidIQ gratis).
 6. Anotar en jobs/historial.json y push. Avisar a Pulines con título + link.
+8. Miniatura: ver la hoja de cuadros del Short, escoger el cuadro más fuerte y nítido (personaje/momento clave; NO mapas, NO borrosos, NO etiquetas de otros) y escribir jobs/miniatura.txt "videoId|release_id|segundo" + push (API oficial).
 7. Cuando el Short ya esté PÚBLICO: escribir jobs/comentar.txt (línea 1 videoId, línea 2 comentario coherente con CTA) y push → workflow comentar publica el comentario del canal y manda aviso al celular (ntfy) para que Pulines lo fije.
 
 ## Ahorro de tokens
