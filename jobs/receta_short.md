@@ -57,3 +57,8 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
   5) NPCs que reaccionan raro / momentos chistosos (no streamers).
   6) Polémica de la semana explicada en 15 s.
 - Descartar si: lo hicieron 10+ canales en español ya, no tiene emoción clara, o no hay clips 1080p nítidos.
+
+## Opciones del job ya programadas (probadas 7-dic con 50r)
+- `"jcut": 0.2` audio de cada toma entra 0.2 s antes · `"loop": true` sin fade final (corte seco al inicio)
+- `"audio_juego": [nombres de archivo CON .mp4]` + `"juego_vol": 0.08` sonido del juego bajo la voz
+- `"voz_gapless": false` (deja respiraciones) · tomas.py: 7º valor `"seguir"` = encuadre que sigue la acción
