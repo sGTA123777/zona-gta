@@ -4,7 +4,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 
 ## Reglas de Pulines (no negociables)
 - Tema de las últimas 24-48 h y relevante; distinto a jobs/historial.json.
-- Formatos que funcionan: emocional/curioso de tendencia (perro 18k), easter egg/referencia (Tortugas 31k, Coyote 17k, Mario 9k). Flojos: datos útiles (código del yate), "streamers".
+- Formatos que funcionan: emocional/curioso de tendencia (perro 18k), easter egg/referencia (Tortugas 31k, Coyote 17k, Mario 9k). Flojos medidos: "streamers" (2.2k), Silent Hill (1.3k). Solo anotar datos medidos, nunca suposiciones.
 - Voz según el tono del tema. Lo que se dice se ve (mapa con flecha si hay lugar; flecha roja, no círculo).
 - PROHIBIDO: bloques de texto grandes arriba, cámara lenta, emojis/polaroids en la edición, desnudos, gore, voces clonadas de creadores reales.
 - Nunca publicar sin "sí" de Pulines, salvo tareas programadas que lo digan. Nunca entrar a su cuenta ni usar cookies.
