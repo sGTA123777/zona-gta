@@ -1,4 +1,5 @@
-voz51
-Dos tomas de la MISMA voz en off (español de México) para un Short de GTA 6 sobre la frase de Big Smoke del tren. Juzga solo la voz: ¿cuál suena más humana y natural, se entiende claro (que diga bien "Rockstar", "GTA 6" como "ge te a seis", "nos sigue ganando"), tiene el tono divertido/nostálgico correcto y NO tiene risas falsas o cosas raras? Señala cualquier palabra mal dicha con su segundo.
-https://github.com/sGTA123777/zona-gta/releases/download/short-51a/voz.wav
-https://github.com/sGTA123777/zona-gta/releases/download/short-51b/voz.wav
+vozgamer
+Voz para Short de GTA 6 en español mexicano. ¿Cuál suena MÁS HUMANA y natural (menos a IA), como un youtuber gamer real?
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/gamer_Fenrir_mejorada.mp3
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/gamer_Orus_mejorada.mp3
+https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/gamer_Algieba_mejorada.mp3
