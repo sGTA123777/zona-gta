@@ -15,6 +15,12 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q requests && pip install -q requests edge-tts && (pip install -q --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/resemble-ai/chatterbox || pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts || true)
       - run: mkdir -p out && python motor/voces_prueba4.py 2>&1 | tee out/log.txt
+      - name: Calidad alta (normal 48k/192k + mejorada con IA resemble-enhance)
+        run: |
+          for f in raw/*.wav; do n=$(basename $f .wav); ffmpeg -v error -y -i $f -ar 48000 -ac 1 -b:a 192k out/${n}_normal.mp3; done
+          pip install -q resemble-enhance || true
+          mkdir -p enh && (resemble-enhance raw enh --device cpu --nfe 64 --lambd 0.1 || true)
+          for f in enh/*.wav; do [ -f "$f" ] && ffmpeg -v error -y -i $f -ar 48000 -ac 1 -b:a 192k out/$(basename $f .wav)_mejorada.mp3; done; ls out
         env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
       - run: gh release delete voces-prueba4 -y --cleanup-tag || true; gh release create voces-prueba4 out/* -t "voces prueba" -n "muestras"
         env: {GH_TOKEN: '${{ github.token }}'}
