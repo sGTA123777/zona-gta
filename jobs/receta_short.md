@@ -22,7 +22,12 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 8. Miniatura: ver la hoja de cuadros del Short, escoger el cuadro más fuerte y nítido (personaje/momento clave; NO mapas, NO borrosos, NO etiquetas de otros) y escribir jobs/miniatura.txt "videoId|release_id|segundo" + push (API oficial).
 7. Cuando el Short ya esté PÚBLICO: escribir jobs/comentar.txt (línea 1 videoId, línea 2 comentario coherente con CTA) y push → workflow comentar publica el comentario del canal y manda aviso al celular (ntfy) para que Pulines lo fije.
 
-## Ahorro de tokens
+## Ahorro de tokens (Pulines: lo mínimo posible, mismo rendimiento)
+- La BÚSQUEDA DEL TEMA la hace Gemini gratis: escribe jobs/investigar.txt (1a línea etiqueta, resto: "¿Qué es lo más viral de GTA 6 en las últimas 24 h? Top 5 con fecha/hora, vistas y links de YouTube Shorts 1080p"), push, y lee solo el resultado. Máximo 2 WebSearch propias para confirmar el ganador.
+- El trabajo pesado (cortar tomas, voz, render, revisión Gemini, comentario, miniatura) va en GitHub Actions: tú solo escribes el job y lees el resumen.
+- Usa motor/hacer_short.sh (un comando) y espera con UN bucle `sleep`, nunca consultando una y otra vez.
+- No pegues JSON largos ni logs completos: `| tail -15`, `| cut -c1-200`.
+- Mensajes al usuario cortos; sin explicar el proceso.
 - No leer imágenes sueltas: una hoja de cuadros por paso.
 - Cortar salidas largas (`| tail`, `| cut -c1-200`). No listar tareas programadas completas.
 - No releer metodo_viral.md salvo para un detalle concreto (§8-§13).
