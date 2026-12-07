@@ -11,6 +11,11 @@ tok = requests.post("https://oauth2.googleapis.com/token", data={
     "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30).json()
 if "access_token" not in tok:
     print("ERROR token:", tok.get("error"), tok.get("error_description")); sys.exit(1)
+ch = requests.get("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                  headers={"Authorization": "Bearer " + tok["access_token"]}, timeout=30).json().get("items", [{}])[0]
+print("CANAL", ch.get("id"), ch.get("snippet", {}).get("title"))
+if ch.get("id") != "UCGqoHKZfjCa0TL2ULDzI1CQ":
+    print("ERROR canal equivocado: no se publica nada"); sys.exit(1)
 for vid, texto in P:
  vid = vid.strip(); texto = texto.strip()
  r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
