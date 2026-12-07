@@ -1,12 +1,10 @@
 # Muestras de TONO de voz para Shorts de terror/misterio (misma frase, distintos estilos y voces de Gemini)
 import os, json, base64, subprocess, requests
-TXT = "En GTA 6, si matas a alguien que iba paseando a su perro… el perro no se va, eh. Se acerca despacito, le baja la cabeza… y ahí se queda. Luego se acuesta a su lado, como esperando a que se levante. Neta, Rockstar logró que un perro te haga sentir culpable."
-TXT = TXT.replace("GTA", "ge te a")
+TXT = "¿Te acuerdas de las dos chavas virales del primer tráiler de GTA 6? Ya las encontraron dentro del juego. La del balcón sale en un yate, en la misión del jet ski… y si le hablas con Lucía, te dice que es modelo famosa. Y la del bikini de bandera está en el club de lodo de Kelly County… pero ahí es solo una NPC más."
+TXT = TXT.replace("GTA", "ge te a").replace("NPC", "ene pe ce")
 key = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True); os.makedirs("raw", exist_ok=True)
 EST = {
- "1_amigo": "A real 22-year-old guy from northern Mexico telling his friend, face to face, something that just happened to him in a game. Casual, imperfect, natural rhythm with real micro-pauses and breaths, slightly lower voice on the sad part. Not a narrator, not an announcer, not reading: just talking.",
- "2_impactado": "A young Mexican gamer still a bit shocked by what he saw, talking quietly to a friend. Natural, sincere, a little emotional, uneven pacing like real speech, small breath before the last line. Zero radio voice.",
- "3_tiktok": "Native Mexican Spanish content creator recording a quick voice note for TikTok, relaxed and conversational, warm, real intonation ups and downs, tiny hesitations. Sounds like a person, never like a text-to-speech.",
+ "gamer": "A 24-year-old Mexican gamer YouTuber with a slightly raspy, mid-low voice, telling his viewers something wild he just found in GTA 6. Energetic but relaxed, fast natural pace, real excitement in the voice, small laugh-like breath on the surprising part, short suspense pause before the reveal. Real person talking into his mic, not an announcer, not a narrator, not reading.",
 }
 VOCES = ["Puck", "Achird", "Umbriel", "Iapetus"]
 def buscar(o):
@@ -18,7 +16,7 @@ def buscar(o):
         for x in o:
             v = buscar(x)
             if v: return v
-pares = [("1_amigo","Puck"),("2_impactado","Umbriel")]
+pares = [("gamer","Fenrir"),("gamer","Orus"),("gamer","Algieba"),("gamer","Alnilam")]
 for e, v in pares:
     body = {"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": TXT, "annotations": [{"type": "speech_metadata", "style": EST[e]}]}]}],
             "response_format": {"type": "audio"}, "generation_config": {"temperature": 1.5, "speech_config": [{"voice": v}]}}
