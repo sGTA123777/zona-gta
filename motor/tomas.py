@@ -4,7 +4,9 @@
 Uso:  python3 motor/tomas.py tomas.json [nombre ...]
 tomas.json = {"dir": "p51", "fuentes": {"v1": "/ruta/v1.mp4"},
               "tomas": {"hook": ["v1", 49.6, 1180, 0, 900, 4]}}
-  toma = [fuente, segundo, centro_x_px, y0, alto, duracion(opcional=4), "seguir"(opcional)]
+  toma = [fuente, segundo, centro_x_px, y0, alto, duracion, "seguir"|"", "panel"|"full"]
+  REGLA encuadre: "full" (vertical completo) para primeros planos / una persona que llena el cuadro;
+  "panel" (4:5 con fondo desenfocado, menos zoom) para escenas abiertas, grupos, vehículos, mapas.
 Salida: /tmp/tomas/<dir>/hoja.jpg (hoja de cuadros) + URLs listas para job.json
 """
 import json, os, subprocess, sys
@@ -43,12 +45,13 @@ for n, v in cfg["tomas"].items():
                 ex = f"if(lt(t,{k + 0.5:.2f}),{xa}+({xb}-{xa})*(t-{k:.2f})/0.5,{ex})"
             xs = f"'{ex}'"
     vf = f"crop={w}:{h}:{xs}:{y0},scale=1080:1920:flags=lanczos,{Q},setsar=1,fps=30,format=yuv420p"
-    if cfg.get("panel"):   # menos zoom: panel 4:5 nítido al centro + fondo del mismo clip desenfocado
+    modo = v[7] if len(v) > 7 else ("panel" if cfg.get("panel") else "full")
+    if modo == "panel":   # menos zoom: panel 4:5 nítido al centro + fondo del mismo clip desenfocado
         pw = int(h * 4 / 5) // 2 * 2; px = max(0, min(W - pw, int(cx - pw / 2)))
         vf = (f"split[a][b];[a]crop={pw}:{h}:{px}:{y0},scale=1080:1350:flags=lanczos,{Q}[fg];"
               f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
               f"[bg][fg]overlay=0:285,setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-filter_complex" if cfg.get("panel") else "-vf", vf,
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-filter_complex" if modo == "panel" else "-vf", vf,
                     "-c:a", "aac", "-b:a", "160k", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
                     f"{out}/{n}.mp4"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1", "-i", f"{out}/{n}.mp4", "-frames:v", "1",
