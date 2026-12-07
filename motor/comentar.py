@@ -4,22 +4,25 @@ jobs/comentar.txt: línea 1 = videoId, línea 2+ = texto del comentario."""
 import os, sys, requests
 
 L = open("jobs/comentar.txt", encoding="utf-8").read().strip().splitlines()
-vid, texto = L[0].strip(), "\n".join(L[1:]).strip()
+# formato A: línea 1 videoId, resto texto. formato B: varias líneas "videoId|texto"
+P = [tuple(x.split("|", 1)) for x in L if "|" in x] or [(L[0].strip(), "\n".join(L[1:]).strip())]
 tok = requests.post("https://oauth2.googleapis.com/token", data={
     "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
     "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30).json()
 if "access_token" not in tok:
     print("ERROR token:", tok.get("error"), tok.get("error_description")); sys.exit(1)
-r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
+for vid, texto in P:
+ vid = vid.strip(); texto = texto.strip()
+ r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
                   headers={"Authorization": "Bearer " + tok["access_token"]},
                   json={"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": texto}}}},
                   timeout=30)
-j = r.json()
-if r.status_code != 200:
-    print("ERROR comentario:", r.status_code, j.get("error", {}).get("message")); sys.exit(1)
-cid = j["id"]
-link = f"https://www.youtube.com/watch?v={vid}&lc={cid}"
-print("OK comentario", cid, link)
-requests.post("https://ntfy.sh/zonagta-pulines-7k3q", data=f"Fija el comentario: {texto[:80]}".encode(),
-              headers={"Title": "ZONA GTA: fija el comentario", "Click": link, "Tags": "pushpin"}, timeout=30)
-print("OK aviso enviado")
+ j = r.json()
+ if r.status_code != 200:
+     print("ERROR comentario:", r.status_code, j.get("error", {}).get("message")); sys.exit(1)
+ cid = j["id"]
+ link = f"https://www.youtube.com/watch?v={vid}&lc={cid}"
+ print("OK comentario", cid, link)
+ requests.post("https://ntfy.sh/zonagta-pulines-7k3q", data=f"Fija el comentario: {texto[:80]}".encode(),
+               headers={"Title": "ZONA GTA: fija el comentario", "Click": link, "Tags": "pushpin"}, timeout=30)
+ print("OK aviso enviado")
