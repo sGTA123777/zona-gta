@@ -1,6 +1,6 @@
 # Muestras de TONO de voz para Shorts de terror/misterio (misma frase, distintos estilos y voces de Gemini)
 import os, json, base64, subprocess, requests
-TXT = "¿Te acuerdas de las dos chavas virales del primer tráiler de GTA 6? Ya las encontraron dentro del juego. La del balcón sale en un yate, en la misión del jet ski… y si le hablas con Lucía, te dice que es modelo famosa. Y la del bikini de bandera está en el club de lodo de Kelly County… pero ahí es solo una NPC más."
+TXT = "¿Te acuerdas de las dos chicas virales del primer tráiler de GTA 6? Ya las encontraron dentro del juego. La del balcón sale en un yate, en la misión del jet ski… y si le hablas con Lucía, te dice que es modelo famosa. Y la del bikini de bandera está en el club de lodo de Kelly County… pero ahí es solo una NPC más. Suscríbete para más secretos de GTA 6."
 TXT = TXT.replace("GTA", "ge te a").replace("NPC", "ene pe ce")
 key = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True); os.makedirs("raw", exist_ok=True)
 EST = {
@@ -16,7 +16,7 @@ def buscar(o):
         for x in o:
             v = buscar(x)
             if v: return v
-pares = [("gamer","Fenrir"),("gamer","Orus"),("gamer","Algieba"),("gamer","Alnilam")]
+pares = [("gamer","Orus"),("gamer","Orus")]
 for e, v in pares:
     body = {"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": TXT, "annotations": [{"type": "speech_metadata", "style": EST[e]}]}]}],
             "response_format": {"type": "audio"}, "generation_config": {"temperature": 1.5, "speech_config": [{"voice": v}]}}
@@ -27,4 +27,4 @@ for e, v in pares:
     print(e, v, rr.status_code, flush=True)
     if d:
         open("/tmp/v.bin", "wb").write(base64.b64decode(d))
-        subprocess.run(f"ffmpeg -v error -y -i /tmp/v.bin -ac 1 -ar 24000 raw/{e}_{v}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/v.bin raw/{e}_{v}.wav", shell=True)
+        subprocess.run(f"ffmpeg -v error -y -i /tmp/v.bin -ac 1 -ar 24000 raw/{e}_{v}_{len(os.listdir('raw'))}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/v.bin raw/{e}_{v}_{len(os.listdir('raw'))}.wav", shell=True)

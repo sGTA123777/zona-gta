@@ -33,7 +33,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Audio: J-cut (audio de la siguiente toma 0.2 s antes), sonido del juego bajo la voz, SFX suaves (-18 a -22 dB) solo en transiciones clave. Música: bajarla o cortarla en seco antes de la frase importante, no plana todo el video.
 - Voz: NO quitar todas las pausas (voz_gapless con cuidado): dejar respiración antes del remate. Tono que cambia, no entusiasmo constante.
 - Subtítulos: bloques de 2-4 palabras que formen idea (no cortar en "y/de/que"), tipografía sobria, resaltar solo 1 palabra clave por frase, sin neón ni rebote igual en todo.
-- Guion: frases cortas como habla la gente. PROHIBIDO "¿Sabías que…?", "el 99 % no sabe", "nadie habla de esto", "brutal/impactante/secreto oculto", moraleja final de manual.
+- Guion: frases cortas como habla la gente, con palabras generales (NO "chavas", "morras" ni modismos fuertes; sí "chicas", "personas"). Terminar con CTA corto: "Suscríbete para más secretos de GTA 6" (o cierre en loop). PROHIBIDO "¿Sabías que…?", "el 99 % no sabe", "nadie habla de esto", "brutal/impactante/secreto oculto", moraleja final de manual.
 - B-roll no literal: gameplay real que acompañe la historia, no ilustrar palabra por palabra.
 - Continuidad: misma corrección de color y grano sutil (3-5 %) en todas las tomas; no mezclar estilos.
 
@@ -57,6 +57,8 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
   5) NPCs que reaccionan raro / momentos chistosos (no streamers).
   6) Polémica de la semana explicada en 15 s.
 - Descartar si: lo hicieron 10+ canales en español ya, no tiene emoción clara, o no hay clips 1080p nítidos.
+
+## Voz oficial (7-dic, elegida por Pulines): Gemini TTS voz Orus, estilo "gamer" (youtuber mexicano 24 años, algo rasposa, emocionado pero relajado) + resemble-enhance, 48 kHz 192 kbps. Ver motor/voces_prueba4.py.
 
 ## Opciones del job ya programadas (probadas 7-dic con 50r)
 - `"jcut": 0.2` audio de cada toma entra 0.2 s antes · `"loop": true` sin fade final (corte seco al inicio)
