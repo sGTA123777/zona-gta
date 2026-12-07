@@ -1,15 +1,15 @@
 {
- "id": "54a",
+ "id": "54b",
  "slug": "chicas-trailer-gta6",
  "fuentes": {
-  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/hook.mp4",
-  "lodotr.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/lodotr.mp4",
-  "encontr.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/encontr.mp4",
-  "yate.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/yate.mp4",
-  "lucia.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/lucia.mp4",
-  "club.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/club.mp4",
-  "dos.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/dos.mp4",
-  "npc.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/npc.mp4"
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/hook.mp4",
+  "lodotr.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/lodotr.mp4",
+  "encontr.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/encontr.mp4",
+  "yate.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/yate.mp4",
+  "lucia.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/lucia.mp4",
+  "club.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/club.mp4",
+  "dos.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/dos.mp4",
+  "npc.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/npc.mp4"
  },
  "texto": "¿Te acuerdas de las dos chavas virales del primer tráiler de GTA 6? Ya las encontraron dentro del juego. La del balcón sale en un yate, en la misión del jet ski… y si le hablas con Lucía, te dice que es modelo famosa. Y la del bikini de bandera está en el club de lodo de Kelly County… pero ahí es solo una NPC más.",
  "clips": {
@@ -146,7 +146,7 @@
  "musica": "misterio",
  "zooms": [],
  "destello": [],
- "voz_url": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54/voz.wav",
+ "voz_url": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c54b/voz.wav",
  "jcut": 0,
  "loop": true
 }
