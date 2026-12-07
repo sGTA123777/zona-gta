@@ -24,3 +24,13 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - No leer imágenes sueltas: una hoja de cuadros por paso.
 - Cortar salidas largas (`| tail`, `| cut -c1-200`). No listar tareas programadas completas.
 - No releer metodo_viral.md salvo para un detalle concreto (§8-§13).
+
+## Anti-"se nota IA" (Pulines + Gemini, 7-dic)
+- Encuadre que sigue la acción (no recorte fijo al centro). Cortar donde empieza/termina el movimiento, no por palabra.
+- Ritmo variable copiado de Shorts reales (medir con edicion.py): tomas largas quietas + ráfagas cortas; cámara quieta ≥35-40 %; punch-in 105-112 % solo en el remate.
+- Audio: J-cut (audio de la siguiente toma 0.2 s antes), sonido del juego bajo la voz, SFX suaves (-18 a -22 dB) solo en transiciones clave. Música: bajarla o cortarla en seco antes de la frase importante, no plana todo el video.
+- Voz: NO quitar todas las pausas (voz_gapless con cuidado): dejar respiración antes del remate. Tono que cambia, no entusiasmo constante.
+- Subtítulos: bloques de 2-4 palabras que formen idea (no cortar en "y/de/que"), tipografía sobria, resaltar solo 1 palabra clave por frase, sin neón ni rebote igual en todo.
+- Guion: frases cortas como habla la gente. PROHIBIDO "¿Sabías que…?", "el 99 % no sabe", "nadie habla de esto", "brutal/impactante/secreto oculto", moraleja final de manual.
+- B-roll no literal: gameplay real que acompañe la historia, no ilustrar palabra por palabra.
+- Continuidad: misma corrección de color y grano sutil (3-5 %) en todas las tomas; no mezclar estilos.
