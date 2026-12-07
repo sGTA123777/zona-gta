@@ -1,0 +1,284 @@
+{
+ "id": "52b",
+ "slug": "llorona-auto",
+ "fuentes": {
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/hook2.mp4",
+  "llorona.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/llorona2.mp4",
+  "mapa.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/mapa.mp4",
+  "noche.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/noche.mp4",
+  "apaga.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/apaga.mp4",
+  "arrastra.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/arrastra.mp4",
+  "llorar.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/llorar.mp4",
+  "sube.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/sube.mp4",
+  "junto.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/junto.mp4",
+  "cajuela.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/cajuela.mp4",
+  "vidente.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/vidente.mp4",
+  "arde.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/arde.mp4",
+  "explota.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/explota.mp4",
+  "dispara.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/dispara.mp4",
+  "alma.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/alma.mp4",
+  "final.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/l52/final.mp4"
+ },
+ "texto": "En GTA 6 hay un fantasma que se mete a tu carro… y los jugadores ya le dicen La Llorona. Sale aquí, en Lummox County, de madrugada, si manejas solo. Tu carro se apaga en la niebla… y ella se arrastra hasta tu parabrisas. Te bajas… y la oyes llorar. Vuelves a subirte… y está sentada junto a ti. Desde ahí, tu carro queda maldito: sale hasta de la cajuela. Una vidente te lo confirma: ella sigue adentro. Y una noche, tu carro arde… con ella atrapada. Si no haces nada, explota. Pero si le disparas a la ventana… liberas su alma. ¿Tú la salvarías… o la dejarías arder?",
+ "clips": {
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "llorona": [
+   "llorona.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "mapa": [
+   "mapa.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "noche": [
+   "noche.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "apaga": [
+   "apaga.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "arrastra": [
+   "arrastra.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "llorar": [
+   "llorar.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "sube": [
+   "sube.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "junto": [
+   "junto.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "cajuela": [
+   "cajuela.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "vidente": [
+   "vidente.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "arde": [
+   "arde.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "explota": [
+   "explota.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "dispara": [
+   "dispara.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "alma": [
+   "alma.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "final": [
+   "final.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "y los jugadores ya le dicen La Llorona",
+   "clip:llorona@0",
+   "push"
+  ],
+  [
+   "Sale aquí, en Lummox County",
+   "clip:mapa@0",
+   "hold"
+  ],
+  [
+   "de madrugada, si manejas solo",
+   "clip:noche@0",
+   "push"
+  ],
+  [
+   "Tu carro se apaga en la niebla",
+   "clip:apaga@0",
+   "push"
+  ],
+  [
+   "y ella se arrastra hasta tu parabrisas",
+   "clip:arrastra@0",
+   "push"
+  ],
+  [
+   "Te bajas",
+   "clip:llorar@0",
+   "push"
+  ],
+  [
+   "Vuelves a subirte",
+   "clip:sube@0",
+   "push"
+  ],
+  [
+   "y está sentada junto a ti",
+   "clip:junto@0",
+   "hold"
+  ],
+  [
+   "Desde ahí, tu carro queda maldito",
+   "clip:cajuela@0",
+   "push"
+  ],
+  [
+   "Una vidente te lo confirma",
+   "clip:vidente@0",
+   "push"
+  ],
+  [
+   "Y una noche, tu carro arde",
+   "clip:arde@0",
+   "push"
+  ],
+  [
+   "Si no haces nada, explota",
+   "clip:explota@0",
+   "push"
+  ],
+  [
+   "Pero si le disparas a la ventana",
+   "clip:dispara@0",
+   "push"
+  ],
+  [
+   "liberas su alma",
+   "clip:alma@0",
+   "hold"
+  ],
+  [
+   "Tú la salvarías",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "fantasma",
+  "Llorona",
+  "Lummox",
+  "niebla",
+  "parabrisas",
+  "llorar",
+  "junto",
+  "maldito",
+  "vidente",
+  "arde",
+  "explota",
+  "alma",
+  "arder"
+ ],
+ "senales": [
+  [
+   "Sale aquí, en Lummox County",
+   "flecha",
+   0.5,
+   0.47,
+   1.5
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "noche.mp4",
+  "llorar.mp4",
+  "sube.mp4",
+  "junto.mp4",
+  "cajuela.mp4",
+  "explota.mp4",
+  "dispara.mp4",
+  "alma.mp4"
+ ],
+ "juego_vol": 0.15,
+ "voz_nombre": "Charon",
+ "voz_temp": 1.3,
+ "voz_vel": 1.06,
+ "voz_gapless": true,
+ "lufs": -9,
+ "whoosh_cortes": true,
+ "voz_estilo": "Native Mexican Spanish storyteller of horror legends (creepypasta narrator from TikTok), telling a friend the legend of La Llorona that now lives in GTA 6. Deep, calm, mysterious voice with a dark serious tone, steady pace that never drags, short dramatic pauses right before each scare ('...y está sentada junto a ti', '...con ella atrapada'). No shouting, no whispering, no announcer voice. Mexican intonation, natural and human. The final question slower and lower, like leaving the listener with a chill.",
+ "formato": "detalle/curiosidad de terror narrado (easter egg de la mujer fantasma 'La Llorona' + auto embrujado con dos finales)",
+ "referencia": "Rifle Gaming dCvW-IuTeeA 'Here's Why You NEED TO SAVE THE GHOST WOMAN in GTA 6' (165k en <24 h, 6-dic); IGN x2jygdevpBQ 160k; Lootward _InNi3vF2QQ 322k. En español solo copias chicas (10k máx.)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/releases/download/short-52a/voz.wav"
+}
