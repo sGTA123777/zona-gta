@@ -43,3 +43,16 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Cortes frecuentes (~1.5-2 s) cuando cambia la acción, pero sin mover la cámara artificialmente (cámara quieta dentro de la toma).
 - Voz: español de México natural, alguna expresión local suave ("neta") si va con el tema, sin exagerar.
 - Medir después: "Vistos vs. deslizados" (Studio). <60 % vistos = gancho roto; 70-90 % = bien.
+
+## Cómo escoger el tema (7-dic)
+- FECHA PRIMERO: solo temas con prueba de que explotaron en las últimas 24-48 h (post de Reddit/X/YouTube con fecha y muchas vistas). Si no hay fecha, no va. Easter eggs viejos o ya muy cubiertos = NO.
+- Cada tema debe pegar en al menos UNA emoción fuerte (calificar 1-5):
+  morbo (¿qué pasa si…? violencia sin gore, consecuencias crudas) · curiosidad (detalle que no sabías, "¿cómo lo hicieron?") · ternura/empatía (perro 18k) · risa (NPCs, fails) · nostalgia (personajes/referencias viejas) · indignación/polémica (cosas injustas, comunidad dividida) · asombro (realismo exagerado) · reto/comparación (GTA 5 vs 6, real vs juego).
+- Formatos a probar (rotar, medir con stats.sh):
+  1) "¿Qué pasa si…?" experimento con consecuencia inesperada (el del perro fue de este tipo).
+  2) GTA 5 vs GTA 6 en lo mismo (asaltante).
+  3) Vida real vs Vice City (Miami real vs juego).
+  4) Rockstar pensó en todo: detalle absurdo de realismo.
+  5) NPCs que reaccionan raro / momentos chistosos (no streamers).
+  6) Polémica de la semana explicada en 15 s.
+- Descartar si: lo hicieron 10+ canales en español ya, no tiene emoción clara, o no hay clips 1080p nítidos.
