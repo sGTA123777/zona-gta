@@ -8,6 +8,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Voz según el tono del tema. Lo que se dice se ve (mapa con flecha si hay lugar; flecha roja, no círculo).
 - PROHIBIDO: bloques de texto grandes arriba, cámara lenta, emojis/polaroids en la edición, desnudos, gore, voces clonadas de creadores reales.
 - Nunca publicar sin "sí" de Pulines, salvo tareas programadas que lo digan. Nunca entrar a su cuenta ni usar cookies.
+- NITIDEZ: cero tomas borrosas. Fuentes 1080p+ (ideal 4K tráiler/gameplay oficial). tomas.py marca BORROSO (fuente <1080, recorte <700 px o nitidez <2.4): reemplazar esa toma, no subirla así. Nunca usar clips re-subidos de X/TikTok de baja calidad (fallo del Short del perro).
 - Antes de enseñar/subir: responder ¿vistas/likes/subs? ¿engancha? ¿puntos débiles?
 
 ## Pasos (pocos pasos = menos tokens)
