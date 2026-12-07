@@ -62,3 +62,8 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - `"jcut": 0.2` audio de cada toma entra 0.2 s antes · `"loop": true` sin fade final (corte seco al inicio)
 - `"audio_juego": [nombres de archivo CON .mp4]` + `"juego_vol": 0.08` sonido del juego bajo la voz
 - `"voz_gapless": false` (deja respiraciones) · tomas.py: 7º valor `"seguir"` = encuadre que sigue la acción
+
+## Revisión obligatoria antes de enseñar (error del 7-dic: voz en inglés de fondo)
+- audio_juego SOLO si la fuente es gameplay limpio: transcribir cada fuente (oido/Whisper); si tiene voz/narración/streamer → NO va en audio_juego.
+- Transcribir el short.mp4 final: solo debe oírse NUESTRA voz. Cualquier otra voz = rehacer.
+- Antes de editar: analizar 2-3 Shorts de GTA 6 de creadores grandes (vidiq_watch_shortform_content o Gemini con oido) y copiar su estilo de edición (duración de tomas, encuadre, texto, audio, final).
