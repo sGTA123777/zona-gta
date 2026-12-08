@@ -1,6 +1,6 @@
 # Muestras de TONO de voz para Shorts de terror/misterio (misma frase, distintos estilos y voces de Gemini)
 import os, json, base64, subprocess, requests
-TXT = "Este robo en GTA 6 se hizo viral… porque nadie se dio cuenta. Entras como cliente. Abres la puerta de solo personal con una ganzúa. Apagas las cámaras… y borras la grabación. Sacas el código de la caja fuerte, llenas la bolsa… y sales caminando enfrente de los guardias. Suscríbete para más GTA 6."
+TXT = "Este robo en GTA 6 se hizo viral… porque nadie se dio cuenta. Entras como cliente. Abres la puerta de solo personal con una ganzúa. Apagas las cámaras… y borras la grabación. Sacas el código de la caja fuerte, llenas la bolsa… y te vas caminando como si nada. Suscríbete para más GTA 6."
 TXT = TXT.replace("GTA", "ge te a").replace("NPC", "ene pe ce")
 key = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True); os.makedirs("raw", exist_ok=True)
 EST = {
@@ -16,7 +16,7 @@ def buscar(o):
         for x in o:
             v = buscar(x)
             if v: return v
-pares = [("gamer","Orus"),("gamer","Orus")]
+pares = [("gamer","Orus")]
 for e, v in pares:
     body = {"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": TXT, "annotations": [{"type": "speech_metadata", "style": EST[e]}]}]}],
             "response_format": {"type": "audio"}, "generation_config": {"temperature": 1.5, "speech_config": [{"voice": v}]}}
