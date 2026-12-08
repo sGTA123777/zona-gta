@@ -96,8 +96,6 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 ## Si NO hay tendencia fuerte (error del 58a, 7-dic: robo a joyería aburrido llamado "viral" sin pruebas)
 - Si la investigación de Gemini dice "sin cuota" o "SIN internet", NO sirve: investiga tú con WebSearch (hasta 6 búsquedas). Es la excepción a la regla de ahorro.
 - Prohibido decir "se hizo viral" sin prueba: un video fuente de las últimas 24-48 h con muchas vistas por hora (anota link y vistas).
-- Si no hay nada fuerte, NO fuerces una "tendencia": usa otro formato que sí ha funcionado:
-  1. Comparaciones: GTA 5 vs GTA 6, GTA 6 vs la vida real, antes vs ahora.
-  2. Nostalgia: personajes, lugares o cosas de GTAs viejos que regresan o se mencionan en GTA 6.
-  3. Momentos emocionales o chistosos sin categoría (como el del perro y su dueño: 19k): ternura, risa, asombro.
+- Si no hay nada fuerte, NO fuerces una "tendencia". Usa criterio propio: busca qué formato de GTA 6 está sacando 1M+ vistas en otros canales esta semana (outliers en cualquier idioma) y hazlo mejor en español. Ideas de Pulines (son ejemplos, no reglas): comparaciones, nostalgia, momentos que mueven sin categoría. Nuestros números (19k-31k) son POCOS: no los uses como referencia de éxito; la meta es 100k+.
+- Si no hay tiempo para hacerlo bien, mejor no subir nada en ese horario.
 - Prueba final: "¿Pulines lo vería completo?" Si el tema es de logística, pasos de una misión, tutoriales o tomas oscuras de interiores, descártalo.
