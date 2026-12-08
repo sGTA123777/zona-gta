@@ -1,0 +1,183 @@
+{
+ "id": "60a",
+ "slug": "glitch-dinero-gta6",
+ "fuentes": {
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/hook.mp4",
+  "aviso.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/aviso.mp4",
+  "tira.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/tira.mp4",
+  "buscan.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/buscan.mp4",
+  "mira.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/mira.mp4",
+  "valor.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/valor.mp4",
+  "dias.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/dias.mp4",
+  "parche.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/parche.mp4",
+  "mira2.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/mira2.mp4",
+  "cierre.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/cierre.mp4"
+ },
+ "texto": "Rockstar acaba de matar el glitch de dinero de GTA 6… y no avisó. Tirabas la bolsa del botín, la mirabas, la levantabas… y valía más. Duró diecinueve días. Con la actualización de hoy, se acabó. Y la gente ya anda buscando otro. Suscríbete antes de que se te olvide que…",
+ "clips": {
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "aviso": [
+   "aviso.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "tira": [
+   "tira.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "buscan": [
+   "buscan.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "mira": [
+   "mira.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "valor": [
+   "valor.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "dias": [
+   "dias.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "parche": [
+   "parche.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "mira2": [
+   "mira2.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "cierre": [
+   "cierre.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:hook@0",
+  "clip:aviso@0",
+  "clip:tira@0",
+  "clip:buscan@0",
+  "clip:mira@0",
+  "clip:valor@0",
+  "clip:dias@0",
+  "clip:parche@0",
+  "clip:mira2@0",
+  "clip:cierre@0",
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "Rockstar acaba de matar el glitch de dinero de GTA 6",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "y no avisó",
+   "clip:aviso@0",
+   "hold"
+  ],
+  [
+   "Tirabas la bolsa del botín",
+   "clip:tira@0",
+   "hold"
+  ],
+  [
+   "la mirabas",
+   "clip:buscan@0",
+   "hold"
+  ],
+  [
+   "la levantabas",
+   "clip:mira@0",
+   "hold"
+  ],
+  [
+   "y valía más",
+   "clip:valor@0",
+   "punch"
+  ],
+  [
+   "Duró diecinueve días",
+   "clip:dias@0",
+   "hold"
+  ],
+  [
+   "Con la actualización de hoy, se acabó",
+   "clip:parche@0",
+   "hold"
+  ],
+  [
+   "Y la gente ya anda buscando otro",
+   "clip:mira2@0",
+   "hold"
+  ],
+  [
+   "Suscríbete antes de que se te olvide que",
+   "clip:cierre@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "audio_juego": [],
+ "juego_vol": 0.18,
+ "voz_temp": 1.3,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "voz_estilo": "",
+ "formato": "noticia de hoy (8-dic): Rockstar parchó en silencio el glitch de dinero de las bolsas (update 1.003.001)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c60/voz.mp3",
+ "jcut": 0,
+ "loop": true
+}
