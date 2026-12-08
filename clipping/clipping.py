@@ -157,6 +157,8 @@ def gemini(video, dur, canal, idioma):
 
 def momentos(args, out):
     c = campana(args[0])
+    if c.get("youtube") and len(args) > 1:   # un video de YouTube: Gemini lo ve completo y escoge momentos
+        return momentos_video(c, args, out)
     if c.get("youtube"):           # campañas de videos de YouTube: lista los más nuevos para escoger
         r = subprocess.run(["yt-dlp", "--flat-playlist", "--no-warnings", "--playlist-end", "15", "--print",
                             "%(url)s | %(duration_string)s | %(view_count)s vistas | %(title)s",
@@ -215,6 +217,52 @@ def momentos(args, out):
             md.append(f"- **{g.get('nota', '-')}/10** {ini}–{fin} | chat x{m['veces']} | {g.get('que_pasa', 'sin revisar')}"
                       f" | título: {g.get('titulo', '-')} | riesgos: {', '.join(g.get('riesgos', [])) or ('ninguno' if g else '?')}"
                       f" | chat: {' · '.join(m['chat'])}\n  `cortar {args[0]} clip{p.index(m) + 1} {url} {ini} {fin}`")
+    (out / "momentos.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(md))
+
+
+PROMPT_VIDEO = """Eres editor de Shorts virales en inglés para público de EE. UU. Mira y escucha este video completo de {canal}.
+Escoge los 5 mejores momentos para Shorts de 20-45 s que se entiendan SIN haber visto el video: gancho fuerte en el
+primer segundo (acción, reacción o frase que da curiosidad) y remate claro al final. Evita intros, patrocinios,
+pedir suscripción, cinemáticas solas, spoilers de la historia, glitches/trucos/mods y momentos que necesiten contexto.
+Responde SOLO con JSON: [{{"inicio": segundo, "fin": segundo, "nota": 1-10, "que_pasa": "frase en español",
+"titulo": "título en inglés, corto y honesto, con 1 emoji como máximo", "comentario": "comentario corto en inglés,
+en minúsculas, reacción concreta al momento, sin emojis de flecha", "riesgos": []}}] ordenado de mejor a peor."""
+
+
+def momentos_video(c, args, out):
+    url = args[1]
+    chico = out / "video_chico.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-i", apify_url(url), "-vf", "scale=-2:240,fps=1", "-c:v", "libx264", "-crf", "34",
+         "-preset", "veryfast", "-c:a", "aac", "-b:a", "32k", "-ac", "1", chico])
+    up = requests.post("https://generativelanguage.googleapis.com/upload/v1beta/files", headers={
+        "x-goog-api-key": KEY, "X-Goog-Upload-Protocol": "raw", "Content-Type": "video/mp4"}, data=open(chico, "rb"), timeout=600).json()
+    f = up["file"]
+    while f.get("state") == "PROCESSING":
+        time.sleep(10)
+        f = requests.get(f"https://generativelanguage.googleapis.com/v1beta/{f['name']}", headers={"x-goog-api-key": KEY}).json()
+    body = {"contents": [{"parts": [{"file_data": {"mime_type": "video/mp4", "file_uri": f["uri"]}},
+                                    {"text": PROMPT_VIDEO.format(canal=c["nombre"])}]}],
+            "generationConfig": {"responseMimeType": "application/json"}}
+    res = None
+    for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                          headers={"x-goog-api-key": KEY}, json=body, timeout=900)
+        if r.ok:
+            try:
+                res = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"]); break
+            except Exception as e:
+                print(m, "ilegible", e)
+        else:
+            print(m, r.status_code, r.text[:200]); time.sleep(15)
+    chico.unlink()
+    md = [f"# Momentos de {url}", *[f"⚠ {a}" for a in avisos(c)], ""]
+    nombre = re.sub(r"[^a-zA-Z0-9_-]", "", args[0])
+    for i, m in enumerate(res or [], 1):
+        md.append(f"- **{m.get('nota')}/10** {hms(m['inicio'])}–{hms(m['fin'])} | {m.get('que_pasa')} | título: {m.get('titulo')}"
+                  f" | comentario: {m.get('comentario')} | riesgos: {', '.join(m.get('riesgos') or []) or 'ninguno'}\n"
+                  f"  `cortar {nombre} clip{i} {url} {hms(m['inicio'])} {hms(m['fin'])}`")
+    json.dump(res, open(out / "momentos.json", "w"), ensure_ascii=False, indent=1)
     (out / "momentos.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
