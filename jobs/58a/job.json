@@ -2,19 +2,27 @@
  "id": "58a",
  "slug": "robo-joyeria-gta6",
  "fuentes": {
+  "bolsa.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/bolsa.mp4",
   "calle.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/calle.mp4",
-  "nadie.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/nadie.mp4",
-  "entra.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/entra.mp4",
+  "acerca.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/acerca.mp4",
   "ganzb.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/ganzb.mp4",
-  "cctv.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/cctv.mp4",
+  "panc.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/panc.mp4",
   "cinta.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/cinta.mp4",
   "codc.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/codc.mp4",
-  "bolsa.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/bolsa.mp4",
+  "bolsb.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/bolsb.mp4",
   "sale.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/sale.mp4",
-  "fin.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/fin.mp4"
+  "salida.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/salida.mp4"
  },
  "texto": "Este robo en GTA 6 se hizo viral… porque nadie se dio cuenta. Entras como cliente. Abres la puerta de solo personal con una ganzúa. Apagas las cámaras… y borras la grabación. Sacas el código de la caja fuerte, llenas la bolsa… y sales caminando. Suscríbete para más GTA 6.",
  "clips": {
+  "bolsa": [
+   "bolsa.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
   "calle": [
    "calle.mp4",
    0.0,
@@ -23,16 +31,8 @@
    "recorte",
    0
   ],
-  "nadie": [
-   "nadie.mp4",
-   0.0,
-   0.5,
-   1.0,
-   "recorte",
-   0
-  ],
-  "entra": [
-   "entra.mp4",
+  "acerca": [
+   "acerca.mp4",
    0.0,
    0.5,
    1.0,
@@ -47,8 +47,8 @@
    "recorte",
    0
   ],
-  "cctv": [
-   "cctv.mp4",
+  "panc": [
+   "panc.mp4",
    0.0,
    0.5,
    1.0,
@@ -71,8 +71,8 @@
    "recorte",
    0
   ],
-  "bolsa": [
-   "bolsa.mp4",
+  "bolsb": [
+   "bolsb.mp4",
    0.0,
    0.5,
    1.0,
@@ -87,8 +87,8 @@
    "recorte",
    0
   ],
-  "fin": [
-   "fin.mp4",
+  "salida": [
+   "salida.mp4",
    0.0,
    0.5,
    1.0,
@@ -97,22 +97,22 @@
   ]
  },
  "montage": [
-  "clip:calle@0"
+  "clip:bolsa@0"
  ],
  "shots": [
   [
    "Este robo en GTA 6 se hizo viral",
-   "clip:calle@0",
+   "clip:bolsa@0",
    "hold"
   ],
   [
    "porque nadie se dio cuenta",
-   "clip:nadie@0",
+   "clip:calle@0",
    "hold"
   ],
   [
    "Entras como cliente",
-   "clip:entra@0",
+   "clip:acerca@0",
    "hold"
   ],
   [
@@ -122,7 +122,7 @@
   ],
   [
    "Apagas las cámaras",
-   "clip:cctv@0",
+   "clip:panc@0",
    "hold"
   ],
   [
@@ -137,7 +137,7 @@
   ],
   [
    "llenas la bolsa",
-   "clip:bolsa@0",
+   "clip:bolsb@0",
    "hold"
   ],
   [
@@ -147,7 +147,7 @@
   ],
   [
    "Suscríbete para más GTA 6",
-   "clip:fin@0",
+   "clip:salida@0",
    "hold"
   ]
  ],
