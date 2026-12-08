@@ -264,8 +264,20 @@ def momentos_video(c, args, out):
     body = {"contents": [{"parts": [{"file_data": {"mime_type": "video/mp4", "file_uri": f["uri"]}},
                                     {"text": PROMPT_VIDEO.format(canal=c["nombre"])}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", chico]).decode())
+    # transcripción completa: Gemini la recibe con tiempos exactos y la usa para no inventar momentos
+    from faster_whisper import WhisperModel
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(chico), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"])
+    import numpy as np
+    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(
+        np.frombuffer(raw, np.int16).astype(np.float32) / 32768, vad_filter=True, language="en")
+    trans = "\n".join(f"[{hms(x.start)}] {x.text.strip()}" for x in segs)
+    (out / f"transcripcion_{url.split('/d/')[-1][:8]}.txt").write_text(trans, encoding="utf-8")
+    body["contents"][0]["parts"].append({"text": f"El video dura {hms(dur)}. Ningún momento puede pasar de ahí. "
+        "Usa esta transcripción con tiempos para ubicar los momentos exactos y descarta los que dependan de algo que se dijo antes:\n" + trans[:60000]})
     res = None
-    for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]:
+    for intento in range(8):   # solo el modelo bueno: los modelos chicos inventaron tiempos
+        m = "gemini-3.8-flash" if intento % 2 == 0 else "gemini-flash-latest"
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                           headers={"x-goog-api-key": KEY}, json=body, timeout=900)
         if r.ok:
@@ -274,9 +286,10 @@ def momentos_video(c, args, out):
             except Exception as e:
                 print(m, "ilegible", e)
         else:
-            print(m, r.status_code, r.text[:200]); time.sleep(15)
+            print(m, r.status_code, r.text[:200]); time.sleep(60)
+    res = [x for x in (res or []) if 0 <= float(x.get("inicio", -1)) < float(x.get("fin", 0)) <= dur]
     chico.unlink()
-    md = [f"# Momentos de {url}", f"Duración del video: {hms(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',fuente(url)]).decode()))}", *[f"⚠ {a}" for a in avisos(c)], ""]
+    md = [f"# Momentos de {url}", f"Duración del video: {hms(dur)}", *[f"⚠ {a}" for a in avisos(c)], ""]
     nombre = re.sub(r"[^a-zA-Z0-9_-]", "", args[0])
     for i, m in enumerate(res or [], 1):
         md.append(f"- **{m.get('nota')}/10** {hms(m['inicio'])}–{hms(m['fin'])} | {m.get('que_pasa')} | título: {m.get('titulo')}"
