@@ -66,9 +66,27 @@ def apify_url(url):
     return it["downloadUrl"]
 
 
+_DRIVE = {}
+
+
+def drive(url):
+    """Link de Google Drive (compartido 'cualquiera con el enlace') -> archivo local, se baja una sola vez."""
+    if url not in _DRIVE:
+        import gdown
+        d = pathlib.Path("/tmp/drive"); d.mkdir(exist_ok=True)
+        _DRIVE[url] = gdown.download(url, output=str(d) + "/", fuzzy=True, quiet=True)
+        if not _DRIVE[url]:
+            raise RuntimeError("No se pudo bajar de Drive: revisa que esté compartido como 'cualquiera con el enlace'.")
+    return _DRIVE[url]
+
+
+def fuente(url):
+    return drive(url) if "drive.google.com" in url else apify_url(url)
+
+
 def ytdlp(url, dst, ini, fin, alto):
-    if "youtu" in url:
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ini:.2f}", "-to", f"{fin:.2f}", "-i", apify_url(url),
+    if "youtu" in url or "drive.google.com" in url:
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ini:.2f}", "-to", f"{fin:.2f}", "-i", fuente(url),
              "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-c:a", "aac", "-b:a", "192k", str(dst)])
         return
     run(["yt-dlp", "-q", "--no-warnings", "-f", f"best[height<={alto}]/best", "--download-sections",
@@ -233,7 +251,7 @@ en minúsculas, reacción concreta al momento, sin emojis de flecha", "riesgos":
 def momentos_video(c, args, out):
     url = args[1]
     chico = out / "video_chico.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-i", apify_url(url), "-vf", "scale=-2:240,fps=1", "-c:v", "libx264", "-crf", "34",
+    run(["ffmpeg", "-v", "error", "-y", "-i", fuente(url), "-vf", "scale=-2:240,fps=1", "-c:v", "libx264", "-crf", "34",
          "-preset", "veryfast", "-c:a", "aac", "-b:a", "32k", "-ac", "1", chico])
     up = requests.post("https://generativelanguage.googleapis.com/upload/v1beta/files", headers={
         "x-goog-api-key": KEY, "X-Goog-Upload-Protocol": "raw", "Content-Type": "video/mp4"}, data=open(chico, "rb"), timeout=600).json()

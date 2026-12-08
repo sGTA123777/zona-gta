@@ -13,6 +13,12 @@ El sistema encuentra momentos y arma el clip. **No publica ni envía nada**: eso
    `camara`: [x, y, ancho, alto] de la webcam del streamer, de 0 a 1 (null = sin cámara aparte).
    Se mide en `<clip>_original.jpg` (primer corte). `juego_x`: centro horizontal del juego (0.5 = medio).
 
+## Videos de YouTube
+YouTube a veces bloquea las descargas desde la nube. Entonces: bajar el video en 1080p, subirlo a Google Drive
+(compartir: cualquiera con el enlace) y usar ese link en lugar del de YouTube:
+    momentos foltyn https://drive.google.com/file/d/.../view
+    cortar foltyn clip1 https://drive.google.com/file/d/.../view 00:03:10 00:03:42
+
 ## Por clip (jobs/clipping.txt, línea 1 = etiqueta, y push)
     momentos <campaña>                       último directo: picos del chat revisados por Gemini
     momentos <campaña> <url_vod> 01:00:00 03:00:00
