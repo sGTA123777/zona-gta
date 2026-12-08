@@ -45,7 +45,7 @@ jobs:
                 yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(title)s" "ytsearch25:$rest" >> out/twitch_log.md 2>&1 ;;
               probar)
                 echo "## probar $a" >> out/twitch_log.md
-                yt-dlp --flat-playlist --playlist-end ${b:-30} --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(title)s" "$a" >> out/twitch_log.md 2>&1 ;;
+                yt-dlp --flat-playlist --playlist-end ${b:-30} --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(channel_url)s | %(upload_date)s | %(title)s" "$a" >> out/twitch_log.md 2>&1 ;;
               bajar)
                 echo "## bajar $a ($c-$d)" >> out/twitch_log.md
                 yt-dlp -f "best[height<=1080]" --download-sections "*$c-$d" --force-keyframes-at-cuts -o "out/$a.%(ext)s" "$b" >> out/twitch_log.md 2>&1
