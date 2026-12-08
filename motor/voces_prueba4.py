@@ -24,7 +24,8 @@ for e, v in pares:
         rr = requests.post("https://generativelanguage.googleapis.com/v1beta/interactions", headers={"x-goog-api-key": key, "Content-Type": "application/json"}, data=json.dumps(body), timeout=300)
         d = buscar(rr.json()) if rr.status_code == 200 else None
         if d: break
-    print(e, v, rr.status_code, flush=True)
+        __import__("time").sleep(25)
+    print(e, v, rr.status_code, rr.text[:400] if rr.status_code!=200 else "", flush=True)
     if d:
         open("/tmp/v.bin", "wb").write(base64.b64decode(d))
         subprocess.run(f"ffmpeg -v error -y -i /tmp/v.bin -ac 1 -ar 24000 raw/{e}_{v}_{len(os.listdir('raw'))}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/v.bin raw/{e}_{v}_{len(os.listdir('raw'))}.wav", shell=True)
