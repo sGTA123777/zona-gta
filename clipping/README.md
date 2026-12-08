@@ -11,6 +11,7 @@ El sistema encuentra momentos y arma el clip. **No publica ni envía nada**: eso
 2. Copiar `campanas/prueba.json` a `campanas/<nombre>.json` y llenarlo con las reglas completas.
    `prueba: false`, `activa: true`, `revisada: "fecha"`. Logo obligatorio -> `logos/<archivo>.png`.
    `camara`: [x, y, ancho, alto] de la webcam del streamer, de 0 a 1 (null = sin cámara aparte).
+   Se mide en `<clip>_original.jpg` (primer corte). `juego_x`: centro horizontal del juego (0.5 = medio).
 
 ## Por clip (jobs/clipping.txt, línea 1 = etiqueta, y push)
     momentos <campaña>                       último directo: picos del chat revisados por Gemini

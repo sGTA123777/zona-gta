@@ -15,6 +15,7 @@
  "hashtags": ["#asianjeff", "#gta6"],
  "frases_obligatorias": [],
  "duracion": [15, 59],
- "camara": null,
+ "camara": [0.681, 0.45, 0.298, 0.319],
+ "juego_x": 0.42,
  "logo": ""
 }

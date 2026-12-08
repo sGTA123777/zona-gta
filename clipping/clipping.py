@@ -231,7 +231,7 @@ def subtitulos(video, ass, fam, y, aviso, dur):
         grupos.append(g)
     L = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
          "Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-         f"Style: S,{fam},82,&H00FFFFFF,&H00000000,&H80000000,-1,1,7,2,5,60,60,0,1",
+         f"Style: S,{fam},100,&H00FFFFFF,&H00000000,&H80000000,-1,1,7,2,5,60,60,0,1",
          f"Style: AD,{fam},46,&H00FFFFFF,&H00000000,&H00000000,-1,3,10,0,7,40,40,150,1",
          "", "[Events]", "Format: Layer,Start,End,Style,Text",
          f"Dialogue: 1,{ass_t(0)},{ass_t(min(4, dur))},AD,{aviso}"]
@@ -259,7 +259,7 @@ def cortar(args, out):
     if cam:                        # cámara arriba 40 %, juego abajo 60 %
         x, y, w, h = cam
         vf = (f"[0:v]split[a][b];[a]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale=1080:768:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:768[top];"
-              f"[b]crop='min(iw,ih*1080/1152)':ih,scale=1080:1152:flags=lanczos[bot];[top][bot]vstack")
+              f"[b]crop='min(iw,ih*1080/1152)':ih:'max(0,min(iw-ow,iw*{c.get('juego_x', 0.5)}-ow/2))':0,scale=1080:1152:flags=lanczos[bot];[top][bot]vstack")
         ysub = 790
     else:                          # panel 4:5 nítido + fondo desenfocado (no corta tanto la escena)
         vf = ("[0:v]split[a][b];[a]crop='min(iw,ih*4/5)':ih,scale=1080:1350:flags=lanczos[fg];"
