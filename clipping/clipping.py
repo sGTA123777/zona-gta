@@ -74,7 +74,9 @@ def drive(url):
     if url not in _DRIVE:
         import gdown
         d = pathlib.Path("/tmp/drive"); d.mkdir(exist_ok=True)
-        _DRIVE[url] = gdown.download(url, output=str(d) + "/", fuzzy=True, quiet=True)
+        fid = re.search(r"/d/([\w-]+)|id=([\w-]+)", url)
+        fid = fid.group(1) or fid.group(2)
+        _DRIVE[url] = gdown.download(f"https://drive.google.com/uc?id={fid}", str(d / f"{fid}.mp4"), quiet=True)
         if not _DRIVE[url]:
             raise RuntimeError("No se pudo bajar de Drive: revisa que esté compartido como 'cualquiera con el enlace'.")
     return _DRIVE[url]
