@@ -232,7 +232,7 @@ def subtitulos(video, ass, fam, y, aviso, dur):
     L = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
          "Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
          f"Style: S,{fam},100,&H00FFFFFF,&H00000000,&H80000000,-1,1,7,2,5,60,60,0,1",
-         f"Style: AD,{fam},46,&H00FFFFFF,&H00000000,&H00000000,-1,3,10,0,7,40,40,150,1",
+         f"Style: AD,{fam},60,&H00FFFFFF,&H00000000,&H00000000,-1,3,10,0,7,40,40,150,1",
          "", "[Events]", "Format: Layer,Start,End,Style,Text",
          f"Dialogue: 1,{ass_t(0)},{ass_t(min(4, dur))},AD,{aviso}"]
     for i, g in enumerate(grupos):

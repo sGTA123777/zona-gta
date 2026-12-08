@@ -102,3 +102,6 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Si no hay nada fuerte, NO fuerces una "tendencia". Usa criterio propio: busca qué formato de GTA 6 está sacando 1M+ vistas en otros canales esta semana (outliers en cualquier idioma) y hazlo mejor en español. Ideas de Pulines (son ejemplos, no reglas): comparaciones, nostalgia, momentos que mueven sin categoría. Nuestros números (19k-31k) son POCOS: no los uses como referencia de éxito; la meta es 100k+.
 - Si no hay tiempo para hacerlo bien, mejor no subir nada en ese horario.
 - Prueba final: "¿Pulines lo vería completo?" Si el tema es de logística, pasos de una misión, tutoriales o tomas oscuras de interiores, descártalo.
+
+## Clipping para Content Rewards (7-dic)
+- Sistema aparte, no cambia los Shorts diarios: leer clipping/README.md. No publica nada; la salida va a un canal/cuenta de clips aparte.
