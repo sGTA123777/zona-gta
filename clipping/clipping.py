@@ -177,7 +177,9 @@ def momentos(args, out):
                     a, b = float(g.get("inicio", 0)), float(g.get("fin", 0))
                     m["gemini"] = g
                     if 0 <= a < b <= m["fin"] - m["ini"] + 2:
-                        m["corte"] = [hms(m["ini"] + a), hms(m["ini"] + math.ceil(b))]
+                        lo = c.get("duracion", [15, 59])[0]          # nunca menos del mínimo de la campaña
+                        fin = m["ini"] + math.ceil(b)
+                        m["corte"] = [hms(max(0, min(m["ini"] + a, fin - lo))), hms(fin)]
             except Exception as e:
                 print("candidato", i, e)
             if f.exists():
@@ -278,6 +280,9 @@ def cortar(args, out):
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
     run(["ffmpeg", "-v", "error", "-y", "-i", final, "-vf", f"fps=8/{dur:.2f},scale=270:-2,tile=4x2",
          "-frames:v", "1", out / f"{nombre}_hoja.jpg"])
+    # cuadro original completo: sirve para medir dónde está la cámara del streamer
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{dur / 2:.2f}", "-i", src, "-frames:v", "1", "-vf", "scale=960:-2",
+         out / f"{nombre}_original.jpg"])
     src.unlink()
     av = avisos(c)
     if H < 1080:
