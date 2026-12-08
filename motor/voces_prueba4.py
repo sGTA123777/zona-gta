@@ -1,6 +1,6 @@
 # Muestras de TONO de voz para Shorts de terror/misterio (misma frase, distintos estilos y voces de Gemini)
 import os, json, base64, subprocess, requests
-TXT = "La casa de Trevor… está en GTA 6. Bueno, una igualita: la misma casa rodante, el baño destruido y el cuarto lleno de cajas. Y en Vice City hay una mansión como la de Tommy Vercetti: garaje de lujo, alberca, y hasta una toalla con el estampado de su camisa. ¿Cuál visitarías primero? Suscríbete, porque…"
+TXT = "La mansión de Tommy Vercetti… sigue en GTA 6. Está en Starfish Island, igualita a la de Vice City: la fuente, las columnas, y un superdeportivo con estampado de guepardo en la entrada. Pero si te metes antes de tiempo… la policía llega en segundos. ¿Tú te meterías? Suscríbete, porque…"
 TXT = TXT.replace("GTA", "ge te a").replace("NPC", "ene pe ce")
 key = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True); os.makedirs("raw", exist_ok=True)
 EST = {
