@@ -1,0 +1,43 @@
+name: clipping
+on:
+  push:
+    paths: ['jobs/clipping.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clipping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -U "yt-dlp[default,curl-cffi]" faster-whisper requests fonttools brotli
+      - name: TwitchDownloaderCLI (chat de los directos)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release download -R lay295/TwitchDownloader -p 'TwitchDownloaderCLI-*-Linux-x64.zip' -D /tmp/td
+          unzip -q -o /tmp/td/*.zip -d /tmp/td && chmod +x /tmp/td/TwitchDownloaderCLI
+      - name: Procesar jobs/clipping.txt
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          TDCLI: /tmp/td/TwitchDownloaderCLI
+        run: |
+          python clipping/clipping.py jobs/clipping.txt out 2>&1 | tee /tmp/log.txt; r=${PIPESTATUS[0]}
+          mkdir -p out && cp /tmp/log.txt out/log.txt; exit $r
+      - name: Publicar resultado (solo release del repo, nada a redes)
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          TAG="clip-$(head -1 jobs/clipping.txt | tr -dc 'a-zA-Z0-9_-')"
+          gh release delete "$TAG" -y --cleanup-tag -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+          gh release create "$TAG" out/* -R "$GITHUB_REPOSITORY" --title "$TAG" --notes "Clipping $TAG"
+          if ls out/*_ficha.md >/dev/null 2>&1; then
+            URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
+            curl -s -H "Title: Clip listo para revisar" -H "Click: $URL" -d "Al publicarlo tienes 30 min para mandar el link a la campaña" https://ntfy.sh/zonagta-pulines-7k3q >/dev/null || true
+          fi

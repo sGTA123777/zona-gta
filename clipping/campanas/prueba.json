@@ -1,0 +1,20 @@
+{
+ "nombre": "Prueba técnica (AsianJeff, campaña ya agotada)",
+ "prueba": true,
+ "activa": false,
+ "revisada": "",
+ "url_campana": "https://contentrewards.com/c/campaigns/bbd3a963-9a23-457c-bc15-6697971d9902",
+ "twitch": "asianjeff",
+ "idioma": "en",
+ "plataformas": ["TikTok", "Instagram", "X", "YouTube Shorts"],
+ "pago_por_mil": 1.0,
+ "minimo_usd": 10,
+ "tope_usd": 300,
+ "publico_tier1_min": 0,
+ "aviso_publicidad": "#ad",
+ "hashtags": ["#asianjeff", "#gta6"],
+ "frases_obligatorias": [],
+ "duracion": [15, 59],
+ "camara": null,
+ "logo": ""
+}

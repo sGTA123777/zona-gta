@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Clipping de directos de Twitch para campañas de Content Rewards. NO publica nada.
+
+python clipping/clipping.py jobs/clipping.txt out
+jobs/clipping.txt: línea 1 = etiqueta; luego una orden por línea:
+  momentos <campaña> [url_vod] [inicio fin]          picos del chat + revisión de Gemini
+  cortar   <campaña> <nombre> <url_vod> <inicio> <fin>   clip 9:16 con subtítulos + ficha
+Tiempos en hh:mm:ss. <campaña> = archivo en clipping/campanas/ sin .json
+"""
+import base64, collections, json, math, os, pathlib, re, statistics, subprocess, sys, time
+import requests
+
+AQUI = pathlib.Path(__file__).resolve().parent
+KEY = os.environ.get("GEMINI_KEY", "").strip()
+HYPE = re.compile(r"(kekw|lul|omegalul|lmao|lol\b|\bw\b|\bl\b|pog|wtf|omg|no way|clip|ja(ja)+|jsjs|xd|\?\?\?|!!!|💀|😂|🤣)", re.I)
+BOTS = {"nightbot", "streamelements", "streamlabs", "moobot", "fossabot", "wizebot", "sery_bot", "soundalerts"}
+
+
+def run(cmd, **kw):
+    print("+", " ".join(map(str, cmd))[:170], flush=True)
+    return subprocess.run([str(c) for c in cmd], check=True, **kw)
+
+
+def seg(t):
+    s = 0.0
+    for p in str(t).split(":"):
+        s = s * 60 + float(p)
+    return s
+
+
+def hms(s):
+    s = max(0, int(s))
+    return "%02d:%02d:%02d" % (s // 3600, s % 3600 // 60, s % 60)
+
+
+def campana(nombre):
+    f = AQUI / "campanas" / f"{re.sub(r'[^a-zA-Z0-9_-]', '', nombre)}.json"
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
+def avisos(c):
+    """Razones para NO gastar tiempo en una campaña."""
+    a = []
+    if c.get("prueba"):
+        a.append("CAMPAÑA DE PRUEBA: no publicar este material.")
+    elif not c.get("activa"):
+        a.append("Campaña marcada como pausada o sin presupuesto: confirma en Content Rewards antes de publicar.")
+    t1 = c.get("publico_tier1_min", 0)
+    if t1 and c.get("idioma") != "en":
+        a.append(f"Exige {t1}% de público de EE. UU./Reino Unido/Canadá/Australia y los clips no están en inglés.")
+    elif t1:
+        a.append(f"Exige {t1}% de público de EE. UU./Reino Unido/Canadá/Australia.")
+    if c.get("revisada", "") == "":
+        a.append("Faltan las reglas completas (solo se ven al unirte): pégalas antes de publicar.")
+    return a
+
+
+def ytdlp(url, dst, ini, fin, alto):
+    run(["yt-dlp", "-q", "--no-warnings", "-f", f"best[height<={alto}]/best", "--download-sections",
+         f"*{hms(ini)}-{hms(fin)}", "--force-keyframes-at-cuts", "-o", dst, url])
+
+
+# ---------------------------------------------------------------- momentos
+def listar(canal, filtro):
+    r = subprocess.run(["yt-dlp", "--flat-playlist", "--no-warnings", "--playlist-end", "15", "-J",
+                        f"https://www.twitch.tv/{canal}/{filtro}"], capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout).get("entries") or []
+    except Exception:
+        print(r.stderr[-400:])
+        return []
+
+
+def picos(chat_json, n=10):
+    d = json.load(open(chat_json, encoding="utf-8"))
+    cub = collections.defaultdict(dict)   # cubeta de 5 s -> {usuario: peso}  (el spam de uno cuenta una vez)
+    textos = collections.defaultdict(list)
+    for m in d.get("comments", []):
+        user = ((m.get("commenter") or {}).get("name") or "").lower()
+        body = ((m.get("message") or {}).get("body") or "").strip()
+        if not body or body.startswith("!") or user in BOTS:
+            continue
+        b = int(m.get("content_offset_seconds", 0) // 5)
+        peso = 1 + (1 if HYPE.search(body) else 0) + (2 if re.search(r"\bclip", body, re.I) else 0)
+        cub[b][user] = max(peso, cub[b].get(user, 0))
+        textos[b].append(body)
+    if not cub:
+        return []
+    lo, hi = min(cub), max(cub)
+    serie = {b: sum(cub.get(b, {}).values()) for b in range(lo, hi + 1)}
+    cand = []
+    for b in range(lo, hi + 1):
+        v = sum(serie.get(b + k, 0) for k in range(3))                       # 15 s
+        base = 3 * statistics.median(serie.get(k, 0) for k in range(b - 60, b + 61, 2))  # ±5 min
+        cand.append(((v - base) / math.sqrt(base + 4), v / (base + 1), b))
+    out = []
+    for z, veces, b in sorted(cand, reverse=True):
+        t = b * 5
+        if any(abs(t - o["pico"]) < 90 for o in out):
+            continue
+        frases = collections.Counter(x[:30] for k in range(3) for x in textos.get(b + k, []))
+        # el chat reacciona unos segundos tarde: se toma bastante antes del pico
+        out.append({"pico": t, "ini": max(0, t - 30), "fin": t + 12, "fuerza": round(z, 1),
+                    "veces": round(veces, 1), "chat": [x for x, _ in frases.most_common(5)]})
+        if len(out) == n:
+            break
+    return out
+
+
+PROMPT = """Eres editor de clips virales de directos. Mira y escucha este fragmento ({dur} s) de un directo de {canal}.
+Responde SOLO con JSON:
+{{"nota": 1-10 (qué tanto engancharía a alguien que NO conoce al streamer), "que_pasa": "una frase en español",
+"inicio": segundo donde debe empezar el clip, "fin": segundo donde termina justo tras el remate (15-45 s de duración),
+"titulo": "título corto en {idioma}, sin clickbait falso",
+"riesgos": ["cinemática sola", "spoiler de historia", "glitch/trucos/mods", "insultos graves", "música con derechos", "desnudos o gore"] solo los que SÍ aparezcan}}"""
+
+
+def gemini(video, dur, canal, idioma):
+    if not KEY:
+        return None
+    chico = str(video) + ".chico.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", "scale=-2:360,fps=2", "-c:v", "libx264", "-crf", "32",
+         "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k", "-ac", "1", chico])
+    body = {"contents": [{"parts": [
+        {"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open(chico, "rb").read()).decode()}},
+        {"text": PROMPT.format(dur=int(dur), canal=canal, idioma="inglés" if idioma == "en" else "español")}]}],
+        "generationConfig": {"responseMimeType": "application/json"}}
+    os.remove(chico)
+    for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                          headers={"x-goog-api-key": KEY}, json=body, timeout=600)
+        if r.ok:
+            try:
+                return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            except Exception as e:
+                print(m, "respuesta ilegible", e)
+        else:
+            print(m, r.status_code, r.text[:160])
+            time.sleep(15)
+    return None
+
+
+def momentos(args, out):
+    c = campana(args[0])
+    canal = c["twitch"]
+    md = [f"# Momentos: {c['nombre']} (twitch.tv/{canal})"] + [f"⚠ {a}" for a in avisos(c)]
+    vod = args[1] if len(args) > 1 else None
+    if not vod:
+        vods = listar(canal, "videos?filter=archives&sort=time")
+        md.append("\n## Directos recientes")
+        md += [f"- {v.get('url')} | {hms(v.get('duration') or 0)} | {v.get('title')}" for v in vods[:8]]
+        vod = vods[0].get("url") if vods else None
+    md.append("\n## Clips del público más vistos (7 días)")
+    md += [f"- {v.get('view_count')} vistas | {v.get('url')} | {v.get('title')}"
+           for v in listar(canal, "clips?filter=clips&range=7d")[:10]]
+    if vod:
+        vid = re.search(r"(\d{6,})", vod).group(1)
+        url = f"https://www.twitch.tv/videos/{vid}"
+        chat = out / f"chat_{vid}.json"
+        cmd = [os.environ.get("TDCLI", "TwitchDownloaderCLI"), "chatdownload", "--id", vid, "-o", chat]
+        if len(args) > 3:
+            cmd += ["-b", f"{int(seg(args[2]))}s", "-e", f"{int(seg(args[3]))}s"]
+        try:
+            run(cmd, stdout=subprocess.DEVNULL, timeout=2400)
+            p = picos(chat)
+        except Exception as e:
+            md.append(f"\n(No se pudo bajar el chat: {e})")
+            p = []
+        if chat.exists():
+            chat.unlink()
+        for i, m in enumerate(p[:6], 1):                    # Gemini revisa los 6 picos más fuertes
+            f = out / f"cand{i}.mp4"
+            try:
+                ytdlp(url, f, m["ini"], m["fin"], 480)
+                g = gemini(f, m["fin"] - m["ini"], canal, c.get("idioma", "es"))
+                if g:
+                    a, b = float(g.get("inicio", 0)), float(g.get("fin", 0))
+                    m["gemini"] = g
+                    if 0 <= a < b <= m["fin"] - m["ini"] + 2:
+                        m["corte"] = [hms(m["ini"] + a), hms(m["ini"] + math.ceil(b))]
+            except Exception as e:
+                print("candidato", i, e)
+            if f.exists():
+                f.unlink()
+        p.sort(key=lambda m: -(m.get("gemini", {}).get("nota", 0) * 100 + m["fuerza"]))
+        md.append(f"\n## Picos del chat en {url}")
+        for m in p:
+            g = m.get("gemini", {})
+            ini, fin = m.get("corte", [hms(m["ini"]), hms(m["fin"])])
+            md.append(f"- **{g.get('nota', '-')}/10** {ini}–{fin} | chat x{m['veces']} | {g.get('que_pasa', 'sin revisar')}"
+                      f" | título: {g.get('titulo', '-')} | riesgos: {', '.join(g.get('riesgos', [])) or ('ninguno' if g else '?')}"
+                      f" | chat: {' · '.join(m['chat'])}\n  `cortar {args[0]} clip{p.index(m) + 1} {url} {ini} {fin}`")
+    (out / "momentos.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(md))
+
+
+# ---------------------------------------------------------------- cortar
+def fuente_montserrat(out):
+    from fontTools.ttLib import TTFont
+    d = out.parent / "fuentes"
+    d.mkdir(exist_ok=True)
+    f = TTFont(AQUI.parent / "motor/fonts/node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2")
+    f.flavor = None
+    f.save(d / "m900.ttf")
+    return d, f["name"].getDebugName(1)
+
+
+def ass_t(s):
+    cs = int(round(max(0, s) * 100))
+    return "%d:%02d:%02d.%02d" % (cs // 360000, cs % 360000 // 6000, cs % 6000 // 100, cs % 100)
+
+
+def subtitulos(video, ass, fam, y, aviso, dur):
+    from faster_whisper import WhisperModel
+    w = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, info = w.transcribe(str(video), word_timestamps=True, vad_filter=True)
+    pal = [(x.start, x.end, x.word.strip()) for s in segs for x in (s.words or []) if x.word.strip()]
+    grupos, g = [], []
+    for p in pal:
+        if g and (len(g) == 3 or p[0] - g[-1][1] > 0.5 or len(" ".join(q[2] for q in g + [p])) > 18
+                  or g[-1][2][-1] in ".?!"):
+            grupos.append(g)
+            g = []
+        g.append(p)
+    if g:
+        grupos.append(g)
+    L = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
+         "Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
+         f"Style: S,{fam},82,&H00FFFFFF,&H00000000,&H80000000,-1,1,7,2,5,60,60,0,1",
+         f"Style: AD,{fam},46,&H00FFFFFF,&H00000000,&H00000000,-1,3,10,0,7,40,40,150,1",
+         "", "[Events]", "Format: Layer,Start,End,Style,Text",
+         f"Dialogue: 1,{ass_t(0)},{ass_t(min(4, dur))},AD,{aviso}"]
+    for i, g in enumerate(grupos):
+        fin = g[-1][1] + 0.15
+        if i + 1 < len(grupos):
+            fin = min(fin, grupos[i + 1][0][0])
+        txt = " ".join(q[2] for q in g).replace("{", "(").replace("}", ")").replace("\\", "").upper()
+        L.append(f"Dialogue: 0,{ass_t(g[0][0])},{ass_t(fin)},S,{{\\pos(540,{y})}}{txt}")
+    ass.write_text("\n".join(L) + "\n", encoding="utf-8")
+    return info.language, " ".join(p[2] for p in pal)
+
+
+def cortar(args, out):
+    nombre_c, nombre, url, ini, fin = args[:5]
+    c = campana(nombre_c)
+    nombre = re.sub(r"[^a-zA-Z0-9_-]", "", nombre)
+    lo, hi = c.get("duracion", [15, 59])
+    dur = seg(fin) - seg(ini)
+    src = out / f"{nombre}_src.mp4"
+    ytdlp(url, src, seg(ini), seg(fin), 1080)
+    W, H = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                            "stream=width,height", "-of", "csv=p=0", str(src)]).decode().split()[0].split(",")[:2])
+    cam = c.get("camara")          # [x, y, ancho, alto] en fracciones 0-1 del directo
+    if cam:                        # cámara arriba 40 %, juego abajo 60 %
+        x, y, w, h = cam
+        vf = (f"[0:v]split[a][b];[a]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale=1080:768:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:768[top];"
+              f"[b]crop='min(iw,ih*1080/1152)':ih,scale=1080:1152:flags=lanczos[bot];[top][bot]vstack")
+        ysub = 790
+    else:                          # panel 4:5 nítido + fondo desenfocado (no corta tanto la escena)
+        vf = ("[0:v]split[a][b];[a]crop='min(iw,ih*4/5)':ih,scale=1080:1350:flags=lanczos[fg];"
+              "[b]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
+              "[bg][fg]overlay=0:285")
+        ysub = 1470
+    fdir, fam = fuente_montserrat(out)
+    ass = out.parent / f"{nombre}.ass"
+    idioma, texto = subtitulos(src, ass, fam, ysub, c.get("aviso_publicidad", "#ad"), dur)
+    entradas = ["-i", src]
+    logo = AQUI / "logos" / c["logo"] if c.get("logo") else None
+    if logo:
+        if not logo.exists():
+            raise SystemExit(f"La campaña exige logo y falta clipping/logos/{c['logo']}")
+        entradas += ["-i", logo]
+        vf += f"[base];[1:v]scale={int(c.get('logo_ancho', 260))}:-1[lg];[base][lg]overlay=W-w-40:H-h-260"
+    vf += f",subtitles={ass}:fontsdir={fdir},setsar=1,format=yuv420p[v]"
+    final = out / f"{nombre}.mp4"
+    run(["ffmpeg", "-v", "error", "-y", *entradas, "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",
+         "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
+    run(["ffmpeg", "-v", "error", "-y", "-i", final, "-vf", f"fps=8/{dur:.2f},scale=270:-2,tile=4x2",
+         "-frames:v", "1", out / f"{nombre}_hoja.jpg"])
+    src.unlink()
+    av = avisos(c)
+    if H < 1080:
+        av.append(f"La fuente es {W}x{H} (menos de 1080p): se verá menos nítido.")
+    if not lo <= dur <= hi:
+        av.append(f"Dura {dur:.0f} s y la campaña pide {lo}-{hi} s.")
+    tags = " ".join(c.get("hashtags", []))
+    desc = "\n".join(x for x in [*c.get("frases_obligatorias", []), f"{c.get('aviso_publicidad', '#ad')} {tags}".strip()] if x)
+    ficha = [f"# {nombre}: {c['nombre']}", *[f"⚠ {a}" for a in av], "",
+             "## Descripción (copiar y pegar)", "```", desc, "```", "",
+             "## Pasos (en este orden)",
+             "1. Ver el clip completo con sonido.",
+             f"2. Subirlo ({', '.join(c.get('plataformas', []))}) y en YouTube marcar «Incluye promoción pagada».",
+             f"3. Antes de 30 MINUTOS, pegar el link en la campaña: {c.get('url_campana', '')}",
+             "4. Dejarlo público al menos 30 días. Un mismo post solo va a UNA campaña.", "",
+             "## Revisar antes de subir",
+             "- Nada de cinemáticas solas, spoilers, glitches, trucos ni mods (política de Rockstar).",
+             f"- Origen: {url} ({ini}–{fin}), idioma detectado: {idioma}",
+             f"- Se oye: {texto[:600]}"]
+    (out / f"{nombre}_ficha.md").write_text("\n".join(ficha) + "\n", encoding="utf-8")
+    print("\n".join(ficha))
+
+
+if __name__ == "__main__":
+    lineas = [l.split() for l in open(sys.argv[1], encoding="utf-8") if l.strip() and not l.startswith("#")]
+    out = pathlib.Path(sys.argv[2]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    fallas = 0
+    for orden, *args in lineas[1:]:
+        try:
+            {"momentos": momentos, "cortar": cortar}[orden](args, out)
+        except (Exception, SystemExit) as e:
+            fallas += 1
+            print(f"ERROR en {orden} {' '.join(args)}: {e}")
+            with open(out / "errores.txt", "a", encoding="utf-8") as f:
+                f.write(f"{orden} {' '.join(args)}: {e}\n")
+    sys.exit(1 if fallas else 0)
