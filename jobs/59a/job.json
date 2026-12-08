@@ -1,0 +1,188 @@
+{
+ "id": "59a",
+ "slug": "chicas-trailer-gta6",
+ "fuentes": {
+  "sigue.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/sigue.mp4",
+  "mudar.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/mudar.mp4",
+  "mapa.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/mapa.mp4",
+  "igual.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/igual.mp4",
+  "reja.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/reja.mp4",
+  "fuente.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/fuente.mp4",
+  "carro.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/carro.mp4",
+  "alberca.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/alberca.mp4",
+  "garaje.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/garaje.mp4",
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/hook.mp4"
+ },
+ "texto": "La mansión de Tommy Vercetti… sigue en GTA 6. Está en Starfish Island, igualita a la de Vice City: la reja, la fuente, y un superdeportivo de guepardo en la entrada. Atrás tiene alberca… y un garaje lleno de superautos. ¿Te mudarías? Suscríbete, porque…",
+ "clips": {
+  "sigue": [
+   "sigue.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "mudar": [
+   "mudar.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "mapa": [
+   "mapa.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "igual": [
+   "igual.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "reja": [
+   "reja.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "fuente": [
+   "fuente.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "carro": [
+   "carro.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "alberca": [
+   "alberca.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "garaje": [
+   "garaje.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:sigue@0",
+  "clip:mudar@0",
+  "clip:mapa@0",
+  "clip:igual@0",
+  "clip:reja@0",
+  "clip:fuente@0",
+  "clip:carro@0",
+  "clip:alberca@0",
+  "clip:garaje@0",
+  "clip:hook@0",
+  "clip:sigue@0"
+ ],
+ "shots": [
+  [
+   "La mansión de Tommy Vercetti",
+   "clip:sigue@0",
+   "hold"
+  ],
+  [
+   "sigue en GTA 6",
+   "clip:mudar@0",
+   "hold"
+  ],
+  [
+   "Está en Starfish Island",
+   "clip:mapa@0",
+   "hold"
+  ],
+  [
+   "igualita a la de Vice City",
+   "clip:igual@0",
+   "hold"
+  ],
+  [
+   "la reja",
+   "clip:reja@0",
+   "hold"
+  ],
+  [
+   "la fuente",
+   "clip:fuente@0",
+   "hold"
+  ],
+  [
+   "y un superdeportivo de guepardo",
+   "clip:carro@0",
+   "hold"
+  ],
+  [
+   "Atrás tiene alberca",
+   "clip:alberca@0",
+   "hold"
+  ],
+  [
+   "y un garaje lleno de superautos",
+   "clip:garaje@0",
+   "punch"
+  ],
+  [
+   "¿Te mudarías?",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Suscríbete, porque",
+   "clip:sigue@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "audio_juego": [],
+ "juego_vol": 0.18,
+ "voz_temp": 1.3,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "voz_estilo": "",
+ "formato": "chicas virales del tráiler 2023 encontradas en GTA 6 (noticia 6-dic)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c59/voz.wav",
+ "jcut": 0,
+ "loop": true
+}
