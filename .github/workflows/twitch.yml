@@ -43,6 +43,9 @@ jobs:
               buscar)
                 echo "## buscar $rest" >> out/twitch_log.md
                 yt-dlp --flat-playlist --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(title)s" "ytsearch25:$rest" --print "%(channel_url)s %(channel_id)s" >> out/twitch_log.md 2>&1 ;;
+              crudo)
+                echo "## crudo $a" >> out/twitch_log.md
+                curl -sSfL --retry 3 -o "out/$a.mp4" "$b" >> out/twitch_log.md 2>&1; ls -la out/$a.mp4 >> out/twitch_log.md 2>&1 ;;
               probar)
                 echo "## probar $a" >> out/twitch_log.md
                 yt-dlp --flat-playlist --playlist-end ${b:-30} --print "%(webpage_url)s | %(view_count)s vistas | %(duration)ss | %(uploader)s | %(channel_url)s | %(upload_date)s | %(title)s" "$a" >> out/twitch_log.md 2>&1 ;;
