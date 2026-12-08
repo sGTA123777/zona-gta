@@ -274,14 +274,15 @@ def momentos_video(c, args, out):
         else:
             print(m, r.status_code, r.text[:200]); time.sleep(15)
     chico.unlink()
-    md = [f"# Momentos de {url}", *[f"⚠ {a}" for a in avisos(c)], ""]
+    md = [f"# Momentos de {url}", f"Duración del video: {hms(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',fuente(url)]).decode()))}", *[f"⚠ {a}" for a in avisos(c)], ""]
     nombre = re.sub(r"[^a-zA-Z0-9_-]", "", args[0])
     for i, m in enumerate(res or [], 1):
         md.append(f"- **{m.get('nota')}/10** {hms(m['inicio'])}–{hms(m['fin'])} | {m.get('que_pasa')} | título: {m.get('titulo')}"
                   f" | comentario: {m.get('comentario')} | riesgos: {', '.join(m.get('riesgos') or []) or 'ninguno'}\n"
                   f"  `cortar {nombre} clip{i} {url} {hms(m['inicio'])} {hms(m['fin'])}`")
-    json.dump(res, open(out / "momentos.json", "w"), ensure_ascii=False, indent=1)
-    (out / "momentos.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    k = re.sub(r"[^a-zA-Z0-9]", "", url.split("/d/")[-1].split("/")[0] if "/d/" in url else url[-11:])[:8]
+    json.dump(res, open(out / f"momentos_{k}.json", "w"), ensure_ascii=False, indent=1)
+    (out / f"momentos_{k}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
 
