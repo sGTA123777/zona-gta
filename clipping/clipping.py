@@ -215,7 +215,10 @@ def ass_t(s):
 def subtitulos(video, ass, fam, y, aviso, dur):
     from faster_whisper import WhisperModel
     w = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, info = w.transcribe(str(video), word_timestamps=True, vad_filter=True)
+    import numpy as np   # el audio se decodifica con ffmpeg (el lector propio de faster-whisper falla con PyAV nuevo)
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(video), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"])
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    segs, info = w.transcribe(audio, word_timestamps=True, vad_filter=True)
     pal = [(x.start, x.end, x.word.strip()) for s in segs for x in (s.words or []) if x.word.strip()]
     grupos, g = [], []
     for p in pal:
