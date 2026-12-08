@@ -1,0 +1,182 @@
+{
+ "id": "58a",
+ "slug": "robo-joyeria-gta6",
+ "fuentes": {
+  "calle.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/calle.mp4",
+  "nadie.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/nadie.mp4",
+  "entra.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/entra.mp4",
+  "ganzb.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/ganzb.mp4",
+  "cctv.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/cctv.mp4",
+  "cinta.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/cinta.mp4",
+  "codc.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/codc.mp4",
+  "bolsa.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/bolsa.mp4",
+  "sale.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/sale.mp4",
+  "fin.mp4": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/fin.mp4"
+ },
+ "texto": "Este robo en GTA 6 se hizo viral… porque nadie se dio cuenta. Entras como cliente. Abres la puerta de solo personal con una ganzúa. Apagas las cámaras… y borras la grabación. Sacas el código de la caja fuerte, llenas la bolsa… y sales caminando. Suscríbete para más GTA 6.",
+ "clips": {
+  "calle": [
+   "calle.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "nadie": [
+   "nadie.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "entra": [
+   "entra.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "ganzb": [
+   "ganzb.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "cctv": [
+   "cctv.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "cinta": [
+   "cinta.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "codc": [
+   "codc.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "bolsa": [
+   "bolsa.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "sale": [
+   "sale.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "fin": [
+   "fin.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:calle@0"
+ ],
+ "shots": [
+  [
+   "Este robo en GTA 6 se hizo viral",
+   "clip:calle@0",
+   "hold"
+  ],
+  [
+   "porque nadie se dio cuenta",
+   "clip:nadie@0",
+   "hold"
+  ],
+  [
+   "Entras como cliente",
+   "clip:entra@0",
+   "hold"
+  ],
+  [
+   "Abres la puerta de solo personal con una ganzúa",
+   "clip:ganzb@0",
+   "hold"
+  ],
+  [
+   "Apagas las cámaras",
+   "clip:cctv@0",
+   "hold"
+  ],
+  [
+   "y borras la grabación",
+   "clip:cinta@0",
+   "punch"
+  ],
+  [
+   "Sacas el código de la caja fuerte",
+   "clip:codc@0",
+   "hold"
+  ],
+  [
+   "llenas la bolsa",
+   "clip:bolsa@0",
+   "hold"
+  ],
+  [
+   "y sales caminando",
+   "clip:sale@0",
+   "punch"
+  ],
+  [
+   "Suscríbete para más GTA 6",
+   "clip:fin@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [
+  "viral",
+  "nadie",
+  "ganzúa",
+  "cámaras",
+  "grabación",
+  "código",
+  "bolsa",
+  "caminando"
+ ],
+ "senales": [],
+ "audio_juego": [],
+ "juego_vol": 0.18,
+ "voz_temp": 1.3,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "voz_estilo": "",
+ "formato": "robo sigiloso de joyería viral en X (clip de Lucía 'smooth like butter', 7-dic)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/c58/voz.wav",
+ "jcut": 0,
+ "loop": true
+}
