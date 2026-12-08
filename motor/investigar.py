@@ -7,9 +7,12 @@ P = ("Investiga en internet con Google, con información actual (fecha de hoy: "
      "claro y práctico: primero la respuesta directa, luego los detalles con datos concretos, y di qué es seguro y qué es rumor o no confirmado. "
      "Pregunta:\n" + q)
 out = "(Gemini no respondió)"; fuentes = []
+import re
+yt = re.search(r"https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)[\w-]+", q)
+PARTS = ([{"file_data": {"file_uri": yt.group(0)}}] if yt else []) + [{"text": P}]
 for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": KEY},
-                      json={"contents": [{"parts": [{"text": P}]}], "tools": [{"google_search": {}}]}, timeout=600)
+                      json={"contents": [{"parts": PARTS}], **({} if yt else {"tools": [{"google_search": {}}]})}, timeout=600)
     print(m, r.status_code, flush=True)
     if r.ok:
         c = r.json().get("candidates", [{}])[0]
