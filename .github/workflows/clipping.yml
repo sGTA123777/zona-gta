@@ -26,6 +26,7 @@ jobs:
       - name: Procesar jobs/clipping.txt
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           TDCLI: /tmp/td/TwitchDownloaderCLI
         run: |
           python clipping/clipping.py jobs/clipping.txt out 2>&1 | tee /tmp/log.txt; r=${PIPESTATUS[0]}

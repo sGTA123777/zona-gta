@@ -1,0 +1,29 @@
+{
+ "nombre": "Foltyn GTA 6 (YouTube) - Clipping Hall of Fame",
+ "prueba": false,
+ "activa": true,
+ "revisada": "2026-12-08 (guía de Google Docs)",
+ "url_campana": "https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
+ "youtube": "@FoltynFamily",
+ "idioma": "en",
+ "plataformas": ["YouTube Shorts"],
+ "pago_por_mil": 1.5,
+ "minimo_usd": 30,
+ "tope_usd": 300,
+ "publico_tier1_min": 1,
+ "engagement_min": 0.75,
+ "aviso_publicidad": "#ad",
+ "hashtags": ["#gta6", "#foltyn"],
+ "frases_obligatorias": ["@FoltynFamily"],
+ "duracion": [15, 59],
+ "camara": null,
+ "logo": "",
+ "reglas": [
+  "Solo videos NUEVOS de GTA 6 del canal de YouTube de Foltyn (GTA 5 no cuenta).",
+  "Etiquetar a Foltyn en la PRIMERA línea (YouTube @FoltynFamily, Instagram @realfoltyn, TikTok @klfoltyn).",
+  "Engagement mínimo 0.75% por clip; público T1 (EE. UU./Reino Unido/Canadá/Australia).",
+  "Nada negativo de Foltyn, sin collabs ni story shares, sin logos de patrocinadores externos (Stake, Rainbet, Kalshi).",
+  "Nada de clips o captions robados (reescribir un caption también cuenta); no repetir clips sin edición fuerte.",
+  "Calidad antes que cantidad: buen audio y video; tapar logos o groserías si el material lo trae."
+ ]
+}

@@ -55,7 +55,22 @@ def avisos(c):
     return a
 
 
+def apify_url(url):
+    """YouTube bloquea las descargas desde Actions: Apify da un link directo del video en 1080p."""
+    A, T = "https://api.apify.com/v2", os.environ["APIFY_TOKEN"]
+    r = requests.post(f"{A}/acts/solidcode~youtube-video-downloader/run-sync-get-dataset-items", params={"token": T, "timeout": 900},
+                      json={"urls": [url], "quality": "1080", "format": "video", "residentialProxyMode": "disabled"}, timeout=960).json()
+    it = (r or [{}])[0] if isinstance(r, list) else {}
+    if not it.get("downloadUrl"):
+        raise RuntimeError(f"Apify no dio el video: {json.dumps(r)[:300]}")
+    return it["downloadUrl"]
+
+
 def ytdlp(url, dst, ini, fin, alto):
+    if "youtu" in url:
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ini:.2f}", "-to", f"{fin:.2f}", "-i", apify_url(url),
+             "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-c:a", "aac", "-b:a", "192k", str(dst)])
+        return
     run(["yt-dlp", "-q", "--no-warnings", "-f", f"best[height<={alto}]/best", "--download-sections",
          f"*{hms(ini)}-{hms(fin)}", "--force-keyframes-at-cuts", "-o", dst, url])
 
@@ -142,6 +157,14 @@ def gemini(video, dur, canal, idioma):
 
 def momentos(args, out):
     c = campana(args[0])
+    if c.get("youtube"):           # campañas de videos de YouTube: lista los más nuevos para escoger
+        r = subprocess.run(["yt-dlp", "--flat-playlist", "--no-warnings", "--playlist-end", "15", "--print",
+                            "%(url)s | %(duration_string)s | %(view_count)s vistas | %(title)s",
+                            f"https://www.youtube.com/{c['youtube']}/videos"], capture_output=True, text=True)
+        md = [f"# Videos recientes: {c['nombre']}"] + [f"⚠ {a}" for a in avisos(c)] + ["", r.stdout or r.stderr[-400:]]
+        (out / "momentos.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+        print("\n".join(md))
+        return
     canal = c["twitch"]
     md = [f"# Momentos: {c['nombre']} (twitch.tv/{canal})"] + [f"⚠ {a}" for a in avisos(c)]
     vod = args[1] if len(args) > 1 else None
@@ -301,7 +324,7 @@ def cortar(args, out):
              f"2. Subirlo ({', '.join(c.get('plataformas', []))}) y en YouTube marcar «Incluye promoción pagada».",
              f"3. Antes de 30 MINUTOS, pegar el link en la campaña: {c.get('url_campana', '')}",
              "4. Dejarlo público al menos 30 días. Un mismo post solo va a UNA campaña.", "",
-             "## Revisar antes de subir",
+             "## Revisar antes de subir", *[f"- {r}" for r in c.get("reglas", [])],
              "- Nada de cinemáticas solas, spoilers, glitches, trucos ni mods (política de Rockstar).",
              f"- Origen: {url} ({ini}–{fin}), idioma detectado: {idioma}",
              f"- Se oye: {texto[:600]}"]
