@@ -6,8 +6,12 @@ IDS = ["9HcsJJs7vPw", "MbXDXHyPwsw", "bMnsrZnK47M", "X936GUcBZMc", "Fc0OGB4sAs0"
        "0KI1FEpj0kY", "jgbnsHSLWdk", "-rGwYb8n4Bs", "p0ulnGXD8CQ"]
 def info(v):
     r = subprocess.run(["yt-dlp", "-J", "--skip-download", f"https://www.youtube.com/watch?v={v}"], capture_output=True, text=True, timeout=180)
-    try: d = json.loads(r.stdout)
-    except Exception: return f"{v} | ERROR {r.stderr[-120:]}"
+    try: d = json.loads(r.stdout); assert d
+    except Exception:
+        r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", f"https://www.youtube.com/shorts/{v}"], capture_output=True, text=True, timeout=120)
+        try: d = json.loads(r.stdout) or {}
+        except Exception: d = {}
+        if not d: return f"{v} | ERROR {r.stderr[-150:]}"
     h = max([f.get("height") or 0 for f in d.get("formats", []) if f.get("vcodec") != "none"] or [0])
     ch = d.get("chapters") or []
     cap = " / ".join(f"{int(c['start_time'])}s {c['title'][:25]}" for c in ch[:14])
