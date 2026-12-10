@@ -16,7 +16,7 @@ jobs:
         with: {python-version: '3.12'}
       - name: Herramientas
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          bash motor/instalar_ffmpeg.sh
           pip install -q -U "yt-dlp[default]" playwright numpy scipy soundfile sherpa-onnx requests opencv-python-headless pillow
       - name: Modelo de voz a texto (cache)
         id: asr

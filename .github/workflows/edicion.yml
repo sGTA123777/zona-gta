@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+        run: bash motor/instalar_ffmpeg.sh
       - name: Videos subidos (rama ref-videos)
         run: git fetch -q --depth 1 origin ref-videos && mkdir -p rama && git --work-tree=rama checkout origin/ref-videos -- . && git reset -q || true
       - name: Rayos X de edición

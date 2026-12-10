@@ -16,7 +16,7 @@ jobs:
         with: {python-version: '3.12'}
       - name: Herramientas
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          bash motor/instalar_ffmpeg.sh
           pip install -q -U "yt-dlp[default,curl-cffi]" faster-whisper requests fonttools brotli gdown
       - name: TwitchDownloaderCLI (chat de los directos)
         env: {GH_TOKEN: '${{ github.token }}'}
