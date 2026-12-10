@@ -15,7 +15,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 ## Pasos (pocos pasos = menos tokens)
 1. Tema: `git pull` y lee jobs/competencia.md (radar con la API oficial de YouTube: vistas reales y VISTAS POR HORA de Shorts de GTA 6 de 24 h, 48 h, en español y outliers; se actualiza solo ~10:45 am y ~2:45 pm; si la 1a línea tiene más de 6 h, corre el workflow competencia). Para ver qué le funciona al canal: `motor/stats.sh 10` (jobs/canal_stats.md: vistas, vistas/hora y likes reales). WebSearch solo para confirmar el contexto del ganador. Clips: vidiq_video_upload de un video de YouTube (≤4.5 min) y bajarlo vía jobs/oido.txt.
 2. Tomas: escribir tomas.json y correr `python3 motor/tomas.py tomas.json` → recorta 9:16 nítido, sube a ref-videos, da hoja.jpg y URLs. Ver SOLO hoja.jpg.
-3. Job: copiar jobs/50q/job.json o jobs/49w/job.json, cambiar id, guion, voz, fuentes (URLs del paso 2), clips `[archivo,0.0,.5,1.0,"recorte",0]`.
+3. Job: copiar jobs/50q/job.json o jobs/49w/job.json, cambiar id, guion, voz, fuentes (URLs del paso 2), clips `[archivo,0.0,.5,1.0,"recorte",0]`. SIEMPRE agregar (10-dic, probado en 63c): `"subs": "grupos"` (subtítulos en bloques de 2-3 palabras que forman idea, una palabra clave en amarillo, nunca parte "GTA 6" ni "Vice City") y, si las tomas son de gameplay o cinemáticas, `"quitar_voces": true` + `"audio_juego": [las tomas del juego]` + `"juego_vol": 0.12` (Demucs quita diálogos/voces y deja golpes, motores y ambiente bajo la narración). No meter en audio_juego tráilers con música ni clips de streamers.
 4. `motor/hacer_short.sh <id>` → render + revisión en un comando. Ver SOLO /tmp/hoja_<id>.jpg. Corregir una vez si hace falta.
 5. Publicar: vidiq_video_upload (URL raw de ref-videos) → vidiq_social_post_draft_create → publish. Máx 3 subidas/día (vidIQ gratis).
 6. Anotar en jobs/historial.json y push. Avisar a Pulines con título + link.
@@ -82,7 +82,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - `"voz_gapless": false` (deja respiraciones) · tomas.py: 7º valor `"seguir"` = encuadre que sigue la acción
 
 ## Revisión obligatoria antes de enseñar (error del 7-dic: voz en inglés de fondo)
-- audio_juego SOLO si la fuente es gameplay limpio: transcribir cada fuente (oido/Whisper); si tiene voz/narración/streamer → NO va en audio_juego.
+- audio_juego: con `"quitar_voces": true` ya se pueden usar cinemáticas y gameplay con diálogos (Demucs los quita). Sin quitar_voces, SOLO gameplay limpio. Tráilers con música o clips de streamers: nunca.
 - Transcribir el short.mp4 final: solo debe oírse NUESTRA voz. Cualquier otra voz = rehacer.
 - Antes de editar: analizar 2-3 Shorts de GTA 6 de creadores grandes (vidiq_watch_shortform_content o Gemini con oido) y copiar su estilo de edición (duración de tomas, encuadre, texto, audio, final).
 
