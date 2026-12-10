@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Escoge el mejor cuadro de un Short y lo pone de miniatura (API oficial thumbnails.set).
-jobs/miniatura.txt: líneas "videoId|release_id[|segundo]"  (segundo opcional = forzar ese cuadro).
+jobs/miniatura.txt: líneas "videoId|release_id_o_url[|segundo[|TITULAR[|opciones]]]".
+  - segundo opcional = forzar ese cuadro.
+  - TITULAR opcional (10-dic): miniatura DISEÑADA con motor/mini_diseno.py (texto grande, *palabra* en amarillo).
+    Para el titular usa un video LIMPIO (la toma original de ref-videos/tomas-*, sin los subtítulos del Short).
+  - opciones: las de mini_diseno.py (pos=abajo, luz=1.25, zoom=1.15, flecha=x:y, circulo=x:y:r).
 Puntaje: nitidez real x brillo medio x color (evita cuadros oscuros, borrosos o grises)."""
 import os, subprocess, sys, requests
 import numpy as np
@@ -37,7 +41,11 @@ for l in open("jobs/miniatura.txt"):
         t = max(c)[1]
     out = f"/tmp/mini_{vid}.jpg"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1",
-                    "-vf", "scale=1080:1920", "-q:v", "3", out], check=True)
+                    "-vf", "scale=1080:1920", "-q:v", "2", out], check=True)
+    if len(p) > 3 and p[3]:   # miniatura diseñada (titular + contraste + flecha/círculo)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from mini_diseno import disenar
+        disenar(out, out, p[3], p[4] if len(p) > 4 else "")
     r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
                       headers={"Authorization": "Bearer " + tok, "Content-Type": "image/jpeg"},
                       data=open(out, "rb").read(), timeout=60)

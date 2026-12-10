@@ -18,6 +18,6 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip install -q requests numpy
+          pip install -q requests numpy pillow
           python3 motor/miniatura.py
           gh release create mini-${{ github.run_number }} out/*.jpg -t "miniaturas ${{ github.run_number }}" -n "auto" || true
