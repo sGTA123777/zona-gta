@@ -3,6 +3,11 @@ on:
   push:
     paths: ['jobs/competencia.txt']
   workflow_dispatch:
+  schedule:
+    # Datos frescos antes de cada tarea (Hermosillo = UTC-7): ~10:45 am para la de las 2 pm y ~4:45 pm para la de las 7 pm.
+    # GitHub puede retrasar los cron unos minutos.
+    - cron: '45 17 * * *'
+    - cron: '45 23 * * *'
 permissions:
   contents: write
 jobs:
@@ -10,8 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q "yt-dlp[default]"
-      - run: python motor/competencia.py
+      - run: pip install -q requests "yt-dlp[default]"
+      - name: Radar con la API oficial (si falla, el buscador viejo con yt-dlp)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 motor/radar.py tendencias || python3 motor/competencia.py
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git pull -q; git add jobs/competencia.md && git commit -m "Competencia: Shorts de GTA 6 con más vistas" && git push
+          git add jobs/competencia.md && git commit -m "Competencia: Shorts de GTA 6 con más vistas" && git pull -q --rebase && git push
