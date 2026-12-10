@@ -50,4 +50,10 @@ for l in open("jobs/miniatura.txt"):
                       headers={"Authorization": "Bearer " + tok, "Content-Type": "image/jpeg"},
                       data=open(out, "rb").read(), timeout=60)
     print(("OK" if r.status_code == 200 else f"ERROR {r.status_code} {r.text[:200]}"), vid, f"t={t:.2f}s")
+    try:   # casillas de Studio (IA sí, promoción pagada no, para niños no): motor/ajustes.py
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from ajustes import ajustar
+        ajustar(vid, tok)
+    except Exception as e:
+        print("ajustes: falló", vid, e)
     os.makedirs("out", exist_ok=True); subprocess.run(["cp", out, "out/"])
