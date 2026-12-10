@@ -26,7 +26,8 @@ jobs:
             done
             sort -u lista.tsv > jobs/canal_videos.tsv; tail -5 err.txt
           fi
+          python3 motor/analytics.py || echo "analytics falló (¿permiso yt-analytics?)"
           curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=UCGqoHKZfjCa0TL2ULDzI1CQ" | grep -oP '(?<=<yt:videoId>)[^<]+|(?<=<title>)[^<]+' > jobs/canal_feed.txt
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          for f in jobs/canal_videos.tsv jobs/canal_feed.txt jobs/canal_stats.md; do [ -f "$f" ] && git add "$f"; done
+          for f in jobs/canal_videos.tsv jobs/canal_feed.txt jobs/canal_stats.md jobs/analytics.md; do [ -f "$f" ] && git add "$f"; done
           git commit -m "Lista de videos del canal" && for i in 1 2 3 4; do git pull -q --rebase && git push && break; sleep 7; done
