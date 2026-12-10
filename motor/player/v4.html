@@ -80,6 +80,12 @@ body.v10 #capin span{font-family:Mont;font-weight:900;font-style:italic;font-siz
 body.v10 #capin span.on{color:#fff}
 body.v10 #capin span.k{color:#FFE600!important}
 body.v10 #hook,body.v10 #kw,body.v10 #tags{display:none!important}
+/* subs=grupos (10-dic): bloques de 2-3 palabras; la palabra que se está diciendo se pinta amarilla y crece un poco
+   (estilo karaoke de los Shorts grandes), así el amarillo sigue a la voz y nunca sale al azar */
+body.subs #capin{gap:0 30px}
+body.subs #capin span{font-size:92px;color:#fff!important;transition:transform .08s}
+body.subs #capin span.on{color:#FFE600!important;transform:scale(1.1)}
+body.subs #capin span.k{color:#FFE600!important;transform:scale(1.18)}
 #mk svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
 /* subtítulos */
 #cap{position:absolute;left:60px;right:60px;top:1130px;height:330px;display:flex;align-items:center;justify-content:center}
@@ -146,7 +152,7 @@ const CW=1160,CH=2060;
 function build(tl){
   T=tl;curCap=-1;curKw=-1;curLay=-1;
   document.documentElement.style.setProperty('--tone',tl.tone||'#22E3D6');
-  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);document.body.classList.toggle('v9',!!tl.v9);document.body.classList.toggle('v10',!!tl.v10);curSen='';curPro='';curGrid=-1;curTags='';
+  $('#tag').innerHTML='ZONA <b>GTA</b>';document.body.classList.toggle('v7',!!tl.v7);document.body.classList.toggle('v8',!!tl.v8);document.body.classList.toggle('v9',!!tl.v9);document.body.classList.toggle('v10',!!tl.v10);document.body.classList.toggle('subs',tl.subs==='grupos');curSen='';curPro='';curGrid=-1;curTags='';
   // una imagen por toma (dos copias extra para el glitch)
   $('#photos').innerHTML=tl.shots.map((s,i)=>s.clip?`<img class="ph" id="p${i}" data-clip="${s.clip}" src="../clips/${s.clip}/f0001.jpg"><img class="ph" id="r${i}" src="../clips/${s.clip}/f0001.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../clips/${s.clip}/f0001.jpg">`:`<canvas class="ph" id="p${i}" data-img="${s.img}"></canvas><img class="ph" id="r${i}" src="../imgs/${s.img}.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../imgs/${s.img}.jpg">`).join('');
   if(tl.banner){const b=$('#banner');b.style.display='block';b.innerHTML=esc(tl.banner).replace(/\*(.+?)\*/g,'<b>$1</b>');$('#kw').style.top='520px';$('#tag').style.display='none';$('#credit').style.top='1560px'}
