@@ -24,7 +24,10 @@ def captions(words, kwidx, maxw=3, maxc=15):
         clean = re.sub(r"[¿¡]", "", txt)
         if maxw > 1 and not cur and caps and len(re.sub(r"\W", "", clean)) <= 2 and len(caps[-1]) < 4 and re.search(r"[.?!…:,]$", txt):
             caps[-1].append({"w": clean.rstrip(",:;.").replace("…", ""), "t": w["t"], "k": i in kwidx}); continue
-        if cur and (len(cur) >= maxw or sum(len(c["w"]) for c in cur) + len(clean) > maxc): flush()
+        pegada = bool(cur) and len(cur) <= maxw and (bool(re.fullmatch(r"\d+|[IVX]{1,3}", clean))     # "GTA 6" nunca se parte
+                 or (clean[:1].isupper() and cur[-1]["w"][:1].isupper() and i > 0 and not re.search(r"[.?!…:,]$", words[i - 1]["w"]))  # "Vice City"
+                 or all(re.sub(r"\W", "", c["w"]).lower() in VACIAS for c in cur))                    # "hasta tú lo" + palabra
+        if cur and not pegada and (len(cur) >= maxw or sum(len(c["w"]) for c in cur) + len(clean) > maxc): flush(True)
         cur.append({"w": clean.rstrip(",:;.").replace("…", ""), "t": w["t"], "k": i in kwidx or bool(re.search(r"\d", clean))})
         if re.search(r"[.?!…:,]$", txt): flush()
     flush()
@@ -33,6 +36,36 @@ def captions(words, kwidx, maxw=3, maxc=15):
         if maxw > 1 and merged and len(g) == 1 and len(re.sub(r"\W", "", g[0]["w"])) <= 2 and len(merged[-1]) < 4: merged[-1].append(g[0])
         else: merged.append(g)
     caps = merged
+    out = []
+    for j, g in enumerate(caps):
+        end = caps[j + 1][0]["t"] if j + 1 < len(caps) else words[-1]["e"] + 0.3
+        out.append({"t": g[0]["t"], "end": round(end, 3), "words": g})
+    return out
+
+VACIAS = set("y o de del la el los las que en a con por para un una se lo le su sus mi tu tú él al es no ya hasta aunque sea muy más pero si".split())
+
+def captions_grupos(words, kwidx, maxw=3, maxc=16):
+    """Subtítulos en bloques de 2-3 palabras que forman idea (receta 7-dic): nunca termina un bloque en "y/de/que…",
+    y resalta UNA palabra clave por bloque (la más larga con significado, o un número)."""
+    caps, cur = [], []
+    def flush(partir=False):
+        if not cur: return
+        carga = []   # solo al partir por largo: "y/de/que" del final pasa al siguiente bloque
+        vacia = lambda c: re.sub(r"\W", "", c["w"]).lower() in VACIAS
+        while partir and len(cur) > 1 and vacia(cur[-1]) and not all(vacia(c) for c in cur[:-1]): carga.insert(0, cur.pop())
+        if not any(c["k"] for c in cur):
+            llenas = [c for c in cur if re.sub(r"\W", "", c["w"]).lower() not in VACIAS]
+            if llenas: max(llenas, key=lambda c: len(c["w"]))["k"] = True
+        caps.append(cur.copy()); cur.clear(); cur.extend(carga)
+    for i, w in enumerate(words):
+        txt = w["w"]; clean = re.sub(r"[¿¡]", "", txt).rstrip(",:;.").replace("…", "")
+        pegada = bool(cur) and len(cur) <= maxw and (bool(re.fullmatch(r"\d+|[IVX]{1,3}", clean))     # "GTA 6" nunca se parte
+                 or (clean[:1].isupper() and cur[-1]["w"][:1].isupper() and i > 0 and not re.search(r"[.?!…:,]$", words[i - 1]["w"]))  # "Vice City"
+                 or all(re.sub(r"\W", "", c["w"]).lower() in VACIAS for c in cur))                    # "hasta tú lo" + palabra
+        if cur and not pegada and (len(cur) >= maxw or sum(len(c["w"]) for c in cur) + len(clean) > maxc): flush(True)
+        cur.append({"w": clean, "t": w["t"], "k": i in kwidx or bool(re.search(r"\d", clean))})
+        if re.search(r"[.?!…:,]$", txt): flush()
+    flush()
     out = []
     for j, g in enumerate(caps):
         end = caps[j + 1][0]["t"] if j + 1 < len(caps) else words[-1]["e"] + 0.3
@@ -177,7 +210,7 @@ def plan(vid):
     hits = []
     for i, w in enumerate(words):
         if norm(w["w"]) in v["hits"] and (not hits or w["t"] - hits[-1] > 0.7): hits.append(round(w["t"], 3))
-    caps = captions(words, kwidx, 1, 30) if v.get("v10") else (captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx))
+    caps = captions_grupos(words, kwidx) if v["job"].get("subs") == "grupos" else captions(words, kwidx, 1, 30) if v.get("v10") else (captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx))
     if v.get("v8") and not v.get("v9"):  # humano: solo se quedan los letreros con números (contadores, kilos, precios)
         kws = [k for k in kws if k.get("list") or k.get("mision") or re.search(r"\d", k.get("text", ""))]
     # efectos de sonido

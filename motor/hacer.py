@@ -27,6 +27,21 @@ for nombre, url in job["fuentes"].items():
     if min(w, h) < 1080 and not job.get("permitir_baja_calidad"):
         raise SystemExit(f"CALIDAD BAJA: {nombre} es {w}x{h}. Usa una fuente de 1080p o más (busca otro video).")
 
+# 1b) Sonido del juego SIN voces (10-dic): "quitar_voces": true separa con Demucs las voces/diálogos de cada fuente de
+#     "audio_juego" y deja solo golpes, autos, ambiente y gritos sin palabras. Así se oye el juego bajo la narración
+#     sin romper la regla de "nada de voces en inglés".
+if job.get("quitar_voces") and job.get("audio_juego"):
+    sh("pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs")
+    for nombre in job["audio_juego"]:
+        src = f"src_in/{nombre}"
+        if not os.path.exists(src): continue
+        base = pathlib.Path(nombre).stem
+        sh(f'ffmpeg -v error -y -i "{src}" -vn -ac 2 -ar 44100 /tmp/{base}.wav')
+        sh(f"python -m demucs --two-stems=vocals -n htdemucs -o /tmp/sep /tmp/{base}.wav")
+        sin = f"/tmp/sep/htdemucs/{base}/no_vocals.wav"
+        sh(f'ffmpeg -v error -y -i "{src}" -i {sin} -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest /tmp/{base}_sv.mp4 && mv /tmp/{base}_sv.mp4 "{src}"')
+        print("sin voces:", nombre, flush=True)
+
 # 2) Canción (opcional): link de vidIQ de un video de YouTube -> mp3
 if job.get("cancion_url"):
     os.makedirs("musica", exist_ok=True)
