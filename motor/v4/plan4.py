@@ -44,18 +44,18 @@ def captions(words, kwidx, maxw=3, maxc=15):
 
 VACIAS = set("y o de del la el los las que en a con por para un una se lo le su sus mi tu tú él al es no ya hasta aunque sea muy más pero si".split())
 
+RESALTAR = set()
+
 def captions_grupos(words, kwidx, maxw=3, maxc=16):
     """Subtítulos en bloques de 2-3 palabras que forman idea (receta 7-dic): nunca termina un bloque en "y/de/que…",
-    y resalta UNA palabra clave por bloque (la más larga con significado, o un número)."""
+    Todo en blanco; amarillo solo en las palabras que el job pida con "resaltar": ["palabra", ...] (10-dic: a Pulines
+    no le gustó que se pintaran palabras al azar)."""
     caps, cur = [], []
     def flush(partir=False):
         if not cur: return
         carga = []   # solo al partir por largo: "y/de/que" del final pasa al siguiente bloque
         vacia = lambda c: re.sub(r"\W", "", c["w"]).lower() in VACIAS
         while partir and len(cur) > 1 and vacia(cur[-1]) and not all(vacia(c) for c in cur[:-1]): carga.insert(0, cur.pop())
-        if not any(c["k"] for c in cur):
-            llenas = [c for c in cur if re.sub(r"\W", "", c["w"]).lower() not in VACIAS]
-            if llenas: max(llenas, key=lambda c: len(c["w"]))["k"] = True
         caps.append(cur.copy()); cur.clear(); cur.extend(carga)
     for i, w in enumerate(words):
         txt = w["w"]; clean = re.sub(r"[¿¡]", "", txt).rstrip(",:;.").replace("…", "")
@@ -63,7 +63,7 @@ def captions_grupos(words, kwidx, maxw=3, maxc=16):
                  or (clean[:1].isupper() and cur[-1]["w"][:1].isupper() and i > 0 and not re.search(r"[.?!…:,]$", words[i - 1]["w"]))  # "Vice City"
                  or all(re.sub(r"\W", "", c["w"]).lower() in VACIAS for c in cur))                    # "hasta tú lo" + palabra
         if cur and not pegada and (len(cur) >= maxw or sum(len(c["w"]) for c in cur) + len(clean) > maxc): flush(True)
-        cur.append({"w": clean, "t": w["t"], "k": i in kwidx or bool(re.search(r"\d", clean))})
+        cur.append({"w": clean, "t": w["t"], "k": re.sub(r"\W", "", clean).lower() in RESALTAR})   # amarillo SOLO si el job lo pide
         if re.search(r"[.?!…:,]$", txt): flush()
     flush()
     out = []
@@ -210,6 +210,7 @@ def plan(vid):
     hits = []
     for i, w in enumerate(words):
         if norm(w["w"]) in v["hits"] and (not hits or w["t"] - hits[-1] > 0.7): hits.append(round(w["t"], 3))
+    RESALTAR.clear(); RESALTAR.update(re.sub(r"\W", "", x).lower() for x in v["job"].get("resaltar", []))
     caps = captions_grupos(words, kwidx) if v["job"].get("subs") == "grupos" else captions(words, kwidx, 1, 30) if v.get("v10") else (captions(words, kwidx, 2, 12) if v.get("v8") else captions(words, kwidx))
     if v.get("v8") and not v.get("v9"):  # humano: solo se quedan los letreros con números (contadores, kilos, precios)
         kws = [k for k in kws if k.get("list") or k.get("mision") or re.search(r"\d", k.get("text", ""))]
