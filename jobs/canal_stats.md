@@ -1,4 +1,4 @@
-# ZONA GTA — 2026-12-10 13:55 (Hermosillo) — 139 subs, 284,521 vistas totales, 39 videos
+# ZONA GTA — 2026-12-10 13:58 (Hermosillo) — 139 subs, 279,950 vistas totales, 39 videos
 
 publicado (Hermosillo) | vistas | vistas por hora | likes | comentarios | likes por 1000 vistas | título | link
 12-09 16:05 | 3,678 | 168/h | 19 | 1 | 5 | Saltar desde lo más alto en cada GTA 😳 #gta6 | https://youtube.com/shorts/JdDqO3t318w
