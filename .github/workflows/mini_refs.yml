@@ -1,0 +1,23 @@
+name: mini_refs
+on:
+  workflow_dispatch:
+  push:
+    paths: ['jobs/mini_refs.txt']
+permissions:
+  contents: write
+jobs:
+  refs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow "yt-dlp[default]"
+      - name: Miniaturas de los Shorts de GTA más vistos de YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 motor/mini_refs.py
+          gh release delete mini-refs -y --cleanup-tag || true
+          gh release create mini-refs out/* -t "referencias de miniaturas" -n "Shorts de GTA más vistos"
