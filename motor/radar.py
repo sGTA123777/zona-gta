@@ -82,7 +82,8 @@ def videos(H, ids):
             out[v["id"]] = dict(id=v["id"], titulo=sn["title"], idioma=idioma(sn), canal=v["snippet"]["channelTitle"],
                                 canal_id=v["snippet"]["channelId"], pub=pub, horas=horas, vistas=vistas,
                                 likes=int(st.get("likeCount", 0)), coms=int(st.get("commentCount", 0)),
-                                dur=dur_s(v["contentDetails"].get("duration")), vph=vistas / horas)
+                                dur=dur_s(v["contentDetails"].get("duration")), vph=vistas / horas,
+                                edad=v["contentDetails"].get("contentRating", {}).get("ytRating") == "ytAgeRestricted")
     return out
 
 
@@ -159,10 +160,10 @@ def canal(H):
     st = ch.get("statistics", {})
     hora_mx = (AHORA - dt.timedelta(hours=7)).strftime("%Y-%m-%d %H:%M")
     L = [f"# ZONA GTA — {hora_mx} (Hermosillo) — {n(st.get('subscriberCount', 0))} subs, {n(st.get('viewCount', 0))} vistas totales, {len(V)} videos", "",
-         "publicado (Hermosillo) | vistas | vistas por hora | likes | comentarios | likes por 1000 vistas | título | link"]
+         "publicado (Hermosillo) | vistas | vistas por hora | likes | comentarios | likes por 1000 vistas | 18+ | título | link"]
     for v in V:
         lpm = 1000 * v["likes"] / max(v["vistas"], 1)
-        L.append(f"{(v['pub'] - dt.timedelta(hours=7)).strftime('%m-%d %H:%M')} | {n(v['vistas'])} | {n(v['vph'])}/h | {v['likes']} | {v['coms']} | {lpm:.0f} | {v['titulo']} | https://youtube.com/shorts/{v['id']}")
+        L.append(f"{(v['pub'] - dt.timedelta(hours=7)).strftime('%m-%d %H:%M')} | {n(v['vistas'])} | {n(v['vph'])}/h | {v['likes']} | {v['coms']} | {lpm:.0f} | {'SÍ' if v['edad'] else 'no'} | {v['titulo']} | https://youtube.com/shorts/{v['id']}")
     open("jobs/canal_stats.md", "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\n".join(L[:25]))
 
