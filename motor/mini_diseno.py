@@ -162,10 +162,15 @@ def disenar(cuadro, salida, titulo="", ops=""):
         if b > 0:
             fondo = img.resize((int(W * 1.3), int(H * 1.3))).crop((int(W * .15), 0, int(W * 1.15), H)).filter(ImageFilter.GaussianBlur(28))
             fondo = ImageEnhance.Brightness(fondo).enhance(0.55)
-            dy = int(b * H); fondo.paste(img.crop((0, 0, W, H - dy)), (0, dy))
+            dy = int(b * H)
             # borde suave entre fondo e imagen
-            m = Image.new("L", (W, 120)); [ImageDraw.Draw(m).line([(0, i), (W, i)], fill=int(255 * i / 119)) for i in range(120)]
-            fondo.paste(img.crop((0, 0, W, 120)), (0, dy), m); img = fondo
+            fondo.paste(img.crop((0, 0, W, H - dy)), (0, dy))
+            # transición suave de 320 px: arriba se ve el fondo desenfocado, abajo la imagen nítida
+            T = 320; fondo2 = fondo.copy()
+            fondo2.paste(ImageEnhance.Brightness(img.resize((int(W * 1.3), int(H * 1.3))).crop((int(W * .15), 0, int(W * 1.15), H)).filter(ImageFilter.GaussianBlur(28))).enhance(0.55).crop((0, dy, W, dy + T)), (0, dy))
+            m = Image.linear_gradient("L").resize((W, T))
+            parte = Image.composite(fondo.crop((0, dy, W, dy + T)), fondo2.crop((0, dy, W, dy + T)), m)
+            fondo.paste(parte, (0, dy)); img = fondo
     img = vineta(img)
     if "circulo" in o:
         x, y, r = map(float, o["circulo"].split(":")); circulo(img, x, y, r)
