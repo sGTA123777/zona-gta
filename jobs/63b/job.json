@@ -1,0 +1,170 @@
+{
+ "id": "63b",
+ "slug": "trevor-abandonado-gta6-b",
+ "fuentes": {
+  "hook.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/hook.mp4",
+  "salio.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/salio.mp4",
+  "todos.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/todos.mp4",
+  "michael.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/michael.mp4",
+  "franklin.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/franklin.mp4",
+  "vice.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/vice.mp4",
+  "sandy.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/sandy.mp4",
+  "espera.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/espera.mp4",
+  "llanto.mp4": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/llanto.mp4"
+ },
+ "texto": "Trevor aguantó trece años cargando GTA 5. Y el día que salió GTA 6… todos se fueron. Michael se fue. Franklin se fue. Hasta tú lo dejaste por Vice City. Y él sigue en Sandy Shores… esperando que regreses. Suscríbete, aunque sea por él, que",
+ "clips": {
+  "hook": [
+   "hook.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "salio": [
+   "salio.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "todos": [
+   "todos.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "michael": [
+   "michael.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "franklin": [
+   "franklin.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "vice": [
+   "vice.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "sandy": [
+   "sandy.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "espera": [
+   "espera.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ],
+  "llanto": [
+   "llanto.mp4",
+   0.0,
+   0.5,
+   1.0,
+   "recorte",
+   0
+  ]
+ },
+ "montage": [
+  "clip:hook@0",
+  "clip:salio@0",
+  "clip:todos@0",
+  "clip:michael@0",
+  "clip:franklin@0",
+  "clip:vice@0",
+  "clip:sandy@0",
+  "clip:espera@0",
+  "clip:llanto@0",
+  "clip:hook@0"
+ ],
+ "shots": [
+  [
+   "Trevor aguantó trece años cargando GTA 5",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Y el día que salió GTA 6",
+   "clip:salio@0",
+   "hold"
+  ],
+  [
+   "todos se fueron",
+   "clip:todos@0",
+   "hold"
+  ],
+  [
+   "Michael se fue",
+   "clip:michael@0",
+   "hold"
+  ],
+  [
+   "Franklin se fue",
+   "clip:franklin@0",
+   "hold"
+  ],
+  [
+   "Hasta tú lo dejaste por Vice City",
+   "clip:vice@0",
+   "hold"
+  ],
+  [
+   "Y él sigue en Sandy Shores",
+   "clip:sandy@0",
+   "hold"
+  ],
+  [
+   "esperando que regreses",
+   "clip:espera@0",
+   "punch"
+  ],
+  [
+   "Suscríbete, aunque sea por él, que",
+   "clip:llanto@0",
+   "hold"
+  ]
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "audio_juego": [],
+ "juego_vol": 0.18,
+ "voz_temp": 1.3,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "voz_estilo": "",
+ "formato": "emocional/nostalgia: Trevor abandonado por GTA 6 (versión en español, narrada, de un tema que pegó 2.3M en 22 h en inglés: SKGzwSSbsQ0)",
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "voz_url": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/voz.mp3",
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "https://ai-music-tracks.s3.us-east-1.amazonaws.com/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/579d688c-f168-430d-9d20-cb522731dd2b.mp3",
+ "musica_credito": "Música original generada con vidIQ (Lyria), libre de derechos"
+}
