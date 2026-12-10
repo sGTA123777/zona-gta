@@ -10,12 +10,24 @@ COCODRILO", "50 DETALLES… PARTE 1", "67 DÍAS", "BUGS", "CHOQUES", "MI NOVIA M
     blanco, o imagen partida arriba/abajo con un número grande al centro ("67 DÍAS").
 Vertical 1080x1920; lo importante va entre y=285 y y=1635 (las parrillas recortan arriba y abajo).
 
+Y de los Shorts de GTA MÁS VISTOS de todo YouTube (25M-206M vistas, motor/mini_refs.py, 10-dic): casi todos son
+UN cuadro muy fuerte (cara grande con emoción, boca abierta, ojos abiertos) casi sin texto (0-4 palabras),
+colores muy saturados y un solo sujeto al centro; o un pie de foto tipo meme arriba ("CUANDO VAS AL TACÓN DE
+GTA 6:"); o comparación en 3 paneles con años (2008 / 2013 / 2026). Estudios 2026: cara con emoción + alto
+contraste + 3-5 palabras como máximo, que el texto NO repita el título y 1-2 señales (flecha/círculo) como mucho.
+ESCOGER ESTILO según el Short:  emoción/personaje -> impacto;  detalles/curiosidad -> bloque;
+  situación chistosa -> meme;  comparación entre juegos -> paneles.
+
 Uso:  python3 motor/mini_diseno.py cuadro.jpg salida.jpg "TITULAR" "opciones"
 TITULAR: renglones separados por "/"; un renglón entre *asteriscos* sale amarillo y más grande.
          Ej: "13 AÑOS/*Y LO DEJARON*"  ("*palabra*" suelta dentro de un renglón también funciona).
 Opciones (separadas por coma; coordenadas 0-1 sobre la imagen final):
-  estilo=bloque|caja|abajo   bloque = titular arriba llenando el ancho (por defecto); caja = caja roja
-                             con texto blanco; abajo = titular en la parte baja de la zona segura
+  estilo=bloque|caja|abajo|impacto|meme|paneles
+                             bloque = titular arriba llenando el ancho (por defecto); caja = caja roja con texto
+                             blanco; abajo = titular abajo; impacto = cara/sujeto enorme (usa zoom+cx+cy) y 1-3
+                             palabras gigantes abajo; meme = pie de foto arriba en una o dos líneas (frase normal);
+                             paneles = 3 cuadros apilados (cuadro, cuadro2, cuadro3) con años=2008:2013:2026
+  cuadro3=ruta.jpg  anios=A:B:C   (para paneles)
   sub=TEXTO                  subtítulo chico bajo el titular (ej. GRAND THEFT AUTO VI)
   palabra=TEXTO              una palabra grande abajo al centro (estilo "BUGS")
   etiqueta=TEXTO             etiqueta roja chica (estilo "PARTE 1")
@@ -95,6 +107,23 @@ def renglon(d, y, r, f, color_base):
 def capa_titular(titulo, o):
     capa = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
     estilo = o.get("estilo", "bloque")
+    if estilo == "meme":     # pie de foto arriba, frase normal, letra media con contorno
+        f = ImageFont.truetype(FUENTE, int(o.get("tam", 118))); palabras = titulo.replace("/", " ").split(); lineas, act = [], ""
+        for w in palabras:
+            prueba = (act + " " + w).strip()
+            if d.textlength(prueba.replace("*", ""), font=f) > W - 110 and act: lineas.append(act); act = w
+            else: act = prueba
+        lineas.append(act); y = SEG_TOP + 10
+        for ln in lineas:
+            renglon(d, y, ln.upper(), f, BLANCO); y += int(f.size * 1.12)
+        return capa
+    if estilo == "impacto":  # 1-3 palabras gigantes abajo, sobre la cara/sujeto
+        t = titulo.replace("/", " ").upper(); entero = t.startswith("*") and t.endswith("*")
+        f = fuente_para(t.replace("*", ""), W - 70, 330)
+        y = SEG_BOT - f.size - 40
+        if entero: texto(d, ((W - d.textlength(t.replace("*", ""), font=f)) / 2, y), t.replace("*", ""), f, AMARILLO, borde=max(12, f.size // 10))
+        else: renglon(d, y, t, f, BLANCO)
+        return capa
     filas = []
     for r in [r.strip() for r in titulo.upper().split("/") if r.strip()]:
         entero = r.startswith("*") and r.endswith("*") and r.count("*") == 2
@@ -150,7 +179,18 @@ def circulo(img, x, y, r):
 
 def disenar(cuadro, salida, titulo="", ops=""):
     o = opciones(ops)
-    if o.get("cuadro2"):
+    if o.get("estilo") == "paneles":   # 3 paneles apilados con años
+        fotos = [cuadro, o.get("cuadro2", cuadro), o.get("cuadro3", cuadro)]; anios = (o.get("anios", "") + "::").split(":")
+        img = Image.new("RGB", (W, H), (0, 0, 0)); ph = (SEG_BOT - SEG_TOP) // 3
+        o2 = {k: v for k, v in o.items() if k not in ("zoom", "cx", "cy")}
+        for i, fp in enumerate(fotos):
+            pan = preparar(Image.open(fp), o2, W, ph - 8); img.paste(pan, (0, SEG_TOP + i * ph))
+            if anios[i]:
+                dd = ImageDraw.Draw(img); f = ImageFont.truetype(FUENTE, 120)
+                texto(dd, (40, SEG_TOP + i * ph + ph - 175), anios[i], f, AMARILLO if i == 2 else BLANCO, borde=10)
+        arriba = preparar(Image.open(cuadro), o2, W, SEG_TOP).filter(ImageFilter.GaussianBlur(20))
+        img.paste(ImageEnhance.Brightness(arriba).enhance(0.4), (0, 0)); img.paste(ImageEnhance.Brightness(arriba).enhance(0.4), (0, SEG_BOT))
+    elif o.get("cuadro2"):
         arriba = preparar(Image.open(cuadro), o, W, H // 2)
         o2 = {k: v for k, v in o.items() if k not in ("zoom", "cx", "cy")}
         abajo = preparar(Image.open(o["cuadro2"]), o2, W, H // 2)
@@ -171,7 +211,7 @@ def disenar(cuadro, salida, titulo="", ops=""):
             m = Image.linear_gradient("L").resize((W, T))
             parte = Image.composite(fondo.crop((0, dy, W, dy + T)), fondo2.crop((0, dy, W, dy + T)), m)
             fondo.paste(parte, (0, dy)); img = fondo
-    img = vineta(img)
+    img = vineta(img, 0.55 if o.get("estilo") == "impacto" else 0.72)
     if "circulo" in o:
         x, y, r = map(float, o["circulo"].split(":")); circulo(img, x, y, r)
     if "flecha" in o:
@@ -191,6 +231,7 @@ def disenar(cuadro, salida, titulo="", ops=""):
         d.rounded_rectangle([x0 - 26, y0 - 8, x0 + w + 26, y0 + 102], 16, fill=ROJO, outline=NEGRO, width=6)
         d.text((x0, y0), t, font=f, fill=BLANCO)
     img = img.convert("RGB"); q = 92
+    img.resize((140, 249), Image.LANCZOS).save(os.path.splitext(salida)[0] + "_chica.png")   # así se ve en la parrilla del celular
     img.save(salida, "JPEG", quality=q, optimize=True)
     while os.path.getsize(salida) > 1_900_000 and q > 50:      # YouTube pide < 2 MB
         q -= 8; img.save(salida, "JPEG", quality=q, optimize=True)
