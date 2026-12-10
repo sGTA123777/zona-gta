@@ -1,0 +1,28 @@
+name: info_oauth
+on:
+  workflow_dispatch:
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Número de proyecto de Google Cloud del cliente OAuth y canal del token (sin mostrar secretos)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import os, requests
+          cid = os.environ["YT_CLIENT_ID"]
+          print("PROYECTO", " ".join(cid.split("-")[0]))   # el número de proyecto, con espacios para que no lo oculte GitHub
+          t = requests.post("https://oauth2.googleapis.com/token", data={"client_id": cid, "client_secret": os.environ["YT_CLIENT_SECRET"],
+              "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30).json()
+          at = t.get("access_token")
+          info = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": at}, timeout=30).json()
+          print("PERMISOS", info.get("scope"))
+          print("CORREO", " ".join(info.get("email", "(no disponible: el token no tiene permiso de correo)")))
+          ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+                            headers={"Authorization": "Bearer " + at}, timeout=30).json().get("items", [{}])[0]
+          print("CANAL", ch.get("snippet", {}).get("title"))
+          PY
