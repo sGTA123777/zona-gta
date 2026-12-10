@@ -4,7 +4,8 @@
   - Promoción pagada: NO   -> paidProductPlacementDetails.hasPaidProductPlacement = false
   - Uso de IA: SÍ          -> status.containsSyntheticMedia = true
   - Hecho para niños: NO   -> status.selfDeclaredMadeForKids = false
-Uso: python3 motor/ajustes.py VIDEO_ID [VIDEO_ID...]   (miniatura.py lo llama solo con cada video)"""
+Uso: python3 motor/ajustes.py VIDEO_ID [VIDEO_ID...]   (miniatura.py lo llama solo con cada video)
+     python3 motor/ajustes.py --todos                  (todos los videos del canal; workflow "ajustes")"""
 import os, sys, requests
 
 API = "https://www.googleapis.com/youtube/v3/videos"
@@ -32,6 +33,21 @@ def ajustar(vid, tok):
     return ok
 
 
+def todos(tok):
+    H = {"Authorization": "Bearer " + tok}
+    up = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "id": "UCGqoHKZfjCa0TL2ULDzI1CQ"},
+                      headers=H, timeout=30).json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, pt = [], None
+    while True:
+        r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "contentDetails", "playlistId": up,
+                         "maxResults": 50, **({"pageToken": pt} if pt else {})}, headers=H, timeout=30).json()
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        pt = r.get("nextPageToken")
+        if not pt: return ids
+
+
 if __name__ == "__main__":
     t = token()
-    for v in sys.argv[1:]: ajustar(v, t)
+    ids = todos(t) if sys.argv[1:] == ["--todos"] else sys.argv[1:]
+    ok = sum(bool(ajustar(v, t)) for v in ids)
+    print(f"listo: {ok} de {len(ids)} videos ajustados")
