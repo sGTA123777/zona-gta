@@ -4,10 +4,10 @@ on:
     paths: ['jobs/competencia.txt']
   workflow_dispatch:
   schedule:
-    # Datos frescos antes de cada tarea (Hermosillo = UTC-7): ~10:45 am para la de las 2 pm y ~4:45 pm para la de las 7 pm.
+    # Datos frescos antes de cada tarea (Hermosillo = UTC-7): ~10:45 am para la de las 2 pm y ~2:45 pm para la de las 5 pm.
     # GitHub puede retrasar los cron unos minutos.
     - cron: '45 17 * * *'
-    - cron: '45 23 * * *'
+    - cron: '45 21 * * *'
 permissions:
   contents: write
 jobs:

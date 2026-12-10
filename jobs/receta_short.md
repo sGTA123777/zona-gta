@@ -7,13 +7,13 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Formatos que funcionan: emocional/curioso de tendencia (perro 18k), easter egg/referencia (Tortugas 31k, Coyote 17k, Mario 9k). Flojos medidos: "streamers" (2.2k), Silent Hill (1.3k). Solo anotar datos medidos, nunca suposiciones.
 - Voz según el tono del tema. Lo que se dice se ve (mapa con flecha si hay lugar; flecha roja, no círculo).
 - PROHIBIDO: bloques de texto grandes arriba, cámara lenta, emojis/polaroids en la edición, desnudos, gore, voces clonadas de creadores reales.
-- SOLO 2 Shorts por día: 2:00 pm y 7:00 pm (Hermosillo). Nada a las 10 am ni horarios extra.
+- SOLO 2 Shorts por día: 2:00 pm y 5:00 pm (Hermosillo; el de las 7 pm se movió a las 5 pm el 10-dic como prueba). Nada a las 10 am ni horarios extra.
 - Nunca publicar sin "sí" de Pulines, salvo tareas programadas que lo digan. Nunca entrar a su cuenta ni usar cookies.
 - NITIDEZ: cero tomas borrosas. Fuentes 1080p+ (ideal 4K tráiler/gameplay oficial). tomas.py marca BORROSO (fuente <1080, recorte <700 px o nitidez <2.4): reemplazar esa toma, no subirla así. Nunca usar clips re-subidos de X/TikTok de baja calidad (fallo del Short del perro).
 - Antes de enseñar/subir: responder ¿vistas/likes/subs? ¿engancha? ¿puntos débiles?
 
 ## Pasos (pocos pasos = menos tokens)
-1. Tema: `git pull` y lee jobs/competencia.md (radar con la API oficial de YouTube: vistas reales y VISTAS POR HORA de Shorts de GTA 6 de 24 h, 48 h, en español y outliers; se actualiza solo ~10:45 am y ~4:45 pm; si la 1a línea tiene más de 6 h, corre el workflow competencia). Para ver qué le funciona al canal: `motor/stats.sh 10` (jobs/canal_stats.md: vistas, vistas/hora y likes reales). WebSearch solo para confirmar el contexto del ganador. Clips: vidiq_video_upload de un video de YouTube (≤4.5 min) y bajarlo vía jobs/oido.txt.
+1. Tema: `git pull` y lee jobs/competencia.md (radar con la API oficial de YouTube: vistas reales y VISTAS POR HORA de Shorts de GTA 6 de 24 h, 48 h, en español y outliers; se actualiza solo ~10:45 am y ~2:45 pm; si la 1a línea tiene más de 6 h, corre el workflow competencia). Para ver qué le funciona al canal: `motor/stats.sh 10` (jobs/canal_stats.md: vistas, vistas/hora y likes reales). WebSearch solo para confirmar el contexto del ganador. Clips: vidiq_video_upload de un video de YouTube (≤4.5 min) y bajarlo vía jobs/oido.txt.
 2. Tomas: escribir tomas.json y correr `python3 motor/tomas.py tomas.json` → recorta 9:16 nítido, sube a ref-videos, da hoja.jpg y URLs. Ver SOLO hoja.jpg.
 3. Job: copiar jobs/50q/job.json o jobs/49w/job.json, cambiar id, guion, voz, fuentes (URLs del paso 2), clips `[archivo,0.0,.5,1.0,"recorte",0]`.
 4. `motor/hacer_short.sh <id>` → render + revisión en un comando. Ver SOLO /tmp/hoja_<id>.jpg. Corregir una vez si hace falta.
