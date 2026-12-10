@@ -1,3 +1,9 @@
+> **AVISO (10-dic-2026): manda jobs/receta_short.md; aquí quedan la técnica y el historial.** Ya NO aplica de aquí:
+> - §1 y §10 (tendencias con twitch.txt/Gemini+Google): el tema sale del radar jobs/competencia.md (API oficial); Gemini ya no tiene búsqueda de Google.
+> - §3 arranque "No mucha gente lo sabe, pero…" y "nada de sígueme": la receta prohíbe esas frases hechas y pide el "suscríbete" al final en loop.
+> - §4/§10 `whoosh_cortes` y `voz_gapless: true`: no (sin whoosh; `voz_gapless: false` para dejar respiraciones). Voz oficial: Orus "gamer".
+> - §14: las vistas de stats.sh ya salen reales (API); la nota de créditos de vidIQ puede estar vieja.
+
 # Método viral de ZONA GTA (aprobado por Pulines el 4-dic-2026 con el Short 45d del diablo)
 
 ## 1. Tema (lo que está explotando AHORA)

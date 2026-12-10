@@ -1,3 +1,10 @@
+> **AVISO (10-dic-2026): este archivo es HISTORIA. Manda jobs/receta_short.md.** Ya NO aplica de aquí:
+> - "tareas de las 12 y las 5:31": ahora son 2 Shorts al día, 2 pm y 7 pm.
+> - Preguntas "¿Team X o Team Y?" y prometer "parte 2"/series: no (Pulines borró la parte 1). La pregunta va en el comentario, con las reglas de la receta.
+> - "Suscríbete" a media historia: va al final, en loop (ver la receta).
+> - Clips crudos de streamers "con su cara y su audio" tal cual: solo transformados (ver "Clips de otros creadores" en la receta).
+> - jobs/competencia.md ahora sale del radar con la API oficial (motor/radar.py): secciones PEGANDO HOY, AYER, EN ESPAÑOL, OUTLIERS y ESTA SEMANA, con vistas por hora.
+
 # CÓMO ESCOGER EL TEMA (Pulines, 30-nov-2026) — OBLIGATORIO en las tareas de las 12 y las 5:31
 
 Pulines quiere SOLO lo que dé vistas, likes y suscriptores. Datos del juego, ubicaciones y easter eggs sueltos ya NO son la prioridad:

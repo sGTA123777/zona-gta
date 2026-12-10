@@ -29,4 +29,4 @@ jobs:
           curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=UCGqoHKZfjCa0TL2ULDzI1CQ" | grep -oP '(?<=<yt:videoId>)[^<]+|(?<=<title>)[^<]+' > jobs/canal_feed.txt
           git config user.name bot; git config user.email bot@users.noreply.github.com
           for f in jobs/canal_videos.tsv jobs/canal_feed.txt jobs/canal_stats.md; do [ -f "$f" ] && git add "$f"; done
-          git commit -m "Lista de videos del canal" && git pull -q --rebase && git push
+          git commit -m "Lista de videos del canal" && for i in 1 2 3 4; do git pull -q --rebase && git push && break; sleep 7; done

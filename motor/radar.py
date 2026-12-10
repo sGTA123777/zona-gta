@@ -9,7 +9,7 @@ Por qué existe: yt-dlp en modo lista ya no trae vistas (salían "NA"/0) y la b�
 no tiene cuota (respondía sin internet). La API da vistas, likes, fecha exacta y suscriptores reales.
 Cuota: tendencias ~36 llamadas a search.list + ~10 a videos/channels.list; canal ~5 unidades.
 """
-import os, sys, time, datetime as dt, requests
+import os, re, sys, time, datetime as dt, requests
 
 API = "https://www.googleapis.com/youtube/v3/"
 CANAL = "UCGqoHKZfjCa0TL2ULDzI1CQ"
@@ -46,12 +46,27 @@ def get(H, path, **p):
 
 
 def dur_s(iso):
-    import re
     m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
     if not m:
         return None
     d, h, mi, s = (int(x or 0) for x in m.groups())
     return d * 86400 + h * 3600 + mi * 60 + s
+
+
+ES = set("el la los las de del que en y por para con se lo su una pero como cuando si qué cómo esto este esta todo nadie nunca jugar juego".split())
+
+
+def idioma(sn):
+    """Idioma REAL del video (no el de la búsqueda): el que declara el canal, o se adivina por el título."""
+    l = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "")[:2].lower()
+    if l:
+        return l
+    t = sn.get("title", "").lower()
+    if re.search(r"[ñ¿¡áéíóú]", t) or len(ES & set(re.findall(r"[a-záéíóúñ]+", t))) >= 2:
+        return "es?"
+    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af\u0400-\u04ff\u0600-\u06ff\u0900-\u097f]", t):
+        return "otro"
+    return "?"
 
 
 def videos(H, ids):
@@ -63,7 +78,8 @@ def videos(H, ids):
             horas = max((AHORA - pub).total_seconds() / 3600, 0.5)
             st = v.get("statistics", {})
             vistas = int(st.get("viewCount", 0))
-            out[v["id"]] = dict(id=v["id"], titulo=v["snippet"]["title"], canal=v["snippet"]["channelTitle"],
+            sn = v["snippet"]
+            out[v["id"]] = dict(id=v["id"], titulo=sn["title"], idioma=idioma(sn), canal=v["snippet"]["channelTitle"],
                                 canal_id=v["snippet"]["channelId"], pub=pub, horas=horas, vistas=vistas,
                                 likes=int(st.get("likeCount", 0)), coms=int(st.get("commentCount", 0)),
                                 dur=dur_s(v["contentDetails"].get("duration")), vph=vistas / horas)
@@ -99,7 +115,8 @@ def tendencias(H):
     S = subs(H, [v["canal_id"] for v in V.values()])
     cortos = [v for v in V.values() if not any(o in v["canal"] for o in OFICIAL) and (v["dur"] or 0) <= 180]
     for v in cortos:
-        v["lang"], v["q"] = hallados[v["id"]]
+        v["q"] = hallados[v["id"]][1]
+        v["lang"] = v["idioma"]
         v["subs"] = S.get(v["canal_id"], 0)
         v["outlier"] = v["vistas"] / max(v["subs"], 1)
     fila = lambda v: (f"{n(v['vistas'])} | {n(v['vph'])}/h | hace {v['horas']:.0f} h | {v['lang']} | {v['canal']} ({n(v['subs'])} subs, x{v['outlier']:.1f}) | "
@@ -108,11 +125,12 @@ def tendencias(H):
     hoy = sorted([v for v in cortos if v["horas"] <= 24], key=lambda x: -x["vph"])[:40]
     d2 = sorted([v for v in cortos if 24 < v["horas"] <= 48], key=lambda x: -x["vph"])[:25]
     sem = sorted([v for v in cortos if v["horas"] > 48], key=lambda x: -x["vistas"])[:40]
-    es = sorted([v for v in cortos if v["lang"] == "es" and v["horas"] <= 72], key=lambda x: -x["vph"])[:20]
+    es = sorted([v for v in cortos if v["lang"].startswith("es") and v["horas"] <= 72], key=lambda x: -x["vph"])[:20]
     out = sorted([v for v in cortos if v["horas"] <= 168 and v["subs"] < 200000], key=lambda x: -x["outlier"])[:20]
     hora_mx = (AHORA - dt.timedelta(hours=7)).strftime("%Y-%m-%d %H:%M")
     L = [f"# Shorts de GTA 6 que más pegan — {hora_mx} (Hermosillo) — API oficial de YouTube, datos reales", "",
-         "Vistas por hora = qué está explotando AHORA. vistas/subs alto = pegó el TEMA, no el canal.", "",
+         "Vistas por hora = qué está explotando AHORA. vistas/subs alto = pegó el TEMA, no el canal. Idioma: el que declara el video; 'es?' = adivinado por el título.",
+         "OJO: la búsqueda trae algo de basura (videos que solo ponen #gta6); descártala al leer.", "",
          "## PEGANDO HOY: publicados hace 24 h o menos, por vistas por hora", H_] + [fila(v) for v in hoy] + \
         ["", "## AYER (24-48 h), por vistas por hora", H_] + [fila(v) for v in d2] + \
         ["", "## EN ESPAÑOL (72 h): para ver si un tema ya está saturado en español", H_] + [fila(v) for v in es] + \

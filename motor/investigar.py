@@ -6,11 +6,18 @@ KEY = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True)
 P = ("Investiga en internet con Google, con información actual (fecha de hoy: " + time.strftime("%Y-%m-%d") + "). Responde en español de México, "
      "claro y práctico: primero la respuesta directa, luego los detalles con datos concretos, y di qué es seguro y qué es rumor o no confirmado. "
      "Pregunta:\n" + q)
+# La búsqueda de Google de Gemini casi nunca tiene cuota (llave gratis) y entonces responde SIN internet.
+# Si la pregunta es de tendencias, le pasamos los datos REALES del radar (API de YouTube) para que no invente vistas ni fechas.
+import re as _re
+if _re.search(r"viral|tendencia|tema|vistas|pegando|trend|explot", q, _re.I) and os.path.exists("jobs/competencia.md"):
+    datos = open("jobs/competencia.md", encoding="utf-8").read().splitlines()[:90]
+    P += ("\n\nDATOS REALES de la API oficial de YouTube (radar del canal; la primera línea dice cuándo se sacaron). Úsalos como fuente principal: "
+          "no inventes vistas, fechas ni links que no estén aquí; si algo no está en los datos, dilo.\n" + "\n".join(datos))
 out = "(Gemini no respondió)"; fuentes = []
 import re
 yt = re.search(r"https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)[\w-]+", q)
 PARTS = ([{"file_data": {"file_uri": yt.group(0)}}] if yt else []) + [{"text": P}]
-for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
+for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]:
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": KEY},
                       json={"contents": [{"parts": PARTS}], **({} if yt else {"tools": [{"google_search": {}}]})}, timeout=600)
     print(m, r.status_code, flush=True)

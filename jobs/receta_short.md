@@ -13,7 +13,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Antes de enseñar/subir: responder ¿vistas/likes/subs? ¿engancha? ¿puntos débiles?
 
 ## Pasos (pocos pasos = menos tokens)
-1. Tema: `motor/stats.sh 10` (qué funciona) + WebSearch tendencias GTA 6 de hoy. Clips: vidiq_video_upload de un video de YouTube (≤4.5 min) y bajarlo vía jobs/oido.txt.
+1. Tema: `git pull` y lee jobs/competencia.md (radar con la API oficial de YouTube: vistas reales y VISTAS POR HORA de Shorts de GTA 6 de 24 h, 48 h, en español y outliers; se actualiza solo ~10:45 am y ~4:45 pm; si la 1a línea tiene más de 6 h, corre el workflow competencia). Para ver qué le funciona al canal: `motor/stats.sh 10` (jobs/canal_stats.md: vistas, vistas/hora y likes reales). WebSearch solo para confirmar el contexto del ganador. Clips: vidiq_video_upload de un video de YouTube (≤4.5 min) y bajarlo vía jobs/oido.txt.
 2. Tomas: escribir tomas.json y correr `python3 motor/tomas.py tomas.json` → recorta 9:16 nítido, sube a ref-videos, da hoja.jpg y URLs. Ver SOLO hoja.jpg.
 3. Job: copiar jobs/50q/job.json o jobs/49w/job.json, cambiar id, guion, voz, fuentes (URLs del paso 2), clips `[archivo,0.0,.5,1.0,"recorte",0]`.
 4. `motor/hacer_short.sh <id>` → render + revisión en un comando. Ver SOLO /tmp/hoja_<id>.jpg. Corregir una vez si hace falta.
@@ -23,7 +23,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 7. Cuando el Short ya esté PÚBLICO: escribir jobs/comentar.txt (línea 1 videoId, línea 2 comentario según "Comentario que no suene a IA") y push → workflow comentar publica el comentario del canal y manda aviso al celular (ntfy) para que Pulines lo fije.
 
 ## Ahorro de tokens (Pulines: lo mínimo posible, mismo rendimiento)
-- La BÚSQUEDA DEL TEMA la hace Gemini gratis: escribe jobs/investigar.txt (1a línea etiqueta, resto: "¿Qué es lo más viral de GTA 6 en las últimas 24 h? Top 5 con fecha/hora, vistas y links de YouTube Shorts 1080p"), push, y lee solo el resultado. Máximo 2 WebSearch propias para confirmar el ganador.
+- La BÚSQUEDA DEL TEMA sale de jobs/competencia.md (datos reales, gratis). Gemini (investigar) ya no busca en Google (sin cuota): úsalo solo para opinar sobre esos datos; investigar.py le pega el radar solo. Si aun así quieres su opinión: escribe jobs/investigar.txt (1a línea etiqueta, resto: "¿Qué es lo más viral de GTA 6 en las últimas 24 h? Top 5 con fecha/hora, vistas y links de YouTube Shorts 1080p"), push, y lee solo el resultado. Máximo 2 WebSearch propias para confirmar el ganador.
 - El trabajo pesado (cortar tomas, voz, render, revisión Gemini, comentario, miniatura) va en GitHub Actions: tú solo escribes el job y lees el resumen.
 - Usa motor/hacer_short.sh (un comando) y espera con UN bucle `sleep`, nunca consultando una y otra vez.
 - No pegues JSON largos ni logs completos: `| tail -15`, `| cut -c1-200`.
@@ -97,7 +97,7 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 - Solo si no hay nada fuerte en 24 h, amplía a 48 h. Nunca easter eggs viejos ni temas ya hechos (jobs/canal_videos.tsv, historial.json).
 
 ## Si NO hay tendencia fuerte (error del 58a, 7-dic: robo a joyería aburrido llamado "viral" sin pruebas)
-- Si la investigación de Gemini dice "sin cuota" o "SIN internet", NO sirve: investiga tú con WebSearch (hasta 6 búsquedas). Es la excepción a la regla de ahorro.
+- La prueba de "viral" es el radar (jobs/competencia.md): link, vistas y vistas por hora reales. Si el radar falló o no trae nada, investiga tú con WebSearch (hasta 6 búsquedas). Es la excepción a la regla de ahorro.
 - Prohibido decir "se hizo viral" sin prueba: un video fuente de las últimas 24-48 h con muchas vistas por hora (anota link y vistas).
 - Si no hay nada fuerte, NO fuerces una "tendencia". Usa criterio propio: busca qué formato de GTA 6 está sacando 1M+ vistas en otros canales esta semana (outliers en cualquier idioma) y hazlo mejor en español. Ideas de Pulines (son ejemplos, no reglas): comparaciones, nostalgia, momentos que mueven sin categoría. Nuestros números (19k-31k) son POCOS: no los uses como referencia de éxito; la meta es 100k+.
 - Si no hay tiempo para hacerlo bien, mejor no subir nada en ese horario.
@@ -105,3 +105,10 @@ Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: m�
 
 ## Clipping para Content Rewards (7-dic)
 - Sistema aparte, no cambia los Shorts diarios: leer clipping/README.md. No publica nada; la salida va a un canal/cuenta de clips aparte.
+
+## Clips de otros creadores sin perder alcance (10-dic)
+Pulines no tiene todos los GTA: usar clips de otros está bien y es la base del canal. Desde el 1-oct-2026 YouTube le baja el alcance a lo que se RESUBE "sin cambios importantes"; lo que se transforma (edición, historia, narración o comparación propia) no entra en eso. Para que cada Short cuente como nuestro:
+- Mezcla 2+ fuentes cuando se pueda y arma TU orden, tu gancho y tu remate; no copies la misma idea + las mismas tomas de un solo video (ej. una compilación que ya es "caídas en cada GTA" tal cual).
+- Algo nuestro siempre visible o audible: narración, texto/línea de tiempo/logos propios, mapa con flecha, música y ritmo propios.
+- Recorta a lo que importa; nunca un tramo largo seguido de otro creador.
+- Crédito en la descripción ("Clips: <canal>").
