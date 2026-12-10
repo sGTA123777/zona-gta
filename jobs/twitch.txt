@@ -1,3 +1,21 @@
-trev7
-crudo t1 https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/cc494027-1eba-454f-b823-f1e549e1ddc6.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1797544398&Signature=UI%2B%2F4fik3wByFXj%2Fl4ANaNN%2FKW7AJUzP%2B4hwqfuEFfclTHExXABBoMFAuA8He2Y1%2BefYqgTvRI5jOivv%2Fdpi6013l02Y%2FH8d4f1psZdkuXjOQqD%2BbSxLelk6wDYlfc0CWQAEnDcV%2FLBBk53UwUXzMAwPkjJnLIzGOjhbhQYvtX3gTjFv0k%2BI%2B2s3cVGsUFmxi9ilsNdigmB5CoVlwE%2Fztt0vC8vGmBFNDJF9nK%2Fbtgn%2FA31J6zqr2ZohaMDfsXUiv0mU0wdlHa0SZaaMWSKRMVnr0qKqJmU7Z5wxbhxDQoC97rjXUED8Rb3CYsu4o4Hv1ZMEwgJJREicHeFYIBfE9g%3D%3D
-crudo t2 https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/d6224d4c-fd6c-4e0a-9ded-0f865cb17bf5.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1797544400&Signature=edpXSW9aee0CgoQviiy1%2FhPnC6T0M0xfjpipuj%2B73tKtRuvReF5zJsSmbftGRUHb7G0EdOngf91Ov6fPra548zDjyO1rDJzM0dqMexcExepC7chAgRVrmOmfnfYPTQ8%2BNrFL%2Brp2atMKrGfCAhaBR4CbU%2FKOOJNcgrC9EqQ2uhsl2w%2FLy6hikdzg3NgAdCRNkshkpUO8VEQCker17XNaJl4%2Fi1jF8LSvWJDJr3qviMhN08qkn3NgzoobCRmSlDpk3fk4obdzSPo8F%2BuXaR%2FP%2F%2BsqxK018IHlwi%2Fhj0CZ%2BRGN8ytdr5TPxW8WdmC1K0toUKj%2BGHYPXQReHQFEpSVKwQ%3D%3D
+thumbs1
+crudo th00 https://i.ytimg.com/vi/ZW0F1MIP3a0/oardefault.jpg
+crudo th01 https://i.ytimg.com/vi/B0MIwcbYc68/oardefault.jpg
+crudo th02 https://i.ytimg.com/vi/NFJV4jDU21I/oardefault.jpg
+crudo th03 https://i.ytimg.com/vi/ddZjmRcbIsQ/oardefault.jpg
+crudo th04 https://i.ytimg.com/vi/xPZjk2mJmK0/oardefault.jpg
+crudo th05 https://i.ytimg.com/vi/7RaNqRW94x8/oardefault.jpg
+crudo th06 https://i.ytimg.com/vi/HjasMXU62jk/oardefault.jpg
+crudo th07 https://i.ytimg.com/vi/spA69RIgqiI/oardefault.jpg
+crudo th08 https://i.ytimg.com/vi/pY2Wukd-rLo/oardefault.jpg
+crudo th09 https://i.ytimg.com/vi/GO8Eu2pKO6M/oardefault.jpg
+crudo th10 https://i.ytimg.com/vi/-lMeTYClP18/oardefault.jpg
+crudo th11 https://i.ytimg.com/vi/FY63mXWO3Pg/oardefault.jpg
+crudo th12 https://i.ytimg.com/vi/u6nDxtxO5kg/oardefault.jpg
+crudo th13 https://i.ytimg.com/vi/g8C4MlEa6_M/oardefault.jpg
+crudo th14 https://i.ytimg.com/vi/BN6zXU32q6I/oardefault.jpg
+crudo th15 https://i.ytimg.com/vi/adMx5raFywM/oardefault.jpg
+crudo th16 https://i.ytimg.com/vi/gDX9FcLVG-Q/oardefault.jpg
+crudo th17 https://i.ytimg.com/vi/NAMMbFbjSyQ/oardefault.jpg
+crudo our1 https://i.ytimg.com/vi/hQDzNiIuHqE/oardefault.jpg
+crudo our2 https://i.ytimg.com/vi/91cDiIBxQW0/oardefault.jpg
