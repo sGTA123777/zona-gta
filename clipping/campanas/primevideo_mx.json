@@ -7,7 +7,11 @@
  "reglas_url": "https://app.notion.com/p/PERFECTOS-MENTIROSOS-CAMPAIGN-RULES-4210395e47eb81e9ba18f39bee6e9f0d",
  "youtube": "channel/UCfbq0Bm-_valiLVi2Im6LJQ",
  "idioma": "es",
- "plataformas": ["TikTok", "Instagram Reels", "YouTube Shorts"],
+ "plataformas": [
+  "TikTok",
+  "Instagram Reels",
+  "YouTube Shorts"
+ ],
  "pago_por_mil": 0.5,
  "minimo_usd": 1.5,
  "tope_usd": 175,
@@ -15,10 +19,20 @@
  "engagement_min": 0.35,
  "publico_mexico_min": 60,
  "aviso_publicidad": "#ad",
- "hashtags": ["#PerfectosMentirosos", "#PrimeVideo"],
- "frases_obligatorias": ["@primevideomx", "Perfectos Mentirosos, ya disponible en Prime Video.", "Mira Perfectos Mentirosos en Prime Video."],
+ "hashtags": [
+  "#PerfectosMentirosos",
+  "#PrimeVideo"
+ ],
+ "frases_obligatorias": [
+  "@primevideomx",
+  "Perfectos Mentirosos, ya disponible en Prime Video.",
+  "Mira Perfectos Mentirosos en Prime Video."
+ ],
  "subtitulo_obligatorio": "Perfectos Mentirosos, ya disponible en Prime Video.",
- "duracion": [15, 59],
+ "duracion": [
+  15,
+  59
+ ],
  "camara": null,
  "logo": "",
  "reglas": [
@@ -29,5 +43,9 @@
   "Pie de foto: las 2 frases obligatorias + #PerfectosMentirosos #PrimeVideo #ad + @primevideomx.",
   "Enfoque: historia de Jude y Aegan, momentos emocionales, ganchos fuertes, que el público mexicano comente.",
   "Nada de vistas/likes/seguidores comprados, bots, promoción pagada, spam, subidas repetidas ni duplicados."
+ ],
+ "vocabulario": "Perfectos Mentirosos. Jude Derry, Aegan Cash, Adrik Cash, Aleix Cash, los hermanos Cash, Artie, Tagus, beca Cash.",
+ "sin_subtitulos": [
+  "plan"
  ]
 }
