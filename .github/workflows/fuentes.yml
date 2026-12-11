@@ -1,0 +1,32 @@
+name: fuentes
+# Baja todas las fuentes de un Short en UNA corrida (yt-dlp con varios clientes, link directo y Apify), en paralelo.
+on:
+  push:
+    paths: ['jobs/fuentes.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fuentes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Herramientas
+        run: |
+          bash motor/instalar_ffmpeg.sh
+          pip install -q -U "yt-dlp[default,curl-cffi]" requests
+      - name: Bajar todo
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          python motor/fuentes.py jobs/fuentes.txt out
+          echo "TAG=fu-$(head -1 jobs/fuentes.txt | tr -dc 'a-zA-Z0-9_-')" >> $GITHUB_ENV
+      - name: Publicar
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" out/* --title "$TAG" --notes "fuentes"

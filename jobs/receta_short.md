@@ -1,5 +1,10 @@
 # Receta corta: Short ZONA GTA (leer ESTO, no todo metodo_viral.md)
 
+> 11-dic: las TAREAS programadas leen jobs/receta_tarea.md (versión corta, mismo contenido esencial). Flujo nuevo y más rápido:
+> el radar deja jobs/preparado.md (Gemini ya vio los Shorts que más pegan), motor/fuentes.sh baja todo en UNA corrida, y
+> motor/hacer_short.sh con "brutas"/"tomas"/"gancho"/"voz" (ver jobs/plantilla_job.json) hace tomas, juez del gancho, voz Orus,
+> video y revisión en UNA corrida de GitHub Actions (~8-12 min). Los pasos 2, 2b y la voz aparte de abajo quedan solo como respaldo.
+
 Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: máximas vistas.
 
 ## Reglas de Pulines (no negociables)

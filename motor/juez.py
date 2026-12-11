@@ -2,7 +2,7 @@
 # jobs/juez.txt: 1a línea etiqueta; 2a línea contexto (qué es y para qué); luego una URL por opción (mp3/wav/mp4).
 # Para no depender de una sola opinión: 3 rondas con orden revuelto y nombres distintos; se suman los puntos (Borda).
 import os, sys, json, random, base64, subprocess, requests, re, time
-L = [l.strip() for l in open("jobs/juez.txt") if l.strip()]
+L = [l.strip() for l in open(sys.argv[1] if len(sys.argv) > 1 else "jobs/juez.txt") if l.strip()]   # 11-dic: ruta opcional (preparar_job.py)
 tag, ctx, urls = L[0], L[1], L[2:]
 KEY = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True)
 ops = []
