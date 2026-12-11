@@ -84,6 +84,16 @@ def drive(url):
 
 
 def fuente(url):
+    if "raw.githubusercontent.com" in url:     # archivo ya subido a una rama del repo
+        dst = pathlib.Path("/tmp/drive") / url.rsplit("/", 1)[-1]
+        dst.parent.mkdir(exist_ok=True)
+        if not dst.exists():
+            with requests.get(url, stream=True, timeout=600) as r:
+                r.raise_for_status()
+                with open(dst, "wb") as f:
+                    for ch in r.iter_content(1 << 20):
+                        f.write(ch)
+        return str(dst)
     return drive(url) if "drive.google.com" in url else apify_url(url)
 
 
