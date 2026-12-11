@@ -348,7 +348,7 @@ def ass_t(s):
     return "%d:%02d:%02d.%02d" % (cs // 360000, cs % 360000 // 6000, cs % 6000 // 100, cs % 100)
 
 
-def subtitulos(video, ass, fam, y, aviso, dur, titulo=""):
+def subtitulos(video, ass, fam, y, aviso, dur, titulo="", cierre=""):
     from faster_whisper import WhisperModel
     w = WhisperModel("small", device="cpu", compute_type="int8")
     import numpy as np   # el audio se decodifica con ffmpeg (el lector propio de faster-whisper falla con PyAV nuevo)
@@ -383,6 +383,9 @@ def subtitulos(video, ass, fam, y, aviso, dur, titulo=""):
                 cur = (cur + " " + w_).strip()
         lin.append(cur)
         L.append(f"Dialogue: 2,{ass_t(0)},{ass_t(dur + 1)},T,{{\\pos(540,150)}}{'\\N'.join(lin[:2])}")
+    if cierre:     # subtítulo obligatorio de la campaña, fijo en los últimos 4 s
+        cz = cierre.replace("{", "(").replace("}", ")").replace("\\", "")
+        L.append(f"Dialogue: 3,{ass_t(max(0, dur - 4))},{ass_t(dur + 1)},AD,{{\\an2\\pos(540,1840)\\fs50}}{cz}")
     for i, g in enumerate(grupos):
         fin = g[-1][1] + 0.15
         if i + 1 < len(grupos):
@@ -419,7 +422,8 @@ def cortar(args, out):
         ysub = 1470
     fdir, fam = fuente_montserrat(out)
     ass = out.parent / f"{nombre}.ass"
-    idioma, texto = subtitulos(src, ass, fam, ysub, c.get("aviso_publicidad", "#ad"), dur, titulo)
+    idioma, texto = subtitulos(src, ass, fam, ysub, c.get("aviso_publicidad", "#ad"), dur, titulo,
+                               c.get("subtitulo_obligatorio", ""))
     entradas = ["-i", src]
     logo = AQUI / "logos" / c["logo"] if c.get("logo") else None
     if logo:
