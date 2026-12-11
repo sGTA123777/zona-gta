@@ -4,24 +4,41 @@ on:
     paths: ['jobs/competencia.txt']
   workflow_dispatch:
   schedule:
-    # Datos frescos antes de cada tarea (Hermosillo = UTC-7): ~10:45 am para la de las 2 pm y ~2:45 pm para la de las 5 pm.
-    # GitHub puede retrasar los cron unos minutos.
-    - cron: '45 17 * * *'
-    - cron: '45 21 * * *'
+    # Datos frescos y temas YA PREPARADOS antes de cada tarea (Hermosillo = UTC-7): ~10:20 am para la de las 2 pm
+    # (corre 11:31) y ~2:20 pm para la de las 5 pm (corre 3:31). GitHub puede retrasar los cron unos minutos.
+    - cron: '20 17 * * *'
+    - cron: '20 21 * * *'
 permissions:
   contents: write
 jobs:
   buscar:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests "yt-dlp[default]"
+      - run: |
+          bash motor/instalar_ffmpeg.sh
+          pip install -q requests "yt-dlp[default,curl-cffi]"
       - name: Radar con la API oficial (si falla, el buscador viejo con yt-dlp)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 motor/radar.py tendencias || python3 motor/competencia.py
+        run: rm -f jobs/radar.json; python3 motor/radar.py tendencias || python3 motor/competencia.py
+      - name: Preparar temas (bajar los mejores, hojas y análisis de Gemini)
+        id: prep
+        continue-on-error: true
+        if: hashFiles('jobs/radar.json') != ''
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 motor/preparar.py
+          T=$(cat prep/tag.txt)
+          gh release delete "$T" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$T" prep/*.mp4 prep/*.jpg --title "$T" --notes "temas preparados"
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add jobs/competencia.md && git commit -m "Competencia: Shorts de GTA 6 con más vistas" && for i in 1 2 3 4; do git pull -q --rebase && git push && break; sleep 7; done
+          git add jobs/competencia.md jobs/radar.json jobs/preparado.md 2>/dev/null || git add jobs/competencia.md
+          git commit -m "Competencia: Shorts de GTA 6 con más vistas y temas preparados" && for i in 1 2 3 4; do git pull -q --rebase && git push && break; sleep 7; done

@@ -74,6 +74,8 @@ if BORR: print("REEMPLAZAR estas tomas (buscar clip 1080p+ o recortar menos):", 
 ps = sorted(f for f in os.listdir(out) if f.startswith("p_"))
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-pattern_type", "glob", "-i", f"{out}/p_*.jpg",
                 "-vf", f"tile={len(ps)}x1", "-frames:v", "1", f"{out}/hoja.jpg"])
+if os.environ.get("TOMAS_LOCAL"):   # 11-dic: dentro del workflow short (preparar_job.py) no se sube nada
+    print(f"hoja: {out}/hoja.jpg"); sys.exit(0)
 rv = "/tmp/rv"
 if not os.path.isdir(rv):
     subprocess.run(["git", "-C", os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

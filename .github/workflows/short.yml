@@ -17,7 +17,7 @@ jobs:
       - name: Herramientas
         run: |
           bash motor/instalar_ffmpeg.sh
-          pip install -q -U "yt-dlp[default]" playwright numpy scipy soundfile sherpa-onnx requests opencv-python-headless pillow
+          pip install -q -U "yt-dlp[default,curl-cffi]" playwright numpy scipy soundfile sherpa-onnx requests opencv-python-headless pillow
       - name: Modelo de voz a texto (cache)
         id: asr
         uses: actions/cache@v4
@@ -27,14 +27,17 @@ jobs:
         run: |
           mkdir -p asr && cd asr
           curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2 | tar xj
-      - name: Hacer el Short
+      - name: Hacer el Short (preparar fuentes, tomas, gancho y voz; luego render y revisión)
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           ID=$(awk 'NR==1{print $1}' jobs/actual.txt)
           echo "ID=$ID" >> $GITHUB_ENV
           export ASR_DIR=$GITHUB_WORKSPACE/asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
-          python motor/hacer.py "$ID" 2>&1 | tee out_log.txt
+          set -o pipefail
+          python motor/preparar_job.py "$ID" 2>&1 | tee out_log.txt
+          python motor/hacer.py "$ID" 2>&1 | tee -a out_log.txt
       - name: Publicar resultado
         if: always()
         env: {GH_TOKEN: '${{ github.token }}'}

@@ -9,7 +9,7 @@ Por qué existe: yt-dlp en modo lista ya no trae vistas (salían "NA"/0) y la b�
 no tiene cuota (respondía sin internet). La API da vistas, likes, fecha exacta y suscriptores reales.
 Cuota: tendencias ~36 llamadas a search.list + ~10 a videos/channels.list; canal ~5 unidades.
 """
-import os, re, sys, time, datetime as dt, requests
+import os, re, sys, time, json, datetime as dt, requests
 
 API = "https://www.googleapis.com/youtube/v3/"
 CANAL = "UCGqoHKZfjCa0TL2ULDzI1CQ"
@@ -139,6 +139,10 @@ def tendencias(H):
         ["", "## ESTA SEMANA (2-7 días), por vistas", H_] + [fila(v) for v in sem]
     open("jobs/competencia.md", "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\n".join(L[:30]))
+    # 11-dic: datos en JSON para motor/preparar.py (deja los mejores temas con sus clips ya bajados)
+    corto = lambda v: {k: v.get(k) for k in ("id", "titulo", "canal", "vistas", "vph", "horas", "lang", "subs", "outlier", "dur")}
+    json.dump({"hora": hora_mx, "hoy": [corto(v) for v in hoy], "ayer": [corto(v) for v in d2], "es": [corto(v) for v in es],
+               "outliers": [corto(v) for v in out]}, open("jobs/radar.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, default=str)
 
 
 def canal(H):
