@@ -141,5 +141,14 @@
  "cancion_url": "",
  "musica_credito": "",
  "subs": "grupos",
- "quitar_voces": true
+ "quitar_voces": true,
+ "montage": [
+  "clip:hook@0",
+  "clip:vice@0",
+  "clip:pantalla@0",
+  "clip:juego1@0",
+  "clip:publico@0",
+  "clip:remate@0",
+  "clip:hook@0"
+ ]
 }
