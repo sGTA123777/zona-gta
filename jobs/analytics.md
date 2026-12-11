@@ -1,4 +1,4 @@
-# Retención por Short — ZONA GTA — 2026-12-10 (YouTube Analytics, últimos 90 días)
+# Retención por Short — ZONA GTA — 2026-12-11 (YouTube Analytics, últimos 90 días)
 
 **% se quedó** = vistas con interacción ÷ vistas (≈ visto vs. deslizado). <60 % = el GANCHO falló.
 **% visto** = cuánto del Short ve en promedio quien se queda. >90 % (con loop puede pasar de 100 %) = buena RETENCIÓN.
