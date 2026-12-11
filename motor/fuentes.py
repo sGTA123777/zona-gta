@@ -111,7 +111,7 @@ def fila_md(r):
     if r["ok"]:
         nit = "OK 1080p+" if min(r["w"], r["h"]) >= 1080 else "BAJA (<1080p)"
         return f"| {r['nombre']} | OK | {r['metodo']} | {r['w']}x{r['h']} | {r['dur']} s | {nit} |"
-    return f"| {r['nombre']} | FALLÓ | - | - | - | {r['error'][:300]} |"
+    return f"| {r['nombre']} | FALLÓ | - | - | - | {r["error"][-350:]} |"
 
 
 if __name__ == "__main__":
