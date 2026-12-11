@@ -363,6 +363,7 @@ def subtitulos(video, ass, fam, y, aviso, dur, titulo=""):
          f"Dialogue: 1,{ass_t(0)},{ass_t(min(4, dur))},AD,{aviso}"]
     if titulo:     # título fijo en la franja de arriba, máx. 2 líneas
         t = titulo.replace("{", "(").replace("}", ")").replace("\\", "")
+        t = "".join(ch for ch in t if ord(ch) < 0x2190 or 0x2E80 <= ord(ch) < 0x1F000).strip()   # sin emojis: la fuente no los tiene
         pal_t, lin, cur = t.split(), [], ""
         for w_ in pal_t:
             if cur and len(cur) + 1 + len(w_) > 20:
