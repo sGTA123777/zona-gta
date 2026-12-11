@@ -5,21 +5,21 @@ Campaña: https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2
 Canal: GTA 6 Moments, Studio https://studio.youtube.com/channel/UCR6saDKyQyG1uK2DaESsBkA
 Descripción de todos: "@FoltynFamily" (línea 1) y "#ad #gta6 #foltyn" (línea 2).
 
-Estado: [x] publicado y enviado, [ ] pendiente. Versión 2 (formato reacción: cámara de Foltyn arriba). Siempre el primero pendiente, de arriba abajo.
+Estado: [x] publicado y enviado, [ ] pendiente, [espera] aún no (se está renderizando la versión 3). Versión 3: cámara de Foltyn arriba, remate al inicio, sin silencios, zoom a sus reacciones. Los 2 de la versión vieja los borró Pulines. Siempre el primero pendiente, de arriba abajo.
 
-- [x] mirar.mp4 | Never stare at a cop in GTA 6 👀 | https://youtube.com/shorts/V09utdjFbzw | enviado 10-dic 20:00
-- [x] alien.mp4 | There's a real alien in GTA 6 👽 | https://youtube.com/shorts/nh-QcuUyjX8 | enviado 10-dic 20:05
-- [ ] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸
-- [ ] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐
-- [ ] cocodrilo.mp4 | This crocodile almost got him 🐊
-- [ ] policias.mp4 | GTA 6 cops are so out of shape 💀
-- [ ] payaso.mp4 | The killer clown myth in GTA 6 🤡
-- [ ] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒
-- [ ] hablar.mp4 | Talking to a cop in GTA 6 💀
-- [ ] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓
-- [ ] uber.mp4 | A $400 Uber in GTA 6 💀
-- [ ] abducido.mp4 | You can get abducted in GTA 6 👽
-- [ ] traje.mp4 | Cops can't recognize you in a suit 💀
+- [espera] mirar.mp4 | Never stare at a cop in GTA 6 👀 | comentario: he really said "last chance pal" 💀 would you stare back?
+- [espera] alien.mp4 | There's a real alien in GTA 6 👽 | comentario: the milk was the key the whole time 😭 who knew about this?
+- [espera] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸 | comentario: he just wanted a picture 😭 did you know this?
+- [espera] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐ | comentario: they sent the whole army for one tank 💀 how long would you last?
+- [espera] cocodrilo.mp4 | This crocodile almost got him 🐊 | comentario: that crocodile was not playing 😭 would you run or shoot?
+- [espera] policias.mp4 | GTA 6 cops are so out of shape 💀 | comentario: the cop ran out of breath in 5 seconds 💀 are gta 5 cops better?
+- [espera] payaso.mp4 | The killer clown myth in GTA 6 🤡 | comentario: the "scared" sticker at the end 😭 would you take the elevator?
+- [espera] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒 | comentario: she came back alive somehow 💀 what was granny on?
+- [espera] hablar.mp4 | Talking to a cop in GTA 6 💀 | comentario: he was literally just saying hi 😭 fair or not?
+- [espera] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓 | comentario: body armor too is crazy 😳 did you know about this?
+- [espera] uber.mp4 | A $400 Uber in GTA 6 💀 | comentario: and the driver still couldn't find him 💀 would you pay it?
+- [espera] abducido.mp4 | You can get abducted in GTA 6 👽 | comentario: the car disappearing got me 😳 would you go near that light?
+- [espera] traje.mp4 | Cops can't recognize you in a suit 💀 | comentario: walked right past them with the bags 💀 smartest heist ever?
 
 ## Procedimiento probado (navegador integrado de la app de Claude, ya con sesión en YouTube y Content Rewards)
 
@@ -33,5 +33,6 @@ Estado: [x] publicado y enviado, [ ] pendiente. Versión 2 (formato reacción: c
 7. JS: clic 3 veces en d.querySelector('#next-button') (1.5 s entre clics). Luego clic con el mouse en el círculo de "Público" y confirmar que el radio name=PUBLIC tiene aria-checked=true.
 8. Esperar a que ytcp-video-upload-progress diga "Se completaron las verificaciones. No se encontraron problemas." (revisar cada 30 s, máx. 10 min). Si dice que hay un reclamo de derechos de autor, NO publicar: dejarlo privado, marcarlo en esta cola como "[!] reclamo" y seguir con el siguiente.
 9. Clic en "Publicar" (#done-button). Sacar el ID: ir a .../videos/short y leer el primer a[href*="/video/"].
+9b. Comentario fijado: abrir https://www.youtube.com/watch?v=<ID> en el navegador integrado, escribir el comentario de la cola en la caja de comentarios y publicarlo; luego en el menú de tres puntos de ese comentario elegir "Fijar" y confirmar. Si falla, seguir sin él (no bloquea el envío).
 10. Pestaña de Content Rewards: abrir la campaña, botón "Enviar clip". Si el Short aparece seleccionado, usarlo; si dice "Aún no hay clips nuevos", escribir https://youtube.com/shorts/<ID> en "Pega un enlace". Marcar "He leído los requisitos" y "Enviar clip". Confirmar que sale "Clip enviado". Debe hacerse antes de 30 min de publicado.
 11. Marcar el clip como [x] en esta cola con su link y hora, commit y push.
