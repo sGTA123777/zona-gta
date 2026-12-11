@@ -17,6 +17,7 @@ jobs:
       - name: Herramientas
         run: |
           bash motor/instalar_ffmpeg.sh
+          sudo apt-get install -y -qq tesseract-ocr >/dev/null 2>&1 || echo "sin tesseract"
           pip install -q -U "yt-dlp[default,curl-cffi]" faster-whisper requests fonttools brotli gdown
       - name: TwitchDownloaderCLI (chat de los directos)
         env: {GH_TOKEN: '${{ github.token }}'}

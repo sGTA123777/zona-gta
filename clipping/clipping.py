@@ -9,6 +9,7 @@ Tiempos en hh:mm:ss. <campaña> = archivo en clipping/campanas/ sin .json
 """
 import base64, collections, json, math, os, pathlib, re, statistics, subprocess, sys, time
 import requests
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 AQUI = pathlib.Path(__file__).resolve().parent
 KEY = os.environ.get("GEMINI_KEY", "").strip()
@@ -393,6 +394,8 @@ def cortar(args, out):
     ytdlp(url, src, seg(ini), seg(fin), 1080)
     W, H = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                             "stream=width,height", "-of", "csv=p=0", str(src)]).decode().split()[0].split(",")[:2])
+    if c.get("camaras"):           # formato reacción: cámara(s) del creador arriba, juego abajo
+        return cortar_reaccion(c, nombre, url, ini, fin, titulo, src, dur, out, W, H, lo, hi)
     cam = c.get("camara")          # [x, y, ancho, alto] en fracciones 0-1 del directo
     if cam:                        # cámara arriba 40 %, juego abajo 60 %
         x, y, w, h = cam
@@ -443,6 +446,40 @@ def cortar(args, out):
              "- Nada de cinemáticas solas, spoilers, glitches, trucos ni mods (política de Rockstar).",
              f"- Origen: {url} ({ini}–{fin}), idioma detectado: {idioma}",
              f"- Se oye: {texto[:600]}"]
+    (out / f"{nombre}_ficha.md").write_text("\n".join(ficha) + "\n", encoding="utf-8")
+    print("\n".join(ficha))
+
+
+def cortar_reaccion(c, nombre, url, ini, fin, titulo, src, dur, out, W, H, lo, hi):
+    import reaccion
+    dos = titulo.startswith("@2cam")
+    titulo = titulo.replace("@2cam", "", 1).strip()
+    fdir, fam = fuente_montserrat(out)
+    idioma, pal = reaccion.palabras(src)
+    ocupado = reaccion.subtitulos_propios(src, dur, pal, out.parent)
+    vf, y_tit, y_sub = reaccion.filtro(c, dos)
+    ass = out.parent / f"{nombre}.ass"
+    reaccion.ass(ass, fam, dur, titulo, pal, ocupado, y_tit, y_sub, c.get("aviso_publicidad", "#ad"))
+    vf += f",subtitles={ass}:fontsdir={fdir},setsar=1,format=yuv420p[v]"
+    final = out / f"{nombre}.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",
+         "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
+    run(["ffmpeg", "-v", "error", "-y", "-i", final, "-vf", f"fps=8/{dur:.2f},scale=270:-2,tile=4x2",
+         "-frames:v", "1", out / f"{nombre}_hoja.jpg"])
+    src.unlink()
+    texto = " ".join(p[2] for p in pal)
+    av = avisos(c)
+    if H < 1080:
+        av.append(f"La fuente es {W}x{H} (menos de 1080p): se verá menos nítido.")
+    if not lo <= dur <= hi:
+        av.append(f"Dura {dur:.0f} s y la campaña pide {lo}-{hi} s.")
+    tags = " ".join(c.get("hashtags", []))
+    desc = "\n".join(x for x in [*c.get("frases_obligatorias", []), f"{c.get('aviso_publicidad', '#ad')} {tags}".strip()] if x)
+    ficha = [f"# {nombre}: {c['nombre']}", *[f"⚠ {a}" for a in av], "", f"Título: {titulo}",
+             f"Subtítulos apagados (el original ya los trae) en: {', '.join(f'{t:.1f}s' for t in ocupado) or 'ninguno'}", "",
+             "## Descripción (copiar y pegar)", "```", desc, "```", "",
+             f"- Origen: {url} ({ini}–{fin}), idioma detectado: {idioma}", f"- Se oye: {texto[:600]}"]
     (out / f"{nombre}_ficha.md").write_text("\n".join(ficha) + "\n", encoding="utf-8")
     print("\n".join(ficha))
 

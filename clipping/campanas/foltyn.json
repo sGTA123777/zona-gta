@@ -6,16 +6,26 @@
  "url_campana": "https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
  "youtube": "channel/UCMgx8Z7DmuurzslRjYgVqrw",
  "idioma": "en",
- "plataformas": ["YouTube Shorts"],
+ "plataformas": [
+  "YouTube Shorts"
+ ],
  "pago_por_mil": 1.5,
  "minimo_usd": 30,
  "tope_usd": 300,
  "publico_tier1_min": 1,
  "engagement_min": 0.75,
  "aviso_publicidad": "#ad",
- "hashtags": ["#gta6", "#foltyn"],
- "frases_obligatorias": ["@FoltynFamily"],
- "duracion": [15, 59],
+ "hashtags": [
+  "#gta6",
+  "#foltyn"
+ ],
+ "frases_obligatorias": [
+  "@FoltynFamily"
+ ],
+ "duracion": [
+  15,
+  59
+ ],
  "camara": null,
  "logo": "",
  "reglas": [
@@ -25,5 +35,23 @@
   "Nada negativo de Foltyn, sin collabs ni story shares, sin logos de patrocinadores externos (Stake, Rainbet, Kalshi).",
   "Nada de clips o captions robados (reescribir un caption también cuenta); no repetir clips sin edición fuerte.",
   "Calidad antes que cantidad: buen audio y video; tapar logos o groserías si el material lo trae."
+ ],
+ "camaras": [
+  [
+   0.0156,
+   0.0296,
+   0.2125,
+   0.327
+  ],
+  [
+   0.776,
+   0.03,
+   0.205,
+   0.325
+  ]
+ ],
+ "juego_x": [
+  0.24,
+  0.765
  ]
 }
