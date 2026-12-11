@@ -1,31 +1,31 @@
 # Cola de clips de Foltyn para GTA 6 Moments (Content Rewards)
 
-Archivos: https://raw.githubusercontent.com/sGTA123777/zona-gta/14a687e59bdb4f15a18343550f69ea0231ceb335/<archivo>
+Archivos: https://raw.githubusercontent.com/sGTA123777/zona-gta/fca756222a502419362811e519fa9df5c53be5f1/<archivo>
 Campaña: https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b (cuenta santiq-ic5a)
 Canal: GTA 6 Moments, Studio https://studio.youtube.com/channel/UCR6saDKyQyG1uK2DaESsBkA
 Descripción de todos: "@FoltynFamily" (línea 1) y "#ad #gta6 #foltyn" (línea 2).
 
-Estado: [x] publicado y enviado, [ ] pendiente, [espera] NO subir (versión vieja, se está rehaciendo). Siempre el primero pendiente, de arriba abajo.
+Estado: [x] publicado y enviado, [ ] pendiente. Versión 2 (formato reacción: cámara de Foltyn arriba). Siempre el primero pendiente, de arriba abajo.
 
 - [x] mirar.mp4 | Never stare at a cop in GTA 6 👀 | https://youtube.com/shorts/V09utdjFbzw | enviado 10-dic 20:00
 - [x] alien.mp4 | There's a real alien in GTA 6 👽 | https://youtube.com/shorts/nh-QcuUyjX8 | enviado 10-dic 20:05
-- [espera] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸
-- [espera] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐
-- [espera] cocodrilo.mp4 | This crocodile almost got him 🐊
-- [espera] policias.mp4 | GTA 6 cops are so out of shape 💀
-- [espera] payaso.mp4 | The killer clown myth in GTA 6 🤡
-- [espera] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒
-- [espera] hablar.mp4 | Talking to a cop in GTA 6 💀
-- [espera] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓
-- [espera] uber.mp4 | A $400 Uber in GTA 6 💀
-- [espera] abducido.mp4 | You can get abducted in GTA 6 👽
-- [espera] traje.mp4 | Cops can't recognize you in a suit 💀
+- [ ] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸
+- [ ] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐
+- [ ] cocodrilo.mp4 | This crocodile almost got him 🐊
+- [ ] policias.mp4 | GTA 6 cops are so out of shape 💀
+- [ ] payaso.mp4 | The killer clown myth in GTA 6 🤡
+- [ ] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒
+- [ ] hablar.mp4 | Talking to a cop in GTA 6 💀
+- [ ] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓
+- [ ] uber.mp4 | A $400 Uber in GTA 6 💀
+- [ ] abducido.mp4 | You can get abducted in GTA 6 👽
+- [ ] traje.mp4 | Cops can't recognize you in a suit 💀
 
 ## Procedimiento probado (navegador integrado de la app de Claude, ya con sesión en YouTube y Content Rewards)
 
 1. Pestaña de Studio: navegar a https://studio.youtube.com/channel/UCR6saDKyQyG1uK2DaESsBkA/videos/upload?d=ud
 2. javascript_tool (carga el archivo sin selector nativo):
-   const name='<archivo>'; window.__clip=new File([await (await fetch('https://raw.githubusercontent.com/sGTA123777/zona-gta/14a687e59bdb4f15a18343550f69ea0231ceb335/'+name)).blob()],name,{type:'video/mp4'}); window.__origClick=window.__origClick||HTMLInputElement.prototype.click; HTMLInputElement.prototype.click=function(){ if(this.type==='file'&&window.__clip&&!/THUMBNAIL/.test(this.parentElement?.tagName||'')){const dt=new DataTransfer(); dt.items.add(window.__clip); this.files=dt.files; this.dispatchEvent(new Event('change',{bubbles:true})); window.__clip=null; return;} return window.__origClick.call(this);}; await new Promise(r=>setTimeout(r,1500)); function all(r,a=[]){for(const e of r.querySelectorAll('*')){a.push(e); if(e.shadowRoot) all(e.shadowRoot,a);} return a;} all(document).find(e=>e.id==='select-files-button')?.click(); 'ok'
+   const name='<archivo>'; window.__clip=new File([await (await fetch('https://raw.githubusercontent.com/sGTA123777/zona-gta/fca756222a502419362811e519fa9df5c53be5f1/'+name)).blob()],name,{type:'video/mp4'}); window.__origClick=window.__origClick||HTMLInputElement.prototype.click; HTMLInputElement.prototype.click=function(){ if(this.type==='file'&&window.__clip&&!/THUMBNAIL/.test(this.parentElement?.tagName||'')){const dt=new DataTransfer(); dt.items.add(window.__clip); this.files=dt.files; this.dispatchEvent(new Event('change',{bubbles:true})); window.__clip=null; return;} return window.__origClick.call(this);}; await new Promise(r=>setTimeout(r,1500)); function all(r,a=[]){for(const e of r.querySelectorAll('*')){a.push(e); if(e.shadowRoot) all(e.shadowRoot,a);} return a;} all(document).find(e=>e.id==='select-files-button')?.click(); 'ok'
 3. Título: clic en la caja de título del diálogo (find "Agrega un título"), ctrl+a y escribir el título (computer type). NUNCA pulsar Escape: cierra el diálogo.
 4. Descripción por JS: const d=document.querySelector('ytcp-uploads-dialog'); const el=d.querySelector('#description-textarea #textbox'); el.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, '@FoltynFamily\n#ad #gta6 #foltyn'); el.dispatchEvent(new Event('input',{bubbles:true}));
 5. Casillas por JS (con all() de arriba): clic en d.querySelector('#toggle-button') si dice "Mostrar más"; luego clic en los TP-YT-PAPER-RADIO-BUTTON con name VIDEO_MADE_FOR_KIDS_NOT_MFK, VIDEO_PAID_PRODUCT_PLACEMENT_NOTIFY, VIDEO_HAS_ALTERED_CONTENT_NO y verificar aria-checked=true.
