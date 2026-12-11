@@ -1,7 +1,7 @@
 # Cola de clips de Perfectos Mentirosos (Prime Video México, Content Rewards)
 
 Campaña: https://contentrewards.com/c/campaigns/9bf3ce23-c93b-4276-ae83-693492f1f62e (cuenta santiq-ic5a, ya unida el 11-dic)
-Reglas: clipping/campanas/primevideo_mx.json. Cuentas: TikTok + Instagram nuevas de clips de la serie (pendiente que San las abra) y YouTube Shorts.
+Reglas: clipping/campanas/primevideo_mx.json. Cuentas (todas nuevas, solo de la película): canal de YouTube para Shorts + TikTok + Instagram. Cada clip se sube a las 3 el mismo día y se envía 3 veces en Content Rewards (una por plataforma).
 NO usar el canal GTA 6 Moments ni ZONA GTA para esta campaña.
 
 Pie de foto de TODOS (en el pie, nunca en comentario):
