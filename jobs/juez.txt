@@ -1,5 +1,6 @@
-vozgamer
-Voz para Short de GTA 6 en español mexicano. ¿Cuál suena MÁS HUMANA y natural (menos a IA), como un youtuber gamer real?
-https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/gamer_Fenrir_mejorada.mp3
-https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/gamer_Orus_mejorada.mp3
-https://github.com/sGTA123777/zona-gta/releases/download/voces-prueba4/gamer_Algieba_mejorada.mp3
+ganchoc631722
+Primeros 2 segundos (sin voz) de un Short de GTA en español. El espectador va deslizando el feed de Shorts: ¿cuál opción hace que MÁS gente deje de deslizar y se quede? Califica solo el poder de detener el dedo: movimiento, cara con emoción, conflicto, algo raro o impactante, nitidez. Lo lento, oscuro, lejano o de contexto pierde.
+https://github.com/sGTA123777/zona-gta/raw/7356c6cbe31f29f23c9756685b466915f3480212/c63/g_hook.mp4
+https://github.com/sGTA123777/zona-gta/raw/7356c6cbe31f29f23c9756685b466915f3480212/c63/g_espera.mp4
+https://github.com/sGTA123777/zona-gta/raw/7356c6cbe31f29f23c9756685b466915f3480212/c63/g_llanto.mp4
+https://github.com/sGTA123777/zona-gta/raw/7356c6cbe31f29f23c9756685b466915f3480212/c63/g_todos.mp4
