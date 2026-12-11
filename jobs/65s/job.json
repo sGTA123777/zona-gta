@@ -2,7 +2,7 @@
  "id": "65s",
  "slug": "tga-spoiler-final",
  "formato": "polémica: TGA 2026 spoileó la misión final de GTA 6",
- "texto": "Los Game Awards le arruinaron el final de GTA 6 a medio mundo. Abrieron el show con The Weeknd, y atrás, en la pantalla gigante, pasaron una escena de la misión final. Gente que va a la mitad del juego lo vio sin querer, y en redes están furiosos. Suscríbete antes de que te enteres de que…",
+ "texto": "Los Game Awards le arruinaron el final de GTA 6 a medio mundo. Abrieron el show con un video de Vice City, y ahí, en la pantalla gigante, metieron una escena de la misión final. Gente que va a la mitad del juego lo vio sin querer, y en redes están furiosos. Suscríbete antes de que te enteres de que…",
  "brutas": {
   "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-65s/v1.mp4",
   "v3": "https://github.com/sGTA123777/zona-gta/releases/download/fu-65s3/v3.mp4"
@@ -10,8 +10,8 @@
  "tomas": {
   "hook": [
    "v1",
-   89.5,
-   960,
+   61.5,
+   760,
    0,
    1080,
    2.6,
@@ -28,13 +28,13 @@
    "",
    "panel"
   ],
-  "calle": [
+  "vice": [
    "v1",
-   59.0,
-   1000,
+   65.0,
+   960,
    0,
    1080,
-   2.2,
+   2.4,
    "",
    "full"
   ],
@@ -68,10 +68,10 @@
    "",
    "panel"
   ],
-  "ojos2": [
+  "remate": [
    "v1",
-   111.0,
-   1000,
+   65.0,
+   760,
    0,
    1080,
    2.4,
@@ -91,12 +91,12 @@
    "hold"
   ],
   [
-   "Abrieron el show con The Weeknd,",
-   "clip:calle@0",
+   "Abrieron el show con un video de Vice City,",
+   "clip:vice@0",
    "hold"
   ],
   [
-   "y atrás, en la pantalla gigante, pasaron una escena de la misión final.",
+   "y ahí, en la pantalla gigante, metieron una escena de la misión final.",
    "clip:pantalla@0",
    "hold"
   ],
@@ -112,17 +112,17 @@
   ],
   [
    "Suscríbete antes de que te enteres de que…",
-   "clip:ojos2@0",
+   "clip:remate@0",
    "punch"
   ]
  ],
  "audio_juego": [
   "hook.mp4",
-  "calle.mp4",
+  "vice.mp4",
   "pantalla.mp4",
   "juego1.mp4",
   "publico.mp4",
-  "ojos2.mp4"
+  "remate.mp4"
  ],
  "kw": [],
  "hits": [],
