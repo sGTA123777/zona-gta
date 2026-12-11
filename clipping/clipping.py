@@ -453,21 +453,24 @@ def cortar(args, out):
 def cortar_reaccion(c, nombre, url, ini, fin, titulo, src, dur, out, W, H, lo, hi):
     import reaccion
     dos = "@2cam" in titulo
-    m = re.search(r"@g=([\d.]+)", titulo)
-    gancho = float(m.group(1)) if m else None
-    titulo = re.sub(r"@2cam|@g=[\d.]+", "", titulo).strip()
+    op = dict(re.findall(r"@(\w)=(\S+)", titulo))       # @g=seg @t=transición @l=acomodo @c=resalte @b=caja @h=texto @p=puente
+    gancho = float(op["g"]) if "g" in op else None
+    titulo = re.sub(r"@2cam|@\w=\S+", "", titulo).strip()
+    txt = lambda k, d: op.get(k, d).replace("_", " ")
     montado = out / f"{nombre}_mont.mp4"
-    dur, quitado = reaccion.montar(src, montado, gancho)
+    dur, quitado = reaccion.montar(src, montado, gancho, gancho_dur=1.5, transicion=op.get("t", "rebobinar"))
     src.unlink()
     montado.rename(src)
     zooms = reaccion.picos(src)
     fdir, fam = fuente_montserrat(out)
     idioma, pal = reaccion.palabras(src)
     ocupado = reaccion.subtitulos_propios(src, dur, pal, out.parent)
-    vf, y_tit, y_sub = reaccion.filtro(c, dos, zooms)
+    vf, y_tit, y_sub, y_g = reaccion.filtro(c, dos, zooms, op.get("l", "arriba"))
     ass = out.parent / f"{nombre}.ass"
     reaccion.ass(ass, fam, dur, titulo, pal, ocupado, y_tit, y_sub, c.get("aviso_publicidad", "#ad"),
-                 adelanto=getattr(reaccion.montar, "gancho_fin", 0), saltar=getattr(reaccion.montar, "pre", 0))
+                 adelanto=getattr(reaccion.montar, "gancho_fin", 0), saltar=getattr(reaccion.montar, "pre", 0),
+                 y_gancho=y_g, texto_gancho=txt("h", "WAIT FOR IT..."), texto_puente=txt("p", ""),
+                 resalte=op.get("c", "amarillo"), caja=op.get("b", "negro"))
     vf += f",subtitles={ass}:fontsdir={fdir},setsar=1,format=yuv420p[v]"
     final = out / f"{nombre}.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",

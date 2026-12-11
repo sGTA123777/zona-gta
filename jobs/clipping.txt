@@ -1,14 +1,14 @@
-foltyn-v4
-cortar foltyn mirar https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:11:10 00:11:45 @g=29 Never stare at a cop in GTA 6
-cortar foltyn alien https://drive.google.com/file/d/1evfo948yARsfhwsQrjRwZWxa0hkHDInq/view 00:13:38 00:14:13 @g=7.5 There's a real alien in GTA 6
-cortar foltyn selfie https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:09:48 00:10:10 @g=8 Never take a selfie with a cop in GTA 6
-cortar foltyn estrellas https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:13:55 00:14:23 @g=14 His first time getting 6 stars
-cortar foltyn cocodrilo https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:02:12 00:02:42 @g=11 This crocodile almost got him
-cortar foltyn policias https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:16:58 00:17:35 @g=25 GTA 6 cops are so out of shape
-cortar foltyn payaso https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:01:20 00:01:57 @g=15.5 The killer clown myth in GTA 6
-cortar foltyn carrito https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:18:45 00:19:25 @g=31 Granny in a shopping cart
-cortar foltyn hablar https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:01:02 00:01:26 @g=17 Talking to a cop in GTA 6
-cortar foltyn patrulla https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:14:15 00:14:46 @g=15 Free guns in every cop car?
-cortar foltyn uber https://drive.google.com/file/d/1evfo948yARsfhwsQrjRwZWxa0hkHDInq/view 00:09:24 00:09:51 @g=11 A $400 Uber in GTA 6
-cortar foltyn abducido https://drive.google.com/file/d/1evfo948yARsfhwsQrjRwZWxa0hkHDInq/view 00:03:02 00:03:32 @g=21.5 You can get abducted in GTA 6
-cortar foltyn traje https://drive.google.com/file/d/1ITTzFJbmD9v7WZh4J-O97n7qk_c3oH4C/view 00:11:56 00:12:32 @2cam Cops can't recognize you in a suit
+foltyn-v5
+cortar foltyn mirar https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:11:10 00:11:45 @g=29 @t=rebobinar @l=arriba @c=amarillo @b=negro @h=HE_STARED_AT_A_COP Never stare at a cop in GTA 6
+cortar foltyn alien https://drive.google.com/file/d/1evfo948yARsfhwsQrjRwZWxa0hkHDInq/view 00:13:38 00:14:13 @g=7.5 @t=congelar @l=mitad @c=verde @b=blanco @h=THERE'S_AN_ALIEN_IN_THERE @p=HOW_DID_WE_GET_HERE? There's a real alien in GTA 6
+cortar foltyn selfie https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:09:48 00:10:10 @g=8 @t=flash @l=abajo @c=rojo @b=amarillo @h=ONE_SELFIE_WAS_ENOUGH Never take a selfie with a cop in GTA 6
+cortar foltyn estrellas https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:13:55 00:14:23 @g=14 @t=congelar @l=arriba @c=azul @b=rojo @h=SIX_STARS @p=HOW_IT_STARTED His first time getting 6 stars
+cortar foltyn cocodrilo https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:02:12 00:02:42 @g=11 @t=rebobinar @l=mitad @c=verde @b=negro @h=HE_DIDN'T_SEE_IT_COMING This crocodile almost got him
+cortar foltyn policias https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:16:58 00:17:35 @g=25 @t=rebobinar @l=abajo @c=amarillo @b=blanco @h=THE_COP_RAN_OUT_OF_BREATH GTA 6 cops are so out of shape
+cortar foltyn payaso https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:01:20 00:01:57 @g=15.5 @t=flash @l=arriba @c=rojo @b=negro @h=THE_ELEVATOR_WAS_A_MISTAKE The killer clown myth in GTA 6
+cortar foltyn carrito https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:18:45 00:19:25 @g=31 @t=congelar @l=mitad @c=azul @b=amarillo @h=SHE_CAME_BACK @p=HOW_DID_WE_GET_HERE? Granny in a shopping cart
+cortar foltyn hablar https://drive.google.com/file/d/1k7qjVNJIBXid-x-FQ7xx2lsI6_0uH2Am/view 00:01:02 00:01:26 @g=17 @t=congelar @l=abajo @c=rojo @b=blanco @h=HE_WAS_JUST_SAYING_HI @p=10_SECONDS_EARLIER Talking to a cop in GTA 6
+cortar foltyn patrulla https://drive.google.com/file/d/1LXKaHb5KPqNi8IeDKYvmRBgUvplpjlMp/view 00:14:15 00:14:46 @g=15 @t=rebobinar @l=arriba @c=verde @b=rojo @h=FREE_ASSAULT_RIFLE? Free guns in every cop car?
+cortar foltyn uber https://drive.google.com/file/d/1evfo948yARsfhwsQrjRwZWxa0hkHDInq/view 00:09:24 00:09:51 @g=11 @t=flash @l=mitad @c=amarillo @b=blanco @h=$400_FOR_ONE_RIDE A $400 Uber in GTA 6
+cortar foltyn abducido https://drive.google.com/file/d/1evfo948yARsfhwsQrjRwZWxa0hkHDInq/view 00:03:02 00:03:32 @g=21.5 @t=rebobinar @l=abajo @c=azul @b=negro @h=NOBODY_BELIEVED_HIM You can get abducted in GTA 6
+cortar foltyn traje https://drive.google.com/file/d/1ITTzFJbmD9v7WZh4J-O97n7qk_c3oH4C/view 00:11:56 00:12:32 @2cam @l=arriba @c=verde @b=amarillo Cops can't recognize you in a suit
