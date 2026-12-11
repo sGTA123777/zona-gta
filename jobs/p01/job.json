@@ -112,5 +112,6 @@
  "cancion_url": "https://ai-music-tracks.s3.us-east-1.amazonaws.com/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/579d688c-f168-430d-9d20-cb522731dd2b.mp3",
  "musica_credito": "Música original generada con vidIQ (Lyria), libre de derechos",
  "subs": "grupos",
- "quitar_voces": true
+ "quitar_voces": true,
+ "permitir_borroso": true
 }
