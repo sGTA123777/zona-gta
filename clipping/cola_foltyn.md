@@ -7,19 +7,19 @@ Descripción de todos: "@FoltynFamily" (línea 1) y "#ad #gta6 #foltyn" (línea 
 
 Estado: [x] publicado y enviado, [ ] pendiente. Versión 3: cámara de Foltyn arriba, remate al inicio, sin silencios, zoom a sus reacciones. Los 2 de la versión vieja los borró Pulines. Siempre el primero pendiente, de arriba abajo.
 
-- [ ] mirar.mp4 | Never stare at a cop in GTA 6 👀 | comentario: he really said "last chance pal" 💀 would you stare back?
-- [ ] alien.mp4 | There's a real alien in GTA 6 👽 | comentario: the milk was the key the whole time 😭 who knew about this?
-- [ ] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸 | comentario: he just wanted a picture 😭 did you know this?
-- [ ] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐ | comentario: they sent the whole army for one tank 💀 how long would you last?
-- [ ] cocodrilo.mp4 | This crocodile almost got him 🐊 | comentario: that crocodile was not playing 😭 would you run or shoot?
-- [ ] policias.mp4 | GTA 6 cops are so out of shape 💀 | comentario: the cop ran out of breath in 5 seconds 💀 are gta 5 cops better?
-- [ ] payaso.mp4 | The killer clown myth in GTA 6 🤡 | comentario: the "scared" sticker at the end 😭 would you take the elevator?
-- [ ] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒 | comentario: she came back alive somehow 💀 what was granny on?
-- [ ] hablar.mp4 | Talking to a cop in GTA 6 💀 | comentario: he was literally just saying hi 😭 fair or not?
-- [ ] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓 | comentario: body armor too is crazy 😳 did you know about this?
-- [ ] uber.mp4 | A $400 Uber in GTA 6 💀 | comentario: and the driver still couldn't find him 💀 would you pay it?
-- [ ] abducido.mp4 | You can get abducted in GTA 6 👽 | comentario: the car disappearing got me 😳 would you go near that light?
-- [ ] traje.mp4 | Cops can't recognize you in a suit 💀 | comentario: walked right past them with the bags 💀 smartest heist ever?
+- [espera] mirar.mp4 | Never stare at a cop in GTA 6 👀 | comentario: he really said "last chance pal" 💀 would you stare back?
+- [espera] alien.mp4 | There's a real alien in GTA 6 👽 | comentario: the milk was the key the whole time 😭 who knew about this?
+- [espera] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸 | comentario: he just wanted a picture 😭 did you know this?
+- [espera] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐ | comentario: they sent the whole army for one tank 💀 how long would you last?
+- [espera] cocodrilo.mp4 | This crocodile almost got him 🐊 | comentario: that crocodile was not playing 😭 would you run or shoot?
+- [espera] policias.mp4 | GTA 6 cops are so out of shape 💀 | comentario: the cop ran out of breath in 5 seconds 💀 are gta 5 cops better?
+- [espera] payaso.mp4 | The killer clown myth in GTA 6 🤡 | comentario: the "scared" sticker at the end 😭 would you take the elevator?
+- [espera] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒 | comentario: she came back alive somehow 💀 what was granny on?
+- [espera] hablar.mp4 | Talking to a cop in GTA 6 💀 | comentario: he was literally just saying hi 😭 fair or not?
+- [espera] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓 | comentario: body armor too is crazy 😳 did you know about this?
+- [espera] uber.mp4 | A $400 Uber in GTA 6 💀 | comentario: and the driver still couldn't find him 💀 would you pay it?
+- [espera] abducido.mp4 | You can get abducted in GTA 6 👽 | comentario: the car disappearing got me 😳 would you go near that light?
+- [espera] traje.mp4 | Cops can't recognize you in a suit 💀 | comentario: walked right past them with the bags 💀 smartest heist ever?
 
 ## Procedimiento probado (navegador integrado de la app de Claude, ya con sesión en YouTube y Content Rewards)
 

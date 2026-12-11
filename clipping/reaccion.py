@@ -78,7 +78,7 @@ def grupos(pal):
     return out
 
 
-def ass(path, fam, dur, titulo, pal, ocupado, y_tit, y_sub, aviso):
+def ass(path, fam, dur, titulo, pal, ocupado, y_tit, y_sub, aviso, adelanto=0.0, saltar=0.0):
     L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "", "[V4+ Styles]",
          "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,"
          "ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
@@ -86,6 +86,7 @@ def ass(path, fam, dur, titulo, pal, ocupado, y_tit, y_sub, aviso):
          f"Style: S,{fam},88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,5,40,40,0,1",
          # título: caja negra opaca (BorderStyle 3), texto blanco
          f"Style: T,{fam},72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,3,18,0,5,40,40,0,1",
+         f"Style: G,{fam},110,&H0000E6FF,&H0000E6FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,9,4,5,40,40,0,1",
          f"Style: AD,{fam},34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,3,6,0,7,24,24,20,1",
          "", "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
          f"Dialogue: 3,{ass_t(0)},{ass_t(min(4, dur))},AD,,0,0,0,,{aviso}"]
@@ -103,13 +104,18 @@ def ass(path, fam, dur, titulo, pal, ocupado, y_tit, y_sub, aviso):
         # entra con un "pop" (de 70 % a 108 % y vuelve a 100 %)
         L.append(f"Dialogue: 2,{ass_t(0)},{ass_t(dur + 1)},T,,0,0,0,,"
                  f"{{\\pos(540,{y_tit})\\fscx70\\fscy70\\t(0,120,\\fscx108\\fscy108)\\t(120,220,\\fscx100\\fscy100)}}{txt}")
+    if adelanto > 0:
+        L.append(f"Dialogue: 4,{ass_t(0)},{ass_t(adelanto)},G,,0,0,0,,"
+                 f"{{\\pos(540,{y_sub + 420})\\fscx60\\fscy60\\t(0,150,\\fscx100\\fscy100)}}WAIT FOR IT...")
     gs = grupos(pal)
     for k, g in enumerate(gs):
         g_ini, g_fin = g[0][0], g[-1][1] + 0.15
         if k + 1 < len(gs):
             g_fin = min(g_fin, gs[k + 1][0][0])
         if any(g_ini - 0.6 <= o <= g_fin + 0.3 for o in ocupado):
-            continue                                   # el original ya lo subtitula
+            continue
+        if saltar and g_ini < saltar and g_fin > adelanto:
+            continue                                   # es el tramo rebobinado                                   # el original ya lo subtitula
         ws = [limpiar(p[2]).upper() for p in g]
         for i, p in enumerate(g):
             a = p[0] if i else g_ini
@@ -177,18 +183,29 @@ def montar(src, dst, gancho=None, gancho_dur=1.3, dejar=0.3):
             t = corte_b
     if t < dur:
         tramos.append((t, dur))
+    f, n, pre = [], 0, 0.0
     if gancho is not None and 0 <= gancho < dur - 0.5:
-        tramos = [(gancho, min(dur, gancho + gancho_dur))] + tramos
-    f, n = [], 0
+        a, b = gancho, min(dur, gancho + gancho_dur)
+        # adelanto + rebobinado: el mismo tramo hacia atrás a 2.5x, con su sonido de rebobinar
+        f.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[gv];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[ga]")
+        f.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,reverse,setpts=PTS/2.5,"
+                 f"eq=saturation=0.4:contrast=1.15,noise=alls=18:allf=t[rv];"
+                 f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,areverse,atempo=2.0,atempo=1.25,volume=0.7[ra]")
+        n = 2
+        pre = (b - a) + (b - a) / 2.5
     for i, (a, b) in enumerate(tramos):
         f.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}]")
-        n += 1
-    cat = "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", ";".join(f) + ";" + cat,
-                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast",
+    k = len(tramos)
+    cat = ("[gv][ga][rv][ra]" if n else "") + "".join(f"[v{i}][a{i}]" for i in range(k)) + f"concat=n={k + n}:v=1:a=1[vc][ac]"
+    # destello blanco justo donde empieza la historia
+    flash = f";[vc]drawbox=x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill:enable='between(t,{pre - 0.02:.2f},{pre + 0.12:.2f})'[v]" if n else ";[vc]null[v]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", ";".join(f) + ";" + cat + flash,
+                    "-map", "[v]", "-map", "[ac]", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast",
                     "-c:a", "aac", "-b:a", "192k", str(dst)], check=True)
     nuevo = duracion(dst)
-    return nuevo, round(dur - nuevo + (gancho_dur if gancho is not None else 0), 1)
+    montar.pre = pre
+    montar.gancho_fin = (gancho_dur if n else 0)
+    return nuevo, round(dur - (nuevo - pre), 1)
 
 
 def picos(video, umbral_db=-14.0, max_picos=6):

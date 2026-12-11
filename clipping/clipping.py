@@ -466,7 +466,8 @@ def cortar_reaccion(c, nombre, url, ini, fin, titulo, src, dur, out, W, H, lo, h
     ocupado = reaccion.subtitulos_propios(src, dur, pal, out.parent)
     vf, y_tit, y_sub = reaccion.filtro(c, dos, zooms)
     ass = out.parent / f"{nombre}.ass"
-    reaccion.ass(ass, fam, dur, titulo, pal, ocupado, y_tit, y_sub, c.get("aviso_publicidad", "#ad"))
+    reaccion.ass(ass, fam, dur, titulo, pal, ocupado, y_tit, y_sub, c.get("aviso_publicidad", "#ad"),
+                 adelanto=getattr(reaccion.montar, "gancho_fin", 0), saltar=getattr(reaccion.montar, "pre", 0))
     vf += f",subtitles={ass}:fontsdir={fdir},setsar=1,format=yuv420p[v]"
     final = out / f"{nombre}.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",
