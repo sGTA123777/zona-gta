@@ -12,11 +12,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      # 3.11 solo para resemble-enhance (mejora la voz Orus); la última (3.12) queda como la de siempre
       - uses: actions/setup-python@v5
         with:
           python-version: |
             3.11
-            3.12   # 3.11 solo para resemble-enhance (mejora la voz Orus); 3.12 es la de siempre
+            3.12
       - name: Herramientas
         run: |
           bash motor/instalar_ffmpeg.sh
