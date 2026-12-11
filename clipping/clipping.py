@@ -348,7 +348,7 @@ def ass_t(s):
     return "%d:%02d:%02d.%02d" % (cs // 360000, cs % 360000 // 6000, cs % 6000 // 100, cs % 100)
 
 
-def subtitulos(video, ass, fam, y, aviso, dur, titulo="", cierre="", idioma=None, vocab=None, voz=True):
+def subtitulos(video, ass, fam, y, aviso, dur, titulo="", cierre="", idioma=None, vocab=None, voz=True, fix=None):
     from faster_whisper import WhisperModel
     w = WhisperModel("small", device="cpu", compute_type="int8")
     import numpy as np   # el audio se decodifica con ffmpeg (el lector propio de faster-whisper falla con PyAV nuevo)
@@ -356,6 +356,8 @@ def subtitulos(video, ass, fam, y, aviso, dur, titulo="", cierre="", idioma=None
     audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     segs, info = w.transcribe(audio, word_timestamps=True, vad_filter=True, language=idioma, initial_prompt=vocab)
     pal = [(x.start, x.end, x.word.strip()) for s in segs for x in (s.words or []) if x.word.strip()]
+    fix = fix or {}     # correcciones de palabras mal oídas (campaña -> "reemplazos")
+    pal = [(a, b, fix.get(w.lower().strip(".,?!¿¡"), w) if w.lower().strip(".,?!¿¡") in fix else w) for a, b, w in pal]
     grupos, g = [], []
     for p in pal:
         if g and (len(g) == 3 or p[0] - g[-1][1] > 0.5 or len(" ".join(q[2] for q in g + [p])) > 18
@@ -424,7 +426,7 @@ def cortar(args, out):
     ass = out.parent / f"{nombre}.ass"
     idioma, texto = subtitulos(src, ass, fam, ysub, c.get("aviso_publicidad", "#ad"), dur, titulo,
                                c.get("subtitulo_obligatorio", ""), c.get("idioma"), c.get("vocabulario"),
-                               nombre not in c.get("sin_subtitulos", []))
+                               nombre not in c.get("sin_subtitulos", []), c.get("reemplazos"))
     entradas = ["-i", src]
     logo = AQUI / "logos" / c["logo"] if c.get("logo") else None
     if logo:

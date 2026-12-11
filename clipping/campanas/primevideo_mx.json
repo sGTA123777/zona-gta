@@ -47,5 +47,11 @@
  "vocabulario": "Perfectos Mentirosos. Jude Derry, Aegan Cash, Adrik Cash, Aleix Cash, los hermanos Cash, Artie, Tagus, beca Cash.",
  "sin_subtitulos": [
   "plan"
- ]
+ ],
+ "reemplazos": {
+  "tamalito": "Aleix.",
+  "hueja": "oveja",
+  "primogenito": "primogénito.",
+  "primogenito.": "primogénito."
+ }
 }
