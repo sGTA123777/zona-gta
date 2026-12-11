@@ -1,0 +1,166 @@
+{
+ "id": "64a",
+ "slug": "manni-risa-lucia-tga",
+ "formato": "emocional/humor: la actriz de Lucia gana en TGA y se ríe igual que Lucia",
+ "texto": "Lucia acaba de ganar en los Game Awards… y se rió igualito que en el juego. Manni Pérez se llevó Mejor Actuación. Subió, dijo que iba a improvisar el discurso, y se le escapó la risa. La misma risa de Lucia. Ocho años metida en ese papel. Ya no es una actriz haciendo de Lucia… es que",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-64a/v1.mp4",
+  "v2": "https://github.com/sGTA123777/zona-gta/releases/download/fu-64a/v2.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   0.0,
+   540,
+   390,
+   880,
+   2.6,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "v1",
+   5.0,
+   540,
+   390,
+   880,
+   2.6,
+   "",
+   "panel"
+  ],
+  "gana": [
+   "v2",
+   11.0,
+   960,
+   0,
+   1080,
+   2.4,
+   "",
+   "panel"
+  ],
+  "discurso": [
+   "v2",
+   14.0,
+   912,
+   0,
+   1080,
+   2.8,
+   "seguir",
+   "full"
+  ],
+  "risa": [
+   "v1",
+   3.0,
+   540,
+   390,
+   880,
+   2.2,
+   "",
+   "panel"
+  ],
+  "lucia": [
+   "v1",
+   5.0,
+   540,
+   390,
+   880,
+   2.0,
+   "",
+   "panel"
+  ],
+  "publico": [
+   "v2",
+   38.0,
+   960,
+   0,
+   1080,
+   2.2,
+   "",
+   "panel"
+  ],
+  "remate": [
+   "v1",
+   7.0,
+   540,
+   390,
+   880,
+   2.5,
+   "",
+   "full"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Lucia acaba de ganar en los Game Awards",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "y se rió igualito que en el juego",
+   "clip:lucia@0",
+   "hold"
+  ],
+  [
+   "Manni Pérez se llevó Mejor Actuación",
+   "clip:gana@0",
+   "hold"
+  ],
+  [
+   "Subió, dijo que iba a improvisar el discurso",
+   "clip:discurso@0",
+   "hold"
+  ],
+  [
+   "y se le escapó la risa",
+   "clip:risa@0",
+   "hold"
+  ],
+  [
+   "La misma risa de Lucia",
+   "clip:lucia@0",
+   "hold"
+  ],
+  [
+   "Ocho años metida en ese papel",
+   "clip:publico@0",
+   "hold"
+  ],
+  [
+   "Ya no es una actriz haciendo de Lucia… es que",
+   "clip:remate@0",
+   "punch"
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "lucia.mp4",
+  "risa.mp4"
+ ],
+ "kw": [
+  "Lucia",
+  "Game Awards",
+  "Manni Pérez"
+ ],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true
+}
