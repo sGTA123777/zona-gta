@@ -1,0 +1,26 @@
+name: lecciones
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 15 * * 1'   # lunes ~8:40 am Hermosillo, antes de la tarea de las 2 pm
+permissions:
+  contents: write
+jobs:
+  lecciones:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Vistas, retención y lecciones de la semana
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          python3 motor/radar.py canal
+          python3 motor/analytics.py
+          python3 motor/lecciones.py
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add jobs/canal_videos.tsv jobs/canal_stats.md jobs/analytics.md jobs/lecciones.md
+          git commit -m "Lecciones de la semana" && for i in 1 2 3 4; do git pull -q --rebase && git push && break; sleep 7; done
