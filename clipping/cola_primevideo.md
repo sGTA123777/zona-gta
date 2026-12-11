@@ -19,13 +19,13 @@ Material oficial en español (Prime Video México; bajar con vidIQ, YouTube bloq
 Si hace falta más: clips oficiales del canal global (g96-1C6u_bM, nHwkT24Y-8Y); revisar que el audio esté en español antes de usarlos.
 
 Estilo: 20-35 s, el momento fuerte al inicio, texto de gancho arriba en español mexicano, subtítulos grandes, sin música con derechos.
-Estado: [x] publicado y enviado, [ ] pendiente. Publicar máximo 1-2 al día por cuenta (la campaña prohíbe spam/duplicados).
+Estado: [x] publicado y enviado, [ ] pendiente. 1 clip al día, en las 3 cuentas a la vez, de 6 a 9 pm (hora de México).
+Videos listos (releases del repo): clip-primevideo2 (venganza, artie, apuesta, plan) y clip-primevideo4 (cash, con subtítulos corregidos).
+Calentar cuentas 11 y 12-dic; empezar el 13-dic.
 
-- [ ] venganza.mp4 | G3mc1viJxog 0:52-1:59 | "Llegó a la universidad solo para vengarse 🖤" | comentario: ¿ustedes le perdonarían algo así a los Cash?
-- [ ] cash.mp4 | G3mc1viJxog 5:09-5:55 | "Así te presentan a los hermanos Cash 😮‍💨" | comentario: ¿team Aegan, Adrik o Aleix?
-- [ ] apuesta.mp4 | G3mc1viJxog 5:55-6:24 | "'Aegan siempre gana'... hasta que llegó ella" | comentario: ¿quién creen que gana al final?
-- [ ] salirse.mp4 | QCs_cQPjJNg completo | "Aegan Cash SIEMPRE se sale con la suya 🙄" | comentario: ¿red flag o green flag?
-- [ ] artie.mp4 | G3mc1viJxog 3:43-4:52 | "Su compañera de cuarto ya sospecha algo 👀" | comentario: ¿Artie es amiga o enemiga?
-- [ ] plan.mp4 | JvCsHWeN2HM + S0gD6r1JHJY | "Mentiras, venganza y tres hermanos 🃏" | comentario: ¿ya la vieron? sin spoilers 🤐
-
-Siguiente paso: cuando existan las cuentas de TikTok/IG, cortar los 6 con el motor (jobs/clipping.txt) y dejar los mp4 en una rama clips-primevideo.
+- [ ] 13-dic venganza.mp4 | "Llegó a la universidad solo para vengarse 🖤" | comentario: ¿ustedes le perdonarían algo así a los Cash?
+- [ ] 14-dic cash.mp4 | "Así te presentan a los hermanos Cash 😮‍💨" | comentario: ¿team Aegan, Adrik o Aleix?
+- [ ] 15-dic artie.mp4 | "Su compañera de cuarto ya sospecha algo 👀" | comentario: ¿Artie es amiga o enemiga?
+- [ ] 16-dic apuesta.mp4 | "'Aegan siempre gana'... hasta que llegó ella 🃏" | comentario: ¿quién creen que gana al final?
+- [ ] 17-dic plan.mp4 | "Mentiras, venganza y tres hermanos 🖤" | comentario: ¿ya la vieron? sin spoilers 🤐
+Descartados: los 2 promos verticales oficiales (QCs_cQPjJNg, JvCsHWeN2HM): subirlos casi igual sería contenido duplicado.
