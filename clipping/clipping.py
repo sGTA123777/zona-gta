@@ -301,6 +301,26 @@ def momentos_video(c, args, out):
     print("\n".join(md))
 
 
+def transcribir(args, out):
+    """Transcripción con tiempos + hojas de cuadros cada 10 s, sin Gemini: Claude escoge los momentos."""
+    url = args[1]
+    k = re.sub(r"[^a-zA-Z0-9]", "", url.split("/d/")[-1].split("/")[0] if "/d/" in url else url[-11:])[:8]
+    src = fuente(url)
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]).decode())
+    for i in range(0, int(dur), 600):    # una hoja por cada 10 min: 60 cuadros (6x10), cada 10 s
+        run(["ffmpeg", "-v", "error", "-y", "-ss", str(i), "-t", "600", "-i", src, "-vf",
+             "fps=1/10,scale=320:-2,drawtext=text='%{pts\\:hms\\:" + str(i) + "}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=6x10",
+             "-frames:v", "1", out / f"cuadros_{k}_{i // 60:03d}min.jpg"])
+    from faster_whisper import WhisperModel
+    import numpy as np
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", src, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"])
+    segs, info = WhisperModel("small", device="cpu", compute_type="int8").transcribe(
+        np.frombuffer(raw, np.int16).astype(np.float32) / 32768, vad_filter=True)
+    trans = "\n".join(f"[{hms(x.start)}] {x.text.strip()}" for x in segs)
+    (out / f"transcripcion_{k}.txt").write_text(f"# {url} | dura {hms(dur)} | idioma {info.language}\n" + trans, encoding="utf-8")
+    print(f"transcripción {k}: {hms(dur)}, {len(trans)} caracteres")
+
+
 # ---------------------------------------------------------------- cortar
 def fuente_montserrat(out):
     from fontTools.ttLib import TTFont
@@ -317,7 +337,7 @@ def ass_t(s):
     return "%d:%02d:%02d.%02d" % (cs // 360000, cs % 360000 // 6000, cs % 6000 // 100, cs % 100)
 
 
-def subtitulos(video, ass, fam, y, aviso, dur):
+def subtitulos(video, ass, fam, y, aviso, dur, titulo=""):
     from faster_whisper import WhisperModel
     w = WhisperModel("small", device="cpu", compute_type="int8")
     import numpy as np   # el audio se decodifica con ffmpeg (el lector propio de faster-whisper falla con PyAV nuevo)
@@ -337,9 +357,20 @@ def subtitulos(video, ass, fam, y, aviso, dur):
     L = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
          "Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
          f"Style: S,{fam},100,&H00FFFFFF,&H00000000,&H80000000,-1,1,7,2,5,60,60,0,1",
-         f"Style: AD,{fam},60,&H00FFFFFF,&H00000000,&H00000000,-1,3,10,0,7,40,40,150,1",
+         f"Style: AD,{fam},44,&H00FFFFFF,&H00000000,&H00000000,-1,3,8,0,7,30,30,24,1",
+         f"Style: T,{fam},78,&H00FFFFFF,&H00000000,&H64000000,-1,1,8,3,5,50,50,0,1",
          "", "[Events]", "Format: Layer,Start,End,Style,Text",
          f"Dialogue: 1,{ass_t(0)},{ass_t(min(4, dur))},AD,{aviso}"]
+    if titulo:     # título fijo en la franja de arriba, máx. 2 líneas
+        t = titulo.replace("{", "(").replace("}", ")").replace("\\", "")
+        pal_t, lin, cur = t.split(), [], ""
+        for w_ in pal_t:
+            if cur and len(cur) + 1 + len(w_) > 20:
+                lin.append(cur); cur = w_
+            else:
+                cur = (cur + " " + w_).strip()
+        lin.append(cur)
+        L.append(f"Dialogue: 2,{ass_t(0)},{ass_t(dur + 1)},T,{{\\pos(540,150)}}{'\\N'.join(lin[:2])}")
     for i, g in enumerate(grupos):
         fin = g[-1][1] + 0.15
         if i + 1 < len(grupos):
@@ -352,6 +383,7 @@ def subtitulos(video, ass, fam, y, aviso, dur):
 
 def cortar(args, out):
     nombre_c, nombre, url, ini, fin = args[:5]
+    titulo = " ".join(args[5:])
     c = campana(nombre_c)
     nombre = re.sub(r"[^a-zA-Z0-9_-]", "", nombre)
     lo, hi = c.get("duracion", [15, 59])
@@ -373,7 +405,7 @@ def cortar(args, out):
         ysub = 1470
     fdir, fam = fuente_montserrat(out)
     ass = out.parent / f"{nombre}.ass"
-    idioma, texto = subtitulos(src, ass, fam, ysub, c.get("aviso_publicidad", "#ad"), dur)
+    idioma, texto = subtitulos(src, ass, fam, ysub, c.get("aviso_publicidad", "#ad"), dur, titulo)
     entradas = ["-i", src]
     logo = AQUI / "logos" / c["logo"] if c.get("logo") else None
     if logo:
@@ -421,7 +453,7 @@ if __name__ == "__main__":
     fallas = 0
     for orden, *args in lineas[1:]:
         try:
-            {"momentos": momentos, "cortar": cortar}[orden](args, out)
+            {"momentos": momentos, "cortar": cortar, "transcribir": transcribir}[orden](args, out)
         except (Exception, SystemExit) as e:
             fallas += 1
             print(f"ERROR en {orden} {' '.join(args)}: {e}")
