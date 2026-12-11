@@ -1,0 +1,40 @@
+# Receta CORTA para las tareas de 2 pm y 5 pm (11-dic-2026). Leer SOLO esto.
+Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas completa.
+
+## Reglas de Pulines (no negociables)
+- Nunca publicar sin su "sí" (salvo una fecha que él haya avisado como día sin señal). Nunca entrar a su cuenta ni usar cookies.
+- SOLO 2 Shorts al día: 2:00 pm y 5:00 pm (Hermosillo). Tema de las últimas 24-48 h, con prueba (link y vistas por hora), nunca repetido.
+- PROHIBIDO: bloques de texto grandes arriba, cámara lenta, emojis/polaroids en la edición, desnudos, gore, voces de personas reales o clonadas.
+- Nítido siempre (fuentes 1080p+). Lo que se dice se ve. Solo debe oírse NUESTRA voz (quitar_voces para el juego).
+- Clips de otros: transformarlos (2+ fuentes si se puede, nuestro orden, gancho y remate, narración propia) y crédito "Clips: <canal>" en la descripción.
+
+## Lo que más pesa (datos del canal)
+- Gancho: la 1a frase AFIRMA algo fuerte (humor, polémica, morbo visual, nostalgia). Nunca pregunta, lista ("X detalles") ni noticia fría.
+- 15-18 s (45-55 palabras). Más de 25 s, no. Funcionan: easter eggs/referencias, emocional, secretos de Rockstar, humor mexicano suave.
+- Lecciones de la semana, solo las reglas: `sed -n '/## 5 reglas/,/## Datos usados/p' jobs/lecciones.md`
+- Guion como habla la gente: frases cortas, sin "¿Sabías que…?", "nadie habla de esto", "brutal", moraleja. Sin "chavas/morras".
+- Cierre: lo dice el punto 3b de la tarea (prueba A/B del 11 al 17-dic). Anotar "cierre" en historial.json.
+
+## Pasos (cada uno 1 comando; no leas logs completos: `| tail -15`)
+1. `git pull -q` y `cat jobs/preparado.md` (Gemini ya vio los Shorts que más pegan y dejó qué pasa, momento fuerte e idea).
+   Si su fecha tiene más de 3 h o ninguno sirve: `head -25 jobs/competencia.md` y máximo 2 WebSearch. Revisa que no esté hecho:
+   `grep -i "<palabra>" jobs/canal_videos.tsv jobs/historial.json`.
+2. Fuentes: `vidiq_video_upload` del Short escogido y de 1-2 videos más de apoyo (todas las llamadas en el MISMO mensaje). Sus links
+   (o links directos de Twitch/X/mp4) van en "brutas". Si necesitas ver los segundos antes de cortar: `motor/fuentes.sh <tag> "v1 <url>" "v2 <url>"`
+   (UNA corrida, da la hoja de cuadros de cada video con el segundo marcado; mira solo esas hojas).
+3. Job: `cp jobs/plantilla_job.json jobs/<id>/job.json` y cambia id, slug, texto, brutas, tomas, gancho (2-3 candidatas para el 1er segundo:
+   la cara con emoción, el remate puesto al inicio), shots y audio_juego. Encuadre: "full" primer plano, "panel" escena abierta; "punch" solo en el remate.
+4. `motor/hacer_short.sh <id>`: en UNA corrida baja las fuentes, corta las tomas (avisa si alguna sale BORROSA), el juez escoge el gancho,
+   hace la voz Orus, el video y la revisión de Gemini. Mira solo /tmp/hoja_<id>.jpg y el resumen. Corrige UNA vez si hace falta.
+5. Borrador en vidIQ (vidiq_video_upload de la URL del release short-<id>/short.mp4 → vidiq_social_post_draft_create, YOUTUBE, público,
+   publishAt de la tarea). Mensaje a Pulines: link, título, por qué el tema (de cuándo y qué tan viral), ¿vistas/likes/subs?, ¿engancha?,
+   puntos débiles, y "¿Lo publico? Responde sí".
+6. Solo con su "sí": si la hora ya pasó, quita publishAt; publica (vidiq_social_post_publish). Luego, un solo commit + push con:
+   jobs/historial.json (id, fecha, tema, título, yt, cierre), jobs/miniatura.txt ("videoId|url_toma_limpia|segundo|TEXTO|opciones",
+   estilos en la cabecera de motor/mini_diseno.py) y jobs/comentar.txt (línea 1 videoId, línea 2 comentario corto, casi todo en minúsculas,
+   sin "👇", máximo 1 emoji, nunca inventar que jugamos algo).
+
+## Ahorro
+- No releer archivos grandes (receta_short.md, metodo_viral.md, competencia.md completos). No pegar JSON largos.
+- No esperar consultando una y otra vez: los scripts ya esperan solos.
+- Mensajes a Pulines cortos, sin explicar el proceso.
