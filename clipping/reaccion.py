@@ -121,19 +121,24 @@ def ass(path, fam, dur, titulo, pal, ocupado, y_tit, y_sub, aviso):
     Path(path).write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def filtro(c, dos_camaras):
+def filtro(c, dos_camaras, zooms=()):
     """Devuelve (filter_complex sin subtítulos, y del título, y de subtítulos)."""
     gx0, gx1 = c.get("juego_x", [0.235, 0.765])
     alto_juego = round(W * 1080 / ((gx1 - gx0) * 1920) / 2) * 2      # alto que ocupa el juego a 1080 de ancho
     alto_cam = H - alto_juego
     cams = c["camaras"][:2] if dos_camaras else c["camaras"][:1]
     partes, etiquetas = [], []
+    # zoom rápido (14 %) de 0.6 s en cada pico de volumen: entra en 0.08 s y sale suave
+    zexp = "+".join(f"0.14*between(t,{z - 0.05:.2f},{z + 0.6:.2f})" for z in zooms)
+    zexp = f"1+{zexp}" if zexp else "1"
     ancho_cam = W // len(cams)
     for i, (x, y, w, h) in enumerate(cams):
         # recorte centrado en la cara a la proporción del hueco; la cara suele estar un poco abajo del centro
         partes.append(f"[c{i}]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},"
                       f"crop='min(iw,ih*{ancho_cam}/{alto_cam})':'min(ih,iw*{alto_cam}/{ancho_cam})':"
-                      f"'(iw-ow)/2':'(ih-oh)*0.3',scale={ancho_cam}:{alto_cam}:flags=lanczos,unsharp=5:5:0.8[k{i}]")
+                      f"'(iw-ow)/2':'(ih-oh)*0.3',scale={ancho_cam}:{alto_cam}:flags=lanczos,unsharp=5:5:0.8"
+                      + (f",scale=w='{ancho_cam}*({zexp})':h='{alto_cam}*({zexp})':eval=frame:flags=bicubic,"
+                         f"crop={ancho_cam}:{alto_cam}:'(iw-ow)/2':'(ih-oh)*0.35'" if zexp != "1" else "") + f"[k{i}]")
         etiquetas.append(f"[k{i}]")
     splits = "".join(f"[c{i}]" for i in range(len(cams)))
     vf = f"[0:v]split={len(cams) + 1}{splits}[g];" + ";".join(partes) + ";"
@@ -144,3 +149,64 @@ def filtro(c, dos_camaras):
     vf += (f"[g]crop=iw*{gx1 - gx0}:ih:iw*{gx0}:0,scale={W}:{alto_juego}:flags=lanczos[bot];"
            f"{top}[bot]vstack,drawbox=x=0:y={alto_cam - 3}:w={W}:h=6:color=black@1:t=fill")
     return vf, alto_cam, alto_cam + 150
+
+
+def silencios(video, minimo=0.8, nivel="-34dB"):
+    r = subprocess.run(["ffmpeg", "-i", str(video), "-af", f"silencedetect=n={nivel}:d={minimo}", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    ini = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r)]
+    fin = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    return list(zip(ini, fin))
+
+
+def duracion(video):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                          "-of", "csv=p=0", str(video)]).decode())
+
+
+def montar(src, dst, gancho=None, gancho_dur=1.3, dejar=0.3):
+    """Quita los silencios largos (deja `dejar` s) y, si hay gancho, pone primero ese momento.
+    Devuelve la nueva duración y cuántos segundos se quitaron."""
+    dur = duracion(src)
+    tramos, t = [], 0.0
+    for a, b in silencios(src):
+        if b - a > dejar + 0.3:
+            corte_a, corte_b = a + dejar / 2, b - dejar / 2
+            if corte_a > t:
+                tramos.append((t, corte_a))
+            t = corte_b
+    if t < dur:
+        tramos.append((t, dur))
+    if gancho is not None and 0 <= gancho < dur - 0.5:
+        tramos = [(gancho, min(dur, gancho + gancho_dur))] + tramos
+    f, n = [], 0
+    for i, (a, b) in enumerate(tramos):
+        f.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}]")
+        n += 1
+    cat = "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", ";".join(f) + ";" + cat,
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast",
+                    "-c:a", "aac", "-b:a", "192k", str(dst)], check=True)
+    nuevo = duracion(dst)
+    return nuevo, round(dur - nuevo + (gancho_dur if gancho is not None else 0), 1)
+
+
+def picos(video, umbral_db=-14.0, max_picos=6):
+    """Momentos de grito/sorpresa: ventanas de 0.1 s con volumen muy alto (para el zoom a la cara)."""
+    r = subprocess.run(["ffmpeg", "-i", str(video), "-af",
+                        "asetnsamples=4800,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    ts = [float(x) for x in re.findall(r"pts_time:([\d.]+)", r)]
+    vs = [float(x) if x not in ("-inf", "inf") else -99 for x in re.findall(r"RMS_level=(-?[\w.]+)", r)]
+    out = []
+    validos = sorted(v for v in vs if v > -90)
+    if not validos:
+        return []
+    mediana = validos[len(validos) // 2]
+    umbral = max(mediana + 9, validos[int(len(validos) * 0.96)])   # muy por encima de lo normal del clip
+    for t, v in sorted(zip(ts, vs), key=lambda x: -x[1]):
+        if v < umbral or len(out) >= max_picos:
+            break
+        if all(abs(t - o) > 2.0 for o in out):
+            out.append(t)
+    return sorted(out)

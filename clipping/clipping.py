@@ -452,12 +452,19 @@ def cortar(args, out):
 
 def cortar_reaccion(c, nombre, url, ini, fin, titulo, src, dur, out, W, H, lo, hi):
     import reaccion
-    dos = titulo.startswith("@2cam")
-    titulo = titulo.replace("@2cam", "", 1).strip()
+    dos = "@2cam" in titulo
+    m = re.search(r"@g=([\d.]+)", titulo)
+    gancho = float(m.group(1)) if m else None
+    titulo = re.sub(r"@2cam|@g=[\d.]+", "", titulo).strip()
+    montado = out / f"{nombre}_mont.mp4"
+    dur, quitado = reaccion.montar(src, montado, gancho)
+    src.unlink()
+    montado.rename(src)
+    zooms = reaccion.picos(src)
     fdir, fam = fuente_montserrat(out)
     idioma, pal = reaccion.palabras(src)
     ocupado = reaccion.subtitulos_propios(src, dur, pal, out.parent)
-    vf, y_tit, y_sub = reaccion.filtro(c, dos)
+    vf, y_tit, y_sub = reaccion.filtro(c, dos, zooms)
     ass = out.parent / f"{nombre}.ass"
     reaccion.ass(ass, fam, dur, titulo, pal, ocupado, y_tit, y_sub, c.get("aviso_publicidad", "#ad"))
     vf += f",subtitles={ass}:fontsdir={fdir},setsar=1,format=yuv420p[v]"
@@ -477,6 +484,7 @@ def cortar_reaccion(c, nombre, url, ini, fin, titulo, src, dur, out, W, H, lo, h
     tags = " ".join(c.get("hashtags", []))
     desc = "\n".join(x for x in [*c.get("frases_obligatorias", []), f"{c.get('aviso_publicidad', '#ad')} {tags}".strip()] if x)
     ficha = [f"# {nombre}: {c['nombre']}", *[f"⚠ {a}" for a in av], "", f"Título: {titulo}",
+             f"Dura {dur:.1f} s (se quitaron {quitado} s de silencios), gancho al inicio: {gancho}, zooms a la cara en: {', '.join(f'{z:.1f}s' for z in zooms) or 'ninguno'}",
              f"Subtítulos apagados (el original ya los trae) en: {', '.join(f'{t:.1f}s' for t in ocupado) or 'ninguno'}", "",
              "## Descripción (copiar y pegar)", "```", desc, "```", "",
              f"- Origen: {url} ({ini}–{fin}), idioma detectado: {idioma}", f"- Se oye: {texto[:600]}"]
