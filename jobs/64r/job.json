@@ -1,0 +1,172 @@
+{
+ "id": "64r",
+ "slug": "risa-lucia-goty",
+ "formato": "la risa real de Manni vs Lucia (se oye al inicio, pegado aparte) + GOTY",
+ "texto": "La primera es Manni Pérez en los Game Awards. La segunda es Lucia en GTA 6. Es la misma risa. Anoche GTA 6 se llevó el Juego del Año, y Manni, Mejor Actuación. Subió al escenario… y se le salió Lucia. No la estaba actuando. Así se ríe.",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-64a/v1.mp4",
+  "v2": "https://github.com/sGTA123777/zona-gta/releases/download/fu-64a/v2.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   0.0,
+   540,
+   390,
+   880,
+   1.4,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "v1",
+   3.3,
+   540,
+   390,
+   880,
+   1.4,
+   "",
+   "panel"
+  ],
+  "gana": [
+   "v2",
+   11.0,
+   960,
+   0,
+   1080,
+   2.4,
+   "",
+   "panel"
+  ],
+  "discurso": [
+   "v2",
+   19.0,
+   912,
+   0,
+   1080,
+   2.8,
+   "seguir",
+   "full"
+  ],
+  "risa": [
+   "v1",
+   3.3,
+   540,
+   390,
+   880,
+   1.5,
+   "",
+   "panel"
+  ],
+  "lucia": [
+   "v1",
+   5.0,
+   540,
+   390,
+   880,
+   2.0,
+   "",
+   "panel"
+  ],
+  "publico": [
+   "v2",
+   38.0,
+   960,
+   0,
+   1080,
+   2.2,
+   "",
+   "panel"
+  ],
+  "remate": [
+   "v1",
+   7.0,
+   540,
+   390,
+   880,
+   2.0,
+   "",
+   "full"
+  ],
+  "sala": [
+   "v2",
+   4.0,
+   960,
+   0,
+   1080,
+   1.8,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "gana",
+  "sala"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "La primera es Manni Pérez en los Game Awards",
+   "clip:gana@0",
+   "hold"
+  ],
+  [
+   "La segunda es Lucia en GTA 6",
+   "clip:lucia@0",
+   "hold"
+  ],
+  [
+   "Es la misma risa",
+   "clip:risa@0",
+   "hold"
+  ],
+  [
+   "Anoche GTA 6 se llevó el Juego del Año",
+   "clip:sala@0",
+   "hold"
+  ],
+  [
+   "y Manni, Mejor Actuación",
+   "clip:discurso@0",
+   "hold"
+  ],
+  [
+   "Subió al escenario… y se le salió Lucia",
+   "clip:publico@0",
+   "hold"
+  ],
+  [
+   "No la estaba actuando",
+   "clip:remate@0",
+   "hold"
+  ],
+  [
+   "Así se ríe",
+   "clip:hook@0",
+   "punch"
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "lucia.mp4",
+  "risa.mp4"
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true
+}
