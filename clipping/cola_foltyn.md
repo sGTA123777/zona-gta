@@ -5,21 +5,21 @@ Campaña: https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2
 Canal: GTA 6 Moments, Studio https://studio.youtube.com/channel/UCR6saDKyQyG1uK2DaESsBkA
 Descripción de todos: "@FoltynFamily" (línea 1) y "#ad #gta6 #foltyn" (línea 2).
 
-Estado: [x] publicado y enviado, [ ] pendiente. Siempre el primero pendiente, de arriba abajo.
+Estado: [x] publicado y enviado, [ ] pendiente, [espera] NO subir (versión vieja, se está rehaciendo). Siempre el primero pendiente, de arriba abajo.
 
 - [x] mirar.mp4 | Never stare at a cop in GTA 6 👀 | https://youtube.com/shorts/V09utdjFbzw | enviado 10-dic 20:00
 - [x] alien.mp4 | There's a real alien in GTA 6 👽 | https://youtube.com/shorts/nh-QcuUyjX8 | enviado 10-dic 20:05
-- [ ] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸
-- [ ] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐
-- [ ] cocodrilo.mp4 | This crocodile almost got him 🐊
-- [ ] policias.mp4 | GTA 6 cops are so out of shape 💀
-- [ ] payaso.mp4 | The killer clown myth in GTA 6 🤡
-- [ ] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒
-- [ ] hablar.mp4 | Talking to a cop in GTA 6 💀
-- [ ] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓
-- [ ] uber.mp4 | A $400 Uber in GTA 6 💀
-- [ ] abducido.mp4 | You can get abducted in GTA 6 👽
-- [ ] traje.mp4 | Cops can't recognize you in a suit 💀
+- [espera] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸
+- [espera] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐
+- [espera] cocodrilo.mp4 | This crocodile almost got him 🐊
+- [espera] policias.mp4 | GTA 6 cops are so out of shape 💀
+- [espera] payaso.mp4 | The killer clown myth in GTA 6 🤡
+- [espera] carrito.mp4 | Granny in a shopping cart in GTA 6 🛒
+- [espera] hablar.mp4 | Talking to a cop in GTA 6 💀
+- [espera] patrulla.mp4 | Free guns in every cop car in GTA 6? 🚓
+- [espera] uber.mp4 | A $400 Uber in GTA 6 💀
+- [espera] abducido.mp4 | You can get abducted in GTA 6 👽
+- [espera] traje.mp4 | Cops can't recognize you in a suit 💀
 
 ## Procedimiento probado (navegador integrado de la app de Claude, ya con sesión en YouTube y Content Rewards)
 
