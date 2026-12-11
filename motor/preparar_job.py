@@ -111,7 +111,9 @@ if job.get("voz") == "orus" and not job.get("voz_url"):
     open("/tmp/orus.bin", "wb").write(base64.b64decode(data)); os.makedirs("/tmp/orus_raw", exist_ok=True)
     sh("ffmpeg -v error -y -i /tmp/orus.bin -ac 1 -ar 24000 /tmp/orus_raw/voz.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/orus.bin /tmp/orus_raw/voz.wav", check=True)
     mejor = "normal"
-    sh("pip install -q resemble-enhance >/dev/null 2>&1; mkdir -p /tmp/orus_enh && timeout 900 resemble-enhance /tmp/orus_raw /tmp/orus_enh --device cpu --nfe 64 --lambd 0.1")
+    # resemble-enhance no instala en Python 3.12: va en un entorno aparte con 3.11 (como el workflow voces)
+    sh("(python3.11 -m venv /tmp/re && /tmp/re/bin/pip install -q resemble-enhance) > /tmp/re_pip.log 2>&1 || tail -5 /tmp/re_pip.log; "
+       "mkdir -p /tmp/orus_enh && timeout 900 /tmp/re/bin/resemble-enhance /tmp/orus_raw /tmp/orus_enh --device cpu --nfe 64 --lambd 0.1 2>&1 | tail -3")
     src = "/tmp/orus_enh/voz.wav" if os.path.exists("/tmp/orus_enh/voz.wav") else "/tmp/orus_raw/voz.wav"
     if src.startswith("/tmp/orus_enh"): mejor = "mejorada (resemble-enhance)"
     sh(f"ffmpeg -v error -y -i {src} -ar 48000 -ac 1 -b:a 192k /tmp/voz_orus.mp3", check=True)

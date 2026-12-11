@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 R = json.load(open("jobs/radar.json", encoding="utf-8"))
 KEY = os.environ.get("GEMINI_KEY", "").strip()
 ahora = dt.datetime.utcnow() - dt.timedelta(hours=7)
-CUANTOS = 8
+CUANTOS = 6
 
 vistos, cands = set(), []
 for v in R.get("hoy", []) + R.get("ayer", []):
@@ -36,7 +36,8 @@ def gemini(v):
     if not KEY: return {}
     body = {"contents": [{"parts": [{"file_data": {"file_uri": f"https://www.youtube.com/watch?v={v['id']}"}}, {"text": PROMPT}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
-    for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]:
+    # flash-lite primero: así no se gasta la cuota de gemini-3.8-flash que usan la voz, el juez y la revisión del Short
+    for m in ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.8-flash"]:
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                               headers={"x-goog-api-key": KEY}, json=body, timeout=300)
