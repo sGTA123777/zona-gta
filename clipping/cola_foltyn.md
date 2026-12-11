@@ -8,7 +8,7 @@ Descripción de todos: "@FoltynFamily" (línea 1) y "#ad #gta6 #foltyn" (línea 
 Estado: [x] publicado y enviado, [ ] pendiente. Versión 5 (estilo propio por clip: transición, acomodo, colores y texto del adelanto): cámara de Foltyn arriba, remate al inicio, sin silencios, zoom a sus reacciones. Los 2 de la versión vieja los borró Pulines. Siempre el primero pendiente, de arriba abajo.
 
 - [x] mirar.mp4 | Never stare at a cop in GTA 6 👀 | comentario: he really said "last chance pal" 💀 would you stare back? | https://youtube.com/shorts/v9HN1o_9dLg | publicado y enviado 2026-12-11 18:28 UTC
-- [ ] alien.mp4 | There's a real alien in GTA 6 👽 | comentario: the milk was the key the whole time 😭 who knew about this?
+- [x] alien.mp4 | There's a real alien in GTA 6 👽 | comentario: the milk was the key the whole time 😭 who knew about this? | https://youtube.com/shorts/hJrdHFWgos4 | publicado y enviado 2026-12-11 20:27 UTC
 - [ ] selfie.mp4 | Never take a selfie with a cop in GTA 6 📸 | comentario: he just wanted a picture 😭 did you know this?
 - [ ] estrellas.mp4 | His first time getting 6 stars in GTA 6 ⭐ | comentario: they sent the whole army for one tank 💀 how long would you last?
 - [ ] cocodrilo.mp4 | This crocodile almost got him 🐊 | comentario: that crocodile was not playing 😭 would you run or shoot?
