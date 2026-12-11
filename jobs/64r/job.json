@@ -168,5 +168,16 @@
  "cancion_url": "",
  "musica_credito": "",
  "subs": "grupos",
- "quitar_voces": true
+ "quitar_voces": true,
+ "montage": [
+  "clip:gana@0",
+  "clip:lucia@0",
+  "clip:risa@0",
+  "clip:sala@0",
+  "clip:discurso@0",
+  "clip:publico@0",
+  "clip:remate@0",
+  "clip:hook@0",
+  "clip:gana@0"
+ ]
 }
