@@ -14,7 +14,7 @@
    540,
    390,
    880,
-   2.6,
+   1.3,
    "",
    "panel"
   ],
@@ -50,11 +50,11 @@
   ],
   "risa": [
    "v1",
-   1.0,
+   3.3,
    540,
    390,
    880,
-   1.8,
+   1.5,
    "",
    "panel"
   ],
@@ -87,6 +87,16 @@
    2.5,
    "",
    "full"
+  ],
+  "sala": [
+   "v2",
+   4.0,
+   960,
+   0,
+   1080,
+   1.8,
+   "",
+   "panel"
   ]
  },
  "gancho": [
@@ -96,8 +106,13 @@
  "voz": "orus",
  "shots": [
   [
-   "Lucia acaba de ganar en los Game Awards",
+   "Lucia acaba de ganar",
    "clip:hook@0",
+   "hold"
+  ],
+  [
+   "en los Game Awards",
+   "clip:sala@0",
    "hold"
   ],
   [
