@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T10:04:49+00:00",
+ "actualizado": "2026-12-12T10:07:20+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -25,7 +25,7 @@
     "vistas": 5583,
     "v24": 5583,
     "ritmo": 5583,
-    "vph": 424.4,
+    "vph": 423.1,
     "viral": false,
     "retencion": null
    },
@@ -40,7 +40,7 @@
     "vistas": 1886,
     "v24": 1886,
     "ritmo": 1886,
-    "vph": 198.1,
+    "vph": 197.2,
     "viral": false,
     "retencion": null
    },
@@ -55,7 +55,7 @@
     "vistas": 571,
     "v24": 571,
     "ritmo": 571,
-    "vph": 36.6,
+    "vph": 36.5,
     "viral": true,
     "retencion": null
    },
@@ -93,7 +93,7 @@
   "por_hora": [
    [
     10,
-    20398,
+    20397,
     2
    ],
    [
@@ -189,7 +189,7 @@
    "url": "https://studio.youtube.com/",
    "camp": null,
    "seguidores": 374,
-   "vistas_total": 375436,
+   "vistas_total": 375434,
    "n_videos": 41,
    "videos": [
     {
@@ -205,8 +205,8 @@
      "thumb": "https://i.ytimg.com/vi/VUy6oIj-baA/mqdefault.jpg",
      "inter": 0.74,
      "v24": 1886,
-     "horas": 9.5,
-     "vph": 198.1,
+     "horas": 9.6,
+     "vph": 197.2,
      "viral": false
     },
     {
@@ -223,7 +223,7 @@
      "inter": 2.36,
      "v24": 5583,
      "horas": 13.2,
-     "vph": 424.4,
+     "vph": 423.1,
      "viral": false
     },
     {
@@ -240,7 +240,7 @@
      "inter": 1.14,
      "v24": null,
      "horas": 35.9,
-     "vph": 2178.4,
+     "vph": 2175.8,
      "viral": false
     },
     {
@@ -260,7 +260,7 @@
      "inter": 0.54,
      "v24": null,
      "horas": 59.0,
-     "vph": 101.0,
+     "vph": 100.9,
      "viral": false
     },
     {
@@ -288,7 +288,7 @@
      "titulo": "La mansión de Tommy Vercetti SIGUE en GTA 6 😱 #gta6",
      "url": "https://youtube.com/shorts/ltDYk5E2Fgk",
      "pub": "2026-12-08T02:13:03+00:00",
-     "vistas": 9650,
+     "vistas": 9649,
      "likes": 71,
      "coms": 3,
      "shares": 3,
@@ -319,8 +319,8 @@
      "subs": 4,
      "inter": 0.86,
      "v24": null,
-     "horas": 107.3,
-     "vph": 156.1,
+     "horas": 107.4,
+     "vph": 156.0,
      "viral": false
     },
     {
@@ -368,7 +368,7 @@
      "titulo": "Nunca te burles de un asaltante en GTA 6 😂 #gta6",
      "url": "https://youtube.com/shorts/JrrDLPDWKPc",
      "pub": "2026-12-06T17:00:36+00:00",
-     "vistas": 20398,
+     "vistas": 20397,
      "likes": 145,
      "coms": 1,
      "shares": 0,
@@ -399,7 +399,7 @@
      "subs": 25,
      "inter": 0.61,
      "v24": null,
-     "horas": 157.3,
+     "horas": 157.4,
      "vph": 132.1,
      "viral": false
     },
@@ -416,7 +416,7 @@
      "thumb": "https://i.ytimg.com/vi/KqvvL6QFJkg/mqdefault.jpg",
      "inter": 0.0,
      "v24": null,
-     "horas": 157.3,
+     "horas": 157.4,
      "vph": 0.0,
      "viral": false
     },
@@ -496,8 +496,8 @@
      "subs": 11,
      "inter": 1.06,
      "v24": null,
-     "horas": 300.6,
-     "vph": 59.0,
+     "horas": 300.7,
+     "vph": 58.9,
      "viral": false
     },
     {
@@ -576,7 +576,7 @@
      "subs": 6,
      "inter": 0.51,
      "v24": null,
-     "horas": 344.8,
+     "horas": 344.9,
      "vph": 30.6,
      "viral": false
     },
@@ -757,7 +757,7 @@
      "inter": 1.32,
      "v24": null,
      "horas": 511.1,
-     "vph": 40.4,
+     "vph": 40.3,
      "viral": false
     },
     {
@@ -1021,7 +1021,7 @@
      "viral": false
     }
    ],
-   "actualizado": "2026-12-12T10:04:49+00:00",
+   "actualizado": "2026-12-12T10:07:20+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -1089,13 +1089,18 @@
      "2026-12-12T10:04:49+00:00",
      375436,
      374
+    ],
+    [
+     "2026-12-12T10:07:20+00:00",
+     375434,
+     374
     ]
    ],
    "v24_prev": null,
    "dias": [
     [
      "2026-12-12",
-     3631
+     3629
     ]
    ]
   },
@@ -1123,7 +1128,7 @@
      "inter": 0.0,
      "v24": 3,
      "meta": false,
-     "horas": 10.6,
+     "horas": 10.7,
      "vph": 0.3,
      "viral": false
     },
@@ -1141,7 +1146,7 @@
      "inter": 20.0,
      "v24": 5,
      "meta": false,
-     "horas": 13.6,
+     "horas": 13.7,
      "vph": 0.4,
      "viral": false
     },
@@ -1160,11 +1165,11 @@
      "v24": 571,
      "meta": false,
      "horas": 15.6,
-     "vph": 36.6,
+     "vph": 36.5,
      "viral": true
     }
    ],
-   "actualizado": "2026-12-12T10:04:49+00:00",
+   "actualizado": "2026-12-12T10:07:20+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -1232,6 +1237,11 @@
      "2026-12-12T10:04:49+00:00",
      579,
      28
+    ],
+    [
+     "2026-12-12T10:07:20+00:00",
+     579,
+     28
     ]
    ],
    "v24_prev": null,
@@ -1252,12 +1262,17 @@
    "vistas_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-12T10:04:49+00:00",
+   "actualizado": "2026-12-12T10:07:20+00:00",
    "v24": null,
    "s24": null,
    "serie": [
     [
      "2026-12-12T10:04:49+00:00",
+     0,
+     3
+    ],
+    [
+     "2026-12-12T10:07:20+00:00",
      0,
      3
     ]
@@ -1275,7 +1290,7 @@
    "likes_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-12T10:04:49+00:00",
+   "actualizado": "2026-12-12T10:07:20+00:00",
    "vistas_total": 0,
    "v24": null,
    "s24": null,
@@ -1347,6 +1362,11 @@
     ],
     [
      "2026-12-12T10:04:49+00:00",
+     0,
+     0
+    ],
+    [
+     "2026-12-12T10:07:20+00:00",
      0,
      0
     ]
