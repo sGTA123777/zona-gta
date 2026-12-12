@@ -27,10 +27,10 @@ CAMP = {
 }
 
 CUENTAS = [
-    {"id": "zona", "nombre": "ZONA GTA", "plataforma": "youtube", "canal": "UCGqoHKZfjCa0TL2ULDzI1CQ",
-     "url": "https://www.youtube.com/@ZONA_GTA99/shorts", "camp": None},
-    {"id": "gta6m", "nombre": "GTA 6 Moments", "plataforma": "youtube", "canal": "UCR6saDKyQyG1uK2DaESsBkA",
-     "url": "https://www.youtube.com/@GTAVI_Moments101/shorts", "camp": "foltyn"},
+    {"id": "es", "nombre": "Shorts en español", "plataforma": "youtube", "canal": "UCGqoHKZfjCa0TL2ULDzI1CQ",
+     "url": "https://studio.youtube.com/", "camp": None},
+    {"id": "foltyn", "nombre": "Clips Foltyn", "plataforma": "youtube", "canal": "UCR6saDKyQyG1uK2DaESsBkA",
+     "url": "https://studio.youtube.com/", "camp": "foltyn"},
     {"id": "pm_yt", "nombre": "Perfectos Mentirosos", "plataforma": "youtube", "handle": "@PerfectosMentirososFan",
      "url": "https://www.youtube.com/@PerfectosMentirososFan/shorts", "camp": "prime"},
     {"id": "pm_tt", "nombre": "Perfectos Mentirosos", "plataforma": "tiktok", "usuario": "perfectosmentirosos.fan",
