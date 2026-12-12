@@ -5,3 +5,4 @@
 - OJO: cada `programar` crea posts nuevos; no repetir el mismo plan.
 - YouTube: Buffer no marca "Incluye promoción pagada"; se marca en YouTube Studio.
 - Los links se mandan a Content Rewards el mismo día, ya publicado.
+- 2a cuenta de Buffer (GTA 6 Moments, clips de Foltyn): secreto BUFFER_API_KEY_2, añadir `--cuenta2` en orden.txt. Foltyn exige enviar a Content Rewards antes de 30 min de publicado y marcar promoción pagada: eso lo sigue haciendo una tarea corta.

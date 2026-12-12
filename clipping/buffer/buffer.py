@@ -4,6 +4,7 @@
 Uso:
   python clipping/buffer/buffer.py explorar   -> lista organizaciones, canales y campos de la API
   python clipping/buffer/buffer.py programar clipping/buffer/semana1.json
+  Añadir --cuenta2 para la 2a cuenta de Buffer (GTA 6 Moments, secreto BUFFER_API_KEY_2).
 
 Escribe el resultado en clipping/buffer/resultado.md (sin la API key).
 Necesita el secreto BUFFER_API_KEY.
@@ -13,8 +14,11 @@ import requests
 
 API = "https://api.buffer.com"
 UPLOAD_URL = "https://uploads.buffer.com/uploads/url"
-KEY = os.environ.get("BUFFER_API_KEY", "").strip()
-SALIDA = "clipping/buffer/resultado.md"
+CUENTA2 = "--cuenta2" in sys.argv
+if CUENTA2:
+    sys.argv.remove("--cuenta2")
+KEY = os.environ.get("BUFFER_API_KEY_2" if CUENTA2 else "BUFFER_API_KEY", "").strip()
+SALIDA = "clipping/buffer/resultado2.md" if CUENTA2 else "clipping/buffer/resultado.md"
 log_lines = []
 
 
@@ -155,7 +159,7 @@ def programar(plan_path):
 
 if __name__ == "__main__":
     if not KEY:
-        log("Falta el secreto BUFFER_API_KEY")
+        log("Falta el secreto " + ("BUFFER_API_KEY_2" if CUENTA2 else "BUFFER_API_KEY"))
         guardar()
         sys.exit(1)
     try:
