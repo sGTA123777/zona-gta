@@ -1,0 +1,155 @@
+{
+ "id": "66a",
+ "slug": "jason-se-cansa",
+ "formato": "comparación Michael vs Jason, humor, loop",
+ "texto": "Jason de GTA 6 se cansa más rápido que tu tío en la cascarita. Lo midieron contra Michael de GTA 5. Michael se avienta al mar, aguanta… y se ahoga. Pero en la calle corre y corre. Jason, a los veintitrés segundos, ya va así. Rockstar le puso condición física real… y Jason no tiene.",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-66a/v1.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   101.0,
+   540,
+   0,
+   900,
+   2.6,
+   "",
+   "full"
+  ],
+  "hook_b": [
+   "v1",
+   49.0,
+   540,
+   0,
+   900,
+   2.0,
+   "",
+   "panel"
+  ],
+  "duelo": [
+   "v1",
+   4.0,
+   540,
+   0,
+   900,
+   1.8,
+   "",
+   "panel"
+  ],
+  "mar": [
+   "v1",
+   23.5,
+   540,
+   0,
+   900,
+   3.0,
+   "",
+   "panel"
+  ],
+  "ahoga": [
+   "v1",
+   46.0,
+   540,
+   0,
+   900,
+   3.5,
+   "",
+   "panel"
+  ],
+  "corre": [
+   "v1",
+   73.0,
+   540,
+   0,
+   900,
+   2.6,
+   "",
+   "panel"
+  ],
+  "jcorre": [
+   "v1",
+   89.0,
+   540,
+   0,
+   900,
+   2.6,
+   "",
+   "panel"
+  ],
+  "cansado": [
+   "v1",
+   99.8,
+   540,
+   0,
+   900,
+   3.6,
+   "",
+   "full"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Jason de GTA 6 se cansa más rápido que tu tío en la cascarita",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Lo midieron contra Michael de GTA 5",
+   "clip:duelo@0",
+   "hold"
+  ],
+  [
+   "Michael se avienta al mar, aguanta…",
+   "clip:mar@0",
+   "hold"
+  ],
+  [
+   "y se ahoga",
+   "clip:ahoga@0",
+   "hold"
+  ],
+  [
+   "Pero en la calle corre y corre",
+   "clip:corre@0",
+   "hold"
+  ],
+  [
+   "Jason, a los veintitrés segundos, ya va así",
+   "clip:jcorre@0",
+   "hold"
+  ],
+  [
+   "Rockstar le puso condición física real… y Jason no tiene",
+   "clip:cansado@0",
+   "punch"
+  ]
+ ],
+ "audio_juego": [
+  "ahoga.mp4",
+  "cansado.mp4"
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true
+}
