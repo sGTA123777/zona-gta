@@ -1,3 +1,1 @@
-borrar clipping/buffer/pm_posts.txt
-programar clipping/buffer/semana1_v2.json
-# 2026-12-12T04:50:21
+# sin orden (no hace nada)
