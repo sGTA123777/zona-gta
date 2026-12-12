@@ -31,7 +31,7 @@ CUENTAS = [
      "url": "https://studio.youtube.com/", "camp": None},
     {"id": "foltyn", "nombre": "Clips Foltyn", "plataforma": "youtube", "canal": "UCR6saDKyQyG1uK2DaESsBkA",
      "url": "https://studio.youtube.com/", "camp": "foltyn"},
-    {"id": "pm_yt", "nombre": "Perfectos Mentirosos", "plataforma": "youtube", "titulo": "Perfectos Mentirosos Fan",
+    {"id": "pm_yt", "nombre": "Perfectos Mentirosos", "plataforma": "youtube", "titulo": "Perfectos Mentirosos Fan", "canal": "UC_pCWxUcRU4CGbS114Eq03Q",
      "url": "https://studio.youtube.com/", "camp": "prime"},
     {"id": "pm_tt", "nombre": "Perfectos Mentirosos", "plataforma": "tiktok", "usuario": "perfectosmentirosos.fan",
      "url": "https://www.tiktok.com/@perfectosmentirosos.fan", "camp": "prime"},
@@ -305,6 +305,11 @@ def main():
     viejo = {c["id"]: c for c in leer("datos.json", {}).get("cuentas", [])}
     hist = leer("historial.json", {"cuentas": {}, "videos": {}})
     cuentas = [dict(c) for c in CUENTAS]
+    if hist.get("pm_yt_v") != 2:   # 12-dic: antes se leía otra cuenta (FUNNIMALS); borro ese historial una vez
+        hist["cuentas"].pop("pm_yt", None)
+        hist["videos"] = {k: v for k, v in hist["videos"].items() if not k.startswith("pm_yt:")}
+        viejo.pop("pm_yt", None)
+        hist["pm_yt_v"] = 2
 
     try:
         youtube([c for c in cuentas if c["plataforma"] == "youtube"])
