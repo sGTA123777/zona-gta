@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T09:43:18+00:00",
+ "actualizado": "2026-12-12T09:44:59+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -18,27 +18,14 @@
     "cuenta": "es",
     "cuenta_nombre": "Shorts en español",
     "plataforma": "youtube",
-    "id": "hQDzNiIuHqE",
-    "titulo": "Trevor se quedó solo por culpa de GTA 6 💔 #gta6",
-    "url": "https://youtube.com/shorts/hQDzNiIuHqE",
-    "thumb": "https://i.ytimg.com/vi/hQDzNiIuHqE/mqdefault.jpg",
-    "vistas": 78047,
-    "v24": null,
-    "vph": 2197.8,
-    "viral": true,
-    "retencion": null
-   },
-   {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
-    "plataforma": "youtube",
     "id": "o6CLdf9vgwE",
     "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
     "url": "https://youtube.com/shorts/o6CLdf9vgwE",
     "thumb": "https://i.ytimg.com/vi/o6CLdf9vgwE/mqdefault.jpg",
     "vistas": 5507,
     "v24": 5507,
-    "vph": 430.4,
+    "ritmo": 5507,
+    "vph": 429.5,
     "viral": false,
     "retencion": null
    },
@@ -46,85 +33,61 @@
     "cuenta": "es",
     "cuenta_nombre": "Shorts en español",
     "plataforma": "youtube",
-    "id": "Q-0t6qQLfrA",
-    "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
-    "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
-    "thumb": "https://i.ytimg.com/vi/Q-0t6qQLfrA/mqdefault.jpg",
-    "vistas": 16757,
-    "v24": null,
-    "vph": 156.6,
+    "id": "VUy6oIj-baA",
+    "titulo": "Los Game Awards le arruinaron el final de GTA 6 😡 #gta6",
+    "url": "https://youtube.com/shorts/VUy6oIj-baA",
+    "thumb": "https://i.ytimg.com/vi/VUy6oIj-baA/mqdefault.jpg",
+    "vistas": 1872,
+    "v24": 1872,
+    "ritmo": 1872,
+    "vph": 203.7,
     "viral": false,
-    "retencion": 103.1
+    "retencion": null
    },
    {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
+    "cuenta": "foltyn",
+    "cuenta_nombre": "Clips Foltyn",
     "plataforma": "youtube",
-    "id": "JrrDLPDWKPc",
-    "titulo": "Nunca te burles de un asaltante en GTA 6 😂 #gta6",
-    "url": "https://youtube.com/shorts/JrrDLPDWKPc",
-    "thumb": "https://i.ytimg.com/vi/JrrDLPDWKPc/mqdefault.jpg",
-    "vistas": 20398,
-    "v24": null,
-    "vph": 149.2,
-    "viral": false,
-    "retencion": 93.3
+    "id": "v9HN1o_9dLg",
+    "titulo": "Never stare at a cop in GTA 6 👀",
+    "url": "https://youtube.com/shorts/v9HN1o_9dLg",
+    "thumb": "https://i.ytimg.com/vi/v9HN1o_9dLg/mqdefault.jpg",
+    "vistas": 571,
+    "v24": 571,
+    "ritmo": 571,
+    "vph": 37.4,
+    "viral": true,
+    "retencion": null
    },
    {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
+    "cuenta": "foltyn",
+    "cuenta_nombre": "Clips Foltyn",
     "plataforma": "youtube",
-    "id": "6DeGruVtTh4",
-    "titulo": "En GTA 6 el perro se queda con su dueño… 💔 #gta6 #shorts",
-    "url": "https://youtube.com/shorts/6DeGruVtTh4",
-    "thumb": "https://i.ytimg.com/vi/6DeGruVtTh4/mqdefault.jpg",
-    "vistas": 20786,
-    "v24": null,
-    "vph": 132.4,
+    "id": "hJrdHFWgos4",
+    "titulo": "There's a real alien in GTA 6 👽",
+    "url": "https://youtube.com/shorts/hJrdHFWgos4",
+    "thumb": "https://i.ytimg.com/vi/hJrdHFWgos4/mqdefault.jpg",
+    "vistas": 5,
+    "v24": 5,
+    "ritmo": 5,
+    "vph": 0.4,
     "viral": false,
-    "retencion": 109.1
+    "retencion": null
    },
    {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
+    "cuenta": "foltyn",
+    "cuenta_nombre": "Clips Foltyn",
     "plataforma": "youtube",
-    "id": "JdDqO3t318w",
-    "titulo": "Saltar desde lo más alto en cada GTA 😳 #gta6",
-    "url": "https://youtube.com/shorts/JdDqO3t318w",
-    "thumb": "https://i.ytimg.com/vi/JdDqO3t318w/mqdefault.jpg",
-    "vistas": 5958,
-    "v24": null,
-    "vph": 101.6,
+    "id": "GP6dhR3ThHA",
+    "titulo": "Never take a selfie with a cop in GTA 6 📸",
+    "url": "https://youtube.com/shorts/GP6dhR3ThHA",
+    "thumb": "https://i.ytimg.com/vi/GP6dhR3ThHA/mqdefault.jpg",
+    "vistas": 3,
+    "v24": 3,
+    "ritmo": 3,
+    "vph": 0.3,
     "viral": false,
-    "retencion": 81.4
-   },
-   {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
-    "plataforma": "youtube",
-    "id": "91cDiIBxQW0",
-    "titulo": "GTA 6 escondió a las Tortugas Ninja 🐢🍕 #gta6",
-    "url": "https://youtube.com/shorts/91cDiIBxQW0",
-    "thumb": "https://i.ytimg.com/vi/91cDiIBxQW0/mqdefault.jpg",
-    "vistas": 31790,
-    "v24": null,
-    "vph": 97.9,
-    "viral": false,
-    "retencion": 108.5
-   },
-   {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
-    "plataforma": "youtube",
-    "id": "ltDYk5E2Fgk",
-    "titulo": "La mansión de Tommy Vercetti SIGUE en GTA 6 😱 #gta6",
-    "url": "https://youtube.com/shorts/ltDYk5E2Fgk",
-    "thumb": "https://i.ytimg.com/vi/ltDYk5E2Fgk/mqdefault.jpg",
-    "vistas": 9649,
-    "v24": null,
-    "vph": 93.2,
-    "viral": false,
-    "retencion": 99.4
+    "retencion": null
    }
   ],
   "por_hora": [
@@ -226,7 +189,7 @@
    "url": "https://studio.youtube.com/",
    "camp": null,
    "seguidores": 373,
-   "vistas_total": 375255,
+   "vistas_total": 375270,
    "n_videos": 41,
    "videos": [
     {
@@ -243,7 +206,7 @@
      "inter": 0.75,
      "v24": 1872,
      "horas": 9.2,
-     "vph": 204.3,
+     "vph": 203.7,
      "viral": false
     },
     {
@@ -260,7 +223,7 @@
      "inter": 2.36,
      "v24": 5507,
      "horas": 12.8,
-     "vph": 430.4,
+     "vph": 429.5,
      "viral": false
     },
     {
@@ -268,7 +231,7 @@
      "titulo": "Trevor se quedó solo por culpa de GTA 6 💔 #gta6",
      "url": "https://youtube.com/shorts/hQDzNiIuHqE",
      "pub": "2026-12-10T22:12:39+00:00",
-     "vistas": 78047,
+     "vistas": 78062,
      "likes": 875,
      "coms": 13,
      "shares": 0,
@@ -277,8 +240,8 @@
      "inter": 1.14,
      "v24": null,
      "horas": 35.5,
-     "vph": 2197.8,
-     "viral": true
+     "vph": 2196.5,
+     "viral": false
     },
     {
      "id": "JdDqO3t318w",
@@ -296,7 +259,7 @@
      "subs": 0,
      "inter": 0.54,
      "v24": null,
-     "horas": 58.6,
+     "horas": 58.7,
      "vph": 101.6,
      "viral": false
     },
@@ -493,7 +456,7 @@
      "subs": 0,
      "inter": 1.27,
      "v24": null,
-     "horas": 270.4,
+     "horas": 270.5,
      "vph": 11.6,
      "viral": false
     },
@@ -653,7 +616,7 @@
      "subs": 2,
      "inter": 0.7,
      "v24": null,
-     "horas": 372.7,
+     "horas": 372.8,
      "vph": 11.5,
      "viral": false
     },
@@ -1058,7 +1021,7 @@
      "viral": false
     }
    ],
-   "actualizado": "2026-12-12T09:43:18+00:00",
+   "actualizado": "2026-12-12T09:44:59+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -1096,13 +1059,18 @@
      "2026-12-12T09:43:18+00:00",
      375255,
      373
+    ],
+    [
+     "2026-12-12T09:44:59+00:00",
+     375270,
+     373
     ]
    ],
    "v24_prev": null,
    "dias": [
     [
      "2026-12-12",
-     3450
+     3465
     ]
    ]
   },
@@ -1166,12 +1134,12 @@
      "inter": 0.35,
      "v24": 571,
      "meta": false,
-     "horas": 15.2,
-     "vph": 37.5,
+     "horas": 15.3,
+     "vph": 37.4,
      "viral": true
     }
    ],
-   "actualizado": "2026-12-12T09:43:18+00:00",
+   "actualizado": "2026-12-12T09:44:59+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -1209,6 +1177,11 @@
      "2026-12-12T09:43:18+00:00",
      579,
      28
+    ],
+    [
+     "2026-12-12T09:44:59+00:00",
+     579,
+     28
     ]
    ],
    "v24_prev": null,
@@ -1229,7 +1202,7 @@
    "vistas_total": 0,
    "n_videos": 1,
    "videos": [],
-   "actualizado": "2026-12-12T09:43:18+00:00",
+   "actualizado": "2026-12-12T09:44:59+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -1287,6 +1260,11 @@
      "2026-12-12T09:43:18+00:00",
      0,
      11
+    ],
+    [
+     "2026-12-12T09:44:59+00:00",
+     0,
+     11
     ]
    ],
    "v24_prev": null,
@@ -1307,7 +1285,7 @@
    "likes_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-12T09:43:18+00:00",
+   "actualizado": "2026-12-12T09:44:59+00:00",
    "vistas_total": 0,
    "v24": null,
    "s24": null,
@@ -1349,6 +1327,11 @@
     ],
     [
      "2026-12-12T09:43:18+00:00",
+     0,
+     0
+    ],
+    [
+     "2026-12-12T09:44:59+00:00",
      0,
      0
     ]
