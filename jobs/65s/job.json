@@ -116,18 +116,11 @@
    "punch"
   ]
  ],
- "audio_juego": [
-  "hook.mp4",
-  "vice.mp4",
-  "pantalla.mp4",
-  "juego1.mp4",
-  "publico.mp4",
-  "remate.mp4"
- ],
+ "audio_juego": [],
  "kw": [],
  "hits": [],
  "senales": [],
- "juego_vol": 0.12,
+ "juego_vol": 0.0,
  "voz_vel": 1.0,
  "voz_gapless": false,
  "lufs": -10,
