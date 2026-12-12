@@ -125,7 +125,7 @@ def crear(inp):
         msg = d.get("message", "")
         log(f"  intento {intento+1}: {msg[:300]}")
         guardar()
-        if any(k in msg.lower() for k in ("process", "ready", "pending")) and intento < 5:
+        if any(k in msg.lower() for k in ("processing", "not ready", "pending")) and intento < 5:
             time.sleep(espera)
             espera = min(espera * 2, 60)
             continue

@@ -28,7 +28,10 @@ jobs:
         run: |
           git config user.name "buffer-bot"
           git config user.email "actions@github.com"
+          cp clipping/buffer/resultado*.md /tmp/ 2>/dev/null || true
+          git stash -q || true
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          cp /tmp/resultado*.md clipping/buffer/ 2>/dev/null || true
           git add clipping/buffer/resultado*.md || true
           git commit -m "buffer: resultado" || exit 0
-          git pull --rebase -q || true
-          git push
+          git push origin HEAD:"$GITHUB_REF_NAME"
