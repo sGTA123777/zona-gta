@@ -16,8 +16,21 @@ ch = requests.get("https://www.googleapis.com/youtube/v3/channels?part=snippet&m
 print("CANAL", ch.get("id"), ch.get("snippet", {}).get("title"))
 if ch.get("id") != "UCGqoHKZfjCa0TL2ULDzI1CQ":
     print("ERROR canal equivocado: no se publica nada"); sys.exit(1)
+def ya_esta(vid, texto):
+    """12-dic: nunca repetir. True si el canal ya tiene un comentario con ese texto en el video."""
+    r = requests.get("https://www.googleapis.com/youtube/v3/commentThreads", headers={"Authorization": "Bearer " + tok["access_token"]},
+                     params={"part": "snippet", "videoId": vid, "maxResults": 100, "order": "time", "textFormat": "plainText"}, timeout=30)
+    if r.status_code != 200:
+        print("ERROR al revisar comentarios existentes:", r.status_code, r.text[:150], "-> no se publica para no duplicar"); return True
+    norm = lambda t: " ".join((t or "").lower().split())
+    for it in r.json().get("items", []):
+        sn = it["snippet"]["topLevelComment"]["snippet"]
+        if sn.get("authorChannelId", {}).get("value") == ch.get("id") and norm(sn.get("textOriginal") or sn.get("textDisplay")) == norm(texto):
+            print("YA EXISTE, no se repite:", it["id"]); return True
+    return False
 for vid, texto in P:
  vid = vid.strip(); texto = texto.strip()
+ if ya_esta(vid, texto): continue
  r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
                   headers={"Authorization": "Bearer " + tok["access_token"]},
                   json={"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": texto}}}},
