@@ -5,7 +5,7 @@ $antes = Get-ChildItem *.mp4 -ErrorAction SilentlyContinue | ForEach-Object Name
 yt-dlp -U 2>$null | Out-Null
 yt-dlp --download-archive archivo.txt --dateafter now-2days --break-on-reject --playlist-end 5 `
   -f "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720]" --merge-output-format mp4 `
-  -o "%(upload_date)s_%(id)s.%(ext)s" "https://www.youtube.com/@FoltynFamily/videos" 2>&1 | Out-File -Append log.txt
+  -o "%(upload_date)s_%(id)s.%(ext)s" "https://www.youtube.com/channel/UCMgx8Z7DmuurzslRjYgVqrw/videos" 2>&1 | Out-File -Append log.txt
 $nuevos = Get-ChildItem *.mp4 | Where-Object { $antes -notcontains $_.Name }
 foreach ($f in $nuevos) {
   gh release create fuentes-nuevas -R sGTA123777/zona-gta --title fuentes-nuevas --notes "videos nuevos de Foltyn" 2>$null
