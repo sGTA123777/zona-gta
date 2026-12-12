@@ -174,7 +174,16 @@ if __name__ == "__main__":
         guardar()
         sys.exit(1)
     try:
-        if sys.argv[1] == "explorar":
+        if sys.argv[1] == "limites":
+            q = gql("""query{ __schema{ queryType{ fields{ name args{ name type{ name kind ofType{ name } } } type{ name kind ofType{ name kind ofType{ name } } } } } } }""")
+            for f in q["__schema"]["queryType"]["fields"]:
+                if f["name"] in ("dailyPostingLimits", "posts"):
+                    log(json.dumps(f, ensure_ascii=False))
+            for tn in ("DailyPostingLimitsInput", "DailyPostingLimit", "DailyPostingLimits", "PostsInput", "PostsFiltersInput"):
+                t = tipo(tn)
+                if t:
+                    log(tn + ": " + json.dumps([(x["name"], nombre_tipo(x["type"])) for x in (t.get("inputFields") or t.get("fields") or [])], ensure_ascii=False))
+        elif sys.argv[1] == "explorar":
             explorar()
         else:
             programar(sys.argv[2])

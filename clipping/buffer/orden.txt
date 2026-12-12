@@ -1,2 +1,2 @@
-programar clipping/buffer/foltyn1b.json --cuenta2
-# 2026-12-12T00:56:35
+limites --cuenta2
+# 2026-12-12T01:00:38
