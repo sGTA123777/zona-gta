@@ -96,25 +96,29 @@ def tiktok(c):
             c["n_videos"] = st.get("videoCount", 0)
     if "seguidores" not in c:
         c["error"] = f"TikTok no dio el perfil (HTTP {r.status_code})"
-    # vistas por video con yt-dlp (sin descargar nada)
+    # vistas por video con yt-dlp (sin descargar nada). 
+    j, err = {}, ""
     try:
         p = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", "40", f"https://www.tiktok.com/@{u}"],
                            capture_output=True, text=True, timeout=180)
         j = json.loads(p.stdout or "{}")
-        vids = []
-        for e in j.get("entries") or []:
-            ts = e.get("timestamp")
-            vids.append({"id": str(e.get("id")), "titulo": (e.get("title") or e.get("description") or "")[:120],
-                         "url": e.get("url") or f"https://www.tiktok.com/@{u}/video/{e.get('id')}",
-                         "pub": dt.datetime.fromtimestamp(ts, dt.timezone.utc).isoformat() if ts else None,
-                         "vistas": e.get("view_count") or 0, "likes": e.get("like_count") or 0,
-                         "coms": e.get("comment_count") or 0, "shares": e.get("repost_count") or 0})
-        if vids:
-            c["videos"] = vids
-        elif p.returncode:
-            c.setdefault("aviso", "yt-dlp: " + (p.stderr.strip().splitlines() or ["sin datos"])[-1][:160])
+        err = (p.stderr.strip().splitlines() or [""])[-1][:160]
     except Exception as e:
-        c.setdefault("aviso", f"yt-dlp: {e}"[:160])
+        err = str(e)[:160]
+    vids = []
+    for e in j.get("entries") or []:
+        ts = e.get("timestamp")
+        vids.append({"id": str(e.get("id")), "titulo": (e.get("title") or e.get("description") or "")[:120],
+                     "url": e.get("url") or f"https://www.tiktok.com/@{u}/video/{e.get('id')}",
+                     "pub": dt.datetime.fromtimestamp(ts, dt.timezone.utc).isoformat() if ts else None,
+                     "vistas": e.get("view_count") or 0, "likes": e.get("like_count") or 0,
+                     "coms": e.get("comment_count") or 0, "shares": e.get("repost_count") or 0})
+    if vids:
+        c["videos"] = vids
+    elif c.get("n_videos"):
+        c["aviso"] = "No salieron las vistas por video" + (f" ({err})" if err else "")
+    elif "seguidores" in c:
+        c["videos"] = []   # cuenta sin videos todavía: dato bueno
 
 
 # ---------------- Instagram ----------------
@@ -122,10 +126,11 @@ def instagram(c):
     u = c["usuario"]
     r = requests.get("https://i.instagram.com/api/v1/users/web_profile_info/", params={"username": u},
                      headers={"User-Agent": UA, "x-ig-app-id": "936619743392459"}, timeout=30)
-    if not r.ok:
-        c["error"] = f"Instagram no dio el perfil (HTTP {r.status_code})"
+    j = r.json() if r.ok else None
+    if not (j and j.get("data", {}).get("user")):
+        c["error"] = f"Instagram no deja leer el perfil desde GitHub (HTTP {r.status_code}). Ábrelo con el botón."
         return
-    us = r.json().get("data", {}).get("user") or {}
+    us = j["data"]["user"]
     c["seguidores"] = us.get("edge_followed_by", {}).get("count", 0)
     med = us.get("edge_owner_to_timeline_media", {})
     c["n_videos"] = med.get("count", 0)
@@ -175,8 +180,8 @@ def main():
         elif "videos" in c:
             c["actualizado"] = ts
         c.setdefault("videos", [])
-        if c["plataforma"] != "youtube":
-            c["vistas_total"] = sum(v["vistas"] for v in c["videos"])
+        # la estadística del canal llega con horas de retraso: nunca menos que la suma de sus videos
+        c["vistas_total"] = max(c.get("vistas_total", 0) or 0, sum(v["vistas"] for v in c["videos"]))
         cp = CAMP.get(c["camp"]) if c.get("camp") else None
         for v in c["videos"]:
             v["inter"] = round(inter(v), 2)
