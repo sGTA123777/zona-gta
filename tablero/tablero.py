@@ -188,32 +188,61 @@ def tiktok(c):
 
 
 # ---------------- Instagram ----------------
+def ig_cuenta(tok, usuario):
+    """Encuentra la cuenta de Instagram del token. Devuelve (base_url, id) o (None, motivo).
+    Sirve con token de Instagram (graph.instagram.com) o de Facebook / usuario del sistema (graph.facebook.com)."""
+    GI, GF = "https://graph.instagram.com/v23.0/", "https://graph.facebook.com/v23.0/"
+    r = requests.get(GI + "me", params={"fields": "id,username", "access_token": tok}, timeout=30)
+    if r.ok and r.json().get("id"):
+        return GI, r.json()["id"]
+    motivo = f"instagram {r.status_code}"
+    campo = "instagram_business_account{id,username}"
+    intentos = [("me/accounts", {"fields": f"name,{campo}", "limit": 50})]
+    b = requests.get(GF + "me/businesses", params={"fields": "id,name", "access_token": tok}, timeout=30)
+    for bz in (b.json().get("data", []) if b.ok else []):
+        intentos += [(f"{bz['id']}/instagram_accounts", {"fields": "id,username"}),
+                     (f"{bz['id']}/owned_pages", {"fields": f"name,{campo}"})]
+    for path, prm in intentos:
+        q = requests.get(GF + path, params={**prm, "access_token": tok}, timeout=30)
+        if not q.ok:
+            motivo += f" · {path.split('/')[-1]} {q.status_code}"
+            continue
+        for it in q.json().get("data", []):
+            ig = it.get("instagram_business_account") or (it if "username" in it else None)
+            if ig and ig.get("id") and (ig.get("username", "").lower() == usuario or not ig.get("username")):
+                print("instagram encontrado vía", path.split("/")[-1])
+                return GF, ig["id"]
+    print("instagram no encontrado:", motivo)
+    return None, motivo
+
+
 def instagram_api(c, tok):
-    """API oficial de Instagram (app de Meta de San, token en el secreto IG_TOKEN; dura 60 días)."""
-    G = "https://graph.instagram.com/v23.0/"
-    r = requests.get(G + "me", params={"fields": "username,followers_count,media_count", "access_token": tok}, timeout=30)
-    if not r.ok:
-        c["error"] = "El token de Instagram ya no sirve (dura 60 días): genera otro y ponlo en el secreto IG_TOKEN"
+    """API oficial de Instagram (secreto IG_TOKEN; el de San es de usuario del sistema y no caduca)."""
+    G, ig = ig_cuenta(tok, c["usuario"])
+    if not G:
+        c["error"] = f"El token de Instagram no encontró la cuenta ({ig}). Revisa el secreto IG_TOKEN."
         return
-    me = r.json()
+    pre = "me" if ig is None else ig
+    me = requests.get(G + pre, params={"fields": "username,followers_count,media_count", "access_token": tok}, timeout=30).json()
     c["seguidores"] = me.get("followers_count", 0)
     c["n_videos"] = me.get("media_count", 0)
-    m = requests.get(G + "me/media", params={"fields": "id,caption,permalink,timestamp,like_count,comments_count,thumbnail_url,media_url",
-                                              "limit": 40, "access_token": tok}, timeout=30).json().get("data", [])
+    m = requests.get(G + pre + "/media", params={"fields": "id,caption,permalink,timestamp,like_count,comments_count,thumbnail_url,media_url",
+                                                  "limit": 40, "access_token": tok}, timeout=30).json().get("data", [])
     vids = []
     for e in m:
         ins = {}
-        for met in ("views,shares", "views"):
+        for met in ("views,shares", "views", "plays"):
             q = requests.get(G + e["id"] + "/insights", params={"metric": met, "access_token": tok}, timeout=30)
             if q.ok:
                 ins = {d["name"]: (d.get("values") or [{}])[0].get("value", 0) for d in q.json().get("data", [])}
                 break
         vids.append({"id": e["id"], "titulo": (e.get("caption") or "")[:120], "url": e.get("permalink"),
                      "pub": dt.datetime.strptime(e["timestamp"], "%Y-%m-%dT%H:%M:%S%z").isoformat(),
-                     "vistas": ins.get("views", 0), "likes": e.get("like_count", 0),
+                     "vistas": ins.get("views", ins.get("plays", 0)), "likes": e.get("like_count", 0),
                      "coms": e.get("comments_count", 0), "shares": ins.get("shares", 0),
                      "thumb": e.get("thumbnail_url") or e.get("media_url")})
     c["videos"] = vids
+    print(f"instagram: {c['seguidores']} seguidores, {len(vids)} publicaciones")
 
 
 def instagram(c):
