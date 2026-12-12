@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T09:32:54+00:00",
+ "actualizado": "2026-12-12T09:36:06+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -20,7 +20,7 @@
    "url": "https://studio.youtube.com/",
    "camp": null,
    "seguidores": 372,
-   "vistas_total": 375170,
+   "vistas_total": 375194,
    "n_videos": 41,
    "videos": [
     {
@@ -28,32 +28,32 @@
      "titulo": "Los Game Awards le arruinaron el final de GTA 6 😡 #gta6",
      "url": "https://youtube.com/shorts/VUy6oIj-baA",
      "pub": "2026-12-12T00:33:37+00:00",
-     "vistas": 1862,
+     "vistas": 1864,
      "likes": 12,
      "coms": 2,
      "shares": 0,
      "inter": 0.75,
-     "v24": 1862
+     "v24": 1864
     },
     {
      "id": "o6CLdf9vgwE",
      "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
      "url": "https://youtube.com/shorts/o6CLdf9vgwE",
      "pub": "2026-12-11T20:55:35+00:00",
-     "vistas": 5462,
+     "vistas": 5476,
      "likes": 125,
      "coms": 4,
      "shares": 0,
      "inter": 2.36,
-     "v24": 5462
+     "v24": 5476
     },
     {
      "id": "hQDzNiIuHqE",
      "titulo": "Trevor se quedó solo por culpa de GTA 6 💔 #gta6",
      "url": "https://youtube.com/shorts/hQDzNiIuHqE",
      "pub": "2026-12-10T22:12:39+00:00",
-     "vistas": 78017,
-     "likes": 874,
+     "vistas": 78026,
+     "likes": 875,
      "coms": 13,
      "shares": 0,
      "inter": 1.14,
@@ -136,7 +136,7 @@
      "titulo": "Nunca te burles de un asaltante en GTA 6 😂 #gta6",
      "url": "https://youtube.com/shorts/JrrDLPDWKPc",
      "pub": "2026-12-06T17:00:36+00:00",
-     "vistas": 20398,
+     "vistas": 20397,
      "likes": 145,
      "coms": 1,
      "shares": 0,
@@ -528,7 +528,7 @@
      "v24": null
     }
    ],
-   "actualizado": "2026-12-12T09:32:54+00:00",
+   "actualizado": "2026-12-12T09:36:06+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -555,6 +555,11 @@
     [
      "2026-12-12T09:32:54+00:00",
      375170,
+     372
+    ],
+    [
+     "2026-12-12T09:36:06+00:00",
+     375194,
      372
     ]
    ]
@@ -609,7 +614,7 @@
      "meta": false
     }
    ],
-   "actualizado": "2026-12-12T09:32:54+00:00",
+   "actualizado": "2026-12-12T09:36:06+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -637,6 +642,11 @@
      "2026-12-12T09:32:54+00:00",
      579,
      28
+    ],
+    [
+     "2026-12-12T09:36:06+00:00",
+     579,
+     28
     ]
    ]
   },
@@ -650,7 +660,7 @@
    "vistas_total": 0,
    "n_videos": 1,
    "videos": [],
-   "actualizado": "2026-12-12T09:32:54+00:00",
+   "actualizado": "2026-12-12T09:36:06+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -698,6 +708,11 @@
      "2026-12-12T09:32:54+00:00",
      0,
      11
+    ],
+    [
+     "2026-12-12T09:36:06+00:00",
+     0,
+     11
     ]
    ]
   },
@@ -711,7 +726,7 @@
    "likes_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-12T09:32:54+00:00",
+   "actualizado": "2026-12-12T09:36:06+00:00",
    "vistas_total": 0,
    "v24": null,
    "s24": null,
@@ -743,6 +758,11 @@
     ],
     [
      "2026-12-12T09:32:54+00:00",
+     0,
+     0
+    ],
+    [
+     "2026-12-12T09:36:06+00:00",
      0,
      0
     ]
