@@ -65,10 +65,11 @@ def puntos(a):
 
 A.sort(key=puntos, reverse=True)
 n = lambda x: f"{int(float(x or 0)):,}"
+DESC = "https://github.com/sGTA123777/zona-gta/releases/download/descargas"
 md = [f"# Temas preparados — {ahora:%Y-%m-%d %H:%M} (Hermosillo)", "",
       f"Radar de las {R.get('hora')}. Gemini vio y escuchó los {len(A)} Shorts de GTA 6 con más vistas por hora (24-48 h).",
       "Orden: primero los que SÍ son de GTA 6, luego fuerza (1-5) y vistas por hora. Si te sirve uno, NO investigues más:",
-      "bájalo con vidiq_video_upload (link de YouTube) y pon el link que te dé en \"brutas\" del job. Si ninguno sirve, usa jobs/competencia.md.", ""]
+      "usa el link \"Video ya bajado\" en \"brutas\" del job (revisa con curl -sfL -r 0-0 que exista); si no está, bájalo con vidiq_video_upload. Si ninguno sirve, usa jobs/competencia.md.", ""]
 for i, (v, g) in enumerate(A, 1):
     md += [f"## {i}. {v['titulo']}",
            f"- {n(v['vistas'])} vistas, {n(v['vph'])}/h, hace {float(v['horas'] or 0):.0f} h, {v['lang']}, {v['canal']} — https://youtube.com/shorts/{v['id']}",
@@ -76,8 +77,19 @@ for i, (v, g) in enumerate(A, 1):
            f"- Qué pasa: {g.get('que_pasa', '(Gemini no lo analizó)')}",
            f"- Se oye: {g.get('dice', '?')} · marca de agua: {g.get('marca_agua', '?')}",
            f"- Idea: {g.get('idea_es', '?')}",
-           f"- Problema: {g.get('problema') or '-'}", ""]
+           f"- Problema: {g.get('problema') or '-'}",
+           f"- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): {DESC}/{v['id']}.mp4", ""]
 if not A:
     md.append("El radar no trajo candidatos: usa jobs/competencia.md.")
 open("jobs/preparado.md", "w", encoding="utf-8").write("\n".join(md) + "\n")
+# 12-dic: la PC de Pulines (clipping/pc) lee jobs/descargas.txt cada 10 min y sube cada video al release "descargas"
+# como <id>.mp4. Agregamos los candidatos para que, al empezar la tarea, ya estén bajados gratis y en 1080p.
+try:
+    viejas = [l.strip() for l in open("jobs/descargas.txt", encoding="utf-8")] if os.path.exists("jobs/descargas.txt") else []
+except Exception:
+    viejas = []
+nuevas = [f"https://www.youtube.com/shorts/{v['id']}" for v, _ in A]
+todas = [l for l in viejas if l] + [u for u in nuevas if u not in viejas]
+cab = [l for l in todas if l.startswith("#")] or ["# Una URL de YouTube por línea. La PC de Pulines las baja cada 10 min al release 'descargas' (<id>.mp4)."]
+open("jobs/descargas.txt", "w", encoding="utf-8").write("\n".join(cab + [l for l in todas if not l.startswith("#")][-80:]) + "\n")
 print("\n".join(md))

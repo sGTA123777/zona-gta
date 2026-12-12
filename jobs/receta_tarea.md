@@ -19,9 +19,11 @@ Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas co
 1. `git pull -q` y `cat jobs/preparado.md` (Gemini ya vio los Shorts que más pegan y dejó qué pasa, momento fuerte e idea).
    Si su fecha tiene más de 3 h o ninguno sirve: `head -25 jobs/competencia.md` y máximo 2 WebSearch. Revisa que no esté hecho:
    `grep -i "<palabra>" jobs/canal_videos.tsv jobs/historial.json`.
-2. Fuentes: `vidiq_video_upload` del Short escogido y de 1-2 videos más de apoyo (todas las llamadas en el MISMO mensaje). Sus links
-   (o links directos de Twitch/X/mp4) van en "brutas". Si necesitas ver los segundos antes de cortar: `motor/fuentes.sh <tag> "v1 <url>" "v2 <url>"`
-   (UNA corrida, da la hoja de cuadros de cada video con el segundo marcado; mira solo esas hojas).
+2. Fuentes (gratis primero): los temas de preparado.md ya traen "Video ya bajado" (la PC de Pulines los baja al release
+   "descargas"). Para ese y para 1-2 videos de apoyo de YouTube: `motor/pc_bajar.sh <url> [url...]` (espera hasta 15 min;
+   da "OK <mp4>" o "NO <url>"). Solo para los "NO" (PC apagada): `vidiq_video_upload` (todas en el MISMO mensaje).
+   Esos links (o mp4 directos de Twitch/X) van en "brutas". Si necesitas ver los segundos antes de cortar:
+   `motor/fuentes.sh <tag> "v1 <url>" "v2 <url>"` (UNA corrida, hoja de cuadros con el segundo marcado; mira solo esas hojas).
 3. Job: `cp jobs/plantilla_job.json jobs/<id>/job.json` y cambia id, slug, texto, brutas, tomas, gancho (2-3 candidatas para el 1er segundo:
    la cara con emoción, el remate puesto al inicio), shots y audio_juego. Encuadre: "full" primer plano, "panel" escena abierta; "punch" solo en el remate.
 4. `motor/hacer_short.sh <id>`: en UNA corrida baja las fuentes, corta las tomas (avisa si alguna sale BORROSA), el juez escoge el gancho,

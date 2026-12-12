@@ -4,10 +4,11 @@ on:
     paths: ['jobs/competencia.txt']
   workflow_dispatch:
   schedule:
-    # Datos frescos y temas YA ANALIZADOS antes de cada tarea (Hermosillo = UTC-7): ~10:20 am para la de las 2 pm
-    # (corre 11:31) y ~2:20 pm para la de las 5 pm (corre 3:31). GitHub puede retrasar los cron unos minutos.
-    - cron: '20 17 * * *'
-    - cron: '20 21 * * *'
+    # Temas listos antes de cada tarea (Hermosillo = UTC-7; tareas a las 11:31 y 3:31). El 11-dic GitHub retrasó el cron
+    # ~70-80 min (el de 10:20 corrió 11:39), así que se programan a las 9:40 y 13:40 para que lleguen antes de las tareas.
+    # No disparar corridas extra a mano: gastan mucha cuota diaria de la API de YouTube (search.list = 100 unidades cada búsqueda).
+    - cron: '40 16 * * *'
+    - cron: '40 20 * * *'
 permissions:
   contents: write
 jobs:
@@ -31,5 +32,5 @@ jobs:
         run: timeout 900 python3 motor/preparar.py
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add jobs/competencia.md jobs/radar.json jobs/preparado.md 2>/dev/null || git add jobs/competencia.md
+          git add jobs/competencia.md; git add jobs/radar.json jobs/preparado.md jobs/descargas.txt 2>/dev/null || true
           git commit -m "Competencia: Shorts de GTA 6 con más vistas y temas preparados" && for i in 1 2 3 4; do git pull -q --rebase && git push && break; sleep 7; done
