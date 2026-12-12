@@ -101,7 +101,7 @@ def tiktok(c):
     try:
         p = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", "40", f"https://www.tiktok.com/@{u}"],
                            capture_output=True, text=True, timeout=180)
-        j = json.loads(p.stdout or "{}")
+        j = json.loads(p.stdout or "{}") or {}
         err = (p.stderr.strip().splitlines() or [""])[-1][:160]
     except Exception as e:
         err = str(e)[:160]
