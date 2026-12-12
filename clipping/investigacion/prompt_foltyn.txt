@@ -1,0 +1,11 @@
+You are analyzing a YouTube Short that clips the gaming YouTuber Foltyn playing GTA 6. Be concrete and exhaustive. Answer in Spanish.
+1. Duración total exacta.
+2. PRIMER CUADRO (0.0 s): qué se ve exactamente (cámara del creador, juego, texto encima, colores). ¿Es una imagen que detiene el scroll? ¿por qué?
+3. Segundo a segundo de 0 a 3 s: qué se ve, qué se oye (voz de Foltyn, efecto de sonido, música), qué texto aparece.
+4. Acomodo de pantalla durante todo el video: ¿cámara de Foltyn y juego en pantalla dividida (arriba/abajo), solo juego, solo cámara, alternando? ¿en qué proporciones?
+5. Subtítulos: estilo (fuente, tamaño, color, posición, palabra por palabra o frases, emojis).
+6. Título/texto fijo encima del video (si hay): qué dice, dónde.
+7. Edición: cortes (cuántos, ritmo), zooms, efectos de sonido, música de fondo, congelados, repeticiones, texto añadido por el editor, comentarios del editor.
+8. Estructura narrativa: planteamiento, giro y remate. ¿en qué segundo llega el remate? ¿qué pasa después del remate?
+9. Final: ¿corta seco justo tras el remate? ¿hace bucle con el inicio?
+10. Lo que hace que este Short retenga o no retenga (3 a 6 puntos concretos).

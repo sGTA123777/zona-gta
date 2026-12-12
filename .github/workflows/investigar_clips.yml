@@ -1,0 +1,25 @@
+name: investigar_clips
+on:
+  push:
+    branches: ['claude/project-thread-lrsoj7']
+    paths: ['clipping/investigacion/*.txt']
+permissions:
+  contents: write
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
+        run: |
+          for l in clipping/investigacion/*.txt; do
+            case "$l" in *prompt_*) continue;; esac
+            base=$(basename "$l" .txt); [ -f "clipping/investigacion/${base}_resultado.md" ] && continue
+            python clipping/investigacion/ver_shorts.py "$l" "clipping/investigacion/prompt_${base}.txt"
+          done
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add clipping/investigacion; git commit -m "investigación de clips" || exit 0
+          git pull --rebase -q; git push
