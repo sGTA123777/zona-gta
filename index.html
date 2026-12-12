@@ -61,9 +61,9 @@ footer{color:var(--t2);font-size:12px;margin-top:16px}
 </main>
 <div id="tip"></div>
 <script>
-const COLOR={zona:"--s1",gta6m:"--s2",pm_yt:"--s3",pm_tt:"--s3",pm_ig:"--s3"};
+const COLOR={es:"--s1",foltyn:"--s2",pm_yt:"--s3",pm_tt:"--s3",pm_ig:"--s3"};
 const PLAT={youtube:"YouTube",tiktok:"TikTok",instagram:"Instagram"};
-const GRUPOS=[["todo","Todo"],["zona","ZONA GTA"],["gta6m","GTA 6 Moments"],["pm","Perfectos Mentirosos"]];
+const GRUPOS=[["todo","Todo"],["es","Shorts en español"],["foltyn","Clips Foltyn"],["pm","Perfectos Mentirosos"]];
 let D=null,filtro=localStorage.getItem("filtro")||"todo",abiertos={};
 const f=n=>n==null?"—":Math.round(n).toLocaleString("es-MX");
 const fc=n=>n==null?"—":n>=1e6?(n/1e6).toFixed(1).replace(".0","")+" M":n>=1e4?(n/1e3).toFixed(1).replace(".0","")+" k":f(n);
