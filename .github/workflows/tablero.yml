@@ -1,0 +1,40 @@
+name: tablero
+# Tablero de vistas de todos los canales (gratis, sin Claude). Datos + página en la rama "tablero" (GitHub Pages).
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # cada 30 min (GitHub a veces lo retrasa)
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-vlpl1w]
+    paths: ['tablero/**', '.github/workflows/tablero.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tablero
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traer la rama tablero (o crearla)
+        run: |
+          git fetch -q origin tablero && git worktree add out origin/tablero && (cd out && git checkout -q -B tablero) \
+            || { git worktree add --detach out && cd out && git checkout -q --orphan tablero && git rm -rfq . ; }
+      - run: pip install -q requests "yt-dlp[default]"
+      - name: Juntar vistas
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tablero/tablero.py out
+      - name: Publicar
+        run: |
+          cp tablero/index.html out/index.html
+          touch out/.nojekyll
+          cd out
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -A
+          git commit -qm "tablero $(date -u +%H:%M)" || exit 0
+          for i in 1 2 3; do git push -q origin tablero && break; sleep 5; done
