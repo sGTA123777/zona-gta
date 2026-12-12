@@ -3,6 +3,8 @@ on:
   push:
     paths: ['clipping/buffer/orden.txt']
   workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * *'   # 7:17 am Hermosillo: rellena la cola de Foltyn (solo corre en main)
 permissions:
   contents: write
 concurrency: buffer
@@ -21,17 +23,18 @@ jobs:
           BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}
         run: |
           rc=0
-          grep -v '^#' clipping/buffer/orden.txt | grep -v '^\s*$' | while read -r l; do python clipping/buffer/buffer.py $l || echo FALLO >> /tmp/fallo; done
+          ORDEN=clipping/buffer/orden.txt; [ "${{ github.event_name }}" = schedule ] && ORDEN=clipping/buffer/orden_diaria.txt
+          grep -v '^#' $ORDEN | grep -v '^\s*$' | while read -r l; do python clipping/buffer/buffer.py $l || echo FALLO >> /tmp/fallo; done
           test ! -f /tmp/fallo
       - name: Guardar resultado
         if: always()
         run: |
           git config user.name "buffer-bot"
           git config user.email "actions@github.com"
-          cp clipping/buffer/resultado*.md /tmp/ 2>/dev/null || true
+          cp clipping/buffer/resultado*.md clipping/buffer/foltyn_estado.json clipping/buffer/foltyn1.json clipping/buffer/foltyn1b.json /tmp/ 2>/dev/null || true
           git stash -q || true
           git pull -q --rebase origin "$GITHUB_REF_NAME"
-          cp /tmp/resultado*.md clipping/buffer/ 2>/dev/null || true
-          git add clipping/buffer/resultado*.md || true
+          for f in /tmp/resultado*.md /tmp/foltyn_estado.json /tmp/foltyn1.json /tmp/foltyn1b.json; do [ -f $f ] && cp $f clipping/buffer/; done
+          git add clipping/buffer/resultado*.md clipping/buffer/foltyn_estado.json clipping/buffer/foltyn1.json clipping/buffer/foltyn1b.json 2>/dev/null || true
           git commit -m "buffer: resultado" || exit 0
           git push origin HEAD:"$GITHUB_REF_NAME"

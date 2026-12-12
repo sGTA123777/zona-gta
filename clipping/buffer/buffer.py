@@ -168,6 +168,65 @@ def programar(plan_path):
         guardar()
 
 
+def rellenar(cola_path, estado_path, maximo=10, horas=((18, 30), (23, 30))):
+    """Mantiene la cola de Buffer llena (máx. 10) con los siguientes clips, 2 por día."""
+    import datetime as dt
+    cola = json.load(open(cola_path, encoding="utf-8"))
+    try:
+        estado = json.load(open(estado_path, encoding="utf-8"))
+    except FileNotFoundError:
+        estado = {"posts": []}
+    org = organizaciones()[0]["id"]
+    chans = {c["service"].lower(): c["id"] for c in canales(org)}
+    ahora = dt.datetime.now(dt.timezone.utc)
+    f = lambda x: dt.datetime.fromisoformat(x.replace("Z", "+00:00"))
+    hechos = {p["url"] for p in estado["posts"]}
+    futuros = [p for p in estado["posts"] if f(p["dueAt"]) > ahora]
+    ultimo = max([f(p["dueAt"]) for p in estado["posts"]] + [ahora + dt.timedelta(minutes=20)])
+    log(f"# Rellenar {cola_path}: {len(futuros)} en cola, {len(cola['clips']) - len(hechos)} por programar")
+
+    def siguiente(t):
+        d = t.date()
+        while True:
+            for h, m in horas:
+                c = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc)
+                if c > t:
+                    return c
+            d += dt.timedelta(days=1)
+
+    for c in cola["clips"]:
+        if len(futuros) >= maximo:
+            break
+        if c["url"] in hechos:
+            continue
+        ultimo = siguiente(ultimo)
+        due = ultimo.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        meta = {"youtube": dict(cola["youtube"], title=c["titulo"])}
+        inp = {"text": cola["texto"], "channelId": chans["youtube"], "schedulingType": "automatic",
+               "mode": "customScheduled", "dueAt": due,
+               "assets": [{"video": {"url": c["url"], "metadata": {"thumbnailOffset": 1000}}}], "metadata": meta}
+        try:
+            post = crear(inp)
+        except Exception as e:
+            log(f"- {c['titulo']}: ERROR {e}")
+            break
+        reg = {"titulo": c["titulo"], "url": c["url"], "post": post["id"], "dueAt": due}
+        estado["posts"].append(reg)
+        futuros.append(reg)
+        log(f"- {due} {c['titulo']} (post {post['id']})")
+        with open(estado_path, "w", encoding="utf-8") as fh:
+            json.dump(estado, fh, ensure_ascii=False, indent=1)
+        guardar()
+    # Copia legible para la tarea de links (lee foltyn1.json y foltyn1b.json)
+    lista = [{"archivo": p["url"].rsplit("/", 1)[-1], "dueAt": p["dueAt"], "titulo": p["titulo"],
+              "comentario": next((c.get("comentario") for c in cola["clips"] if c["url"] == p["url"]), "")}
+             for p in estado["posts"]]
+    json.dump({"nota": "Generado por rellenar desde foltyn_estado.json. Todo lo programado de Foltyn.", "posts": lista},
+              open("clipping/buffer/foltyn1.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"nota": "Vacío: todo está en foltyn1.json.", "posts": []},
+              open("clipping/buffer/foltyn1b.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
     if not KEY:
         log("Falta el secreto " + ("BUFFER_API_KEY_2" if CUENTA2 else "BUFFER_API_KEY"))
@@ -197,6 +256,8 @@ if __name__ == "__main__":
                 else:
                     d = gql(f"mutation($v:{tn}!){{ deletePost({arg['name']}:$v){{ __typename }} }}", {"v": pid})
                 log(f"- {pid}: {json.dumps(d['deletePost'])}")
+        elif sys.argv[1] == "rellenar":
+            rellenar(sys.argv[2], sys.argv[3])
         elif sys.argv[1] == "explorar":
             explorar()
         else:

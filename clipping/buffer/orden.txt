@@ -1,3 +1,3 @@
-borrar clipping/buffer/foltyn_borrar_v5.txt --cuenta2
-programar clipping/buffer/foltyn_v6.json --cuenta2
-# 2026-12-12T02:53:03
+borrar clipping/buffer/foltyn_borrar.txt --cuenta2
+rellenar clipping/buffer/foltyn_cola.json clipping/buffer/foltyn_estado.json --cuenta2
+# 2026-12-12T04:47:26
