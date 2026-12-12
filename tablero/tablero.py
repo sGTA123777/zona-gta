@@ -122,13 +122,42 @@ def tiktok(c):
 
 
 # ---------------- Instagram ----------------
+def instagram_api(c, tok):
+    """API oficial de Instagram (app de Meta de San, token en el secreto IG_TOKEN; dura 60 días)."""
+    G = "https://graph.instagram.com/v23.0/"
+    r = requests.get(G + "me", params={"fields": "username,followers_count,media_count", "access_token": tok}, timeout=30)
+    if not r.ok:
+        c["error"] = "El token de Instagram ya no sirve (dura 60 días): genera otro y ponlo en el secreto IG_TOKEN"
+        return
+    me = r.json()
+    c["seguidores"] = me.get("followers_count", 0)
+    c["n_videos"] = me.get("media_count", 0)
+    m = requests.get(G + "me/media", params={"fields": "id,caption,permalink,timestamp,like_count,comments_count",
+                                              "limit": 40, "access_token": tok}, timeout=30).json().get("data", [])
+    vids = []
+    for e in m:
+        ins = {}
+        for met in ("views,shares", "views"):
+            q = requests.get(G + e["id"] + "/insights", params={"metric": met, "access_token": tok}, timeout=30)
+            if q.ok:
+                ins = {d["name"]: (d.get("values") or [{}])[0].get("value", 0) for d in q.json().get("data", [])}
+                break
+        vids.append({"id": e["id"], "titulo": (e.get("caption") or "")[:120], "url": e.get("permalink"),
+                     "pub": dt.datetime.strptime(e["timestamp"], "%Y-%m-%dT%H:%M:%S%z").isoformat(),
+                     "vistas": ins.get("views", 0), "likes": e.get("like_count", 0),
+                     "coms": e.get("comments_count", 0), "shares": ins.get("shares", 0)})
+    c["videos"] = vids
+
+
 def instagram(c):
     u = c["usuario"]
+    if os.environ.get("IG_TOKEN"):
+        return instagram_api(c, os.environ["IG_TOKEN"])
     r = requests.get("https://i.instagram.com/api/v1/users/web_profile_info/", params={"username": u},
                      headers={"User-Agent": UA, "x-ig-app-id": "936619743392459"}, timeout=30)
     j = r.json() if r.ok else None
     if not (j and j.get("data", {}).get("user")):
-        c["error"] = f"Instagram no deja leer el perfil desde GitHub (HTTP {r.status_code}). Ábrelo con el botón."
+        c["error"] = f"Instagram no deja leer el perfil desde GitHub (HTTP {r.status_code}). Falta conectar la API oficial (secreto IG_TOKEN)."
         return
     us = j["data"]["user"]
     c["seguidores"] = us.get("edge_followed_by", {}).get("count", 0)
