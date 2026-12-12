@@ -230,7 +230,7 @@ def velocidad(c):
     base24 = mediana([v["v24"] for v in c["videos"] if v.get("v24") is not None])
     basevph = mediana([v["vph"] for v in c["videos"] if "vph" in v])
     for v in c["videos"]:
-        ritmo = v.get("v24") if v.get("v24") is not None else v.get("vph", 0) * 24
+        ritmo = v["v24"] if v.get("v24") is not None else (v["vistas"] if v.get("horas", 99) <= 24 else 0)
         normal = max(base24, basevph * 24, 50)
         v["viral"] = bool(ritmo >= 2.5 * normal and ritmo >= 300)
 
@@ -238,9 +238,11 @@ def velocidad(c):
 def resumen(cuentas):
     """Lo que sirve para decidir: top del día, mejor hora y duración (para leerlo también desde las tareas)."""
     todos = [dict(v, cuenta=c["id"], cuenta_nombre=c["nombre"], plataforma=c["plataforma"]) for c in cuentas for v in c["videos"]]
-    ritmo = lambda v: v["v24"] if v.get("v24") is not None else v.get("vph", 0) * min(v.get("horas", 24), 24)
-    top = sorted(todos, key=ritmo, reverse=True)[:8]
-    R = {"top24": [{k: v.get(k) for k in ("cuenta", "cuenta_nombre", "plataforma", "id", "titulo", "url", "thumb", "vistas", "v24", "vph", "viral", "retencion")} for v in top]}
+    ritmo = lambda v: v["v24"] if v.get("v24") is not None else (v["vistas"] if v.get("horas", 99) <= 24 else 0)
+    top = [v for v in sorted(todos, key=ritmo, reverse=True) if ritmo(v) > 0][:8]
+    for v in top:
+        v["ritmo"] = ritmo(v)
+    R = {"top24": [{k: v.get(k) for k in ("cuenta", "cuenta_nombre", "plataforma", "id", "titulo", "url", "thumb", "vistas", "v24", "ritmo", "vph", "viral", "retencion")} for v in top]}
     es = [v for v in todos if v["cuenta"] == "es" and v.get("horas", 0) >= 48]
     horas = {}
     for v in es:

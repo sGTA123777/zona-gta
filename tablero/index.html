@@ -187,7 +187,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const v24c=c=>c.v24!=null?c.v24:c.videos.some(v=>v.v24!=null)?c.videos.reduce((a,v)=>a+(v.v24||0),0):null;
 const chip=p=>`<span class="chip" style="background:${PLAT[p][1]}">${PLAT[p][0]}</span>`;
 const img=u=>u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
-const ritmo=v=>v.v24!=null?v.v24:(v.vph||0)*Math.min(v.horas||24,24);
+const ritmo=v=>v.ritmo!=null?v.ritmo:v.v24!=null?v.v24:(v.horas!=null&&v.horas<=24?v.vistas:0);
 
 async function cargar(){
   try{const r=await fetch("datos.json?t="+Date.now(),{cache:"no-store"});D=await r.json();pintar()}
@@ -213,7 +213,7 @@ function hero(){
 }
 function top(){
   const t=(D.resumen&&D.resumen.top24)||[];
-  if(!t.length){$("top").innerHTML=`<div class="empty">Sin videos todavía.</div>`;return}
+  if(!t.length){$("top").innerHTML=`<div class="empty">Todavía no hay datos de 24 h.</div>`;return}
   $("top").innerHTML=t.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener">
     <div class="th">${img(v.thumb)}<div class="rk">${i+1}</div>${v.viral?`<span class="badge">Viral</span>`:""}</div>
     <div class="bd"><div style="display:flex;gap:6px;align-items:center">${chip(v.plataforma)}<span style="font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(v.cuenta_nombre)}</span></div>
