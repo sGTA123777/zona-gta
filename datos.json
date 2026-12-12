@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T04:57:21+00:00",
+ "actualizado": "2026-12-12T04:58:46+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -20,7 +20,7 @@
    "url": "https://www.youtube.com/@ZONA_GTA99/shorts",
    "camp": null,
    "seguidores": 365,
-   "vistas_total": 366203,
+   "vistas_total": 366227,
    "n_videos": 41,
    "videos": [
     {
@@ -28,24 +28,24 @@
      "titulo": "Los Game Awards le arruinaron el final de GTA 6 😡 #gta6",
      "url": "https://youtube.com/shorts/VUy6oIj-baA",
      "pub": "2026-12-12T00:33:37+00:00",
-     "vistas": 1303,
+     "vistas": 1312,
      "likes": 12,
      "coms": 2,
      "shares": 0,
      "inter": 1.07,
-     "v24": 1303
+     "v24": 1312
     },
     {
      "id": "o6CLdf9vgwE",
      "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
      "url": "https://youtube.com/shorts/o6CLdf9vgwE",
      "pub": "2026-12-11T20:55:35+00:00",
-     "vistas": 3324,
+     "vistas": 3351,
      "likes": 79,
      "coms": 4,
      "shares": 0,
-     "inter": 2.5,
-     "v24": 3324
+     "inter": 2.48,
+     "v24": 3351
     },
     {
      "id": "hQDzNiIuHqE",
@@ -88,7 +88,7 @@
      "titulo": "La mansión de Tommy Vercetti SIGUE en GTA 6 😱 #gta6",
      "url": "https://youtube.com/shorts/ltDYk5E2Fgk",
      "pub": "2026-12-08T02:13:03+00:00",
-     "vistas": 9645,
+     "vistas": 9644,
      "likes": 71,
      "coms": 3,
      "shares": 0,
@@ -100,7 +100,7 @@
      "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
      "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
      "pub": "2026-12-07T22:44:20+00:00",
-     "vistas": 16755,
+     "vistas": 16750,
      "likes": 143,
      "coms": 1,
      "shares": 0,
@@ -124,7 +124,7 @@
      "titulo": "El tren de Big Smoke volvió en GTA 6 🚂 #gta6",
      "url": "https://youtube.com/shorts/KdxQwpdpmms",
      "pub": "2026-12-06T21:00:26+00:00",
-     "vistas": 6429,
+     "vistas": 6428,
      "likes": 127,
      "coms": 1,
      "shares": 0,
@@ -136,7 +136,7 @@
      "titulo": "Nunca te burles de un asaltante en GTA 6 😂 #gta6",
      "url": "https://youtube.com/shorts/JrrDLPDWKPc",
      "pub": "2026-12-06T17:00:36+00:00",
-     "vistas": 20396,
+     "vistas": 20393,
      "likes": 145,
      "coms": 1,
      "shares": 0,
@@ -208,7 +208,7 @@
      "titulo": "El túnel del Coyote está en GTA 6 😂🧱 #gta6",
      "url": "https://youtube.com/shorts/Dpwv6ImwXY8",
      "pub": "2026-11-29T21:26:48+00:00",
-     "vistas": 17723,
+     "vistas": 17721,
      "likes": 180,
      "coms": 5,
      "shares": 0,
@@ -528,7 +528,7 @@
      "v24": null
     }
    ],
-   "actualizado": "2026-12-12T04:57:21+00:00",
+   "actualizado": "2026-12-12T04:58:46+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -540,6 +540,11 @@
     [
      "2026-12-12T04:57:21+00:00",
      366203,
+     365
+    ],
+    [
+     "2026-12-12T04:58:46+00:00",
+     366227,
      365
     ]
    ]
@@ -594,7 +599,7 @@
      "meta": false
     }
    ],
-   "actualizado": "2026-12-12T04:57:21+00:00",
+   "actualizado": "2026-12-12T04:58:46+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -605,6 +610,11 @@
     ],
     [
      "2026-12-12T04:57:21+00:00",
+     578,
+     28
+    ],
+    [
+     "2026-12-12T04:58:46+00:00",
      578,
      28
     ]
@@ -620,7 +630,7 @@
    "vistas_total": 0,
    "n_videos": 1,
    "videos": [],
-   "actualizado": "2026-12-12T04:57:21+00:00",
+   "actualizado": "2026-12-12T04:58:46+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -631,6 +641,11 @@
     ],
     [
      "2026-12-12T04:57:21+00:00",
+     0,
+     11
+    ],
+    [
+     "2026-12-12T04:58:46+00:00",
      0,
      11
     ]
