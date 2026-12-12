@@ -63,6 +63,11 @@ def youtube(cuentas):
             if ids_g.get(c["id"]):
                 c["canal"] = ids_g[c["id"]]
                 continue
+            cid = canal_de_buffer()
+            if cid:
+                c["canal"] = ids_g[c["id"]] = cid
+                print("canal desde Buffer:", cid)
+                continue
             # 12-dic: el handle @PerfectosMentirososFan era de otra cuenta (FUNNIMALS). Busco por nombre exacto una sola vez (100 unidades).
             r = get(H, "search", part="snippet", q=c["titulo"], type="channel", maxResults=10)
             for it in r.get("items", []):
@@ -115,6 +120,31 @@ def retencion(H, c):
             v["se_quedo"] = round(100 * a["engagedViews"] / a["views"], 1) if a["views"] else None   # % que no deslizó
             v["subs"] = a["subscribersGained"]
             v["shares"] = a["shares"]
+
+
+def canal_de_buffer():
+    """El canal de YouTube conectado a la cuenta 1 de Buffer ES el de Perfectos Mentirosos Fan."""
+    key = os.environ.get("BUFFER_API_KEY")
+    if not key:
+        return None
+    def gql(q, v=None):
+        r = requests.post("https://api.buffer.com", json={"query": q, "variables": v or {}},
+                          headers={"Authorization": f"Bearer {key}"}, timeout=60).json()
+        if r.get("errors"):
+            print("buffer:", str(r["errors"])[:300])
+        return r.get("data") or {}
+    org = gql("query{ account{ organizations{ id } } }").get("account", {}).get("organizations", [{}])[0].get("id")
+    if not org:
+        return None
+    for campos in ("id name service serviceId", "id name service externalLink"):
+        chs = gql("query($o:OrganizationId!){ channels(input:{organizationId:$o}){ %s } }" % campos, {"o": org}).get("channels")
+        for ch in chs or []:
+            if ch.get("service") == "youtube":
+                m = re.search(r"UC[\w-]{22}", (ch.get("serviceId") or "") + " " + (ch.get("externalLink") or ""))
+                print("buffer youtube:", ch)
+                if m:
+                    return m.group(0)
+    return None
 
 
 # ---------------- TikTok ----------------
