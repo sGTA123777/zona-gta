@@ -1,0 +1,25 @@
+name: fuentes_foltyn
+on:
+  push:
+    branches: ['claude/project-thread-lrsoj7']
+    paths: ['clipping/investigacion/fuentes_drive.txt']
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gdown && bash motor/instalar_ffmpeg.sh
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p out
+          while read id nombre; do
+            [ -z "$id" ] && continue
+            gdown -q "https://drive.google.com/uc?id=$id" -O "/tmp/$nombre.mp4" || { echo "fallo $id"; continue; }
+            ffmpeg -v error -y -i "/tmp/$nombre.mp4" -c:v libx264 -crf 22 -preset veryfast -c:a aac -b:a 160k "out/$nombre.mp4"
+            rm -f "/tmp/$nombre.mp4"; ls -la out
+          done < clipping/investigacion/fuentes_drive.txt
+          gh release delete fuentes-foltyn -y --cleanup-tag 2>/dev/null || true
+          gh release create fuentes-foltyn out/*.mp4 --title fuentes-foltyn --notes "videos fuente de Foltyn (solo para recortar)"
