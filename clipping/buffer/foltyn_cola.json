@@ -1,13 +1,6 @@
 {
- "nota": "Cola de Foltyn (GTA 6 Moments, cuenta 2 de Buffer). Orden = orden de publicación. Para agregar clips frescos, ponlos ARRIBA de los que aún no se programan. La corrida diaria 'rellenar' mantiene 10 en Buffer, 2 por día (11:30 y 16:30 Hermosillo). Lo ya programado está en foltyn_estado.json.",
+ "nota": "Cola de Foltyn (GTA 6 Moments, cuenta 2 de Buffer). Orden = orden de salida; lo fresco ARRIBA. Cada mañana 7:17 'rellenar' programa solo lo del día (11:30 y 16:30 Hermosillo), y solo si la PC dio latido en las últimas 20 h.",
  "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
- "youtube": {
-  "categoryId": "20",
-  "madeForKids": false,
-  "privacy": "public",
-  "type": "short",
-  "notifySubscribers": true
- },
  "clips": [
   {
    "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/f95840ff5c1cf3bbe5c8c05d899e24a376402a6a/clipping/foltyn_v6/nuevos_11dic/g1-carro.mp4",
@@ -84,5 +77,28 @@
    "titulo": "Cops can't recognize you in a suit 💀",
    "comentario": "walked right past them with the bags 💀 smartest heist ever?"
   }
- ]
+ ],
+ "redes": {
+  "youtube": {
+   "categoryId": "20",
+   "madeForKids": false,
+   "privacy": "public",
+   "type": "short",
+   "notifySubscribers": true
+  }
+ },
+ "horas": [
+  [
+   18,
+   30
+  ],
+  [
+   23,
+   30
+  ]
+ ],
+ "horizonte_horas": 24,
+ "maximo": 10,
+ "salida": "clipping/buffer/foltyn1.json",
+ "latido": true
 }

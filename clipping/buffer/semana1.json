@@ -1,181 +1,27 @@
 {
- "nota": "v2. 2 por día: 2 pm y 7 pm Hermosillo (3 pm y 8 pm CDMX), 12 al 14 de dic.",
- "base_url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2",
+ "nota": "Generado por rellenar desde clipping/buffer/pm_estado.json. Todo lo programado.",
  "posts": [
   {
    "archivo": "1-venganza.mp4",
    "dueAt": "2026-12-12T21:00:00.000Z",
    "titulo": "\"Soy el error que cometiste al pensar que nadie vendría por ti\" 🖤",
-   "texto": "\"Soy el error que cometiste al pensar que nadie vendría por ti\" 🖤\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "\"Soy el error que cometiste al pensar que nadie vendría por ti\" 🖤 #PerfectosMentirosos",
-       "categoryId": "24",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    },
-    "tiktok": {
-     "metadata": {
-      "tiktok": {
-       "isBrandedContent": true
-      }
-     }
-    },
-    "instagram": {
-     "metadata": {
-      "instagram": {
-       "type": "reel",
-       "shouldShareToFeed": true
-      }
-     }
-    }
-   }
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "comentario": "¿qué creen que le hizo Aegan? sin spoilers 🤐"
   },
   {
    "archivo": "2-cash.mp4",
    "dueAt": "2026-12-13T02:00:00.000Z",
    "titulo": "El último hermano es el más peligroso 🃏",
-   "texto": "El último hermano es el más peligroso 🃏\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "El último hermano es el más peligroso 🃏 #PerfectosMentirosos",
-       "categoryId": "24",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    },
-    "tiktok": {
-     "metadata": {
-      "tiktok": {
-       "isBrandedContent": true
-      }
-     }
-    },
-    "instagram": {
-     "metadata": {
-      "instagram": {
-       "type": "reel",
-       "shouldShareToFeed": true
-      }
-     }
-    }
-   }
-  },
-  {
-   "archivo": "3-artie.mp4",
-   "dueAt": "2026-12-13T21:00:00.000Z",
-   "titulo": "\"He googleado tu apellido, pero no he encontrado nada\" 👀",
-   "texto": "\"He googleado tu apellido, pero no he encontrado nada\" 👀\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "\"He googleado tu apellido, pero no he encontrado nada\" 👀 #PerfectosMentirosos",
-       "categoryId": "24",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    },
-    "tiktok": {
-     "metadata": {
-      "tiktok": {
-       "isBrandedContent": true
-      }
-     }
-    },
-    "instagram": {
-     "metadata": {
-      "instagram": {
-       "type": "reel",
-       "shouldShareToFeed": true
-      }
-     }
-    }
-   }
-  },
-  {
-   "archivo": "4-apuesta.mp4",
-   "dueAt": "2026-12-14T02:00:00.000Z",
-   "titulo": "\"Porque Aegan siempre gana\"... hasta que ella pidió jugar 🃏",
-   "texto": "\"Porque Aegan siempre gana\"... hasta que ella pidió jugar 🃏\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "\"Porque Aegan siempre gana\"... hasta que ella pidió jugar 🃏 #PerfectosMentirosos",
-       "categoryId": "24",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    },
-    "tiktok": {
-     "metadata": {
-      "tiktok": {
-       "isBrandedContent": true
-      }
-     }
-    },
-    "instagram": {
-     "metadata": {
-      "instagram": {
-       "type": "reel",
-       "shouldShareToFeed": true
-      }
-     }
-    }
-   }
-  },
-  {
-   "archivo": "5-plan.mp4",
-   "dueAt": "2026-12-14T21:00:00.000Z",
-   "titulo": "Jude y Aegan se odian... ¿o no? 🖤",
-   "texto": "Jude y Aegan se odian... ¿o no? 🖤\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Jude y Aegan se odian... ¿o no? 🖤 #PerfectosMentirosos",
-       "categoryId": "24",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    },
-    "tiktok": {
-     "metadata": {
-      "tiktok": {
-       "isBrandedContent": true
-      }
-     }
-    },
-    "instagram": {
-     "metadata": {
-      "instagram": {
-       "type": "reel",
-       "shouldShareToFeed": true
-      }
-     }
-    }
-   }
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "comentario": "¿team Aegan, Adrik o Aleix? 👇"
   }
  ]
 }

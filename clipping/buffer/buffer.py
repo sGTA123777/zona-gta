@@ -168,22 +168,38 @@ def programar(plan_path):
         guardar()
 
 
-def rellenar(cola_path, estado_path, maximo=10, horas=((18, 30), (23, 30))):
-    """Mantiene la cola de Buffer llena (máx. 10) con los siguientes clips, 2 por día."""
+def rellenar(cola_path, estado_path):
+    """Programa en Buffer los siguientes clips de una cola, solo dentro del horizonte
+    (normalmente lo del día) y solo si la PC de San dio latido hace poco. Así, si la PC
+    está apagada, los clips se guardan para otro día en vez de salir sin mandarse a Content Rewards."""
     import datetime as dt
     cola = json.load(open(cola_path, encoding="utf-8"))
     try:
         estado = json.load(open(estado_path, encoding="utf-8"))
     except FileNotFoundError:
         estado = {"posts": []}
-    org = organizaciones()[0]["id"]
-    chans = {c["service"].lower(): c["id"] for c in canales(org)}
     ahora = dt.datetime.now(dt.timezone.utc)
     f = lambda x: dt.datetime.fromisoformat(x.replace("Z", "+00:00"))
+    log(f"# Rellenar {cola_path}")
+    if cola.get("latido", True):
+        try:
+            lat = f(open("clipping/buffer/latido.txt").read().strip().split()[0])
+        except Exception:
+            lat = None
+        horas_lat = (ahora - lat).total_seconds() / 3600 if lat else 999
+        log(f"Último latido de la PC: {lat} (hace {horas_lat:.1f} h)")
+        if horas_lat > cola.get("latido_max_horas", 20):
+            log("PAUSADO: la PC no ha dado latido. No programo nada nuevo para no perder clips.")
+            guardar()
+            raise SystemExit(2)
+    org = organizaciones()[0]["id"]
+    chans = {c["service"].lower(): c["id"] for c in canales(org)}
+    horas = sorted(tuple(h) for h in cola.get("horas", [[18, 30], [23, 30]]))
+    limite = ahora + dt.timedelta(hours=cola.get("horizonte_horas", 16))
     hechos = {p["url"] for p in estado["posts"]}
     futuros = [p for p in estado["posts"] if f(p["dueAt"]) > ahora]
     ultimo = max([f(p["dueAt"]) for p in estado["posts"]] + [ahora + dt.timedelta(minutes=20)])
-    log(f"# Rellenar {cola_path}: {len(futuros)} en cola, {len(cola['clips']) - len(hechos)} por programar")
+    log(f"{len(futuros)} en cola, {len([c for c in cola['clips'] if c['url'] not in hechos])} por programar, horizonte {limite:%Y-%m-%d %H:%M} UTC")
 
     def siguiente(t):
         d = t.date()
@@ -195,36 +211,46 @@ def rellenar(cola_path, estado_path, maximo=10, horas=((18, 30), (23, 30))):
             d += dt.timedelta(days=1)
 
     for c in cola["clips"]:
-        if len(futuros) >= maximo:
-            break
-        if c["url"] in hechos:
+        if len(futuros) >= cola.get("maximo", 10) or c["url"] in hechos:
             continue
-        ultimo = siguiente(ultimo)
-        due = ultimo.strftime("%Y-%m-%dT%H:%M:%S.000Z")
-        meta = {"youtube": dict(cola["youtube"], title=c["titulo"])}
-        inp = {"text": cola["texto"], "channelId": chans["youtube"], "schedulingType": "automatic",
-               "mode": "customScheduled", "dueAt": due,
-               "assets": [{"video": {"url": c["url"], "metadata": {"thumbnailOffset": 1000}}}], "metadata": meta}
-        try:
-            post = crear(inp)
-        except Exception as e:
-            log(f"- {c['titulo']}: ERROR {e}")
+        cand = siguiente(ultimo)
+        if cand > limite:
             break
-        reg = {"titulo": c["titulo"], "url": c["url"], "post": post["id"], "dueAt": due}
-        estado["posts"].append(reg)
-        futuros.append(reg)
-        log(f"- {due} {c['titulo']} (post {post['id']})")
+        ultimo = cand
+        due = cand.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        reg = {"titulo": c["titulo"], "url": c["url"], "dueAt": due, "posts": {}}
+        for red, meta in cola["redes"].items():
+            if red not in chans:
+                log(f"- {red}: no conectado")
+                continue
+            m = dict(meta)
+            if red == "youtube":
+                m["title"] = c.get("titulo_yt", c["titulo"])[:100]
+            inp = {"text": c.get("texto", cola.get("texto", "")), "channelId": chans[red], "schedulingType": "automatic",
+                   "mode": "customScheduled", "dueAt": due,
+                   "assets": [{"video": {"url": c["url"], "metadata": {"thumbnailOffset": 1000}}}], "metadata": {red: m}}
+            try:
+                reg["posts"][red] = crear(inp)["id"]
+                log(f"- {due} {red}: {c['titulo']} (post {reg['posts'][red]})")
+            except Exception as e:
+                log(f"- {due} {red}: ERROR {e}")
+        if reg["posts"]:
+            estado["posts"].append(reg)
+            futuros.append(reg)
         with open(estado_path, "w", encoding="utf-8") as fh:
             json.dump(estado, fh, ensure_ascii=False, indent=1)
         guardar()
-    # Copia legible para la tarea de links (lee foltyn1.json y foltyn1b.json)
-    lista = [{"archivo": p["url"].rsplit("/", 1)[-1], "dueAt": p["dueAt"], "titulo": p["titulo"],
-              "comentario": next((c.get("comentario") for c in cola["clips"] if c["url"] == p["url"]), "")}
-             for p in estado["posts"]]
-    json.dump({"nota": "Generado por rellenar desde foltyn_estado.json. Todo lo programado de Foltyn.", "posts": lista},
-              open("clipping/buffer/foltyn1.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump({"nota": "Vacío: todo está en foltyn1.json.", "posts": []},
-              open("clipping/buffer/foltyn1b.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # Copia legible para la tarea de links
+    if cola.get("salida"):
+        lista = []
+        for p in estado["posts"]:
+            c = next((x for x in cola["clips"] if x["url"] == p["url"]), {})
+            lista.append({"archivo": p["url"].rsplit("/", 1)[-1], "dueAt": p["dueAt"], "titulo": p["titulo"],
+                          "redes": sorted(p.get("posts", {}) or ["youtube"]), "comentario": c.get("comentario", "")})
+        json.dump({"nota": f"Generado por rellenar desde {estado_path}. Todo lo programado.", "posts": lista},
+                  open(cola["salida"], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not futuros:
+        log("Nada programado hacia adelante (cola terminada o fuera del horizonte).")
 
 
 if __name__ == "__main__":
