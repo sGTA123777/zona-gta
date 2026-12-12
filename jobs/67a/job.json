@@ -4,13 +4,12 @@
  "formato": "emocional narrado Orus, abuelita de 82 años en asilo de Francia, cierre suscríbete en loop (A/B)",
  "texto": "Esta abuelita de ochenta y dos años encontró en GTA 6 lo que nadie le pudo dar. Se llama Jacqueline, vive en un asilo en Francia y hace poco perdió a su esposo. Dice que cuando agarra el control, se le olvida toda la tristeza. Suscríbete, y entérate por qué…",
  "brutas": {
-  "v3": "https://github.com/sGTA123777/zona-gta/releases/download/fu-67a/v3.mp4",
-  "v2": "https://github.com/sGTA123777/zona-gta/releases/download/fu-66a/v1.mp4"
+  "v3": "https://github.com/sGTA123777/zona-gta/releases/download/fu-67a/v3.mp4"
  },
  "tomas": {
   "hook": [
    "v3",
-   19.2,
+   23.4,
    560,
    170,
    1100,
@@ -20,8 +19,8 @@
   ],
   "hook_b": [
    "v3",
-   23.4,
-   560,
+   16.0,
+   520,
    170,
    1100,
    2.6,
@@ -65,16 +64,6 @@
    170,
    1100,
    1.4,
-   "",
-   "panel"
-  ],
-  "jason": [
-   "v2",
-   89.0,
-   540,
-   0,
-   900,
-   1.6,
    "",
    "panel"
   ],
@@ -133,7 +122,7 @@
  ],
  "audio_juego": [
   "tele.mp4",
-  "jason.mp4"
+  "manos.mp4"
  ],
  "kw": [
   "GTA 6",
