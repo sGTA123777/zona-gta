@@ -118,12 +118,14 @@ CREATE = """mutation($i:CreatePostInput!){ createPost(input:$i){
 
 def crear(inp):
     espera = 10
-    for intento in range(12):
+    for intento in range(6):
         d = gql(CREATE, {"i": inp})["createPost"]
         if d.get("post"):
             return d["post"]
         msg = d.get("message", "")
-        if any(k in msg.lower() for k in ("process", "ready", "not found", "pending")) and intento < 11:
+        log(f"  intento {intento+1}: {msg[:300]}")
+        guardar()
+        if any(k in msg.lower() for k in ("process", "ready", "pending")) and intento < 5:
             time.sleep(espera)
             espera = min(espera * 2, 60)
             continue

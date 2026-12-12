@@ -1,3 +1,2 @@
-programar clipping/buffer/semana1.json
-programar clipping/buffer/foltyn1.json --cuenta2
-# 2026-12-12T00:35:59
+programar clipping/buffer/foltyn1b.json --cuenta2
+# 2026-12-12T00:56:35
