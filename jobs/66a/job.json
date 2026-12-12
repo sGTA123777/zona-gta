@@ -9,17 +9,17 @@
  "tomas": {
   "hook": [
    "v1",
-   101.0,
+   99.4,
    540,
    0,
    900,
-   2.6,
+   2.4,
    "",
    "full"
   ],
   "hook_b": [
    "v1",
-   100.2,
+   99.2,
    540,
    0,
    900,
@@ -79,23 +79,33 @@
   ],
   "cansado": [
    "v1",
-   100.6,
-   540,
-   0,
-   900,
-   2.4,
-   "",
-   "panel"
-  ],
-  "remate": [
-   "v1",
-   102.2,
+   98.6,
    540,
    0,
    900,
    1.6,
    "",
+   "panel"
+  ],
+  "remate": [
+   "v1",
+   102.0,
+   540,
+   0,
+   900,
+   1.4,
+   "",
    "full"
+  ],
+  "jcorre2": [
+   "v1",
+   92.0,
+   540,
+   0,
+   900,
+   2.6,
+   "",
+   "panel"
   ]
  },
  "gancho": [
@@ -140,7 +150,12 @@
    "hold"
   ],
   [
-   "Rockstar le puso condición física real… y Jason no tiene",
+   "Rockstar le puso condición física real…",
+   "clip:jcorre2@0",
+   "hold"
+  ],
+  [
+   "y Jason no tiene",
    "clip:remate@0",
    "punch"
   ]
