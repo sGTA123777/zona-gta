@@ -1,0 +1,57 @@
+{
+ "nombre": "Amazon Prime Video Mexico - Perfectos Mentirosos (ClipHaus)",
+ "prueba": false,
+ "activa": true,
+ "revisada": "2026-12-11 (Notion de reglas + resumen de la campaña)",
+ "url_campana": "https://contentrewards.com/c/campaigns/9bf3ce23-c93b-4276-ae83-693492f1f62e",
+ "reglas_url": "https://app.notion.com/p/PERFECTOS-MENTIROSOS-CAMPAIGN-RULES-4210395e47eb81e9ba18f39bee6e9f0d",
+ "youtube": "channel/UCfbq0Bm-_valiLVi2Im6LJQ",
+ "idioma": "es",
+ "plataformas": [
+  "TikTok",
+  "Instagram Reels",
+  "YouTube Shorts"
+ ],
+ "pago_por_mil": 0.5,
+ "minimo_usd": 1.5,
+ "tope_usd": 175,
+ "vistas_minimas": 3000,
+ "engagement_min": 0.35,
+ "publico_mexico_min": 60,
+ "aviso_publicidad": "#ad",
+ "hashtags": [
+  "#PerfectosMentirosos",
+  "#PrimeVideo"
+ ],
+ "frases_obligatorias": [
+  "@primevideomx",
+  "Perfectos Mentirosos, ya disponible en Prime Video.",
+  "Mira Perfectos Mentirosos en Prime Video."
+ ],
+ "subtitulo_obligatorio": "Perfectos Mentirosos, ya disponible en Prime Video.",
+ "duracion": [
+  15,
+  59
+ ],
+ "camara": null,
+ "logo": "",
+ "reglas": [
+  "Vivir en México; al menos 60 % del público de la cuenta en México.",
+  "Todo en español y pensado para público mexicano.",
+  "Mínimo 3,000 vistas y 0.35 % de engagement por clip para que cuente.",
+  "El texto obligatorio va EN EL PIE DE FOTO (no en un comentario) y también como subtítulo en el video.",
+  "Pie de foto: las 2 frases obligatorias + #PerfectosMentirosos #PrimeVideo #ad + @primevideomx.",
+  "Enfoque: historia de Jude y Aegan, momentos emocionales, ganchos fuertes, que el público mexicano comente.",
+  "Nada de vistas/likes/seguidores comprados, bots, promoción pagada, spam, subidas repetidas ni duplicados."
+ ],
+ "vocabulario": "Perfectos Mentirosos. Jude Derry, Aegan Cash, Adrik Cash, Aleix Cash, los hermanos Cash, Artie, Tagus, beca Cash.",
+ "sin_subtitulos": [
+  "plan"
+ ],
+ "reemplazos": {
+  "tamalito": "el mediano.",
+  "hueja": "oveja",
+  "primogenito": "primogénito.",
+  "primogenito.": "primogénito."
+ }
+}
