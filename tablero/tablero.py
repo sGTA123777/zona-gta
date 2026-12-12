@@ -31,8 +31,8 @@ CUENTAS = [
      "url": "https://studio.youtube.com/", "camp": None},
     {"id": "foltyn", "nombre": "Clips Foltyn", "plataforma": "youtube", "canal": "UCR6saDKyQyG1uK2DaESsBkA",
      "url": "https://studio.youtube.com/", "camp": "foltyn"},
-    {"id": "pm_yt", "nombre": "Perfectos Mentirosos", "plataforma": "youtube", "handle": "@PerfectosMentirososFan",
-     "url": "https://www.youtube.com/@PerfectosMentirososFan/shorts", "camp": "prime"},
+    {"id": "pm_yt", "nombre": "Perfectos Mentirosos", "plataforma": "youtube", "titulo": "Perfectos Mentirosos Fan", "canal": "UC_pCWxUcRU4CGbS114Eq03Q",
+     "url": "https://studio.youtube.com/", "camp": "prime"},
     {"id": "pm_tt", "nombre": "Perfectos Mentirosos", "plataforma": "tiktok", "usuario": "perfectosmentirosos.fan",
      "url": "https://www.tiktok.com/@perfectosmentirosos.fan", "camp": "prime"},
     {"id": "pm_ig", "nombre": "Perfectos Mentirosos", "plataforma": "instagram", "usuario": "perfectosmentirosos.fan",
@@ -57,11 +57,25 @@ def inter(v):
 def youtube(cuentas):
     from radar import token, get, videos
     H = token()
+    ids_g = leer("ids.json", {})
     for c in cuentas:
         if "canal" not in c:
-            r = get(H, "channels", part="id", forHandle=c["handle"])
-            if r.get("items"):
-                c["canal"] = r["items"][0]["id"]
+            if ids_g.get(c["id"]):
+                c["canal"] = ids_g[c["id"]]
+                continue
+            cid = canal_de_buffer()
+            if cid:
+                c["canal"] = ids_g[c["id"]] = cid
+                print("canal desde Buffer:", cid)
+                continue
+            # 12-dic: el handle @PerfectosMentirososFan era de otra cuenta (FUNNIMALS). Busco por nombre exacto una sola vez (100 unidades).
+            r = get(H, "search", part="snippet", q=c["titulo"], type="channel", maxResults=10)
+            for it in r.get("items", []):
+                if it["snippet"]["title"].strip().lower() == c["titulo"].lower():
+                    c["canal"] = ids_g[c["id"]] = it["snippet"]["channelId"]
+                    print("canal encontrado:", c["titulo"], c["canal"])
+                    break
+    json.dump(ids_g, open(os.path.join(OUT, "ids.json"), "w"))
     ids = [c["canal"] for c in cuentas if c.get("canal")]
     info = {i["id"]: i for i in get(H, "channels", part="snippet,statistics,contentDetails", id=",".join(ids)).get("items", [])}
     for c in cuentas:
@@ -106,6 +120,31 @@ def retencion(H, c):
             v["se_quedo"] = round(100 * a["engagedViews"] / a["views"], 1) if a["views"] else None   # % que no deslizó
             v["subs"] = a["subscribersGained"]
             v["shares"] = a["shares"]
+
+
+def canal_de_buffer():
+    """El canal de YouTube conectado a la cuenta 1 de Buffer ES el de Perfectos Mentirosos Fan."""
+    key = os.environ.get("BUFFER_API_KEY")
+    if not key:
+        return None
+    def gql(q, v=None):
+        r = requests.post("https://api.buffer.com", json={"query": q, "variables": v or {}},
+                          headers={"Authorization": f"Bearer {key}"}, timeout=60).json()
+        if r.get("errors"):
+            print("buffer:", str(r["errors"])[:300])
+        return r.get("data") or {}
+    org = gql("query{ account{ organizations{ id } } }").get("account", {}).get("organizations", [{}])[0].get("id")
+    if not org:
+        return None
+    for campos in ("id name service serviceId", "id name service externalLink"):
+        chs = gql("query($o:OrganizationId!){ channels(input:{organizationId:$o}){ %s } }" % campos, {"o": org}).get("channels")
+        for ch in chs or []:
+            if ch.get("service") == "youtube":
+                m = re.search(r"UC[\w-]{22}", (ch.get("serviceId") or "") + " " + (ch.get("externalLink") or ""))
+                print("buffer youtube:", ch)
+                if m:
+                    return m.group(0)
+    return None
 
 
 # ---------------- TikTok ----------------
@@ -266,6 +305,11 @@ def main():
     viejo = {c["id"]: c for c in leer("datos.json", {}).get("cuentas", [])}
     hist = leer("historial.json", {"cuentas": {}, "videos": {}})
     cuentas = [dict(c) for c in CUENTAS]
+    if hist.get("pm_yt_v") != 2:   # 12-dic: antes se leía otra cuenta (FUNNIMALS); borro ese historial una vez
+        hist["cuentas"].pop("pm_yt", None)
+        hist["videos"] = {k: v for k, v in hist["videos"].items() if not k.startswith("pm_yt:")}
+        viejo.pop("pm_yt", None)
+        hist["pm_yt_v"] = 2
 
     try:
         youtube([c for c in cuentas if c["plataforma"] == "youtube"])
@@ -324,7 +368,7 @@ def main():
     hist["videos"] = {k: v for k, v in hist["videos"].items() if v}
     # quito llaves internas
     for c in cuentas:
-        for k in ("canal", "handle", "usuario"):
+        for k in ("canal", "handle", "usuario", "titulo"):
             c.pop(k, None)
     datos = {"actualizado": ts, "campanas": CAMP, "resumen": resumen(cuentas), "cuentas": cuentas}
     json.dump(datos, open(os.path.join(OUT, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
