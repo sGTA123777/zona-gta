@@ -79,7 +79,33 @@ def youtube(cuentas):
         V = videos(H, vids) if vids else {}
         c["videos"] = [{"id": v["id"], "titulo": v["titulo"], "url": f"https://youtube.com/shorts/{v['id']}",
                         "pub": v["pub"].isoformat(), "vistas": v["vistas"], "likes": v["likes"], "coms": v["coms"],
-                        "shares": 0} for v in sorted(V.values(), key=lambda v: v["pub"], reverse=True)]
+                        "shares": 0, "dur": v["dur"], "thumb": f"https://i.ytimg.com/vi/{v['id']}/mqdefault.jpg"}
+                       for v in sorted(V.values(), key=lambda v: v["pub"], reverse=True)]
+        if c["id"] == "es":
+            try:
+                retencion(H, c)
+            except Exception as e:
+                print("retención falló:", e)
+
+
+def retencion(H, c):
+    """Retención REAL (YouTube Analytics, últimos 90 días). El token es del canal de Shorts en español."""
+    hoy = dt.date.today()
+    r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=H, timeout=60, params={
+        "ids": "channel==MINE", "startDate": (hoy - dt.timedelta(days=90)).isoformat(), "endDate": hoy.isoformat(),
+        "dimensions": "video", "metrics": "views,engagedViews,averageViewPercentage,averageViewDuration,subscribersGained,shares",
+        "sort": "-views", "maxResults": 200})
+    if not r.ok:
+        print("analytics", r.status_code, r.text[:200]); return
+    j = r.json(); cols = [h["name"] for h in j.get("columnHeaders", [])]
+    por = {f[0]: dict(zip(cols, f)) for f in j.get("rows", [])}
+    for v in c["videos"]:
+        a = por.get(v["id"])
+        if a:
+            v["retencion"] = round(a["averageViewPercentage"], 1)          # % del Short que ven en promedio
+            v["se_quedo"] = round(100 * a["engagedViews"] / a["views"], 1) if a["views"] else None   # % que no deslizó
+            v["subs"] = a["subscribersGained"]
+            v["shares"] = a["shares"]
 
 
 # ---------------- TikTok ----------------
@@ -112,7 +138,8 @@ def tiktok(c):
                      "url": e.get("url") or f"https://www.tiktok.com/@{u}/video/{e.get('id')}",
                      "pub": dt.datetime.fromtimestamp(ts, dt.timezone.utc).isoformat() if ts else None,
                      "vistas": e.get("view_count") or 0, "likes": e.get("like_count") or 0,
-                     "coms": e.get("comment_count") or 0, "shares": e.get("repost_count") or 0})
+                     "coms": e.get("comment_count") or 0, "shares": e.get("repost_count") or 0,
+                     "dur": e.get("duration"), "thumb": ((e.get("thumbnails") or [{}])[-1]).get("url")})
     if vids:
         c["videos"] = vids
     elif c.get("n_videos"):
@@ -132,7 +159,7 @@ def instagram_api(c, tok):
     me = r.json()
     c["seguidores"] = me.get("followers_count", 0)
     c["n_videos"] = me.get("media_count", 0)
-    m = requests.get(G + "me/media", params={"fields": "id,caption,permalink,timestamp,like_count,comments_count",
+    m = requests.get(G + "me/media", params={"fields": "id,caption,permalink,timestamp,like_count,comments_count,thumbnail_url,media_url",
                                               "limit": 40, "access_token": tok}, timeout=30).json().get("data", [])
     vids = []
     for e in m:
@@ -145,7 +172,8 @@ def instagram_api(c, tok):
         vids.append({"id": e["id"], "titulo": (e.get("caption") or "")[:120], "url": e.get("permalink"),
                      "pub": dt.datetime.strptime(e["timestamp"], "%Y-%m-%dT%H:%M:%S%z").isoformat(),
                      "vistas": ins.get("views", 0), "likes": e.get("like_count", 0),
-                     "coms": e.get("comments_count", 0), "shares": ins.get("shares", 0)})
+                     "coms": e.get("comments_count", 0), "shares": ins.get("shares", 0),
+                     "thumb": e.get("thumbnail_url") or e.get("media_url")})
     c["videos"] = vids
 
 
@@ -173,6 +201,62 @@ def instagram(c):
                      "likes": n.get("edge_liked_by", {}).get("count") or n.get("edge_media_preview_like", {}).get("count", 0),
                      "coms": n.get("edge_media_to_comment", {}).get("count", 0), "shares": 0})
     c["videos"] = vids
+
+
+HMO = dt.timezone(dt.timedelta(hours=-7))
+
+
+def por_dia(serie):
+    """Vistas ganadas por día (hora de Hermosillo), con el último dato de cada día."""
+    ult = {}
+    for ts, vis, _ in serie:
+        ult[dt.datetime.fromisoformat(ts).astimezone(HMO).date().isoformat()] = vis
+    d = sorted(ult.items())
+    return [[d[i][0], d[i][1] - d[i - 1][1]] for i in range(1, len(d))][-14:]
+
+
+def mediana(xs):
+    xs = sorted(xs)
+    return xs[len(xs) // 2] if xs else 0
+
+
+def velocidad(c):
+    """vph = vistas por hora desde que salió; viral = va muy por encima de lo normal de esa cuenta."""
+    for v in c["videos"]:
+        if v.get("pub"):
+            h = max((AHORA - dt.datetime.fromisoformat(v["pub"])).total_seconds() / 3600, 0.5)
+            v["horas"] = round(h, 1)
+            v["vph"] = round(v["vistas"] / h, 1)
+    base24 = mediana([v["v24"] for v in c["videos"] if v.get("v24") is not None])
+    basevph = mediana([v["vph"] for v in c["videos"] if "vph" in v])
+    for v in c["videos"]:
+        ritmo = v.get("v24") if v.get("v24") is not None else v.get("vph", 0) * 24
+        normal = max(base24, basevph * 24, 50)
+        v["viral"] = bool(ritmo >= 2.5 * normal and ritmo >= 300)
+
+
+def resumen(cuentas):
+    """Lo que sirve para decidir: top del día, mejor hora y duración (para leerlo también desde las tareas)."""
+    todos = [dict(v, cuenta=c["id"], cuenta_nombre=c["nombre"], plataforma=c["plataforma"]) for c in cuentas for v in c["videos"]]
+    ritmo = lambda v: v["v24"] if v.get("v24") is not None else v.get("vph", 0) * min(v.get("horas", 24), 24)
+    top = sorted(todos, key=ritmo, reverse=True)[:8]
+    R = {"top24": [{k: v.get(k) for k in ("cuenta", "cuenta_nombre", "plataforma", "id", "titulo", "url", "thumb", "vistas", "v24", "vph", "viral", "retencion")} for v in top]}
+    es = [v for v in todos if v["cuenta"] == "es" and v.get("horas", 0) >= 48]
+    horas = {}
+    for v in es:
+        horas.setdefault(dt.datetime.fromisoformat(v["pub"]).astimezone(HMO).hour, []).append(v["vistas"])
+    R["por_hora"] = [[h, mediana(x), len(x)] for h, x in sorted(horas.items())]
+    cajas = [("menos de 20 s", 0, 20), ("20-35 s", 20, 35), ("35-50 s", 35, 50), ("más de 50 s", 50, 9999)]
+    R["por_duracion"] = [[n, mediana([v["vistas"] for v in es if v.get("dur") and a <= v["dur"] < b]),
+                          len([v for v in es if v.get("dur") and a <= v["dur"] < b])] for n, a, b in cajas]
+    ret = sorted([v for v in es if v.get("retencion") is not None], key=lambda v: v["vistas"], reverse=True)
+    if len(ret) >= 6:
+        t = len(ret) // 3
+        R["retencion"] = {"top": round(sum(v["retencion"] for v in ret[:t]) / t, 1),
+                          "resto": round(sum(v["retencion"] for v in ret[-t:]) / t, 1),
+                          "se_quedo_top": round(sum(v.get("se_quedo") or 0 for v in ret[:t]) / t, 1),
+                          "se_quedo_resto": round(sum(v.get("se_quedo") or 0 for v in ret[-t:]) / t, 1)}
+    return R
 
 
 def main():
@@ -231,12 +315,16 @@ def main():
         c["v24"] = c.get("vistas_total", 0) - antes[-1][1] if antes else None
         c["s24"] = c.get("seguidores", 0) - antes[-1][2] if antes else None
         c["serie"] = hist["cuentas"][c["id"]][-48 * 7:]   # 7 días para la gráfica
+        a48 = [p for p in hist["cuentas"][c["id"]] if p[0] <= (AHORA - dt.timedelta(hours=48)).isoformat()]
+        c["v24_prev"] = antes[-1][1] - a48[-1][1] if antes and a48 else None
+        c["dias"] = por_dia(hist["cuentas"][c["id"]])
+        velocidad(c)
     hist["videos"] = {k: v for k, v in hist["videos"].items() if v}
     # quito llaves internas
     for c in cuentas:
         for k in ("canal", "handle", "usuario"):
             c.pop(k, None)
-    datos = {"actualizado": ts, "campanas": CAMP, "cuentas": cuentas}
+    datos = {"actualizado": ts, "campanas": CAMP, "resumen": resumen(cuentas), "cuentas": cuentas}
     json.dump(datos, open(os.path.join(OUT, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(hist, open(os.path.join(OUT, "historial.json"), "w", encoding="utf-8"), ensure_ascii=False)
     for c in cuentas:
