@@ -1,1 +1,2 @@
-# sin orden (no hace nada)
+rellenar clipping/buffer/foltyn_hoy.json clipping/buffer/foltyn_estado.json --cuenta2
+rellenar clipping/buffer/pm_hoy.json clipping/buffer/pm_estado.json
