@@ -197,7 +197,9 @@ def ig_cuenta(tok, usuario):
         return GI, r.json()["id"]
     motivo = f"instagram {r.status_code}"
     campo = "instagram_business_account{id,username}"
-    intentos = [("me/accounts", {"fields": f"name,{campo}", "limit": 50})]
+    intentos = [("me/accounts", {"fields": f"name,{campo}", "limit": 50}),
+                ("me/instagram_accounts", {"fields": "id,username"}),
+                ("me/assigned_instagram_accounts", {"fields": "id,username"})]
     b = requests.get(GF + "me/businesses", params={"fields": "id,name", "access_token": tok}, timeout=30)
     for bz in (b.json().get("data", []) if b.ok else []):
         intentos += [(f"{bz['id']}/instagram_accounts", {"fields": "id,username"}),
