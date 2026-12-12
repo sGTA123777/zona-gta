@@ -18,7 +18,10 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}
-        run: python clipping/buffer/buffer.py $(cat clipping/buffer/orden.txt)
+        run: |
+          rc=0
+          grep -v '^#' clipping/buffer/orden.txt | grep -v '^\s*$' | while read -r l; do python clipping/buffer/buffer.py $l || echo FALLO >> /tmp/fallo; done
+          test ! -f /tmp/fallo
       - name: Guardar resultado
         if: always()
         run: |
