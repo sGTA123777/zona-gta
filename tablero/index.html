@@ -38,7 +38,7 @@ svg.spark{width:100%;height:56px;display:block}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 th{text-align:right;color:var(--t2);font-weight:500;font-size:11px;padding:4px 4px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
-td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums;vertical-align:top}
+td{text-align:right;white-space:nowrap;padding:6px 4px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums;vertical-align:top}
 td:first-child{max-width:0;width:52%}
 td:first-child a{color:var(--t1);text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 td small{color:var(--t2);display:block}
@@ -56,7 +56,7 @@ footer{color:var(--t2);font-size:12px;margin-top:16px}
   <div class="kpis" id="kpis"></div>
   <div class="tabs" id="tabs" role="toolbar" aria-label="Filtrar cuentas"></div>
   <div id="cuentas"></div>
-  <footer>Se actualiza solo cada 30 min (GitHub Actions, gratis). La página se recarga sola cada 5 min.
+  <footer>Se actualiza solo cada 30 min (GitHub Actions, gratis). La página se recarga sola cada 5 min. La columna «24 h» de videos viejos se llena cuando hay un día de datos.
   Vistas de YouTube: API oficial. TikTok e Instagram: perfil público; si bloquean, se queda el último dato.</footer>
 </main>
 <div id="tip"></div>
@@ -76,11 +76,12 @@ async function cargar(){
   try{const r=await fetch("datos.json?t="+Date.now(),{cache:"no-store"});D=await r.json();pintar()}
   catch(e){document.getElementById("upd").textContent="No pude leer los datos: "+e}
 }
+const v24c=c=>c.v24!=null?c.v24:c.videos.some(v=>v.v24!=null)?c.videos.reduce((a,v)=>a+(v.v24||0),0):null;
 function visibles(){return D.cuentas.filter(c=>filtro==="todo"||c.id===filtro||(filtro==="pm"&&c.id.startsWith("pm_")))}
 function pintar(){
   document.getElementById("upd").textContent=`Actualizado ${hora(D.actualizado)} (${hace(D.actualizado)}) · hora de Hermosillo`;
   const cs=visibles();
-  const v24=cs.reduce((a,c)=>a+(c.v24||0),0),seg=cs.reduce((a,c)=>a+(c.seguidores||0),0);
+  const v24=cs.reduce((a,c)=>a+(v24c(c)||0),0),seg=cs.reduce((a,c)=>a+(c.seguidores||0),0);
   const camp=cs.flatMap(c=>c.videos.filter(v=>"meta" in v));
   document.getElementById("kpis").innerHTML=
     `<div class="kpi"><b>${fc(v24)}</b><span>vistas en 24 h</span></div>`+
@@ -95,7 +96,7 @@ function tarjeta(c){
   if(c.error)h+=`<div class="msg err">⚠ ${esc(c.error)}${c.dato_de?` · último dato bueno ${hace(c.dato_de)}`:""}</div>`;
   if(c.aviso&&!c.videos.length)h+=`<div class="msg warn">${esc(c.aviso)}</div>`;
   h+=`<div class="nums"><div><b>${fc(c.seguidores)}</b>seguidores ${c.s24?`<span class="up">${c.s24>0?"+":""}${f(c.s24)}</span>`:""}</div>`+
-     `<div><b>${fc(c.vistas_total)}</b>vistas totales</div><div><b>${c.v24==null?"—":"+"+fc(c.v24)}</b>vistas en 24 h</div></div>`;
+     `<div><b>${fc(c.vistas_total)}</b>vistas totales</div><div><b>${v24c(c)==null?"—":"+"+fc(v24c(c))}</b>vistas en 24 h</div></div>`;
   h+=spark(c,col);
   if(cp){const cv=c.videos.filter(v=>"meta" in v);h+=`<div class="camp">Campaña ${esc(cp.nombre)}: meta ${f(cp.vistas)} vistas${cp.inter?` y ${cp.inter} % interacción`:""} · <b>${cv.filter(v=>v.meta).length} de ${cv.length}</b> clips ya la pasaron</div>`}
   if(!c.videos.length){h+=`<div class="sub" style="margin-top:6px">Todavía no hay videos publicados.</div></section>`;return h}
@@ -103,7 +104,7 @@ function tarjeta(c){
   h+=`<table><thead><tr><th>Video</th><th>Vistas</th><th>24 h</th><th>Interac.</th>${cp?"<th>Meta</th>":""}</tr></thead><tbody>`;
   for(const v of c.videos.slice(0,lim)){
     h+=`<tr><td><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.titulo||"(sin título)")}</a><small>${v.pub?hace(v.pub):""}</small></td>`+
-       `<td>${f(v.vistas)}</td><td>${v.v24==null?"—":"+"+f(v.v24)}</td><td>${v.inter.toFixed(2)} %</td>`+
+       `<td>${f(v.vistas)}</td><td>${v.v24==null?"—":"+"+f(v.v24)}</td><td>${v.inter.toFixed(v.inter<1?2:1)}%</td>`+
        (cp?`<td>${v.meta?'<span class="ok">✓ sí</span>':`<span class="no">${pct(v,cp)}</span>`}</td>`:"")+`</tr>`;
   }
   h+=`</tbody></table>`;

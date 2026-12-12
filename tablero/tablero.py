@@ -88,14 +88,14 @@ def tiktok(c):
     r = requests.get(f"https://www.tiktok.com/@{u}", headers={"User-Agent": UA, "Accept-Language": "es-MX,es;q=0.9"}, timeout=30)
     m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', r.text, re.S)
     if m:
-        d = json.loads(m.group(1)).get("__DEFAULT_SCOPE__", {}).get("webapp.user-detail", {})
-        st = d.get("userInfo", {}).get("stats") or {}
+        d = (json.loads(m.group(1)) or {}).get("__DEFAULT_SCOPE__") or {}
+        st = ((d.get("webapp.user-detail") or {}).get("userInfo") or {}).get("stats") or {}
         if st:
             c["seguidores"] = st.get("followerCount", 0)
             c["likes_total"] = st.get("heartCount", st.get("heart", 0))
             c["n_videos"] = st.get("videoCount", 0)
     if "seguidores" not in c:
-        c["error"] = f"TikTok no dio el perfil (HTTP {r.status_code})"
+        c["error"] = f"TikTok no dio el perfil esta vez (HTTP {r.status_code})"
     # vistas por video con yt-dlp (sin descargar nada). 
     j, err = {}, ""
     try:
