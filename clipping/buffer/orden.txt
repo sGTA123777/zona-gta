@@ -1,3 +1,1 @@
-borrar clipping/buffer/borrar_hoy_c2.txt --cuenta2
-borrar clipping/buffer/borrar_hoy_c1.txt
-# PC apagada: guardar los clips de hoy 2026-12-12T22:52:32
+# sin orden (no hace nada)
