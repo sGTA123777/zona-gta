@@ -25,4 +25,4 @@ for _f in _glob.glob(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.di
     if "texto" not in _j or "shots" not in _j: continue   # trabajos solo para "ver" (sin guion todavía)
     V[_j["id"]] = dict(slug=_j["slug"], tone=_j.get("tone", "#FFD21F"), v5=True, v6=True, v7=True, v8=(_j.get("estilo", "humano") in ("humano", "pro", "viral")), v9=(_j.get("estilo") in ("pro", "viral")), v10=(_j.get("estilo") == "viral"), job=_j, banner=None,
         hook=[tuple(x) for x in _j.get("hook", [])], song=_j.get("song") or (f"musica_lib/{_j['musica']}.mp3" if _j.get("musica") else None), song_start=_j.get("song_start", 0.0), text=_j["texto"],
-        montage=_j["montage"], shots=[tuple(x) for x in _j["shots"]], kw=[tuple(x) for x in _j.get("kw", [])], hits=_j.get("hits", []))
+        montage=_j.get("montage") or ([x[1] for x in _j["shots"]] + ([_j["shots"][0][1]] if _j.get("loop") else [])), shots=[tuple(x) for x in _j["shots"]], kw=[tuple(x) for x in _j.get("kw", [])], hits=_j.get("hits", []))
