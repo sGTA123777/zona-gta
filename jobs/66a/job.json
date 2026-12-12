@@ -49,17 +49,17 @@
   ],
   "ahoga": [
    "v1",
-   49.0,
+   49.6,
    540,
    0,
    900,
-   2.6,
+   2.0,
    "",
    "panel"
   ],
   "corre": [
    "v1",
-   73.0,
+   54.0,
    540,
    0,
    900,
@@ -79,11 +79,21 @@
   ],
   "cansado": [
    "v1",
-   99.8,
+   100.6,
    540,
    0,
    900,
-   3.6,
+   2.4,
+   "",
+   "panel"
+  ],
+  "remate": [
+   "v1",
+   102.2,
+   540,
+   0,
+   900,
+   1.6,
    "",
    "full"
   ]
@@ -120,19 +130,25 @@
    "hold"
   ],
   [
-   "Jason, a los veintitrés segundos, ya va así",
+   "Jason, a los veintitrés segundos,",
    "clip:jcorre@0",
    "hold"
   ],
   [
-   "Rockstar le puso condición física real… y Jason no tiene",
+   "ya va así",
    "clip:cansado@0",
+   "hold"
+  ],
+  [
+   "Rockstar le puso condición física real… y Jason no tiene",
+   "clip:remate@0",
    "punch"
   ]
  ],
  "audio_juego": [
   "ahoga.mp4",
-  "cansado.mp4"
+  "cansado.mp4",
+  "remate.mp4"
  ],
  "kw": [],
  "hits": [],
