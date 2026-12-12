@@ -1,2 +1,3 @@
-programar clipping/buffer/foltyn1b.json --cuenta2
-# 2026-12-12T01:04:37
+borrar clipping/buffer/pm_posts.txt
+programar clipping/buffer/semana1_v2.json
+# 2026-12-12T01:57:16
