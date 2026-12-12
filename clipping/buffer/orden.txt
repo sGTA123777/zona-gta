@@ -1,1 +1,5 @@
-# sin orden (no hace nada)
+borrar clipping/buffer/foltyn_borrar.txt --cuenta2
+borrar clipping/buffer/pm_posts.txt
+rellenar clipping/buffer/foltyn_cola.json clipping/buffer/foltyn_estado.json --cuenta2
+rellenar clipping/buffer/pm_cola.json clipping/buffer/pm_estado.json
+# 2026-12-12T07:37:11
