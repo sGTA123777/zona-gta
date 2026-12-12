@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T06:49:29+00:00",
+ "actualizado": "2026-12-12T08:48:52+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -19,8 +19,8 @@
    "plataforma": "youtube",
    "url": "https://studio.youtube.com/",
    "camp": null,
-   "seguidores": 372,
-   "vistas_total": 371805,
+   "seguidores": 371,
+   "vistas_total": 374598,
    "n_videos": 41,
    "videos": [
     {
@@ -28,35 +28,35 @@
      "titulo": "Los Game Awards le arruinaron el final de GTA 6 😡 #gta6",
      "url": "https://youtube.com/shorts/VUy6oIj-baA",
      "pub": "2026-12-12T00:33:37+00:00",
-     "vistas": 1636,
+     "vistas": 1807,
      "likes": 12,
      "coms": 2,
      "shares": 0,
-     "inter": 0.86,
-     "v24": 1636
+     "inter": 0.77,
+     "v24": 1807
     },
     {
      "id": "o6CLdf9vgwE",
      "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
      "url": "https://youtube.com/shorts/o6CLdf9vgwE",
      "pub": "2026-12-11T20:55:35+00:00",
-     "vistas": 4511,
-     "likes": 111,
+     "vistas": 5235,
+     "likes": 118,
      "coms": 4,
      "shares": 0,
-     "inter": 2.55,
-     "v24": 4511
+     "inter": 2.33,
+     "v24": 5235
     },
     {
      "id": "hQDzNiIuHqE",
      "titulo": "Trevor se quedó solo por culpa de GTA 6 💔 #gta6",
      "url": "https://youtube.com/shorts/hQDzNiIuHqE",
      "pub": "2026-12-10T22:12:39+00:00",
-     "vistas": 75932,
-     "likes": 870,
+     "vistas": 77729,
+     "likes": 872,
      "coms": 13,
      "shares": 0,
-     "inter": 1.16,
+     "inter": 1.14,
      "v24": null
     },
     {
@@ -64,11 +64,11 @@
      "titulo": "Saltar desde lo más alto en cada GTA 😳 #gta6",
      "url": "https://youtube.com/shorts/JdDqO3t318w",
      "pub": "2026-12-09T23:05:16+00:00",
-     "vistas": 5862,
-     "likes": 28,
+     "vistas": 5958,
+     "likes": 29,
      "coms": 3,
      "shares": 0,
-     "inter": 0.53,
+     "inter": 0.54,
      "v24": null
     },
     {
@@ -100,7 +100,7 @@
      "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
      "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
      "pub": "2026-12-07T22:44:20+00:00",
-     "vistas": 16755,
+     "vistas": 16757,
      "likes": 143,
      "coms": 1,
      "shares": 0,
@@ -136,7 +136,7 @@
      "titulo": "Nunca te burles de un asaltante en GTA 6 😂 #gta6",
      "url": "https://youtube.com/shorts/JrrDLPDWKPc",
      "pub": "2026-12-06T17:00:36+00:00",
-     "vistas": 20396,
+     "vistas": 20397,
      "likes": 145,
      "coms": 1,
      "shares": 0,
@@ -148,7 +148,7 @@
      "titulo": "En GTA 6 el perro se queda con su dueño… 💔 #gta6 #shorts",
      "url": "https://youtube.com/shorts/6DeGruVtTh4",
      "pub": "2026-12-05T20:45:02+00:00",
-     "vistas": 20784,
+     "vistas": 20786,
      "likes": 121,
      "coms": 6,
      "shares": 0,
@@ -528,7 +528,7 @@
      "v24": null
     }
    ],
-   "actualizado": "2026-12-12T06:49:29+00:00",
+   "actualizado": "2026-12-12T08:48:52+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -541,6 +541,11 @@
      "2026-12-12T06:49:29+00:00",
      371805,
      372
+    ],
+    [
+     "2026-12-12T08:48:52+00:00",
+     374598,
+     371
     ]
    ]
   },
@@ -594,7 +599,7 @@
      "meta": false
     }
    ],
-   "actualizado": "2026-12-12T06:49:29+00:00",
+   "actualizado": "2026-12-12T08:48:52+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -605,6 +610,11 @@
     ],
     [
      "2026-12-12T06:49:29+00:00",
+     579,
+     28
+    ],
+    [
+     "2026-12-12T08:48:52+00:00",
      579,
      28
     ]
@@ -620,7 +630,7 @@
    "vistas_total": 0,
    "n_videos": 1,
    "videos": [],
-   "actualizado": "2026-12-12T06:49:29+00:00",
+   "actualizado": "2026-12-12T08:48:52+00:00",
    "v24": null,
    "s24": null,
    "serie": [
@@ -653,6 +663,11 @@
      "2026-12-12T06:49:29+00:00",
      0,
      11
+    ],
+    [
+     "2026-12-12T08:48:52+00:00",
+     0,
+     11
     ]
    ]
   },
@@ -666,7 +681,7 @@
    "likes_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-12T06:49:29+00:00",
+   "actualizado": "2026-12-12T08:48:52+00:00",
    "vistas_total": 0,
    "v24": null,
    "s24": null,
@@ -683,6 +698,11 @@
     ],
     [
      "2026-12-12T06:49:29+00:00",
+     0,
+     0
+    ],
+    [
+     "2026-12-12T08:48:52+00:00",
      0,
      0
     ]
