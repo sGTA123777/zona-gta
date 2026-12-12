@@ -1,11 +1,1 @@
-# Rellenar clipping/buffer/foltyn_cola.json: 0 en cola, 15 por programar
-- 2026-12-12T18:30:00.000Z Foltyn Stole the Wrong Car in GTA 6 😳 (post 6b1cd1f2e4127730e13fa794)
-- 2026-12-12T23:30:00.000Z Foltyn Answered the Phone in GTA 6… Big Mistake 💀 (post 6b1cd1f2bc9ba00e32487f3f)
-- 2026-12-13T18:30:00.000Z Foltyn Walked Into the Wrong Hood in GTA 6 😭 (post 6b1cd1f3f30f22d706a7c283)
-- 2026-12-13T23:30:00.000Z Foltyn Called Him Boring… Then This Happened 💀 (post 6b1cd1f3f30f22d706a7c284)
-- 2026-12-14T18:30:00.000Z Foltyn Lost His Temper in GTA 6 😭 (post 6b1cd1f4bc9ba00e32487f47)
-- 2026-12-14T23:30:00.000Z Foltyn Just Wanted to Say Hi to a Cop in GTA 6 💀 (post 6b1cd1f5669944ad5fb42d41)
-- 2026-12-15T18:30:00.000Z Foltyn Put Granny in a Shopping Cart in GTA 6 🛒 (post 6b1cd1f5bc9ba00e32487f4a)
-- 2026-12-15T23:30:00.000Z Foltyn Messed With the Wrong Crocodile in GTA 6 🐊 (post 6b1cd1f6e4127730e13fa797)
-- 2026-12-16T18:30:00.000Z Foltyn Walked Past Cops With a Body in GTA 6 💀 (post 6b1cd1f66424bceeb2f96722)
-- 2026-12-16T23:30:00.000Z Foltyn Took the Clown Elevator in GTA 6 🤡 (post 6b1cd1f7f30f22d706a7c289)
+# Rellenar clipping/buffer/foltyn_cola.json: 10 en cola, 5 por programar
