@@ -1,212 +1,27 @@
-# Buffer: exploración
-- Organización My organization id=6b1c938f3d29dbdee9e08b90
-  - tiktok: perfectosmentirosos.fan id=6b1c947d5ead0a865da073ef
-  - instagram: perfectosmentirosos.fan id=6b1c93e65ead0a865da06600
-  - youtube: Perfectos Mentirosos Fan id=6b1c93a65ead0a865da05f7f
+# Buffer: programar clipping/buffer/semana1.json
+Canales: tiktok, instagram, youtube
 
-## CreatePostInput (INPUT_OBJECT)
-- aiAssisted: Boolean
-- assets: None
-- channelId: ChannelId
-- draftId: DraftId
-- dueAt: DateTime
-- ideaId: IdeaId
-- metadata: PostInputMetaData
-- mode: ShareMode
-- needsApproval: Boolean
-- saveToDraft: Boolean
-- schedulingType: SchedulingType
-- source: String
-- tagIds: TagId
-- text: String
+## 1-venganza.mp4
+- youtube: programado 2026-12-14T02:00:00.000Z (post 6b1c97036424bceeb2eb9c42)
+- tiktok: programado 2026-12-14T02:00:00.000Z (post 6b1c97036424bceeb2eb9c43)
+- instagram: programado 2026-12-14T02:00:00.000Z (post 6b1c9704eb81417f37df9c00)
 
-## PostInputMetaData (INPUT_OBJECT)
-- bluesky: BlueskyPostMetadataInput
-- facebook: FacebookPostMetadataInput
-- google: GoogleBusinessPostMetadataInput
-- instagram: InstagramPostMetadataInput
-- linkedin: LinkedInPostMetadataInput
-- mastodon: MastodonPostMetadataInput
-- pinterest: PinterestPostMetadataInput
-- substack: SubstackPostMetadataInput
-- threads: ThreadsPostMetadataInput
-- tiktok: TikTokPostMetadataInput
-- twitter: TwitterPostMetadataInput
-- youtube: YoutubePostMetadataInput
+## 2-cash.mp4
+- youtube: programado 2026-12-15T02:00:00.000Z (post 6b1c9705669944ad5fa6f38c)
+- tiktok: programado 2026-12-15T02:00:00.000Z (post 6b1c97056424bceeb2eb9c44)
+- instagram: programado 2026-12-15T02:00:00.000Z (post 6b1c9706f30f22d70699c7c3)
 
-## AssetInput (INPUT_OBJECT)
-- document: DocumentAssetInput
-- image: ImageAssetInput
-- video: VideoAssetInput
+## 3-artie.mp4
+- youtube: programado 2026-12-16T02:00:00.000Z (post 6b1c9707bc9ba00e323a9c70)
+- tiktok: programado 2026-12-16T02:00:00.000Z (post 6b1c9707bc9ba00e323a9c72)
+- instagram: programado 2026-12-16T02:00:00.000Z (post 6b1c97086424bceeb2eb9c51)
 
-## ShareMode (ENUM)
-- enum addToQueue
-- enum customScheduled
-- enum shareNext
-- enum shareNow
+## 4-apuesta.mp4
+- youtube: programado 2026-12-17T02:00:00.000Z (post 6b1c9709669944ad5fa6f3a6)
+- tiktok: programado 2026-12-17T02:00:00.000Z (post 6b1c9709bc9ba00e323a9c75)
+- instagram: programado 2026-12-17T02:00:00.000Z (post 6b1c9709669944ad5fa6f3a7)
 
-## SchedulingType (ENUM)
-- enum automatic
-- enum notification
-
-## BlueskyPostMetadataInput (INPUT_OBJECT)
-- linkAttachment: LinkAttachmentInput
-- thread: ThreadedPostInput
-
-## FacebookPostMetadataInput (INPUT_OBJECT)
-- annotations: AnnotationInputFacebook
-- firstComment: String
-- linkAttachment: LinkAttachmentInput
-- type: PostTypeFacebook
-
-## GoogleBusinessPostMetadataInput (INPUT_OBJECT)
-- detailsEvent: GoogleBusinessEventMetaDataInput
-- detailsOffer: GoogleBusinessOfferMetaDataInput
-- detailsWhatsNew: GoogleBusinessWhatsNewMetaDataInput
-- title: String
-- type: PostTypeGoogleBusiness
-
-## InstagramPostMetadataInput (INPUT_OBJECT)
-- audio: InstagramAudioSelectionInput
-- collaborators: String
-- firstComment: String
-- geolocation: InstagramGeolocationInput
-- isAiGenerated: Boolean
-- link: String
-- shouldShareToFeed: Boolean
-- stickerFields: InstagramStickerFieldsInput
-- trialReelGraduationStrategy: InstagramTrialReelGraduationStrategy
-- type: PostType
-
-## LinkedInPostMetadataInput (INPUT_OBJECT)
-- annotations: AnnotationInputLinkedIn
-- firstComment: String
-- linkAttachment: LinkAttachmentInput
-
-## MastodonPostMetadataInput (INPUT_OBJECT)
-- spoilerText: String
-- thread: ThreadedPostInput
-
-## PinterestPostMetadataInput (INPUT_OBJECT)
-- boardServiceId: String
-- title: String
-- url: String
-
-## SubstackPostMetadataInput (INPUT_OBJECT)
-- linkAttachment: LinkAttachmentInput
-
-## ThreadsPostMetadataInput (INPUT_OBJECT)
-- linkAttachment: LinkAttachmentInput
-- locationId: String
-- locationName: String
-- thread: ThreadedPostInput
-- topic: String
-- type: PostType
-
-## TikTokPostMetadataInput (INPUT_OBJECT)
-- isAiGenerated: Boolean
-- isBrandedContent: Boolean
-- isBrandOrganic: Boolean
-- title: String
-
-## TwitterPostMetadataInput (INPUT_OBJECT)
-- isAiGenerated: Boolean
-- retweet: RetweetMetadataInput
-- thread: ThreadedPostInput
-
-## YoutubePostMetadataInput (INPUT_OBJECT)
-- categoryId: String
-- embeddable: Boolean
-- isAiGenerated: Boolean
-- license: YoutubeLicense
-- madeForKids: Boolean
-- notifySubscribers: Boolean
-- privacy: YoutubePrivacy
-- title: String
-- type: PostType
-
-## DocumentAssetInput (INPUT_OBJECT)
-- id: AssetId
-- thumbnailUrl: String
-- title: String
-- url: String
-
-## ImageAssetInput (INPUT_OBJECT)
-- id: AssetId
-- metadata: ImageMetadataInput
-- thumbnailUrl: String
-- url: String
-
-## VideoAssetInput (INPUT_OBJECT)
-- id: AssetId
-- metadata: VideoMetadataInput
-- thumbnailUrl: String
-- url: String
-
-## PostTypeFacebook (ENUM)
-- enum post
-- enum reel
-- enum story
-
-## PostTypeGoogleBusiness (ENUM)
-- enum event
-- enum offer
-- enum whats_new
-
-## InstagramAudioSelectionInput (INPUT_OBJECT)
-- audioId: String
-- audioVolume: Int
-- creatorUsername: String
-- displayArtist: String
-- duration: Int
-- title: String
-- type: InstagramAudioType
-- videoVolume: Int
-
-## InstagramGeolocationInput (INPUT_OBJECT)
-- id: String
-- text: String
-
-## InstagramStickerFieldsInput (INPUT_OBJECT)
-- music: String
-- other: String
-- products: String
-- text: String
-- topics: String
-
-## InstagramTrialReelGraduationStrategy (ENUM)
-- enum automatic
-- enum manual
-
-## PostType (ENUM)
-- enum carousel
-- enum event
-- enum ghost_post
-- enum offer
-- enum post
-- enum reel
-- enum regularVideo
-- enum short
-- enum story
-- enum thread
-- enum whats_new
-
-## YoutubeLicense (ENUM)
-- enum creativeCommon
-- enum youtube
-
-## YoutubePrivacy (ENUM)
-- enum private
-- enum public
-- enum unlisted
-
-## VideoMetadataInput (INPUT_OBJECT)
-- thumbnailOffset: Int
-- title: String
-
-## InstagramAudioType (ENUM)
-- enum music
-- enum originalSound
-
-## Queries: account, assets, dailyPostingLimits, channel, channels, aggregatedPostMetrics, snippets, collaborationNotes, post, posts, contentItem, contentItems, tag, tagsV2, selectableTeamMembers, instagramAudio, instagramAudioPreview, searchInstagramAudio, trendingInstagramAudio, instagramAudioCatalog, searchInstagramAudioCatalog, configuration, postTemplateCatalog, postTemplateCatalogEntry, postTemplateTaxonomy, postTemplate, postTemplates, ideaGroups, ideas
-## Mutations: createPinterestBoard, refreshPinterestBoards, createSnippet, deleteSnippet, updateSnippet, createCollaborationNote, deleteCollaborationNote, updateCollaborationNote, createPost, deletePost, editPost, movePostInQueue, publishPostNow, addPostToContentItem, createContentItem, createContentItemDraft, deleteContentItem, promoteContentItemDraftToPosts, removePostFromContentItem, updateContentItem, updateContentItemDraft, createTag, deleteTag, updateTag, shortenLink, createPostTemplate, deletePostTemplate, updatePostTemplate, createIdea
+## 5-plan.mp4
+- youtube: programado 2026-12-18T02:00:00.000Z (post 6b1c970ae4127730e131a7f8)
+- tiktok: programado 2026-12-18T02:00:00.000Z (post 6b1c970be4127730e131a7f9)
+- instagram: programado 2026-12-18T02:00:00.000Z (post 6b1c970bbc9ba00e323a9c79)
