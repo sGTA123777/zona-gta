@@ -183,6 +183,20 @@ if __name__ == "__main__":
                 t = tipo(tn)
                 if t:
                     log(tn + ": " + json.dumps([(x["name"], nombre_tipo(x["type"])) for x in (t.get("inputFields") or t.get("fields") or [])], ensure_ascii=False))
+        elif sys.argv[1] == "borrar":
+            # borrar <archivo con ids de posts, uno por línea>
+            q = gql("""query{ __schema{ mutationType{ fields{ name args{ name type{ name kind ofType{ name } } } } } } }""")
+            arg = [f for f in q["__schema"]["mutationType"]["fields"] if f["name"] == "deletePost"][0]["args"][0]
+            tn = nombre_tipo(arg["type"])
+            log(f"# Borrar posts (deletePost({arg['name']}: {tn}))")
+            campos = [x["name"] for x in (tipo(tn).get("inputFields") or [])] if tn and tipo(tn) else []
+            for pid in [l.strip() for l in open(sys.argv[2]) if l.strip()]:
+                if campos:
+                    v = {"id": pid} if "id" in campos else {campos[0]: pid}
+                    d = gql(f"mutation($v:{tn}!){{ deletePost({arg['name']}:$v){{ __typename }} }}", {"v": v})
+                else:
+                    d = gql(f"mutation($v:{tn}!){{ deletePost({arg['name']}:$v){{ __typename }} }}", {"v": pid})
+                log(f"- {pid}: {json.dumps(d['deletePost'])}")
         elif sys.argv[1] == "explorar":
             explorar()
         else:
