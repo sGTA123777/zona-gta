@@ -212,6 +212,16 @@ def ig_cuenta(tok, usuario):
             if ig and ig.get("id") and (ig.get("username", "").lower() == usuario or not ig.get("username")):
                 print("instagram encontrado vía", path.split("/")[-1])
                 return GF, ig["id"]
+    try:   # diagnóstico sin datos sensibles
+        me = requests.get(GF + "me", params={"fields": "id,name", "access_token": tok}, timeout=30)
+        pe = requests.get(GF + "me/permissions", params={"access_token": tok}, timeout=30)
+        ac = requests.get(GF + "me/accounts", params={"fields": "name", "access_token": tok}, timeout=30)
+        print("diag fb me:", me.status_code, me.text[:150])
+        print("diag permisos:", [x.get("permission") for x in pe.json().get("data", []) if x.get("status") == "granted"] if pe.ok else pe.text[:200])
+        print("diag paginas:", ac.status_code, ac.text[:200], "| negocios:", b.status_code, b.text[:200])
+        print("diag ig:", r.text[:200])
+    except Exception as e:
+        print("diag error", e)
     print("instagram no encontrado:", motivo)
     return None, motivo
 
