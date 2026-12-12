@@ -1,0 +1,1 @@
+CreateObject("Wscript.Shell").Run "powershell -NoProfile -ExecutionPolicy Bypass -File """ & CreateObject("Wscript.Shell").ExpandEnvironmentStrings("%USERPROFILE%") & "\Videos\Foltyn\bajar_foltyn.ps1""", 0, False
