@@ -1,26 +1,29 @@
-# Buffer: programar clipping/buffer/foltyn1b.json
+# Buffer: programar clipping/buffer/foltyn_v6.json
 Canales: youtube
 
-## estrellas.mp4
-- youtube: programado 2026-12-13T18:30:00.000Z (post 6b1c9dea6424bceeb2ed2a93)
+## 1-hablar.mp4
+- youtube: programado 2026-12-12T18:30:00.000Z (post 6b1cb71eeb81417f37e71ba9)
 
-## payaso.mp4
-- youtube: programado 2026-12-13T23:30:00.000Z (post 6b1c9deb6424bceeb2ed2a94)
+## 2-carrito.mp4
+- youtube: programado 2026-12-12T20:30:00.000Z (post 6b1cb71e6424bceeb2f308e8)
 
-## carrito.mp4
-- youtube: programado 2026-12-14T18:30:00.000Z (post 6b1c9dec669944ad5fa88b66)
+## 3-cocodrilo.mp4
+- youtube: programado 2026-12-13T18:30:00.000Z (post 6b1cb71feb81417f37e71baa)
 
-## hablar.mp4
-- youtube: programado 2026-12-14T23:30:00.000Z (post 6b1c9dede4127730e133721c)
+## 4-policias.mp4
+- youtube: programado 2026-12-13T23:30:00.000Z (post 6b1cb71fe4127730e1395134)
 
-## patrulla.mp4
-- youtube: programado 2026-12-15T18:30:00.000Z (post 6b1c9defe4127730e133729a)
+## 5-payaso.mp4
+- youtube: programado 2026-12-14T18:30:00.000Z (post 6b1cb7206424bceeb2f308f9)
 
-## uber.mp4
-- youtube: programado 2026-12-15T23:30:00.000Z (post 6b1c9df0bc9ba00e323c49a5)
+## 6-estrellas.mp4
+- youtube: programado 2026-12-14T23:30:00.000Z (post 6b1cb721bc9ba00e324200ed)
 
-## abducido.mp4
-- youtube: programado 2026-12-16T18:30:00.000Z (post 6b1c9df06424bceeb2ed2b64)
+## 7-abducido.mp4
+- youtube: programado 2026-12-15T18:30:00.000Z (post 6b1cb722eb81417f37e71bb6)
 
-## traje.mp4
-- youtube: programado 2026-12-16T23:30:00.000Z (post 6b1c9df1f30f22d7069b6038)
+## 8-uber.mp4
+- youtube: programado 2026-12-15T23:30:00.000Z (post 6b1cb722bc9ba00e324200ee)
+
+## 9-patrulla.mp4
+- youtube: programado 2026-12-16T18:30:00.000Z (post 6b1cb723669944ad5fae2852)
