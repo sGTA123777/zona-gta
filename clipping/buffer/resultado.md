@@ -2,26 +2,26 @@
 Canales: tiktok, instagram, youtube
 
 ## 1-venganza.mp4
-- youtube: programado 2026-12-13T02:00:00.000Z (post 6b1cd29df30f22d706a7e57e)
-- tiktok: programado 2026-12-13T02:00:00.000Z (post 6b1cd29e669944ad5fb45c95)
-- instagram: programado 2026-12-13T02:00:00.000Z (post 6b1cd29ebc9ba00e3248a38a)
+- youtube: programado 2026-12-13T02:00:00.000Z (post 6b1cee52f30f22d706ae54d3)
+- tiktok: programado 2026-12-13T02:00:00.000Z (post 6b1cee53bc9ba00e324f25b4)
+- instagram: programado 2026-12-13T02:00:00.000Z (post 6b1cee53669944ad5fbb557f)
 
 ## 2-cash.mp4
-- youtube: programado 2026-12-14T02:00:00.000Z (post 6b1cd29ef30f22d706a7e580)
-- tiktok: programado 2026-12-14T02:00:00.000Z (post 6b1cd29f669944ad5fb45f17)
-- instagram: programado 2026-12-14T02:00:00.000Z (post 6b1cd29ff30f22d706a7e582)
+- youtube: programado 2026-12-14T02:00:00.000Z (post 6b1cee54669944ad5fbb5580)
+- tiktok: programado 2026-12-14T02:00:00.000Z (post 6b1cee54669944ad5fbb5581)
+- instagram: programado 2026-12-14T02:00:00.000Z (post 6b1cee54f30f22d706ae54d4)
 
 ## 3-artie.mp4
-- youtube: programado 2026-12-15T02:00:00.000Z (post 6b1cd2a0eb81417f37ed12e5)
-- tiktok: programado 2026-12-15T02:00:00.000Z (post 6b1cd2a0e4127730e13fd478)
-- instagram: programado 2026-12-15T02:00:00.000Z (post 6b1cd2a1669944ad5fb45ff6)
+- youtube: programado 2026-12-15T02:00:00.000Z (post 6b1cee55f30f22d706ae54d5)
+- tiktok: programado 2026-12-15T02:00:00.000Z (post 6b1cee55e4127730e14692b0)
+- instagram: programado 2026-12-15T02:00:00.000Z (post 6b1cee56eb81417f37f34557)
 
 ## 4-apuesta.mp4
-- youtube: programado 2026-12-16T02:00:00.000Z (post 6b1cd2a1f30f22d706a7e58a)
-- tiktok: programado 2026-12-16T02:00:00.000Z (post 6b1cd2a2eb81417f37ed12e6)
-- instagram: programado 2026-12-16T02:00:00.000Z (post 6b1cd2a2f30f22d706a7e58c)
+- youtube: programado 2026-12-16T02:00:00.000Z (post 6b1cee566424bceeb20056ce)
+- tiktok: programado 2026-12-16T02:00:00.000Z (post 6b1cee57bc9ba00e324f27a4)
+- instagram: programado 2026-12-16T02:00:00.000Z (post 6b1cee57f30f22d706ae54d6)
 
 ## 5-plan.mp4
-- youtube: programado 2026-12-17T02:00:00.000Z (post 6b1cd2a2669944ad5fb45ff7)
-- tiktok: programado 2026-12-17T02:00:00.000Z (post 6b1cd2a3f30f22d706a7e58d)
-- instagram: programado 2026-12-17T02:00:00.000Z (post 6b1cd2a3e4127730e13fd4be)
+- youtube: programado 2026-12-17T02:00:00.000Z (post 6b1cee58e4127730e1469902)
+- tiktok: programado 2026-12-17T02:00:00.000Z (post 6b1cee586424bceeb20056cf)
+- instagram: programado 2026-12-17T02:00:00.000Z (post 6b1cee58eb81417f37f34698)
