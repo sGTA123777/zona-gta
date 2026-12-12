@@ -31,8 +31,8 @@ CUENTAS = [
      "url": "https://studio.youtube.com/", "camp": None},
     {"id": "foltyn", "nombre": "Clips Foltyn", "plataforma": "youtube", "canal": "UCR6saDKyQyG1uK2DaESsBkA",
      "url": "https://studio.youtube.com/", "camp": "foltyn"},
-    {"id": "pm_yt", "nombre": "Perfectos Mentirosos", "plataforma": "youtube", "handle": "@PerfectosMentirososFan",
-     "url": "https://www.youtube.com/@PerfectosMentirososFan/shorts", "camp": "prime"},
+    {"id": "pm_yt", "nombre": "Perfectos Mentirosos", "plataforma": "youtube", "titulo": "Perfectos Mentirosos Fan",
+     "url": "https://studio.youtube.com/", "camp": "prime"},
     {"id": "pm_tt", "nombre": "Perfectos Mentirosos", "plataforma": "tiktok", "usuario": "perfectosmentirosos.fan",
      "url": "https://www.tiktok.com/@perfectosmentirosos.fan", "camp": "prime"},
     {"id": "pm_ig", "nombre": "Perfectos Mentirosos", "plataforma": "instagram", "usuario": "perfectosmentirosos.fan",
@@ -57,11 +57,20 @@ def inter(v):
 def youtube(cuentas):
     from radar import token, get, videos
     H = token()
+    ids_g = leer("ids.json", {})
     for c in cuentas:
         if "canal" not in c:
-            r = get(H, "channels", part="id", forHandle=c["handle"])
-            if r.get("items"):
-                c["canal"] = r["items"][0]["id"]
+            if ids_g.get(c["id"]):
+                c["canal"] = ids_g[c["id"]]
+                continue
+            # 12-dic: el handle @PerfectosMentirososFan era de otra cuenta (FUNNIMALS). Busco por nombre exacto una sola vez (100 unidades).
+            r = get(H, "search", part="snippet", q=c["titulo"], type="channel", maxResults=10)
+            for it in r.get("items", []):
+                if it["snippet"]["title"].strip().lower() == c["titulo"].lower():
+                    c["canal"] = ids_g[c["id"]] = it["snippet"]["channelId"]
+                    print("canal encontrado:", c["titulo"], c["canal"])
+                    break
+    json.dump(ids_g, open(os.path.join(OUT, "ids.json"), "w"))
     ids = [c["canal"] for c in cuentas if c.get("canal")]
     info = {i["id"]: i for i in get(H, "channels", part="snippet,statistics,contentDetails", id=",".join(ids)).get("items", [])}
     for c in cuentas:
@@ -324,7 +333,7 @@ def main():
     hist["videos"] = {k: v for k, v in hist["videos"].items() if v}
     # quito llaves internas
     for c in cuentas:
-        for k in ("canal", "handle", "usuario"):
+        for k in ("canal", "handle", "usuario", "titulo"):
             c.pop(k, None)
     datos = {"actualizado": ts, "campanas": CAMP, "resumen": resumen(cuentas), "cuentas": cuentas}
     json.dump(datos, open(os.path.join(OUT, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
