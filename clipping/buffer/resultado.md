@@ -1,27 +1,9 @@
-# Buffer: programar clipping/buffer/semana1_v2.json
-Canales: tiktok, instagram, youtube
-
-## 1-venganza.mp4
-- youtube: programado 2026-12-12T21:00:00.000Z (post 6b1ceee5e4127730e146b515)
-- tiktok: programado 2026-12-12T21:00:00.000Z (post 6b1ceee5669944ad5fbb73df)
-- instagram: programado 2026-12-12T21:00:00.000Z (post 6b1ceee5669944ad5fbb73e0)
-
-## 2-cash.mp4
-- youtube: programado 2026-12-13T02:00:00.000Z (post 6b1ceee6f30f22d706ae70f2)
-- tiktok: programado 2026-12-13T02:00:00.000Z (post 6b1ceee6bc9ba00e324f52ac)
-- instagram: programado 2026-12-13T02:00:00.000Z (post 6b1ceee6f30f22d706ae70f3)
-
-## 3-artie.mp4
-- youtube: programado 2026-12-13T21:00:00.000Z (post 6b1ceee7e4127730e146b516)
-- tiktok: programado 2026-12-13T21:00:00.000Z (post 6b1ceee7669944ad5fbb740c)
-- instagram: programado 2026-12-13T21:00:00.000Z (post 6b1ceee7eb81417f37f36567)
-
-## 4-apuesta.mp4
-- youtube: programado 2026-12-14T02:00:00.000Z (post 6b1ceee8bc9ba00e324f52ad)
-- tiktok: programado 2026-12-14T02:00:00.000Z (post 6b1ceee8bc9ba00e324f52ae)
-- instagram: programado 2026-12-14T02:00:00.000Z (post 6b1ceee8e4127730e146b519)
-
-## 5-plan.mp4
-- youtube: programado 2026-12-14T21:00:00.000Z (post 6b1ceee9eb81417f37f36579)
-- tiktok: programado 2026-12-14T21:00:00.000Z (post 6b1ceee9bc9ba00e324f52b0)
-- instagram: programado 2026-12-14T21:00:00.000Z (post 6b1ceee96424bceeb2007a1f)
+# Rellenar clipping/buffer/pm_cola.json
+Último latido de la PC: 2026-12-12 02:35:00+00:00 (hace 5.0 h)
+0 en cola, 5 por programar, horizonte 2026-12-13 07:37 UTC
+- 2026-12-12T21:00:00.000Z youtube: "Soy el error que cometiste al pensar que nadie vendría por ti" 🖤 (post 6b1cf9bb6424bceeb2037712)
+- 2026-12-12T21:00:00.000Z tiktok: "Soy el error que cometiste al pensar que nadie vendría por ti" 🖤 (post 6b1cf9bc6424bceeb2037713)
+- 2026-12-12T21:00:00.000Z instagram: "Soy el error que cometiste al pensar que nadie vendría por ti" 🖤 (post 6b1cf9bcf30f22d706b18248)
+- 2026-12-13T02:00:00.000Z youtube: El último hermano es el más peligroso 🃏 (post 6b1cf9bdf30f22d706b18249)
+- 2026-12-13T02:00:00.000Z tiktok: El último hermano es el más peligroso 🃏 (post 6b1cf9bd669944ad5fbe1c03)
+- 2026-12-13T02:00:00.000Z instagram: El último hermano es el más peligroso 🃏 (post 6b1cf9bde4127730e149bfb2)

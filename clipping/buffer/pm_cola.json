@@ -1,0 +1,70 @@
+{
+ "nota": "Cola de Perfectos Mentirosos (cuenta 1 de Buffer: YouTube, TikTok, Instagram). 2 por día: 2 pm y 7 pm Hermosillo. Cada mañana 'rellenar' programa solo lo del día y solo si la PC dio latido.",
+ "redes": {
+  "youtube": {
+   "categoryId": "24",
+   "madeForKids": false,
+   "privacy": "public",
+   "type": "short",
+   "notifySubscribers": true
+  },
+  "tiktok": {
+   "isBrandedContent": true
+  },
+  "instagram": {
+   "type": "reel",
+   "shouldShareToFeed": true
+  }
+ },
+ "horas": [
+  [
+   21,
+   0
+  ],
+  [
+   2,
+   0
+  ]
+ ],
+ "horizonte_horas": 24,
+ "maximo": 10,
+ "salida": "clipping/buffer/semana1.json",
+ "latido": true,
+ "clips": [
+  {
+   "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2/1-venganza.mp4",
+   "titulo": "\"Soy el error que cometiste al pensar que nadie vendría por ti\" 🖤",
+   "titulo_yt": "\"Soy el error que cometiste al pensar que nadie vendría por ti\" 🖤 #PerfectosMentirosos",
+   "texto": "\"Soy el error que cometiste al pensar que nadie vendría por ti\" 🖤\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
+   "comentario": "¿qué creen que le hizo Aegan? sin spoilers 🤐"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2/2-cash.mp4",
+   "titulo": "El último hermano es el más peligroso 🃏",
+   "titulo_yt": "El último hermano es el más peligroso 🃏 #PerfectosMentirosos",
+   "texto": "El último hermano es el más peligroso 🃏\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
+   "comentario": "¿team Aegan, Adrik o Aleix? 👇"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2/3-artie.mp4",
+   "titulo": "\"He googleado tu apellido, pero no he encontrado nada\" 👀",
+   "titulo_yt": "\"He googleado tu apellido, pero no he encontrado nada\" 👀 #PerfectosMentirosos",
+   "texto": "\"He googleado tu apellido, pero no he encontrado nada\" 👀\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
+   "comentario": "Artie, ¿amiga o enemiga?"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2/4-apuesta.mp4",
+   "titulo": "\"Porque Aegan siempre gana\"... hasta que ella pidió jugar 🃏",
+   "titulo_yt": "\"Porque Aegan siempre gana\"... hasta que ella pidió jugar 🃏 #PerfectosMentirosos",
+   "texto": "\"Porque Aegan siempre gana\"... hasta que ella pidió jugar 🃏\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
+   "comentario": "¿quién gana esa partida? 👀"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2/5-plan.mp4",
+   "titulo": "Jude y Aegan se odian... ¿o no? 🖤",
+   "titulo_yt": "Jude y Aegan se odian... ¿o no? 🖤 #PerfectosMentirosos",
+   "texto": "Jude y Aegan se odian... ¿o no? 🖤\nPerfectos Mentirosos, ya disponible en Prime Video. Mira Perfectos Mentirosos en Prime Video.\n@primevideomx #PerfectosMentirosos #PrimeVideo #ad",
+   "comentario": "¿enemies to lovers o pura venganza?"
+  }
+ ]
+}
