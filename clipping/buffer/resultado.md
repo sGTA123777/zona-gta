@@ -1,27 +1,9 @@
-# Buffer: programar clipping/buffer/semana1_v2.json
-Canales: tiktok, instagram, youtube
-
-## 1-venganza.mp4
-- youtube: programado 2026-12-12T21:00:00.000Z (post 6b1ceee5e4127730e146b515)
-- tiktok: programado 2026-12-12T21:00:00.000Z (post 6b1ceee5669944ad5fbb73df)
-- instagram: programado 2026-12-12T21:00:00.000Z (post 6b1ceee5669944ad5fbb73e0)
-
-## 2-cash.mp4
-- youtube: programado 2026-12-13T02:00:00.000Z (post 6b1ceee6f30f22d706ae70f2)
-- tiktok: programado 2026-12-13T02:00:00.000Z (post 6b1ceee6bc9ba00e324f52ac)
-- instagram: programado 2026-12-13T02:00:00.000Z (post 6b1ceee6f30f22d706ae70f3)
-
-## 3-artie.mp4
-- youtube: programado 2026-12-13T21:00:00.000Z (post 6b1ceee7e4127730e146b516)
-- tiktok: programado 2026-12-13T21:00:00.000Z (post 6b1ceee7669944ad5fbb740c)
-- instagram: programado 2026-12-13T21:00:00.000Z (post 6b1ceee7eb81417f37f36567)
-
-## 4-apuesta.mp4
-- youtube: programado 2026-12-14T02:00:00.000Z (post 6b1ceee8bc9ba00e324f52ad)
-- tiktok: programado 2026-12-14T02:00:00.000Z (post 6b1ceee8bc9ba00e324f52ae)
-- instagram: programado 2026-12-14T02:00:00.000Z (post 6b1ceee8e4127730e146b519)
-
-## 5-plan.mp4
-- youtube: programado 2026-12-14T21:00:00.000Z (post 6b1ceee9eb81417f37f36579)
-- tiktok: programado 2026-12-14T21:00:00.000Z (post 6b1ceee9bc9ba00e324f52b0)
-- instagram: programado 2026-12-14T21:00:00.000Z (post 6b1ceee96424bceeb2007a1f)
+# Rellenar clipping/buffer/pm_hoy.json
+0 en cola, 5 por programar, horizonte 2026-12-13 02:43 UTC
+- 2026-12-13T00:25:00.000Z youtube: "Soy el error que cometiste al pensar que nadie vendría por ti" 🖤 (post 6b1ddc2d74fb1334091e4d0d)
+- 2026-12-13T00:25:00.000Z tiktok: "Soy el error que cometiste al pensar que nadie vendría por ti" 🖤 (post 6b1ddc2d4e5641fbcc8d67c3)
+- 2026-12-13T00:25:00.000Z instagram: "Soy el error que cometiste al pensar que nadie vendría por ti" 🖤 (post 6b1ddc2ebee0e9daaeab6580)
+  intento 1: You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
+- 2026-12-13T02:00:00.000Z youtube: ERROR You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
+- 2026-12-13T02:00:00.000Z tiktok: El último hermano es el más peligroso 🃏 (post 6b1ddc2f4e5641fbcc8d67c6)
+- 2026-12-13T02:00:00.000Z instagram: El último hermano es el más peligroso 🃏 (post 6b1ddc2f576400542845f6eb)

@@ -1,3 +1,23 @@
 {
- "posts": []
+ "posts": [
+  {
+   "titulo": "\"Soy el error que cometiste al pensar que nadie vendría por ti\" 🖤",
+   "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2/1-venganza.mp4",
+   "dueAt": "2026-12-13T00:25:00.000Z",
+   "posts": {
+    "youtube": "6b1ddc2d74fb1334091e4d0d",
+    "tiktok": "6b1ddc2d4e5641fbcc8d67c3",
+    "instagram": "6b1ddc2ebee0e9daaeab6580"
+   }
+  },
+  {
+   "titulo": "El último hermano es el más peligroso 🃏",
+   "url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/3c6968c68bd270491fcfe1615d68da4e74ff6b62/clipping/buffer/semana1_v2/2-cash.mp4",
+   "dueAt": "2026-12-13T02:00:00.000Z",
+   "posts": {
+    "tiktok": "6b1ddc2f4e5641fbcc8d67c6",
+    "instagram": "6b1ddc2f576400542845f6eb"
+   }
+  }
+ ]
 }
