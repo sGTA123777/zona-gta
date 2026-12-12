@@ -1,195 +1,65 @@
 {
- "nota": "Foltyn v6 (12-dic), cuenta 2 de Buffer. 2 por día. traje (v5) va en foltyn1b.json.",
- "base_url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/f15930305c8b09a4a00476b56397135ff414ef20/clipping/foltyn_v6",
+ "nota": "Generado por rellenar desde foltyn_estado.json. Todo lo programado de Foltyn.",
  "posts": [
   {
-   "archivo": "1-hablar.mp4",
+   "archivo": "g1-carro.mp4",
    "dueAt": "2026-12-12T18:30:00.000Z",
+   "titulo": "Foltyn Stole the Wrong Car in GTA 6 😳",
+   "comentario": "a gun to his head for a car 💀 what would you do?"
+  },
+  {
+   "archivo": "g2-llamada.mp4",
+   "dueAt": "2026-12-12T23:30:00.000Z",
+   "titulo": "Foltyn Answered the Phone in GTA 6… Big Mistake 💀",
+   "comentario": "he really answered it 😭 would you?"
+  },
+  {
+   "archivo": "g3-barrio.mp4",
+   "dueAt": "2026-12-13T18:30:00.000Z",
+   "titulo": "Foltyn Walked Into the Wrong Hood in GTA 6 😭",
+   "comentario": "\"stop looking at me\" 😭 would you stay or run?"
+  },
+  {
+   "archivo": "g4-aburrido.mp4",
+   "dueAt": "2026-12-13T23:30:00.000Z",
+   "titulo": "Foltyn Called Him Boring… Then This Happened 💀",
+   "comentario": "instant karma 😭"
+  },
+  {
+   "archivo": "g5-cachetada.mp4",
+   "dueAt": "2026-12-14T18:30:00.000Z",
+   "titulo": "Foltyn Lost His Temper in GTA 6 😭",
+   "comentario": "they were doing NOTHING 💀 fair or not?"
+  },
+  {
+   "archivo": "1-hablar.mp4",
+   "dueAt": "2026-12-14T23:30:00.000Z",
    "titulo": "Foltyn Just Wanted to Say Hi to a Cop in GTA 6 💀",
-   "comentario": "she pulled the gun for a \"hello\" 😭 fair or not?",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Just Wanted to Say Hi to a Cop in GTA 6 💀",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
+   "comentario": "she pulled the gun for a \"hello\" 😭 fair or not?"
   },
   {
    "archivo": "2-carrito.mp4",
-   "dueAt": "2026-12-12T20:30:00.000Z",
+   "dueAt": "2026-12-15T18:30:00.000Z",
    "titulo": "Foltyn Put Granny in a Shopping Cart in GTA 6 🛒",
-   "comentario": "how did she come back alive 💀",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Put Granny in a Shopping Cart in GTA 6 🛒",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
+   "comentario": "how did she come back alive 💀"
   },
   {
    "archivo": "3-cocodrilo.mp4",
-   "dueAt": "2026-12-13T18:30:00.000Z",
+   "dueAt": "2026-12-15T23:30:00.000Z",
    "titulo": "Foltyn Messed With the Wrong Crocodile in GTA 6 🐊",
-   "comentario": "would you run or shoot?",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Messed With the Wrong Crocodile in GTA 6 🐊",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
+   "comentario": "would you run or shoot?"
   },
   {
    "archivo": "4-policias.mp4",
-   "dueAt": "2026-12-13T23:30:00.000Z",
+   "dueAt": "2026-12-16T18:30:00.000Z",
    "titulo": "Foltyn Walked Past Cops With a Body in GTA 6 💀",
-   "comentario": "the cop ran out of breath in 5 seconds 😭",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Walked Past Cops With a Body in GTA 6 💀",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
+   "comentario": "the cop ran out of breath in 5 seconds 😭"
   },
   {
    "archivo": "5-payaso.mp4",
-   "dueAt": "2026-12-14T18:30:00.000Z",
+   "dueAt": "2026-12-16T23:30:00.000Z",
    "titulo": "Foltyn Took the Clown Elevator in GTA 6 🤡",
-   "comentario": "would you press the button or nah?",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Took the Clown Elevator in GTA 6 🤡",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
-  },
-  {
-   "archivo": "6-estrellas.mp4",
-   "dueAt": "2026-12-14T23:30:00.000Z",
-   "titulo": "Foltyn Got 6 Stars for the First Time in GTA 6 ⭐",
-   "comentario": "how long would you last with 6 stars?",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Got 6 Stars for the First Time in GTA 6 ⭐",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
-  },
-  {
-   "archivo": "7-abducido.mp4",
-   "dueAt": "2026-12-15T18:30:00.000Z",
-   "titulo": "Foltyn Joked About Aliens… Then This Happened 👽",
-   "comentario": "he called it 😳 would you go near that car?",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Joked About Aliens… Then This Happened 👽",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
-  },
-  {
-   "archivo": "8-uber.mp4",
-   "dueAt": "2026-12-15T23:30:00.000Z",
-   "titulo": "Foltyn Called the Most Expensive Uber in GTA 6 💀",
-   "comentario": "and the driver still couldn't find him 💀",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Called the Most Expensive Uber in GTA 6 💀",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
-  },
-  {
-   "archivo": "9-patrulla.mp4",
-   "dueAt": "2026-12-16T18:30:00.000Z",
-   "titulo": "Foltyn Found Free Guns in a Cop Car in GTA 6 🚓",
-   "comentario": "body armor too is crazy 😳 did you know?",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Foltyn Found Free Guns in a Cop Car in GTA 6 🚓",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
+   "comentario": "would you press the button or nah?"
   }
  ]
 }

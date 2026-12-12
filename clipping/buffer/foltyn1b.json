@@ -1,26 +1,4 @@
 {
- "nota": "Solo traje (v5), 16-dic 16:30. Los demás de Foltyn están en foltyn1.json (v6).",
- "base_url": "https://raw.githubusercontent.com/sGTA123777/zona-gta/304412cb038d217474162de3b2cdedf72ba7fa89",
- "posts": [
-  {
-   "archivo": "traje.mp4",
-   "dueAt": "2026-12-16T23:30:00.000Z",
-   "titulo": "Cops can't recognize you in a suit 💀",
-   "texto": "@FoltynFamily\n#ad #gta6 #foltyn",
-   "redes": {
-    "youtube": {
-     "metadata": {
-      "youtube": {
-       "title": "Cops can't recognize you in a suit 💀",
-       "categoryId": "20",
-       "madeForKids": false,
-       "privacy": "public",
-       "type": "short",
-       "notifySubscribers": true
-      }
-     }
-    }
-   }
-  }
- ]
+ "nota": "Vacío: todo está en foltyn1.json.",
+ "posts": []
 }
