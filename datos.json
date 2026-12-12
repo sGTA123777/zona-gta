@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T04:54:29+00:00",
+ "actualizado": "2026-12-12T04:57:21+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -20,7 +20,7 @@
    "url": "https://www.youtube.com/@ZONA_GTA99/shorts",
    "camp": null,
    "seguidores": 365,
-   "vistas_total": 344860,
+   "vistas_total": 366203,
    "n_videos": 41,
    "videos": [
     {
@@ -40,12 +40,12 @@
      "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
      "url": "https://youtube.com/shorts/o6CLdf9vgwE",
      "pub": "2026-12-11T20:55:35+00:00",
-     "vistas": 3321,
-     "likes": 75,
+     "vistas": 3324,
+     "likes": 79,
      "coms": 4,
      "shares": 0,
-     "inter": 2.38,
-     "v24": 3321
+     "inter": 2.5,
+     "v24": 3324
     },
     {
      "id": "hQDzNiIuHqE",
@@ -64,7 +64,7 @@
      "titulo": "Saltar desde lo más alto en cada GTA 😳 #gta6",
      "url": "https://youtube.com/shorts/JdDqO3t318w",
      "pub": "2026-12-09T23:05:16+00:00",
-     "vistas": 5815,
+     "vistas": 5820,
      "likes": 28,
      "coms": 3,
      "shares": 0,
@@ -88,7 +88,7 @@
      "titulo": "La mansión de Tommy Vercetti SIGUE en GTA 6 😱 #gta6",
      "url": "https://youtube.com/shorts/ltDYk5E2Fgk",
      "pub": "2026-12-08T02:13:03+00:00",
-     "vistas": 9644,
+     "vistas": 9645,
      "likes": 71,
      "coms": 3,
      "shares": 0,
@@ -100,7 +100,7 @@
      "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
      "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
      "pub": "2026-12-07T22:44:20+00:00",
-     "vistas": 16750,
+     "vistas": 16755,
      "likes": 143,
      "coms": 1,
      "shares": 0,
@@ -124,7 +124,7 @@
      "titulo": "El tren de Big Smoke volvió en GTA 6 🚂 #gta6",
      "url": "https://youtube.com/shorts/KdxQwpdpmms",
      "pub": "2026-12-06T21:00:26+00:00",
-     "vistas": 6428,
+     "vistas": 6429,
      "likes": 127,
      "coms": 1,
      "shares": 0,
@@ -136,7 +136,7 @@
      "titulo": "Nunca te burles de un asaltante en GTA 6 😂 #gta6",
      "url": "https://youtube.com/shorts/JrrDLPDWKPc",
      "pub": "2026-12-06T17:00:36+00:00",
-     "vistas": 20393,
+     "vistas": 20396,
      "likes": 145,
      "coms": 1,
      "shares": 0,
@@ -208,7 +208,7 @@
      "titulo": "El túnel del Coyote está en GTA 6 😂🧱 #gta6",
      "url": "https://youtube.com/shorts/Dpwv6ImwXY8",
      "pub": "2026-11-29T21:26:48+00:00",
-     "vistas": 17721,
+     "vistas": 17723,
      "likes": 180,
      "coms": 5,
      "shares": 0,
@@ -376,7 +376,7 @@
      "titulo": "¿Tus capturas de GTA 6 se ven lavadas? Haz esto ✅ #gta6",
      "url": "https://youtube.com/shorts/TZ7J4btRE0k",
      "pub": "2026-11-21T00:30:38+00:00",
-     "vistas": 8540,
+     "vistas": 8541,
      "likes": 141,
      "coms": 3,
      "shares": 0,
@@ -528,13 +528,18 @@
      "v24": null
     }
    ],
-   "actualizado": "2026-12-12T04:54:29+00:00",
+   "actualizado": "2026-12-12T04:57:21+00:00",
    "v24": null,
    "s24": null,
    "serie": [
     [
      "2026-12-12T04:54:29+00:00",
      344860,
+     365
+    ],
+    [
+     "2026-12-12T04:57:21+00:00",
+     366203,
      365
     ]
    ]
@@ -546,7 +551,7 @@
    "url": "https://www.youtube.com/@GTAVI_Moments101/shorts",
    "camp": "foltyn",
    "seguidores": 28,
-   "vistas_total": 0,
+   "vistas_total": 578,
    "n_videos": 3,
    "videos": [
     {
@@ -589,13 +594,18 @@
      "meta": false
     }
    ],
-   "actualizado": "2026-12-12T04:54:29+00:00",
+   "actualizado": "2026-12-12T04:57:21+00:00",
    "v24": null,
    "s24": null,
    "serie": [
     [
      "2026-12-12T04:54:29+00:00",
      0,
+     28
+    ],
+    [
+     "2026-12-12T04:57:21+00:00",
+     578,
      28
     ]
    ]
@@ -610,12 +620,17 @@
    "vistas_total": 0,
    "n_videos": 1,
    "videos": [],
-   "actualizado": "2026-12-12T04:54:29+00:00",
+   "actualizado": "2026-12-12T04:57:21+00:00",
    "v24": null,
    "s24": null,
    "serie": [
     [
      "2026-12-12T04:54:29+00:00",
+     0,
+     11
+    ],
+    [
+     "2026-12-12T04:57:21+00:00",
      0,
      11
     ]
@@ -630,7 +645,7 @@
    "seguidores": 0,
    "likes_total": 0,
    "n_videos": 0,
-   "aviso": "yt-dlp: 'NoneType' object has no attribute 'get'",
+   "error": "AttributeError: 'NoneType' object has no attribute 'get'",
    "videos": [],
    "vistas_total": 0,
    "v24": null,
@@ -643,7 +658,7 @@
    "plataforma": "instagram",
    "url": "https://www.instagram.com/perfectosmentirosos.fan/",
    "camp": "prime",
-   "error": "Instagram no dio el perfil (HTTP 429)",
+   "error": "Instagram no deja leer el perfil desde GitHub (HTTP 429). Ábrelo con el botón.",
    "videos": [],
    "vistas_total": 0,
    "v24": null,
