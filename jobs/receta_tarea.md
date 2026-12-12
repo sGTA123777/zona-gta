@@ -11,7 +11,8 @@ Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas co
 ## Lo que más pesa (datos del canal)
 - Gancho: la 1a frase AFIRMA algo fuerte (humor, polémica, morbo visual, nostalgia). Nunca pregunta, lista ("X detalles") ni noticia fría.
 - 15-18 s (45-55 palabras). Más de 25 s, no. Funcionan: easter eggs/referencias, emocional, secretos de Rockstar, humor mexicano suave.
-- Lecciones de la semana, solo las reglas: `sed -n '/## 5 reglas/,/## Datos usados/p' jobs/lecciones.md`
+- Lecciones de la semana (las notas de Claude del reporte del lunes + las 5 reglas):
+  `sed -n '1,/^# Lecciones de la semana/p;/## 5 reglas/,/## Datos usados/p' jobs/lecciones.md`
 - Guion como habla la gente: frases cortas, sin "¿Sabías que…?", "nadie habla de esto", "brutal", moraleja. Sin "chavas/morras".
 - Cierre: lo dice el punto 3b de la tarea (prueba A/B del 11 al 17-dic). Anotar "cierre" en historial.json.
 
