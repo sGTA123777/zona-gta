@@ -138,19 +138,28 @@ def programar(plan_path):
     log(f"Canales: {', '.join(chans)}")
     base = plan["base_url"].rstrip("/")
     for p in plan["posts"]:
-        aid, st = subir_url(f"{base}/{p['archivo']}", p["archivo"], org)
-        log(f"\n## {p['archivo']} -> asset {aid} ({st})")
+        url = f"{base}/{p['archivo']}"
+        video = {"url": url, "metadata": {"thumbnailOffset": 1000}}
+        log(f"\n## {p['archivo']}")
         for red, extra in p["redes"].items():
             if red not in chans:
                 log(f"- {red}: NO CONECTADO, saltado")
                 continue
             inp = {"text": extra.get("text", p["texto"]), "channelId": chans[red],
                    "schedulingType": "automatic", "mode": "customScheduled", "dueAt": p["dueAt"],
-                   "assets": [{"video": {"id": aid}}]}
+                   "assets": [{"video": video}]}
             if extra.get("metadata"):
                 inp["metadata"] = extra["metadata"]
             try:
-                post = crear(inp)
+                try:
+                    post = crear(inp)
+                except Exception as e1:
+                    if "video" not in json.dumps(inp):
+                        raise
+                    log(f"  (con url falló: {str(e1)[:200]}; subo el archivo)")
+                    aid, st = subir_url(url, p["archivo"], org)
+                    video.clear(); video.update({"id": aid, "metadata": {"thumbnailOffset": 1000}})
+                    post = crear(inp)
                 log(f"- {red}: programado {post.get('dueAt')} (post {post['id']})")
             except Exception as e:
                 log(f"- {red}: ERROR {e}")
