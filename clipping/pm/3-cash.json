@@ -1,0 +1,64 @@
+{
+ "segmentos": [
+  [
+   "/home/user/work/pmsrc/escena.mp4",
+   324.7,
+   349.6
+  ]
+ ],
+ "hook": {
+  "texto": "espera al último hermano"
+ },
+ "subs": [
+  [
+   0.3799999999999839,
+   3.199999999999977,
+   "Ese es Aleix Cash, el hermano pequeño."
+  ],
+  [
+   4.3,
+   6.8,
+   "Es el alma de las fiestas."
+  ],
+  [
+   7.1600000000000135,
+   9.400000000000023,
+   "Ese es Adrik."
+  ],
+  [
+   9.559999999999992,
+   10.900000000000023,
+   "El mediano."
+  ],
+  [
+   11.079999999999973,
+   13.100000000000012,
+   "El poeta maldito."
+  ],
+  [
+   13.319999999999983,
+   15.8,
+   "La oveja negra de la familia."
+  ],
+  [
+   16.119999999999994,
+   18.3,
+   "Y él es Aegan Cash."
+  ],
+  [
+   18.520000000000028,
+   20.199999999999978,
+   "El primogénito."
+  ],
+  [
+   20.360000000000003,
+   22.199999999999978,
+   "El heredero."
+  ],
+  [
+   22.439999999999987,
+   24.699999999999978,
+   "El líder de Tagus."
+  ]
+ ]
+}

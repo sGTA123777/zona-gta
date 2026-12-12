@@ -1,0 +1,49 @@
+{
+ "segmentos": [
+  [
+   "/home/user/work/pmsrc/escena.mp4",
+   91.6,
+   122.6
+  ]
+ ],
+ "hook": {
+  "texto": "nadie en Tagus sabe quién es ella en realidad"
+ },
+ "subs": [
+  [
+   1.4699999999999989,
+   3.4000000000000057,
+   "Esta no soy yo."
+  ],
+  [
+   6.510000000000005,
+   9.400000000000006,
+   "Soy el resultado de un entrenamiento exhaustivo."
+  ],
+  [
+   11.070000000000007,
+   13.600000000000009,
+   "De un estudio minucioso."
+  ],
+  [
+   15.150000000000006,
+   17.900000000000006,
+   "De un plan calculado."
+  ],
+  [
+   19.53,
+   23.700000000000003,
+   "Soy el error que cometiste al pensar\\Nque nadie vendría por ti."
+  ],
+  [
+   24.25,
+   26.80000000000001,
+   "Aegan Cash."
+  ],
+  [
+   27.61,
+   30.400000000000006,
+   "Vas a pagar por lo que has hecho."
+  ]
+ ]
+}

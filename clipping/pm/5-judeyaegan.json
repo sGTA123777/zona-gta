@@ -1,0 +1,61 @@
+{
+ "segmentos": [
+  [
+   "/home/user/work/pmsrc/trailer.mp4",
+   0.0,
+   6.6
+  ],
+  [
+   "/home/user/work/pmsrc/trailer.mp4",
+   24.3,
+   43.8
+  ]
+ ],
+ "alto": 870,
+ "y0": 22,
+ "hook": {
+  "texto": "Jude y Aegan se odian… ¿o no?"
+ },
+ "subs": [
+  [
+   0.48,
+   3.9,
+   "Yo también sé lo que es perder\\Na la persona que más quieres."
+  ],
+  [
+   4.24,
+   6.5,
+   "Vas a pagar por lo que has hecho."
+  ],
+  [
+   7.7499999999999964,
+   9.799999999999997,
+   "¿Qué haces aquí?"
+  ],
+  [
+   10.469999999999999,
+   12.299999999999997,
+   "¿Por qué?"
+  ],
+  [
+   15.189999999999998,
+   16.799999999999997,
+   "¿Qué sabes?"
+  ],
+  [
+   17.029999999999994,
+   19.799999999999997,
+   "No puedo dejar que nos hagas esto."
+  ],
+  [
+   21.089999999999996,
+   23.799999999999997,
+   "No eres nada de lo que deberías ser."
+  ],
+  [
+   24.29,
+   26.0,
+   "Esta no soy yo."
+  ]
+ ]
+}

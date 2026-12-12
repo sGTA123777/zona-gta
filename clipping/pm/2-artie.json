@@ -1,0 +1,89 @@
+{
+ "segmentos": [
+  [
+   "/home/user/work/pmsrc/escena.mp4",
+   230.2,
+   263.4
+  ]
+ ],
+ "hook": {
+  "texto": "cuando tu roomie ya te buscó en google"
+ },
+ "subs": [
+  [
+   0.2300000000000182,
+   1.3000000000000114,
+   "Encantada, Artie."
+  ],
+  [
+   1.4300000000000068,
+   3.200000000000017,
+   "¿Jude Derry?"
+  ],
+  [
+   3.430000000000007,
+   6.100000000000023,
+   "He googleado tu apellido,\\Npero no he encontrado nada."
+  ],
+  [
+   6.230000000000018,
+   9.200000000000017,
+   "¿Es importante en algún lugar?"
+  ],
+  [
+   9.380000000000024,
+   12.900000000000006,
+   "Creía que aquí lo importante\\Nera el nivel académico."
+  ],
+  [
+   13.140000000000015,
+   15.100000000000023,
+   "Sí, en el folleto de Tagus."
+  ],
+  [
+   15.300000000000011,
+   17.700000000000017,
+   "Conseguí la beca Cash a la excelencia."
+  ],
+  [
+   17.860000000000014,
+   19.900000000000006,
+   "¿La beca Cash?"
+  ],
+  [
+   20.100000000000023,
+   21.200000000000017,
+   "¿Tú los conoces?"
+  ],
+  [
+   21.30000000000001,
+   22.100000000000023,
+   "¿A quiénes?"
+  ],
+  [
+   22.26000000000002,
+   24.900000000000006,
+   "A los Cash. Leí que estudian aquí."
+  ],
+  [
+   25.060000000000002,
+   27.0,
+   "Sí, bueno, todo el mundo los conoce."
+  ],
+  [
+   27.160000000000025,
+   28.100000000000023,
+   "Pero yo desde siempre."
+  ],
+  [
+   28.19999999999999,
+   30.100000000000023,
+   "Nuestros padres son amigos de toda la vida."
+  ],
+  [
+   30.19999999999999,
+   33.10000000000002,
+   "Y aquí los círculos sociales lo son todo."
+  ]
+ ]
+}

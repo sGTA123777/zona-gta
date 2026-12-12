@@ -1,0 +1,39 @@
+{
+ "segmentos": [
+  [
+   "/home/user/work/pmsrc/escena.mp4",
+   361.5,
+   384.3
+  ]
+ ],
+ "hook": {
+  "texto": "nadie le gana a Aegan Cash"
+ },
+ "subs": [
+  [
+   7.920000000000016,
+   9.100000000000023,
+   "Sin duda."
+  ],
+  [
+   9.279999999999973,
+   9.899999999999977,
+   "¿Apuestas o no?"
+  ],
+  [
+   10.0,
+   12.699999999999989,
+   "¿Y por qué lo dices tan segura?"
+  ],
+  [
+   12.95999999999998,
+   15.699999999999989,
+   "Porque Aegan siempre gana."
+  ],
+  [
+   21.279999999999973,
+   22.80000000000001,
+   "¿Puedo jugar?"
+  ]
+ ]
+}
