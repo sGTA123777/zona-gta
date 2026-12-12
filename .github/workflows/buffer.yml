@@ -1,0 +1,29 @@
+name: buffer
+on:
+  push:
+    paths: ['clipping/buffer/orden.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: buffer
+jobs:
+  buffer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - run: pip install -q requests
+      - name: Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python clipping/buffer/buffer.py $(cat clipping/buffer/orden.txt)
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name "buffer-bot"
+          git config user.email "actions@github.com"
+          git add clipping/buffer/resultado.md || true
+          git commit -m "buffer: resultado" || exit 0
+          git pull --rebase -q || true
+          git push

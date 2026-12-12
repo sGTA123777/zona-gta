@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Programa videos en Buffer (gratis) para que se publiquen solos.
+
+Uso:
+  python clipping/buffer/buffer.py explorar   -> lista organizaciones, canales y campos de la API
+  python clipping/buffer/buffer.py programar clipping/buffer/semana1.json
+
+Escribe el resultado en clipping/buffer/resultado.md (sin la API key).
+Necesita el secreto BUFFER_API_KEY.
+"""
+import json, os, sys, time
+import requests
+
+API = "https://api.buffer.com"
+UPLOAD_URL = "https://uploads.buffer.com/uploads/url"
+KEY = os.environ.get("BUFFER_API_KEY", "").strip()
+SALIDA = "clipping/buffer/resultado.md"
+log_lines = []
+
+
+def log(s=""):
+    print(s, flush=True)
+    log_lines.append(str(s))
+
+
+def guardar():
+    with open(SALIDA, "w", encoding="utf-8") as f:
+        f.write("\n".join(log_lines) + "\n")
+
+
+def gql(query, variables=None):
+    r = requests.post(API, json={"query": query, "variables": variables or {}},
+                      headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"},
+                      timeout=60)
+    try:
+        data = r.json()
+    except Exception:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:500]}")
+    if data.get("errors"):
+        raise RuntimeError(json.dumps(data["errors"], ensure_ascii=False)[:1500])
+    return data["data"]
+
+
+def tipo(name):
+    q = """query($n:String!){ __type(name:$n){ name kind
+      inputFields{ name type{ kind name ofType{ kind name ofType{ kind name } } } }
+      fields{ name type{ kind name ofType{ kind name ofType{ kind name } } } }
+      enumValues{ name } } }"""
+    return gql(q, {"n": name})["__type"]
+
+
+def nombre_tipo(t):
+    while t and t.get("name") is None:
+        t = t.get("ofType")
+    return t.get("name") if t else None
+
+
+def organizaciones():
+    d = gql("query{ account{ organizations{ id name } } }")
+    return d["account"]["organizations"]
+
+
+def canales(org):
+    d = gql("query($o:OrganizationId!){ channels(input:{organizationId:$o}){ id name displayName service } }", {"o": org})
+    return d["channels"]
+
+
+def explorar():
+    log("# Buffer: exploración")
+    for o in organizaciones():
+        log(f"- Organización {o['name']} id={o['id']}")
+        for c in canales(o["id"]):
+            log(f"  - {c['service']}: {c.get('displayName') or c['name']} id={c['id']}")
+    vistos = set()
+    pend = ["CreatePostInput", "PostInputMetaData", "AssetInput", "ShareMode", "SchedulingType"]
+    while pend:
+        n = pend.pop(0)
+        if n in vistos or n is None:
+            continue
+        vistos.add(n)
+        t = tipo(n)
+        if not t:
+            continue
+        log(f"\n## {n} ({t['kind']})")
+        for f in (t.get("inputFields") or []):
+            tn = nombre_tipo(f["type"])
+            log(f"- {f['name']}: {tn}")
+            low = (tn or "").lower()
+            if n in ("PostInputMetaData", "AssetInput") or any(k in low for k in ("youtube", "instagram", "tiktok", "video", "posttype", "privacy", "category", "license")):
+                pend.append(tn)
+        for e in (t.get("enumValues") or []):
+            log(f"- enum {e['name']}")
+    q = gql("query{ __schema{ queryType{ fields{ name } } mutationType{ fields{ name } } } }")
+    log("\n## Queries: " + ", ".join(f["name"] for f in q["__schema"]["queryType"]["fields"]))
+    log("## Mutations: " + ", ".join(f["name"] for f in q["__schema"]["mutationType"]["fields"]))
+
+
+def subir_url(url, nombre, org):
+    r = requests.post(UPLOAD_URL, json={"url": url, "metadata": {"name": nombre, "organizationId": org}},
+                      headers={"Authorization": f"Bearer {KEY}"}, timeout=300)
+    if r.status_code >= 300:
+        raise RuntimeError(f"Subida {nombre}: HTTP {r.status_code} {r.text[:400]}")
+    d = r.json()
+    aid = d.get("id") or (d.get("asset") or {}).get("id") or (d.get("data") or {}).get("id")
+    if not aid:
+        raise RuntimeError(f"Subida {nombre}: no vino id: {json.dumps(d)[:400]}")
+    return aid, d.get("status")
+
+
+CREATE = """mutation($i:CreatePostInput!){ createPost(input:$i){
+  ... on PostActionSuccess { post { id dueAt } }
+  ... on MutationError { message } } }"""
+
+
+def crear(inp):
+    espera = 10
+    for intento in range(12):
+        d = gql(CREATE, {"i": inp})["createPost"]
+        if d.get("post"):
+            return d["post"]
+        msg = d.get("message", "")
+        if any(k in msg.lower() for k in ("process", "ready", "not found", "pending")) and intento < 11:
+            time.sleep(espera)
+            espera = min(espera * 2, 60)
+            continue
+        raise RuntimeError(msg)
+
+
+def programar(plan_path):
+    plan = json.load(open(plan_path, encoding="utf-8"))
+    org = plan.get("organizationId") or organizaciones()[0]["id"]
+    chans = {c["service"].lower(): c["id"] for c in canales(org)}
+    log(f"# Buffer: programar {plan_path}")
+    log(f"Canales: {', '.join(chans)}")
+    base = plan["base_url"].rstrip("/")
+    for p in plan["posts"]:
+        aid, st = subir_url(f"{base}/{p['archivo']}", p["archivo"], org)
+        log(f"\n## {p['archivo']} -> asset {aid} ({st})")
+        for red, extra in p["redes"].items():
+            if red not in chans:
+                log(f"- {red}: NO CONECTADO, saltado")
+                continue
+            inp = {"text": extra.get("text", p["texto"]), "channelId": chans[red],
+                   "schedulingType": "automatic", "mode": "customScheduled", "dueAt": p["dueAt"],
+                   "assets": [{"video": {"id": aid}}]}
+            if extra.get("metadata"):
+                inp["metadata"] = extra["metadata"]
+            try:
+                post = crear(inp)
+                log(f"- {red}: programado {post.get('dueAt')} (post {post['id']})")
+            except Exception as e:
+                log(f"- {red}: ERROR {e}")
+        guardar()
+
+
+if __name__ == "__main__":
+    if not KEY:
+        log("Falta el secreto BUFFER_API_KEY")
+        guardar()
+        sys.exit(1)
+    try:
+        if sys.argv[1] == "explorar":
+            explorar()
+        else:
+            programar(sys.argv[2])
+    except Exception as e:
+        log(f"\nERROR: {e}")
+        guardar()
+        sys.exit(1)
+    guardar()
