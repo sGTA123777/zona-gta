@@ -7,6 +7,8 @@
 
 Canal @ZONA_GTA99 (UCGqoHKZfjCa0TL2ULDzI1CQ), repo sGTA123777/zona-gta. Meta: máximas vistas.
 
+> 13-dic: LA CLAVE (personaje + emoción en seg 1 + frase nuestra) y la regla de YouTube del 1-oct contra re-subidas están en jobs/receta_tarea.md, sección "LA CLAVE". Manda sobre esta receta.
+
 ## Reglas de Pulines (no negociables)
 - Tema de las últimas 24-48 h y relevante; distinto a jobs/historial.json.
 - Formatos que funcionan: emocional/curioso de tendencia (perro 18k), easter egg/referencia (Tortugas 31k, Coyote 17k, Mario 9k). Flojos medidos: "streamers" (2.2k), Silent Hill (1.3k). Solo anotar datos medidos, nunca suposiciones.
