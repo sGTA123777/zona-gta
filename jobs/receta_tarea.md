@@ -8,6 +8,19 @@ Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas co
 - Nítido siempre (fuentes 1080p+). Lo que se dice se ve. Solo debe oírse NUESTRA voz (quitar_voces para el juego), salvo el formato e) "reacción de streamer".
 - Clips de otros: transformarlos (2+ fuentes si se puede, nuestro orden, gancho y remate, narración propia) y crédito "Clips: <canal>" en la descripción.
 
+## ELEGIR TEMA (13-dic, San rechazó 3 Shorts seguidos: tigre de mod, tigre con Jason, Lucia en el motel). VA ANTES QUE TODO.
+El radar trae lo que SUBE, no lo que PEGA. Regla: solo se hace un tema si ya existe un Short de GTA 6 con ≥1 MILLÓN de vistas en los últimos 7 días con esa MISMA IDEA (búscalo en jobs/competencia.md, columna vistas). Copiamos la idea, no el video: la hacemos en español, con giro mexicano y nuestro clip.
+Ideas que SÍ (con millones esta semana):
+- "Elige el correcto": Jason/Lucia con 2 opciones (naranja o azul, A o B) y el público comenta (42M y 6.4M).
+- Juego vs vida real: la risa de Lucia igual a la real, el actor imitando al personaje (11M, 2.2M en 1 día).
+- Jason/Lucia haciendo algo absurdo o despiadado: "Jason olvidó cómo comer", "Jason no tiene piedad", "regalito a la comisaría" (11-15M).
+- Física y comparación: arena GTA 6 vs Last of Us, "¿los personajes aguantan el equilibrio?", "¿los cuerpos se pudren como en RDR2?" (6-12M).
+- Rankings: "los momentos más chistosos / con más aura de GTA 6" (5-13M).
+- Memes viejos que siguen vivos en GTA 6 y nostalgia de GTA 5 ("escena más triste de cada personaje") (8-10M).
+- Venganza o historia corta de Lucia (Lucia se venga de Mandy, 10M) y "NUNCA hagas esto en GTA 6" (6M).
+Ideas que NO: eventos random sin Jason/Lucia, mods o GTA V vendidos como GTA 6, detalles de capítulos/escenas sin chiste (motel, misiones), noticias/precio/fecha, animales sueltos.
+Prueba final antes de render: ¿un niño de 13 años se lo mandaría a un amigo? Si no, cambia de tema.
+
 ## LA CLAVE (13-dic, aprobado por Pulines; manda sobre lo de abajo si chocan)
 Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27k, perro 21k) tienen las 3 cosas:
 1. PERSONAJE o referencia que la gente ya conoce al frente (Jason, Lucia, Trevor, CJ/Big Smoke, Tommy, una caricatura famosa...).
