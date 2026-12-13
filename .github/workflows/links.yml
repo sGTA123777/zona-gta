@@ -1,0 +1,81 @@
+name: links
+# Manda a Content Rewards los clips que Buffer publica y marca "promoción pagada" en YouTube. Sin PC.
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # cada media hora mira si viene un post en la próxima hora y lo espera
+  push:
+    paths: ['clipping/links/orden.txt']   # escribir ahí "explorar", "probar" o "autorizar foltyn" y hacer push
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: 'revisar | probar | explorar | autorizar'
+        default: revisar
+      alias:
+        description: 'para autorizar: foltyn o pm'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: links-${{ github.event_name }}-${{ github.event.inputs.cmd || 'revisar' }}
+  cancel-in-progress: false
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Orden
+        run: |
+          if [ "${{ github.event_name }}" = push ]; then C=$(grep -v '^#' clipping/links/orden.txt | head -1)
+          else C="${{ github.event.inputs.cmd || 'revisar' }} ${{ github.event.inputs.alias }}"; fi
+          echo "ORDEN=$C" >> $GITHUB_ENV; echo "CMD=${C%% *}" >> $GITHUB_ENV
+      - name: Preparar
+        run: |
+          pip install -q requests
+          if [ "$CMD" = revisar ]; then
+            python3 - <<'PY' || { NADA=1; echo NADA=1 >> $GITHUB_ENV; }
+          import sys; sys.path.insert(0, "clipping/links"); import links
+          sys.exit(0 if links.pendientes() else 1)
+          PY
+          fi
+          if [ -z "$NADA" ] && { [ "$CMD" = revisar ] || [ "$CMD" = probar ]; }; then
+            pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+          fi
+      - name: Links
+        if: env.NADA != '1'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}
+          YT_TV_CLIENT_ID: ${{ secrets.YT_TV_CLIENT_ID }}
+          YT_TV_CLIENT_SECRET: ${{ secrets.YT_TV_CLIENT_SECRET }}
+          CR_COOKIES: ${{ secrets.CR_COOKIES }}
+        run: python clipping/links/links.py $ORDEN
+      - name: Guardar
+        if: always() && env.NADA != '1'
+        run: |
+          git config user.name "links-bot"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/bk
+          for f in clipping/links/enviados.json clipping/links/resultado.md clipping/links/tokens.enc clipping/buffer/latido.txt; do
+            [ -f "$f" ] && cp "$f" /tmp/bk/$(echo $f | tr / _)
+          done
+          git stash -q || true
+          for i in 1 2 3; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME"
+            for f in clipping/links/enviados.json clipping/links/resultado.md clipping/links/tokens.enc clipping/buffer/latido.txt; do
+              b=/tmp/bk/$(echo $f | tr / _); [ -f "$b" ] && cp "$b" "$f" && git add "$f"
+            done
+            git commit -qm "links: resultado" || exit 0
+            git push -q origin HEAD:"$GITHUB_REF_NAME" && exit 0
+            git reset -q --hard origin/"$GITHUB_REF_NAME"; sleep 5
+          done
+      - name: Capturas si falló
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: /tmp/cr_*.png
+          retention-days: 2
+          if-no-files-found: ignore
