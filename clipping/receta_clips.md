@@ -27,3 +27,9 @@ los clips ni sus horas: solo cómo se cortan y titulan los clips nuevos. En este
   YouTube premia a los canales de clips que también suben cosas propias. Va en la cola normal; la tarea no cambia.
 - Perfectos Mentirosos: escena + texto "POV" que la conecte con la vida diaria ("POV: tu ex cuando le preguntas dónde estuvo"),
   un solo momento con tensión de 10-15 s, frase de la película al final.
+
+## Edición tipo millones (13-dic, Gemini vio "Jason Forgot How to Eat" 10.9M: reacción real de streamer sobre GTA 6, 14 s)
+- Es EXACTAMENTE el formato de Foltyn: juego + reacción real del streamer. Lo que lo hizo explotar:
+  1. Título = chiste u opinión sobre el momento (no lo describe). 2. 5 cortes en 14 s. 3. Zoom rápido a la cara del streamer en cada risa.
+  4. Las palabras del streamer como texto meme de 2-4 palabras ("*Laughing*", "be like monstrous"). 5. Sin música encima de la voz: se oye la reacción.
+- Aplicar a cada clip nuevo de Foltyn. En Perfectos Mentirosos: zoom a la cara en la frase fuerte y texto de 2-4 palabras.
