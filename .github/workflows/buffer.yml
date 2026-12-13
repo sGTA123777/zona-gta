@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 14 * * *'   # 7:17 am Hermosillo: programa lo del día si la PC dio latido (solo corre en main)
+    - cron: '17 16,18,20 * * *'   # 9:17, 11:17 y 1:17 pm: por si la PC se prendió tarde (no repite clips)
 permissions:
   contents: write
 concurrency: buffer
