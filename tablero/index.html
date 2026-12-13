@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#140b19">
 <title>Mis canales · estadísticas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis canales">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -319,6 +326,7 @@ function hover(e){
 document.addEventListener("mousemove",hover);document.addEventListener("touchstart",hover,{passive:true});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>D&&document.querySelectorAll(".chart[data-i]").forEach(dibujar),200)});
 cargar();setInterval(cargar,5*60*1000);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 }
 </script>
