@@ -21,6 +21,12 @@ Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27
 - FORMATOS DE MILLONES (radar 13-dic: canales de 400-7k subs sacaron 1-12M). La tarea de 2 PM prueba UNO distinto cada día, en orden;
   la de 5 pm sigue narrada con LA CLAVE. Anotar "formato" en historial.json.
   a) "momento meme": SIN voz, 8-13 s, un solo momento de gameplay + UNA línea de texto arriba (POV mexicano/universal), sonido del juego.
+     FILTRO OBLIGATORIO del momento meme (13-dic, lección del 69a "tigre de Santa Julia": era un MOD de GTA V de un canal indonesio, borroso, con barras difuminadas, arranque lento y texto fijo):
+     1. Tiene que ser GTA 6 REAL (tráiler, capturas o gameplay oficial/filtrado reconocido). Nada de mods, GTA V/IV ni otros juegos. Si la fuente es dudosa, pregunta a Gemini "¿esto es GTA 6 real?" y si duda, cambia de clip.
+     2. Personaje conocido en pantalla (Jason, Lucia o uno ya famoso del tráiler) o momento icónico. Un evento random sin personaje NO.
+     3. Fuente nítida (1080p o más) a pantalla completa: prohibido el marco con barras difuminadas arriba/abajo.
+     4. El remate en el segundo 0-0.5 (nada de 2 s de preparación). Texto animado (entra con pop y cambia en el remate), no fijo todo el video. Golpe de sonido/efecto justo en el remate.
+     5. Si la revisión de Gemini dice CORREGIR, "no es GTA 6" o imagen <6, NO se le manda a San: se corrige o se cambia de clip (o se usa el respaldo narrado).
      Ej. de millones: "Jason Forgot How to Eat in GTA 6" 10.9M, "Lucia's LAUGH" 4M, "POV: Lucia Calls Me…" 6M.
   b) "NUNCA hagas esto en GTA 6": misterio + advertencia (Cano "NUNCA VENGAS A ESTE FARO DE NOCHE" 4.1M).
   c) "lo mismo en cada GTA / GTA 6 vs otro juego": física o evolución, 15 s máximo (los de millones: 10-14M).
