@@ -26,6 +26,13 @@ Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27
   c) "lo mismo en cada GTA / GTA 6 vs otro juego": física o evolución, 15 s máximo (los de millones: 10-14M).
   d) "juego ↔ vida real": algo real de hoy (actor, Rockstar, México) lado a lado con el juego.
 - Títulos: 3-6 palabras, personaje + acción absurda + 1 emoji. Hashtags a la descripción, no al título.
+- EDICIÓN (13-dic, Gemini vio segundo por segundo "Jason Forgot How to Eat" 10.9M, Cano "faro" 4.1M y nuestro "Jason se cansa"):
+  nuestra técnica ya está a nivel (corte cada ~1.8 s, subtítulos con palabra clave amarilla, SFX, loop). Lo que FALTA es lo humano y la idea:
+  a) Título = un CHISTE u opinión sobre lo que pasa, no la descripción ("Jason Forgot How to Eat" es Jason comiendo cereal mientras Lucia entrena).
+  b) Remate visual adelantado 0.3-0.5 s en el segundo 0 (flash del momento más fuerte) y luego arranca la historia.
+  c) Zoom rápido a la CARA en cada reacción/remate; círculo o flecha roja donde debe mirar el ojo.
+  d) El audio real del momento (risa, grito, golpe) se oye fuerte: bajar la voz en ese instante, no taparlo.
+  e) Videos de misterio ("NUNCA hagas…") pueden durar hasta 60 s SOLO si hay 3 pasos de recompensa (algo raro → buscar → aparición final).
 
 ## Lo que más pesa (datos del canal)
 - Gancho: la 1a frase AFIRMA algo fuerte (humor, polémica, morbo visual, nostalgia). Nunca pregunta, lista ("X detalles") ni noticia fría.
