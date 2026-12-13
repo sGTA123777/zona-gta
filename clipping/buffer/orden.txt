@@ -1,1 +1,1 @@
-rellenar clipping/buffer/pm_hoy.json clipping/buffer/pm_estado.json
+# sin orden (no hace nada)
