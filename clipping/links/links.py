@@ -160,6 +160,18 @@ def yt(at, metodo, ruta, **kw):
     return r.json()
 
 
+def subir_resultado():
+    """Sube resultado.md al momento (para ver el código sin esperar a que termine)."""
+    sh = lambda *a: subprocess.run(list(a), capture_output=True)
+    sh("git", "config", "user.name", "links-bot")
+    sh("git", "config", "user.email", "actions@github.com")
+    rama = os.environ.get("GITHUB_REF_NAME", "main")
+    sh("git", "add", SALIDA)
+    sh("git", "commit", "-m", "links: código para autorizar")
+    sh("git", "pull", "-q", "--rebase", "origin", rama)
+    sh("git", "push", "-q", "origin", "HEAD:" + rama)
+
+
 def autorizar(alias):
     cid = os.environ["YT_TV_CLIENT_ID"]
     d = requests.post("https://oauth2.googleapis.com/device/code",
@@ -170,6 +182,7 @@ def autorizar(alias):
     log(f"Entra a {d['verification_url']} y escribe el código: {d['user_code']}")
     log("Elige la cuenta y el canal correctos. Tienes 15 minutos.")
     guardar()
+    subir_resultado()
     fin = time.time() + min(d.get("expires_in", 900), 900)
     while time.time() < fin:
         time.sleep(max(d.get("interval", 5), 5))
@@ -357,6 +370,9 @@ def probar():
 
 def revisar():
     lista = pendientes()
+    if lista and (not os.environ.get("CR_COOKIES") or not os.path.exists(TOKENS)):
+        print("Todavía no está configurado (faltan CR_COOKIES o tokens de YouTube). No hago nada.")
+        return True
     if not lista:
         print("Nada que mandar ahora.")
         return True
