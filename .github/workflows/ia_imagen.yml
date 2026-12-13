@@ -1,0 +1,24 @@
+name: ia_imagen
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pruebas/ia/**']
+permissions:
+  contents: write
+jobs:
+  imagen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Gemini imagen
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: pip install -q requests && mkdir -p out && python pruebas/ia/imagen.py 2>&1 | tee out/log.txt
+      - name: Publicar
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release delete ia-imagen -y --cleanup-tag 2>/dev/null || true
+          gh release create ia-imagen out/* --title ia-imagen --notes "prueba imagen IA"
