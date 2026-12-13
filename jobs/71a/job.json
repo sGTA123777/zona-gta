@@ -1,0 +1,196 @@
+{
+ "id": "71a",
+ "slug": "lucia-motel",
+ "formato": "narrado Orus con LA CLAVE (Lucia + botín en el segundo 1 + frase mexicana), CTA loop",
+ "texto": "Lucia regresó al motel del capítulo 2… y salió con dinero y joyas. Ya está abandonado y con cinta de la policía. Brincas el mostrador, y hasta atrás hay una caja. Adentro, 900 dólares. Y de pilón, joyas. Como cuando regresas a casa de tu ex por tu cargador… y sales con la tele. Suscríbete, porque ahora ya sabes por qué Lucia…",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-70c/motel.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   14.0,
+   540,
+   216,
+   1024,
+   2.4,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "v1",
+   16.6,
+   540,
+   216,
+   1024,
+   2.0,
+   "",
+   "panel"
+  ],
+  "hook_c": [
+   "v1",
+   13.2,
+   540,
+   216,
+   1024,
+   2.4,
+   "",
+   "panel"
+  ],
+  "motel": [
+   "v1",
+   3.0,
+   540,
+   216,
+   1024,
+   2.4,
+   "",
+   "panel"
+  ],
+  "desk": [
+   "v1",
+   8.0,
+   540,
+   216,
+   1024,
+   1.6,
+   "",
+   "panel"
+  ],
+  "caja": [
+   "v1",
+   10.4,
+   540,
+   216,
+   1024,
+   1.8,
+   "",
+   "panel"
+  ],
+  "dinero": [
+   "v1",
+   13.8,
+   540,
+   216,
+   1024,
+   1.8,
+   "",
+   "panel"
+  ],
+  "joyas": [
+   "v1",
+   16.0,
+   540,
+   216,
+   1024,
+   1.6,
+   "",
+   "panel"
+  ],
+  "camina": [
+   "v1",
+   1.0,
+   540,
+   216,
+   1024,
+   2.0,
+   "",
+   "panel"
+  ],
+  "remate": [
+   "v1",
+   16.8,
+   540,
+   216,
+   1024,
+   1.9,
+   "",
+   "panel"
+  ],
+  "cierre": [
+   "v1",
+   4.6,
+   540,
+   216,
+   1024,
+   2.4,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b",
+  "hook_c"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Lucia regresó al motel del capítulo 2… y salió con dinero y joyas.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Ya está abandonado y con cinta de la policía.",
+   "clip:motel@0",
+   "hold"
+  ],
+  [
+   "Brincas el mostrador,",
+   "clip:desk@0",
+   "hold"
+  ],
+  [
+   "y hasta atrás hay una caja.",
+   "clip:caja@0",
+   "hold"
+  ],
+  [
+   "Adentro, 900 dólares.",
+   "clip:dinero@0",
+   "hold"
+  ],
+  [
+   "Y de pilón, joyas.",
+   "clip:joyas@0",
+   "hold"
+  ],
+  [
+   "Como cuando regresas a casa de tu ex por tu cargador…",
+   "clip:camina@0",
+   "hold"
+  ],
+  [
+   "y sales con la tele.",
+   "clip:remate@0",
+   "punch"
+  ],
+  [
+   "Suscríbete, porque ahora ya sabes por qué Lucia…",
+   "clip:cierre@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "joyas.mp4"
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true
+}
