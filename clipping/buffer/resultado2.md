@@ -1,5 +1,5 @@
-# Rellenar clipping/buffer/foltyn_hoy.json
-0 en cola, 15 por programar, horizonte 2026-12-13 02:43 UTC
-- 2026-12-13T00:10:00.000Z youtube: Foltyn Stole the Wrong Car in GTA 6 😳 (post 6b1ddc2bbee0e9daaeab657c)
-  intento 1: You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
-- 2026-12-13T01:30:00.000Z youtube: ERROR You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
+# Rellenar clipping/buffer/foltyn_cola.json
+Último latido de la PC: 2026-12-13 14:09:17+00:00 (hace 1.3 h)
+0 en cola, 19 por programar, horizonte 2026-12-14 15:26 UTC
+- 2026-12-13T18:30:00.000Z youtube: Foltyn Landed a Plane INSIDE the Prison in GTA 6 😳 (post 6b1eb909cc218f1d97b2170d)
+- 2026-12-13T23:30:00.000Z youtube: Foltyn Wanted That Helicopter So Bad… 💀 (post 6b1eb90acc218f1d97b2175b)
