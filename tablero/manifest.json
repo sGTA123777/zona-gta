@@ -1,0 +1,16 @@
+{
+ "name": "Mis canales",
+ "short_name": "Mis canales",
+ "description": "Vistas y estadísticas de todas mis cuentas en tiempo real",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#140b19",
+ "theme_color": "#140b19",
+ "lang": "es-MX",
+ "icons": [
+  {"src": "icono-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icono-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icono-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
