@@ -3,6 +3,7 @@ name: links
 on:
   schedule:
     - cron: '7,37 * * * *'   # cada media hora mira si viene un post en la próxima hora y lo espera
+    - cron: '50 12 * * *'    # 5:50 am Hermosillo: revisa sesiones y da latido (para que Buffer programe el día)
   push:
     paths: ['clipping/links/orden.txt']   # escribir ahí "explorar", "probar" o "autorizar foltyn" y hacer push
   workflow_dispatch:
@@ -28,7 +29,8 @@ jobs:
           lfs: false
       - name: Orden
         run: |
-          if [ "${{ github.event_name }}" = push ]; then C=$(grep -v '^#' clipping/links/orden.txt | head -1)
+          if [ "${{ github.event.schedule }}" = '50 12 * * *' ]; then C=probar
+          elif [ "${{ github.event_name }}" = push ]; then C=$(grep -v '^#' clipping/links/orden.txt | head -1)
           else C="${{ github.event.inputs.cmd || 'revisar' }} ${{ github.event.inputs.alias }}"; fi
           echo "ORDEN=$C" >> $GITHUB_ENV; echo "CMD=${C%% *}" >> $GITHUB_ENV
       - name: Preparar
