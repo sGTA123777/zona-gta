@@ -1,0 +1,156 @@
+{
+ "id": "68a",
+ "slug": "radio-policia-roast",
+ "formato": "humor narrado Orus: la radio de la policía te describe feo (animación Siege Tales), cierre suscríbete en loop (A/B)",
+ "texto": "La radio de la policía de GTA 6 te describe sin piedad. Robas la joyería, sales corriendo, y la operadora suelta: sospechoso flaco, nada varonil… y feo. Al compa le dolió tanto que agarró el carro y se ganó tres estrellas por puro orgullo. Suscríbete, porque aquí todos sabemos que…",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-68a/v1.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   5.6,
+   540,
+   160,
+   1060,
+   2.4,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "v1",
+   2.6,
+   540,
+   160,
+   1060,
+   2.4,
+   "",
+   "panel"
+  ],
+  "hook_c": [
+   "v1",
+   9.6,
+   540,
+   160,
+   1060,
+   2.4,
+   "",
+   "panel"
+  ],
+  "robo": [
+   "v1",
+   0.0,
+   540,
+   160,
+   1060,
+   1.8,
+   "",
+   "panel"
+  ],
+  "dice": [
+   "v1",
+   3.4,
+   540,
+   160,
+   1060,
+   2.4,
+   "",
+   "panel"
+  ],
+  "feo": [
+   "v1",
+   6.2,
+   540,
+   160,
+   1060,
+   1.6,
+   "",
+   "panel"
+  ],
+  "coraje": [
+   "v1",
+   8.2,
+   540,
+   160,
+   1060,
+   1.8,
+   "",
+   "panel"
+  ],
+  "remate": [
+   "v1",
+   10.0,
+   540,
+   160,
+   1060,
+   1.8,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b",
+  "hook_c"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "La radio de la policía de GTA 6 te describe sin piedad.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Robas la joyería, sales corriendo,",
+   "clip:robo@0",
+   "hold"
+  ],
+  [
+   "y la operadora suelta: sospechoso flaco, nada varonil…",
+   "clip:dice@0",
+   "hold"
+  ],
+  [
+   "y feo.",
+   "clip:feo@0",
+   "hold"
+  ],
+  [
+   "Al compa le dolió tanto que agarró el carro",
+   "clip:coraje@0",
+   "hold"
+  ],
+  [
+   "y se ganó tres estrellas por puro orgullo.",
+   "clip:remate@0",
+   "punch"
+  ],
+  [
+   "Suscríbete, porque aquí todos sabemos que…",
+   "clip:hook@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "dice.mp4",
+  "coraje.mp4"
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true
+}
