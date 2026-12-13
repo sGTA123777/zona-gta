@@ -2,38 +2,18 @@
  "id": "71a",
  "slug": "lucia-motel",
  "formato": "narrado Orus con LA CLAVE (Lucia + botín en el segundo 1 + frase mexicana), CTA loop",
- "texto": "Lucia regresó al motel del capítulo 2… y salió con dinero y joyas. Ya está abandonado y con cinta de la policía. Brincas el mostrador, y hasta atrás hay una caja. Adentro, 900 dólares. Y de pilón, joyas. Como cuando regresas a casa de tu ex por tu cargador… y sales con la tele. Suscríbete, porque ahora ya sabes por qué Lucia…",
+ "texto": "Lucia regresó al motel del capítulo 2… y salió con dinero y joyas. Ya está abandonado y con cinta de la policía. Te metes a la oficina, y hasta atrás hay una caja. Adentro, 900 dólares. Y de pilón, joyas. Como cuando regresas a casa de tu ex por tu cargador… y sales con la tele. Suscríbete, porque ahora ya sabes por qué Lucia…",
  "brutas": {
   "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-70c/motel.mp4"
  },
  "tomas": {
   "hook": [
    "v1",
-   14.0,
+   16.9,
    540,
    216,
    1024,
-   2.4,
-   "",
-   "panel"
-  ],
-  "hook_b": [
-   "v1",
-   16.6,
-   540,
-   216,
-   1024,
-   2.0,
-   "",
-   "panel"
-  ],
-  "hook_c": [
-   "v1",
-   13.2,
-   540,
-   216,
-   1024,
-   2.4,
+   1.8,
    "",
    "panel"
   ],
@@ -47,9 +27,9 @@
    "",
    "panel"
   ],
-  "desk": [
+  "oficina": [
    "v1",
-   8.0,
+   6.6,
    540,
    216,
    1024,
@@ -59,7 +39,7 @@
   ],
   "caja": [
    "v1",
-   12.8,
+   12.3,
    540,
    216,
    1024,
@@ -69,21 +49,21 @@
   ],
   "dinero": [
    "v1",
-   13.8,
-   540,
-   216,
-   1024,
-   1.8,
-   "",
-   "panel"
-  ],
-  "joyas": [
-   "v1",
-   16.0,
+   14.4,
    540,
    216,
    1024,
    1.6,
+   "",
+   "panel"
+  ],
+  "botin": [
+   "v1",
+   15.8,
+   540,
+   216,
+   1024,
+   1.4,
    "",
    "panel"
   ],
@@ -99,11 +79,11 @@
   ],
   "remate": [
    "v1",
-   16.8,
+   17.6,
    540,
    216,
    1024,
-   1.9,
+   1.2,
    "",
    "panel"
   ],
@@ -119,9 +99,7 @@
   ]
  },
  "gancho": [
-  "hook",
-  "hook_b",
-  "hook_c"
+  "hook"
  ],
  "voz": "orus",
  "shots": [
@@ -136,8 +114,8 @@
    "hold"
   ],
   [
-   "Brincas el mostrador,",
-   "clip:desk@0",
+   "Te metes a la oficina,",
+   "clip:oficina@0",
    "hold"
   ],
   [
@@ -152,7 +130,7 @@
   ],
   [
    "Y de pilón, joyas.",
-   "clip:joyas@0",
+   "clip:botin@0",
    "hold"
   ],
   [
@@ -173,7 +151,7 @@
  ],
  "audio_juego": [
   "hook.mp4",
-  "joyas.mp4"
+  "dinero.mp4"
  ],
  "kw": [],
  "hits": [],
