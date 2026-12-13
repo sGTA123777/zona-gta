@@ -5,7 +5,7 @@ Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas co
 - Nunca publicar sin su "sí" (salvo una fecha que él haya avisado como día sin señal). Nunca entrar a su cuenta ni usar cookies.
 - SOLO 2 Shorts al día: 2:00 pm y 5:00 pm (Hermosillo). Tema de las últimas 24-48 h, con prueba (link y vistas por hora), nunca repetido.
 - PROHIBIDO: bloques de texto grandes arriba, cámara lenta, emojis/polaroids en la edición, desnudos, gore, voces de personas reales o clonadas.
-- Nítido siempre (fuentes 1080p+). Lo que se dice se ve. Solo debe oírse NUESTRA voz (quitar_voces para el juego).
+- Nítido siempre (fuentes 1080p+). Lo que se dice se ve. Solo debe oírse NUESTRA voz (quitar_voces para el juego), salvo el formato e) "reacción de streamer".
 - Clips de otros: transformarlos (2+ fuentes si se puede, nuestro orden, gancho y remate, narración propia) y crédito "Clips: <canal>" en la descripción.
 
 ## LA CLAVE (13-dic, aprobado por Pulines; manda sobre lo de abajo si chocan)
@@ -25,6 +25,9 @@ Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27
   b) "NUNCA hagas esto en GTA 6": misterio + advertencia (Cano "NUNCA VENGAS A ESTE FARO DE NOCHE" 4.1M).
   c) "lo mismo en cada GTA / GTA 6 vs otro juego": física o evolución, 15 s máximo (los de millones: 10-14M).
   d) "juego ↔ vida real": algo real de hoy (actor, Rockstar, México) lado a lado con el juego.
+  e) "reacción de streamer" (San lo permitió el 13-dic: "usa el material que sea"): momento de GTA 6 + la reacción REAL de un streamer
+     en español con SU audio (sin nuestra voz IA), zoom a su cara en la risa, sus palabras como texto meme de 2-4 palabras, título-chiste,
+     10-15 s, crédito "Clips: <canal>" en la descripción. Excepción a "solo nuestra voz" SOLO en este formato. Si un clip trae reclamo, dejar ese canal.
 - Títulos: 3-6 palabras, personaje + acción absurda + 1 emoji. Hashtags a la descripción, no al título.
 - EDICIÓN (13-dic, Gemini vio segundo por segundo "Jason Forgot How to Eat" 10.9M, Cano "faro" 4.1M y nuestro "Jason se cansa"):
   nuestra técnica ya está a nivel (corte cada ~1.8 s, subtítulos con palabra clave amarilla, SFX, loop). Lo que FALTA es lo humano y la idea:
