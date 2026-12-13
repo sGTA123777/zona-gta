@@ -20,3 +20,10 @@ los clips ni sus horas: solo cómo se cortan y titulan los clips nuevos. En este
 6. Perfectos Mentirosos: no subir el MISMO corte a las 3 apps; variar portada/frase y usar música en tendencia de cada app
    donde la campaña lo permita. Frase de la película entre comillas + una frase-gancho nuestra.
 7. Videos de las últimas 24-48 h primero (llegar antes que los demás clippers).
+
+## Ideas para llegar a millones (13-dic)
+- Foltyn: título de 3-6 palabras "Foltyn + acción absurda" ("Foltyn Forgot How to Drive 💀"), como los Shorts de GTA 6 con millones.
+- GTA 6 Moments: meter 1 "momento meme" propio de GTA 6 al día en la cola (sin voz, 8-13 s, una línea de texto en inglés).
+  YouTube premia a los canales de clips que también suben cosas propias. Va en la cola normal; la tarea no cambia.
+- Perfectos Mentirosos: escena + texto "POV" que la conecte con la vida diaria ("POV: tu ex cuando le preguntas dónde estuvo"),
+  un solo momento con tensión de 10-15 s, frase de la película al final.

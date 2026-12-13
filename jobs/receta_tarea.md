@@ -18,6 +18,14 @@ Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27
   SÍ se puede usar mientras no traiga reclamos y dé vistas, pero siempre con nuestra historia/gancho encima; narrar solo lo que se ve NO cuenta.
 - Formatos a probar (pegan hoy en el radar): "GTA 5 vs GTA 6" (mismo momento lado a lado) y "¿cuál es el correcto?" (pregunta para comentar,
   solo al final, nunca en la 1a frase). Anotar "formato" en historial.json para medirlos el lunes.
+- FORMATOS DE MILLONES (radar 13-dic: canales de 400-7k subs sacaron 1-12M). La tarea de 2 PM prueba UNO distinto cada día, en orden;
+  la de 5 pm sigue narrada con LA CLAVE. Anotar "formato" en historial.json.
+  a) "momento meme": SIN voz, 8-13 s, un solo momento de gameplay + UNA línea de texto arriba (POV mexicano/universal), sonido del juego.
+     Ej. de millones: "Jason Forgot How to Eat in GTA 6" 10.9M, "Lucia's LAUGH" 4M, "POV: Lucia Calls Me…" 6M.
+  b) "NUNCA hagas esto en GTA 6": misterio + advertencia (Cano "NUNCA VENGAS A ESTE FARO DE NOCHE" 4.1M).
+  c) "lo mismo en cada GTA / GTA 6 vs otro juego": física o evolución, 15 s máximo (los de millones: 10-14M).
+  d) "juego ↔ vida real": algo real de hoy (actor, Rockstar, México) lado a lado con el juego.
+- Títulos: 3-6 palabras, personaje + acción absurda + 1 emoji. Hashtags a la descripción, no al título.
 
 ## Lo que más pesa (datos del canal)
 - Gancho: la 1a frase AFIRMA algo fuerte (humor, polémica, morbo visual, nostalgia). Nunca pregunta, lista ("X detalles") ni noticia fría.
