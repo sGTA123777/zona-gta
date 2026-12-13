@@ -454,6 +454,9 @@ if __name__ == "__main__":
             ok = True
         elif cmd == "probar":
             ok = probar()
+        elif cmd == "promo":  # promo <alias> <videoId>: prueba marcar promoción pagada
+            ok = promo_pagada(acceso(sys.argv[2]), sys.argv[3], CUENTAS[sys.argv[2]]["categoria"])
+            log(f"Promo pagada {sys.argv[3]}: {'ok' if ok else 'NO quedó'}")
         elif cmd == "explorar":
             explorar()
             ok = True
