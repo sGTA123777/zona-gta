@@ -1,0 +1,166 @@
+{
+ "id": "70a",
+ "slug": "tigre-camioneta",
+ "formato": "narrado Orus con LA CLAVE (personaje Jason + susto + frase mexicana), CTA loop",
+ "texto": "Jason ayudó a un desconocido… y le salió un tigre. Se atascó en el lodo y le pidió que empujara. Jason abrió la puerta de atrás… y adentro venía el tigre. Se le echó encima al dueño. Por andar de acomedido, casi termina de botana. Suscríbete, y nunca le abras la camioneta a un desconocido, porque…",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-70c/leon.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   21.8,
+   540,
+   250,
+   1080,
+   2.2,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "v1",
+   22.4,
+   540,
+   250,
+   1080,
+   2.2,
+   "",
+   "panel"
+  ],
+  "hook_c": [
+   "v1",
+   26.2,
+   540,
+   250,
+   1080,
+   2.2,
+   "",
+   "panel"
+  ],
+  "lodo": [
+   "v1",
+   8.6,
+   540,
+   250,
+   1080,
+   2.6,
+   "",
+   "panel"
+  ],
+  "puerta": [
+   "v1",
+   18.8,
+   540,
+   250,
+   1080,
+   2.2,
+   "",
+   "panel"
+  ],
+  "tigre": [
+   "v1",
+   21.2,
+   540,
+   250,
+   1080,
+   1.6,
+   "",
+   "panel"
+  ],
+  "ataque": [
+   "v1",
+   22.8,
+   540,
+   250,
+   1080,
+   1.8,
+   "",
+   "panel"
+  ],
+  "remate": [
+   "v1",
+   26.0,
+   540,
+   250,
+   1080,
+   2.6,
+   "",
+   "panel"
+  ],
+  "cierre": [
+   "v1",
+   16.2,
+   540,
+   250,
+   1080,
+   2.8,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b",
+  "hook_c"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Jason ayudó a un desconocido… y le salió un tigre.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Se atascó en el lodo y le pidió que empujara.",
+   "clip:lodo@0",
+   "hold"
+  ],
+  [
+   "Jason abrió la puerta de atrás…",
+   "clip:puerta@0",
+   "hold"
+  ],
+  [
+   "y adentro venía el tigre.",
+   "clip:tigre@0",
+   "punch"
+  ],
+  [
+   "Se le echó encima al dueño.",
+   "clip:ataque@0",
+   "hold"
+  ],
+  [
+   "Por andar de acomedido, casi termina de botana.",
+   "clip:remate@0",
+   "punch"
+  ],
+  [
+   "Suscríbete, y nunca le abras la camioneta a un desconocido, porque…",
+   "clip:cierre@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "ataque.mp4"
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true
+}
