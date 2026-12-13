@@ -33,7 +33,7 @@ jobs:
         run: python3 tablero/tablero.py out
       - name: Publicar
         run: |
-          cp tablero/index.html out/index.html
+          cp tablero/index.html tablero/manifest.json tablero/sw.js tablero/*.png out/
           touch out/.nojekyll
           cd out
           git config user.name bot; git config user.email bot@users.noreply.github.com
