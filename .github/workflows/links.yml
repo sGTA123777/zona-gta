@@ -42,7 +42,7 @@ jobs:
           sys.exit(0 if links.pendientes() else 1)
           PY
           fi
-          if [ -z "$NADA" ] && { [ "$CMD" = revisar ] || [ "$CMD" = probar ]; }; then
+          if [ -z "$NADA" ] && { [ "$CMD" = revisar ] || [ "$CMD" = probar ] || [ "$CMD" = ensayo ]; }; then
             pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
           fi
       - name: Links
