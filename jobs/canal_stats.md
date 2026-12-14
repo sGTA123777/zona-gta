@@ -1,42 +1,47 @@
-# ZONA GTA — 2026-12-10 17:25 (Hermosillo) — 155 subs, 284,521 vistas totales, 40 videos
+# ZONA GTA — 2026-12-14 10:11 (Hermosillo) — 433 subs, 461,002 vistas totales, 45 videos
 
 publicado (Hermosillo) | vistas | vistas por hora | likes | comentarios | likes por 1000 vistas | 18+ | título | link
-12-10 15:12 | 2,601 | 1,170/h | 80 | 3 | 31 | no | Trevor se quedó solo por culpa de GTA 6 💔 #gta6 | https://youtube.com/shorts/hQDzNiIuHqE
-12-09 16:05 | 4,448 | 175/h | 22 | 1 | 5 | no | Saltar desde lo más alto en cada GTA 😳 #gta6 | https://youtube.com/shorts/JdDqO3t318w
-12-08 14:00 | 3,165 | 61/h | 27 | 3 | 9 | no | Rockstar quitó el glitch de dinero de GTA 6… y no avisó 💸 #gta6 | https://youtube.com/shorts/gTzWNIuGOYE
-12-07 19:13 | 9,494 | 135/h | 70 | 3 | 7 | no | La mansión de Tommy Vercetti SIGUE en GTA 6 😱 #gta6 | https://youtube.com/shorts/ltDYk5E2Fgk
-12-07 15:44 | 16,696 | 226/h | 143 | 1 | 9 | no | Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts | https://youtube.com/shorts/Q-0t6qQLfrA
-12-06 19:00 | 1,560 | 16/h | 25 | 1 | 16 | no | La Llorona está en GTA 6… y se sube a tu carro 😱 #gta6 | https://youtube.com/shorts/UK_dT1IETYU
-12-06 14:00 | 6,415 | 64/h | 127 | 1 | 20 | no | El tren de Big Smoke volvió en GTA 6 🚂 #gta6 | https://youtube.com/shorts/KdxQwpdpmms
-12-06 10:00 | 20,371 | 196/h | 144 | 1 | 7 | no | Nunca te burles de un asaltante en GTA 6 😂 #gta6 | https://youtube.com/shorts/JrrDLPDWKPc
-12-05 13:45 | 20,777 | 167/h | 121 | 6 | 6 | no | En GTA 6 el perro se queda con su dueño… 💔 #gta6 #shorts | https://youtube.com/shorts/6DeGruVtTh4
+12-13 17:47 | 3,392 | 206/h | 38 | 1 | 11 | no | El regalo de Navidad para la policía en GTA 6 🎁💥 | https://youtube.com/shorts/FhFD5b3XeWg
+12-12 17:31 | 8,102 | 199/h | 128 | 2 | 16 | no | La policía de GTA 6 te describe sin piedad 😂 #gta6 | https://youtube.com/shorts/E6xtsrydjiA
+12-12 14:08 | 32,957 | 748/h | 353 | 2 | 11 | no | Jason se cansa más rápido que tu tío 😮‍💨 #gta6 | https://youtube.com/shorts/gPCTdbBjcRQ
+12-11 17:33 | 4,668 | 72/h | 22 | 2 | 5 | no | Los Game Awards le arruinaron el final de GTA 6 😡 #gta6 | https://youtube.com/shorts/VUy6oIj-baA
+12-11 13:55 | 38,884 | 569/h | 891 | 16 | 23 | no | La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año) | https://youtube.com/shorts/o6CLdf9vgwE
+12-10 15:12 | 83,885 | 922/h | 928 | 15 | 11 | no | Trevor se quedó solo por culpa de GTA 6 💔 #gta6 | https://youtube.com/shorts/hQDzNiIuHqE
+12-09 16:05 | 6,302 | 55/h | 31 | 3 | 5 | no | Saltar desde lo más alto en cada GTA 😳 #gta6 | https://youtube.com/shorts/JdDqO3t318w
+12-08 14:00 | 3,402 | 24/h | 27 | 3 | 8 | no | Rockstar quitó el glitch de dinero de GTA 6… y no avisó 💸 #gta6 | https://youtube.com/shorts/gTzWNIuGOYE
+12-07 19:13 | 9,718 | 61/h | 72 | 3 | 7 | no | La mansión de Tommy Vercetti SIGUE en GTA 6 😱 #gta6 | https://youtube.com/shorts/ltDYk5E2Fgk
+12-07 15:44 | 16,895 | 103/h | 146 | 1 | 9 | no | Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts | https://youtube.com/shorts/Q-0t6qQLfrA
+12-06 19:00 | 1,575 | 8/h | 26 | 1 | 17 | no | La Llorona está en GTA 6… y se sube a tu carro 😱 #gta6 | https://youtube.com/shorts/UK_dT1IETYU
+12-06 14:00 | 6,473 | 34/h | 129 | 1 | 20 | no | El tren de Big Smoke volvió en GTA 6 🚂 #gta6 | https://youtube.com/shorts/KdxQwpdpmms
+12-06 10:00 | 20,423 | 106/h | 145 | 1 | 7 | no | Nunca te burles de un asaltante en GTA 6 😂 #gta6 | https://youtube.com/shorts/JrrDLPDWKPc
+12-05 13:45 | 20,798 | 97/h | 121 | 6 | 6 | no | En GTA 6 el perro se queda con su dueño… 💔 #gta6 #shorts | https://youtube.com/shorts/6DeGruVtTh4
 12-05 13:44 | 0 | 0/h | 0 | 0 | 0 | no | El código secreto del yate en GTA 6 🔐 #gta6 #shorts | https://youtube.com/shorts/KqvvL6QFJkg
-12-01 15:54 | 2,299 | 10/h | 63 | 7 | 27 | no | Los STREAMERS no saben jugar GTA 6 😂 #gta6 #shorts | https://youtube.com/shorts/YxqPJavN8ho
-11-30 20:17 | 3,132 | 13/h | 35 | 4 | 11 | no | Jason es el más mandilón de GTA 6 😂 #gta6 | https://youtube.com/shorts/XAD6tM_iKYo
-11-29 19:00 | 9,253 | 35/h | 65 | 3 | 7 | no | Mario Bros está escondido en GTA 6 🍄 #gta6 | https://youtube.com/shorts/y4I7ZqtlilY
-11-29 14:26 | 17,708 | 66/h | 180 | 5 | 10 | no | El túnel del Coyote está en GTA 6 😂🧱 #gta6 | https://youtube.com/shorts/Dpwv6ImwXY8
-11-28 19:00 | 1,361 | 4/h | 17 | 1 | 12 | no | Este hotel de GTA 6 te manda a Silent Hill 😨 #gta6 | https://youtube.com/shorts/ge2rwSCZVag
-11-28 14:00 | 31,785 | 109/h | 486 | 9 | 15 | no | GTA 6 escondió a las Tortugas Ninja 🐢🍕 #gta6 | https://youtube.com/shorts/91cDiIBxQW0
-11-27 19:00 | 17,661 | 56/h | 134 | 3 | 8 | no | GTA 6 tiene un huevo de pascua… literal 🥚 | https://youtube.com/shorts/j6YE60rwkGQ
-11-27 18:15 | 10,538 | 33/h | 51 | 1 | 5 | no | GTA 6 escondió su propio Bigfoot 🦍 | https://youtube.com/shorts/VLmrccZLmcA
-11-26 21:07 | 1,705 | 5/h | 14 | 1 | 8 | no | En GTA 6 te secuestran los ALIENS 👽 #gta6 | https://youtube.com/shorts/Pu94CZPLhl8
-11-26 13:58 | 4,273 | 12/h | 26 | 1 | 6 | no | GTA 6 esconde un payaso asesino en un elevador 🤡 | https://youtube.com/shorts/8NUcpyqoLGs
-11-22 17:00 | 1,401 | 3/h | 7 | 3 | 5 | no | GTA 6 casi rompe internet… literalmente 🌐😳 #gta6 | https://youtube.com/shorts/v3I67D3h0fc
-11-22 14:00 | 1,250 | 2/h | 19 | 1 | 15 | no | GTA 6 ya es el juego MEJOR calificado de la historia 🏆 #gta6 | https://youtube.com/shorts/SIHty1GogEw
-11-22 11:00 | 1,671 | 3/h | 35 | 3 | 21 | no | La gente está haciendo cosas ABSURDAS por GTA 6 🤯 #gta6 | https://youtube.com/shorts/JhVT6e_DGHU
-11-21 19:30 | 1,370 | 3/h | 15 | 1 | 11 | no | 5 detalles del tráiler de GTA 6 que casi nadie vio 👀 #gta6 | https://youtube.com/shorts/iCAWeTP1ick
-11-21 16:00 | 24,497 | 53/h | 214 | 5 | 9 | no | Rockstar quitó esto de GTA 6 a última hora… y dolió 💔 #gta6 | https://youtube.com/shorts/U_NmUHgcW8w
-11-21 12:00 | 1,593 | 3/h | 6 | 1 | 4 | no | GTA 6 ya está cambiando el mundo real 🍅🏀 #gta6 | https://youtube.com/shorts/2EN4fwTUcZY
-11-20 20:00 | 20,623 | 43/h | 267 | 4 | 13 | no | Rockstar nos enseñó GTA 6 en 2021 y nadie se dio cuenta 🏠👀 #gta6 | https://youtube.com/shorts/d0stQ23KdfY
-11-20 17:30 | 8,526 | 17/h | 141 | 3 | 17 | no | ¿Tus capturas de GTA 6 se ven lavadas? Haz esto ✅ #gta6 | https://youtube.com/shorts/TZ7J4btRE0k
+12-01 15:54 | 2,302 | 7/h | 63 | 7 | 27 | no | Los STREAMERS no saben jugar GTA 6 😂 #gta6 #shorts | https://youtube.com/shorts/YxqPJavN8ho
+11-30 20:17 | 3,143 | 9/h | 35 | 4 | 11 | no | Jason es el más mandilón de GTA 6 😂 #gta6 | https://youtube.com/shorts/XAD6tM_iKYo
+11-29 19:00 | 9,257 | 26/h | 65 | 3 | 7 | no | Mario Bros está escondido en GTA 6 🍄 #gta6 | https://youtube.com/shorts/y4I7ZqtlilY
+11-29 14:26 | 17,735 | 49/h | 180 | 5 | 10 | no | El túnel del Coyote está en GTA 6 😂🧱 #gta6 | https://youtube.com/shorts/Dpwv6ImwXY8
+11-28 19:00 | 1,371 | 3/h | 17 | 1 | 12 | no | Este hotel de GTA 6 te manda a Silent Hill 😨 #gta6 | https://youtube.com/shorts/ge2rwSCZVag
+11-28 14:00 | 31,793 | 83/h | 485 | 9 | 15 | no | GTA 6 escondió a las Tortugas Ninja 🐢🍕 #gta6 | https://youtube.com/shorts/91cDiIBxQW0
+11-27 19:00 | 17,665 | 44/h | 134 | 3 | 8 | no | GTA 6 tiene un huevo de pascua… literal 🥚 | https://youtube.com/shorts/j6YE60rwkGQ
+11-27 18:15 | 10,546 | 26/h | 51 | 1 | 5 | no | GTA 6 escondió su propio Bigfoot 🦍 | https://youtube.com/shorts/VLmrccZLmcA
+11-26 21:07 | 1,707 | 4/h | 14 | 1 | 8 | no | En GTA 6 te secuestran los ALIENS 👽 #gta6 | https://youtube.com/shorts/Pu94CZPLhl8
+11-26 13:58 | 4,277 | 9/h | 25 | 1 | 6 | no | GTA 6 esconde un payaso asesino en un elevador 🤡 | https://youtube.com/shorts/8NUcpyqoLGs
+11-22 17:00 | 1,404 | 2/h | 7 | 3 | 5 | no | GTA 6 casi rompe internet… literalmente 🌐😳 #gta6 | https://youtube.com/shorts/v3I67D3h0fc
+11-22 14:00 | 1,251 | 2/h | 19 | 1 | 15 | no | GTA 6 ya es el juego MEJOR calificado de la historia 🏆 #gta6 | https://youtube.com/shorts/SIHty1GogEw
+11-22 11:00 | 1,673 | 3/h | 35 | 3 | 21 | no | La gente está haciendo cosas ABSURDAS por GTA 6 🤯 #gta6 | https://youtube.com/shorts/JhVT6e_DGHU
+11-21 19:30 | 1,371 | 2/h | 15 | 1 | 11 | no | 5 detalles del tráiler de GTA 6 que casi nadie vio 👀 #gta6 | https://youtube.com/shorts/iCAWeTP1ick
+11-21 16:00 | 24,498 | 44/h | 213 | 5 | 9 | no | Rockstar quitó esto de GTA 6 a última hora… y dolió 💔 #gta6 | https://youtube.com/shorts/U_NmUHgcW8w
+11-21 12:00 | 1,594 | 2/h | 6 | 1 | 4 | no | GTA 6 ya está cambiando el mundo real 🍅🏀 #gta6 | https://youtube.com/shorts/2EN4fwTUcZY
+11-20 20:00 | 20,623 | 36/h | 266 | 4 | 13 | no | Rockstar nos enseñó GTA 6 en 2021 y nadie se dio cuenta 🏠👀 #gta6 | https://youtube.com/shorts/d0stQ23KdfY
+11-20 17:30 | 8,559 | 15/h | 141 | 3 | 16 | no | ¿Tus capturas de GTA 6 se ven lavadas? Haz esto ✅ #gta6 | https://youtube.com/shorts/TZ7J4btRE0k
 11-20 15:00 | 1,336 | 2/h | 15 | 1 | 11 | no | 2 millones fingieron vivir en Nueva Zelanda por GTA 6 😳 #gta6 | https://youtube.com/shorts/NDpGovwqCts
-11-20 12:00 | 31,302 | 64/h | 634 | 2 | 20 | no | GTA 6 tiene un huevo de Pascua… LITERAL 🥚😂 #gta6 | https://youtube.com/shorts/fxM1n57ooxk
-11-19 21:30 | 1,176 | 2/h | 14 | 3 | 12 | no | ¿GTA 6 sale en PC? 🖥️ Esto es lo que se sabe #GTA6 | https://youtube.com/shorts/p0Mkg6KsAww
-11-19 19:00 | 1,046 | 2/h | 12 | 1 | 11 | no | ¿GTA 6 tiene ONLINE el primer día? ❌ #GTA6 | https://youtube.com/shorts/FIRdqdVNcZo
-11-19 16:00 | 1,276 | 2/h | 17 | 4 | 13 | no | ¿GTA 6 viene doblado al español? 🗣️ #GTA6 | https://youtube.com/shorts/tqu6QIb6q8s
-11-19 12:00 | 1,193 | 2/h | 16 | 1 | 13 | no | El MAPA de GTA 6: las 6 regiones en 1 minuto 🗺️ #GTA6 | https://youtube.com/shorts/I1n8cE1iVG4
-11-19 10:00 | 1,515 | 2/h | 27 | 1 | 18 | no | ¿GTA 6 a 60 FPS? Rockstar ya respondió 🎮 #GTA6 | https://youtube.com/shorts/ikK3LRdVfy0
-11-18 21:00 | 553 | 1/h | 3 | 1 | 5 | no | GTA 6: precio en México 💵 Estándar vs Ultimate #GTA6 | https://youtube.com/shorts/SLtBfy9bAIc
+11-20 12:00 | 31,309 | 54/h | 634 | 2 | 20 | no | GTA 6 tiene un huevo de Pascua… LITERAL 🥚😂 #gta6 | https://youtube.com/shorts/fxM1n57ooxk
+11-19 21:30 | 1,176 | 1/h | 14 | 3 | 12 | no | ¿GTA 6 sale en PC? 🖥️ Esto es lo que se sabe #GTA6 | https://youtube.com/shorts/p0Mkg6KsAww
+11-19 19:00 | 1,049 | 1/h | 12 | 1 | 11 | no | ¿GTA 6 tiene ONLINE el primer día? ❌ #GTA6 | https://youtube.com/shorts/FIRdqdVNcZo
+11-19 16:00 | 1,278 | 2/h | 17 | 4 | 13 | no | ¿GTA 6 viene doblado al español? 🗣️ #GTA6 | https://youtube.com/shorts/tqu6QIb6q8s
+11-19 12:00 | 1,194 | 1/h | 16 | 1 | 13 | no | El MAPA de GTA 6: las 6 regiones en 1 minuto 🗺️ #GTA6 | https://youtube.com/shorts/I1n8cE1iVG4
+11-19 10:00 | 1,516 | 2/h | 27 | 1 | 18 | no | ¿GTA 6 a 60 FPS? Rockstar ya respondió 🎮 #GTA6 | https://youtube.com/shorts/ikK3LRdVfy0
+11-18 21:00 | 553 | 0/h | 3 | 1 | 5 | no | GTA 6: precio en México 💵 Estándar vs Ultimate #GTA6 | https://youtube.com/shorts/SLtBfy9bAIc
 11-18 18:30 | 1,514 | 2/h | 16 | 1 | 11 | no | Xbox One SÍ puede jugar GTA 6… PS4 NO 😳 #GTA6 | https://youtube.com/shorts/jPWMt66IBDk
 11-18 17:30 | 1,362 | 2/h | 17 | 1 | 12 | no | Si compras GTA 6 en caja… NO trae disco 💿 #GTA6 | https://youtube.com/shorts/Cnf8rDHpNv0
 11-18 15:30 | 1,461 | 2/h | 29 | 1 | 20 | no | GTA 6 pesa 212 GB… ¿te cabe? 😳 #GTA6 | https://youtube.com/shorts/7CYlE3PQmRo
