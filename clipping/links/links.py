@@ -222,8 +222,12 @@ def promo_pagada(at, vid, categoria):
             body = {k: sn[k] for k in ("title", "description", "tags", "defaultLanguage") if k in sn}
             body["categoryId"] = categoria
             yt(at, "PUT", "videos", params={"part": "snippet"}, json={"id": vid, "snippet": body})
-    v = yt(at, "GET", "videos", params={"part": "paidProductPlacementDetails", "id": vid})["items"][0]
-    return v.get("paidProductPlacementDetails", {}).get("hasPaidProductPlacement") is True
+    for _ in range(6):  # YouTube tarda unos segundos en mostrar el cambio
+        v = yt(at, "GET", "videos", params={"part": "paidProductPlacementDetails", "id": vid})["items"][0]
+        if v.get("paidProductPlacementDetails", {}).get("hasPaidProductPlacement") is True:
+            return True
+        time.sleep(10)
+    return False
 
 
 # ---------------- Content Rewards ----------------
@@ -277,13 +281,28 @@ class CR:
             self.foto("sesion")
             return False
 
-    def enviar(self, campana, url):
+    def enviar(self, campana, url, ensayo=False):
         if not self.sesion_ok(campana):
             raise RuntimeError("Content Rewards no reconoce la sesión (renovar CR_COOKIES)")
-        self.p.get_by_role("button", name=re.compile("Enviar clip|Submit clip", re.I)).last.click()
-        dlg = self.p.get_by_role("dialog").last
+        dlg = None
+        for intento in range(4):
+            self.p.get_by_role("button", name=re.compile("Enviar clip|Submit clip", re.I)).last.click()
+            cand = self.p.locator("[role=dialog]:has(input[type=url]), [role=dialog]:has(input[placeholder*='enlace'])").last
+            try:
+                cand.wait_for(state="visible", timeout=12000)
+                dlg = cand
+                break
+            except Exception:
+                otros = " | ".join(t.strip().replace("\n", " / ")[:150] for t in self.p.locator("[role=dialog]").all_inner_texts())
+                print(f"Intento {intento+1}: no apareció el formulario. Ventanas abiertas: {otros or 'ninguna'}")
+                self.p.keyboard.press("Escape")  # cierra avisos que tapan el formulario
+                time.sleep(2)
+                if intento == 1:
+                    self.sesion_ok(campana)
+        if dlg is None:
+            self.foto("sin_formulario")
+            raise RuntimeError("No apareció el formulario de Enviar clip. Ventanas: " + (otros or "ninguna"))
         campo = dlg.locator("input[type=url], input[placeholder*='enlace'], input[placeholder*='link' i]").first
-        campo.wait_for(timeout=20000)
         campo.fill(url)
         time.sleep(6)  # deja que revise el enlace (cuenta vinculada, no enviado, <30 min)
         caja = dlg.locator("input[type=checkbox], [role=checkbox]").last
@@ -292,6 +311,10 @@ class CR:
         except Exception:
             caja.click(force=True)
         boton = dlg.get_by_role("button", name=re.compile("^(Enviar clip|Submit clip)$", re.I)).last
+        if ensayo:
+            time.sleep(5)
+            self.foto("ensayo")
+            return "ensayo (sin enviar): " + dlg.inner_text()[:500].replace("\n", " / ")
         for _ in range(20):
             if boton.is_enabled():
                 break
@@ -457,6 +480,11 @@ if __name__ == "__main__":
         elif cmd == "promo":  # promo <alias> <videoId>: prueba marcar promoción pagada
             ok = promo_pagada(acceso(sys.argv[2]), sys.argv[3], CUENTAS[sys.argv[2]]["categoria"])
             log(f"Promo pagada {sys.argv[3]}: {'ok' if ok else 'NO quedó'}")
+        elif cmd == "ensayo":  # ensayo <alias> <url>: abre el formulario y lo llena, SIN enviar
+            with CR() as cr:
+                for i in range(2):
+                    log(f"Ensayo {i+1}: " + cr.enviar(CUENTAS[sys.argv[2]]["campana"], sys.argv[3], ensayo=True))
+            ok = True
         elif cmd == "explorar":
             explorar()
             ok = True

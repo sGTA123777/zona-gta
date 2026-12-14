@@ -1,5 +1,2 @@
-## Revisar 2026-12-13 23:08 UTC
-- foltyn youtube 13-Dec 16:30 «Foltyn Wanted That Helicopter So Bad… 💀»: https://youtube.com/shorts/ldQAeZXLvtw promo pagada NO quedó; FALLA Locator.wait_for: Timeout 20000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog").last.locator("input[type=url], input[placeholder*='enlace'], input[placeholder*='link' i]").first to be visible
-
+Ensayo 1: ensayo (sin enviar): Aún no hay clips nuevos /  / Publica tu clip y vuelve. Tienes 30 minutos para enviarlo. /  / Abrir YouTube / 7 publicaciones no se pueden enviar /  / Publicado hace 41 min. Los clips se pueden enviar hasta 30 minutos después de publicarlos. /  / Publicado desde una de tus cuentas vinculadas /  / Aún no enviado a una campaña /  / Publicado en los últimos 30 minutos /  / He leído los requisitos y acepto que los clips que no los cumplan puedan rechazarse automáticamente. / Enviar clip
+Ensayo 2: ensayo (sin enviar): Aún no hay clips nuevos /  / Publica tu clip y vuelve. Tienes 30 minutos para enviarlo. /  / Abrir YouTube / 7 publicaciones no se pueden enviar /  / Publicado hace 42 min. Los clips se pueden enviar hasta 30 minutos después de publicarlos. /  / Publicado desde una de tus cuentas vinculadas /  / Aún no enviado a una campaña /  / Publicado en los últimos 30 minutos /  / He leído los requisitos y acepto que los clips que no los cumplan puedan rechazarse automáticamente. / Enviar clip
