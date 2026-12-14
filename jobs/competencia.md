@@ -1,162 +1,160 @@
-# Shorts de GTA 6 que más pegan — 2026-12-13 14:42 (Hermosillo) — API oficial de YouTube, datos reales
+# Shorts de GTA 6 que más pegan — 2026-12-14 11:00 (Hermosillo) — API oficial de YouTube, datos reales
 
 Vistas por hora = qué está explotando AHORA. vistas/subs alto = pegó el TEMA, no el canal. Idioma: el que declara el video; 'es?' = adivinado por el título.
 OJO: la búsqueda trae algo de basura (videos que solo ponen #gta6); descártala al leer.
 
 ## PEGANDO HOY: publicados hace 24 h o menos, por vistas por hora
 vistas | vistas por hora | publicado | idioma | canal (subs, vistas/subs) | título | link
-3,721,222 | 347,884/h | hace 11 h | zh | GTA6 (1,230,000 subs, x3.0) | 小青啊哦#GTA #GTA6 #shorts | https://youtube.com/shorts/RH7G5TIKvKk
-1,263,008 | 172,606/h | hace 7 h | ru | i11ushenka (3,030,000 subs, x0.4) | Режим ГТА-6 в Тесле: теперь машина заглядывает в окна 👀 | https://youtube.com/shorts/zrILZJldq9o
-1,656,667 | 130,457/h | hace 13 h | zh | GTA6-猎魔都市 (115,000 subs, x14.4) | 想跳就跳 #gta  #gta6  #shorts | https://youtube.com/shorts/HeYojlGMgxw
-1,634,228 | 107,557/h | hace 15 h | zx | Scalpo (8,160,000 subs, x0.2) | Me in GTA 5 vs My Brother in GTA 6: Find Superbikes to Win Real Ones 😱 | https://youtube.com/shorts/XBomXFY9ndw
-1,727,164 | 90,591/h | hace 19 h | es | Long Gamer YI (15,400 subs, x112.2) | I Played Draw Bridge Game in GTA 6 Gameplay 😱 | Draw BridgeChallenge #crazygameplay #gta6 | https://youtube.com/shorts/_2eT2_WYCiA
-621,339 | 80,774/h | hace 8 h | en | Sichuan couple (2,940,000 subs, x0.2) | 模仿大赛 #gta  #gta6  #shorts | https://youtube.com/shorts/GBiluqwOzio
-830,603 | 77,964/h | hace 11 h | en | Amaan EditZ (70,400 subs, x11.8) | Unbelievable Ending Of Gta 6 😢 After 13 Year... | #gta #shorts #gta5 #gta6 #viral | https://youtube.com/shorts/PzrYibbp3fk
-1,711,119 | 75,399/h | hace 23 h | en | Tanner (118,000 subs, x14.5) | GTA 6 but real life LOL #shorts | https://youtube.com/shorts/3dip0_FhG2w
-625,005 | 62,547/h | hace 10 h | ru | Fosters PC (381,000 subs, x1.6) | Русские победили GTA 6 на ПК | https://youtube.com/shorts/PIqz5xhvUc8
-1,142,421 | 59,500/h | hace 19 h | en | AXOSS (14,000 subs, x81.6) | NPC Aura Farming 😭 | https://youtube.com/shorts/3cabKjTfOBg
-207,051 | 54,638/h | hace 4 h | es | YERRIKILLERXD (11,000,000 subs, x0.0) | La Policía en GTA 6🤣⚠️#comedia | https://youtube.com/shorts/9nq07CRNd8Q
-1,024,311 | 53,284/h | hace 19 h | en | danxxpov (1,060 subs, x966.3) | 1000 IQ 🧠 #gta6 #funny #gta6code #method | https://youtube.com/shorts/jo6L9ckjDKQ
-741,978 | 52,892/h | hace 14 h | en | Facto Craft (967,000 subs, x0.8) | #gta6 | https://youtube.com/shorts/dvoGaV8w4S4
-306,973 | 45,854/h | hace 7 h | zh | GTA6-直驱赛道 (107,000 subs, x2.9) | #gta#gta6#shorts | https://youtube.com/shorts/TyR542MBS5U
-398,692 | 44,927/h | hace 9 h | pt | Studio CI (2,510,000 subs, x0.2) | A Missão Da Mandy No GTA 6 | https://youtube.com/shorts/LRxtBnvas0w
-819,219 | 44,173/h | hace 19 h | zx | Dxytgaming01  (34,700 subs, x23.6) | I Played Draw Bridge Game in GTA 6 Gameplay 😱 | Draw BridgeChallenge #crazygameplay #gta6 | https://youtube.com/shorts/aJbRXXR25Xs
-602,156 | 40,977/h | hace 15 h | en | Sichuan couple (2,940,000 subs, x0.2) | 她也太幸运了吧#gta  #gta6  #shorts | https://youtube.com/shorts/9PUV0ektdjk
-350,702 | 40,323/h | hace 9 h | en | Funny Animation Family (301,000 subs, x1.2) | GTA VI New Kiss or Save Run Spider-man vs Jason Duval Funny Epic Challenge! #spiderman #shorts | https://youtube.com/shorts/NEwMZNlJpUA
-742,567 | 36,745/h | hace 20 h | en | CrazyCreatureBro (1,410 subs, x526.6) | Big ore values! #gillavr #gaming #gta6 | https://youtube.com/shorts/d42DGeU_brw
-384,373 | 36,563/h | hace 11 h | en | REDKOREX  (81,500 subs, x4.7) | It's Hard to Say Goodbye to the memories made together!❤️‍🩹😭| #gta6 #gta #gta5 #sad #memories | https://youtube.com/shorts/xWaO1rO9SXk
-624,988 | 34,340/h | hace 18 h | en | FANTIZ GAMING (1,550,000 subs, x0.4) | Where Do All Planes Go in GTA 6 ? | https://youtube.com/shorts/81-FMs0pH_g
-311,788 | 27,841/h | hace 11 h | en | Dilara Glow Lab (69,300 subs, x4.5) | What If GTA 6 Had Its Own Mini Microphones?! 😳🎤 #GTA6 #Shorts #lipstick | https://youtube.com/shorts/IEt1TXKgM_I
-234,013 | 26,897/h | hace 9 h | en | WOWLIPOP (5,870 subs, x39.9) | Which GTA 6 Picture Is Hiding? 👀 Only Sharp Eyes Can Guess! #shorts #gta6 #gaming #shortvideo #gta | https://youtube.com/shorts/EqkNYrlrNdk
-428,380 | 26,631/h | hace 16 h | en | CarterPCs (4,290,000 subs, x0.1) | GTA 6 is AI slop?? | https://youtube.com/shorts/-v3Jd0Whzls
-496,550 | 26,152/h | hace 19 h | en | AmarOnly (246,000 subs, x2.0) | Hidden Secrets Found On GTA 6 Part 11 | https://youtube.com/shorts/1rohUPTqLYY
-345,073 | 26,141/h | hace 13 h | en | GTA GAMING COTTAGE  (402 subs, x858.4) | Dog teaches us love in its purest form Ep 24 | GTA 6 |🥺 #shorts | https://youtube.com/shorts/zitsWwSCLR4
-253,404 | 26,138/h | hace 10 h | fr | Brunograffer (1,790,000 subs, x0.1) | Je custom le jeu GTA 6 et te le fais GAGNER ! | https://youtube.com/shorts/8XTTAQJJb3s
-456,391 | 25,489/h | hace 18 h | en | SM MAGIC 30 (7,280 subs, x62.7) | Boom Clap Trend | VICE CITY |GTA 6 GAMEPLAY #shorts #viral | https://youtube.com/shorts/LcONGQlcNNw
-273,655 | 24,066/h | hace 11 h | en | EpicVerseX7r (350,000 subs, x0.8) | We cannot forget any character of Gta 5! #gta​ #shorts​ #gta5​ #gta6 | https://youtube.com/shorts/VyXeotawAlE
-246,013 | 21,025/h | hace 12 h | en | it's anika (90,400 subs, x2.7) | SPIDER-MAN VS RED HULK SUPERHEROES BATTLE #gta5 #shorts #spiderman #hulk | https://youtube.com/shorts/w24wWktTxCI
-482,379 | 20,797/h | hace 23 h | pt | Vai Tomar no Play (212,000 subs, x2.3) | GTA 6 tem DETALHES que (quase) NINGUÉM VIU        #gta6 #gta #gamer #jogos #videogames #jogosmobile | https://youtube.com/shorts/PyjWkzZHm1I
-430,634 | 19,517/h | hace 22 h | en | swayer (303,000 subs, x1.4) | If Jason Voiced Arthur 😭🔥 | Arthur Morgan | #gta6 #shorts | https://youtube.com/shorts/r8sUTSBl9mw
-237,208 | 19,453/h | hace 12 h | en | 𝗠αℊ𝚒c 𝐷𝒖𝑑𝘦𝟷𝟷⊘ (163,000 subs, x1.5) | 😱Gangnam style👅 Trend 🤪 | VICE CITY | GTA 6 GAMEPLAY#shorts#viral | https://youtube.com/shorts/WLfO4XMgAfw
-422,183 | 18,955/h | hace 22 h | en | adik amang (4,880 subs, x86.5) | Which one is Correct? in GTA 6 Jason and lucia #gta6 #art | https://youtube.com/shorts/40SfZcQ45pY
-370,774 | 18,717/h | hace 20 h | en | GTA6 Stories (78,400 subs, x4.7) | #gta6 #shorts | https://youtube.com/shorts/BTR3PTEqWmY
-198,491 | 18,549/h | hace 11 h | en | Mu Mu Life Diary (2,660,000 subs, x0.1) | 爱是束缚吗？ #gta  #gta6  #shorts #kpop | https://youtube.com/shorts/gioHHS392jU
-231,572 | 18,241/h | hace 13 h | en | Sichuan couple (2,940,000 subs, x0.1) | 这也太神奇了 #gta  #gta6  #shorts | https://youtube.com/shorts/M1WtGUcr2KU
-198,871 | 18,179/h | hace 11 h | en | GMax Ae (258,000 subs, x0.8) | Lucia Won at the Game Award 🔥 | Manni L. Perez | Gta 6 | IMITADORA FUNK (Slowed) #gta6 #shorts | https://youtube.com/shorts/Glj4w1AfAHI
-355,732 | 17,609/h | hace 20 h | hi | MASTER MOSHAI (1,740 subs, x204.4) | GTA 6 Jason Is Too Handsome! 😎🔥 | Rockstar Games Character Edit #gta6 #gtaworld | https://youtube.com/shorts/fv8LS3fCxvc
-136,391 | 17,409/h | hace 8 h | en | Schlayer (86,000 subs, x1.6) | How to get INFINITE Money in GTA 6 (NEW) #gta6 #moneyglitch | https://youtube.com/shorts/hyLRnefxQek
+22,927,333 | 1,832,630/h | hace 13 h | en | GTA6-猎魔都市 (123,000 subs, x186.4) | 爱满到溢出啦#gta  #gta6  #shorts | https://youtube.com/shorts/F1SJtn0JsFM
+16,495,255 | 1,734,354/h | hace 10 h | en | Sichuan couple (2,940,000 subs, x5.6) | 短短十几秒，反复看了好几遍 #gta  #gta6  #shorts | https://youtube.com/shorts/n97ho1-5cc8
+4,196,622 | 373,954/h | hace 11 h | hi | SL RAI FF (8,310 subs, x505.0) | GTA 6 New Character Style 🔥#gta #gta6 #grandtheftauto6 #shorts | https://youtube.com/shorts/95lkjewD5ao
+4,778,956 | 232,917/h | hace 21 h | hi | SL RAI FF (8,310 subs, x575.1) | GTA 6 New Character Style 🔥#gta #gta6 #grandtheftauto6 #shorts | https://youtube.com/shorts/BVFW7RiV7YY
+3,146,069 | 206,441/h | hace 15 h | es | Long Gamer YI (17,500 subs, x179.8) | I Played Draw Bridge Game in GTA 6 Gameplay 😱 | Draw BridgeChallenge #crazygameplay #gta6 | https://youtube.com/shorts/yff_Me8lMsM
+425,322 | 141,287/h | hace 3 h | ru | Новостной Гусь (1,500,000 subs, x0.3) | ГТА 6 запрещают | https://youtube.com/shorts/YGujT7GwxDc
+1,382,950 | 138,236/h | hace 10 h | en | Sichuan couple (2,940,000 subs, x0.5) | 短短十几秒，反复看了好几遍 #gta  #gta6  #shorts | https://youtube.com/shorts/5sT3VgtC2GA
+2,059,828 | 137,199/h | hace 15 h | en | ZeroClutch (9,070 subs, x227.1) | GTA 6-Hulk Vs Spiderman Challenge 😂 #hulk #spiderman #gta #gta6 #shorts | https://youtube.com/shorts/rg8nKEz28M4
+1,206,360 | 133,840/h | hace 9 h | en | Mu Mu Life Diary (2,660,000 subs, x0.5) | Tell me what you see below #gta  #gta6  #shorts #kpop | https://youtube.com/shorts/EeeKPSGoYO8
+2,275,515 | 125,734/h | hace 18 h | en | KoiJay (32,800 subs, x69.4) | Lucia's LAUGH 😂 | https://youtube.com/shorts/FioOy00wcSw
+297,759 | 98,857/h | hace 3 h | en | Mu Mu Life Diary (2,660,000 subs, x0.1) | Tell me what you see below #gta  #gta6  #shorts #kpop | https://youtube.com/shorts/dXO548T65vY
+867,317 | 96,585/h | hace 9 h | hi | SL RAI FF (8,310 subs, x104.4) | GTA VI New Character Style 🔥#gta #gta6 #grandtheftauto6 #shorts | https://youtube.com/shorts/Wku4ippv5hs
+1,943,324 | 92,513/h | hace 21 h | pt | PX Neves (246,000 subs, x7.9) | Travesseiro do GTA 6 🤯 #shorts | https://youtube.com/shorts/YPdiSGgW21w
+461,676 | 92,103/h | hace 5 h | de | Abi Army (437,000 subs, x1.1) | Geld in GTA 5 vs in GTA 6 🤣 | https://youtube.com/shorts/SEWTVWOOfXg
+804,318 | 90,601/h | hace 9 h | hi | Live Insaan (15,800,000 subs, x0.1) | Finishing GTA 6 Today🛑 Good or Bad Ending? (Last Stream) | https://youtube.com/shorts/kVG5Hsev4z8
+747,415 | 67,891/h | hace 11 h | en | Mu Mu Life Diary (2,660,000 subs, x0.3) | Tell me what you see below #gta  #gta6  #shorts #kpop | https://youtube.com/shorts/nTO8n7UrroE
+767,706 | 66,689/h | hace 12 h | en | Vighnesh Eppanpelli (Editor) (11,300 subs, x67.9) | Emotional Scene Of Every Gta 5 Characters! This is So Sad #gta #shorts #gta5 #gta6 | https://youtube.com/shorts/rv23CX3M9Zo
+1,223,307 | 57,732/h | hace 21 h | en | toaster (449,000 subs, x2.7) | GTA 6's Most Disturbing Island | https://youtube.com/shorts/YBs987Fjp6E
+1,249,962 | 55,133/h | hace 23 h | en | gta2025 (4,950,000 subs, x0.3) | sí nos bajamos del edificio con copiloto en #gta6 | https://youtube.com/shorts/dsZQCHnuSwg
+420,234 | 52,477/h | hace 8 h | en | Sichuan couple (2,940,000 subs, x0.1) | 短短十几秒，反复看了好几遍 #gta  #gta6  #shorts | https://youtube.com/shorts/N0XwXCCu0k0
+939,445 | 51,401/h | hace 18 h | es | Cano (2,950,000 subs, x0.3) | EL MEJOR DETALLE DE GTA 6 | https://youtube.com/shorts/TONDR0tG0qA
+930,726 | 50,802/h | hace 18 h | hi | Tech Prem  (7,420 subs, x125.4) | GTA V Amaira ka Piche kon Padgya #shorts  #youtubeshorts #cartoon #funny #gta #gta5 #gta6 #gtaonline | https://youtube.com/shorts/uQiadDXjdKM
+939,287 | 43,490/h | hace 22 h | es | Rossi (654,000 subs, x1.4) | Cuando vas al TACÓN de GTA 6👠🔥#comedia | https://youtube.com/shorts/fvCN7aZeFZk
+154,712 | 43,295/h | hace 4 h | en | John Nellis (17,600,000 subs, x0.0) | Can You Score a Goal in GTA 6? | https://youtube.com/shorts/_C2oEWsfKK4
+469,807 | 42,676/h | hace 11 h | en | DarkViperAU (2,400,000 subs, x0.2) | This Makes GTA 6 Unplayable #gta6 #gtavi #gtaonline | https://youtube.com/shorts/4zDQ-7ZBEfo
+483,398 | 42,310/h | hace 11 h | hi | Maawithme  (42,000 subs, x11.5) | 😀Gangnam style😗Trend 🤪 | VICE CITY | GTA 6 GAMEPLAY#shorts#viral | https://youtube.com/shorts/w0X2Ima08Nc
+264,815 | 40,705/h | hace 7 h | en | Sichuan couple (2,940,000 subs, x0.1) | 短短十几秒，反复看了好几遍 #gta  #gta6  #shorts | https://youtube.com/shorts/iSJVVB6q3Uk
+456,219 | 39,641/h | hace 12 h | hi | Mr Magic Star 2 (6,410 subs, x71.2) | Gangnam style Trend | VICE CITY | GTA 6 GAMEPLAY#shorts #viral | https://youtube.com/shorts/b1Bm5XPwJto
+559,907 | 38,166/h | hace 15 h | hi | SitaAiHub (655,000 subs, x0.9) | He Found GTA 6 But It Suddenly Disappeared 😱 #shorts | https://youtube.com/shorts/CCwZK7r2Flc
+396,937 | 37,757/h | hace 11 h | en | it's anika (90,500 subs, x4.4) | SPIDER-MAN VS RED HULK SUPERHEROES BATTLE #gta5 #shorts #spiderman #hulk | https://youtube.com/shorts/8OvE1yAia2w
+350,714 | 35,038/h | hace 10 h | en | GTA6-次元狂飙 (32,300 subs, x10.9) | #gta #gta6  #cosplay  #shorts | https://youtube.com/shorts/WqcZtPA9KNI
+511,948 | 34,115/h | hace 15 h | en | DarkViperAU (2,400,000 subs, x0.2) | Is This A GTA 5 Reference? #gta6 #gtavi #gtaonline | https://youtube.com/shorts/ZTgBpqGmGx8
+433,542 | 31,721/h | hace 14 h | en | Zippy 3D (25,400 subs, x17.1) | GTA 6-Hulk Vs Spiderman Challenge😱19 #hulk #spiderman #gta | https://youtube.com/shorts/4ips-VjcNSg
+68,303 | 27,223/h | hace 3 h | hi | PujaDip (69,000 subs, x1.0) | Boys After GTA 6 ☠️💔 | #funny #comedy #gta #gta6 #shorts | https://youtube.com/shorts/hg-2w-JgxKU
+559,488 | 25,689/h | hace 22 h | en | Ramo Akh (2,120,000 subs, x0.3) | Forza Vs GTA 6: Driving into Trains??????????????? | https://youtube.com/shorts/0RyNOXsqs94
+147,939 | 22,341/h | hace 7 h | hi | Rahul Bhaisahab (55,800 subs, x2.7) | Extraaaaa short friend😂 #shorts #funny #gta6 #trending #rahulbhaisahab | https://youtube.com/shorts/WsZVol1GJbQ
+145,672 | 20,785/h | hace 7 h | en | DarkViperAU (2,400,000 subs, x0.1) | GTA 6 Birds Are Weak #gta6 #gtavi #gtaonline | https://youtube.com/shorts/IyZgeJMy8vY
+88,372 | 19,356/h | hace 5 h | en | TripleY222 & Tarran D (3,120,000 subs, x0.0) | Which version would you choose?🥰#dance #funny #gta6 #kpopdemonhunters | https://youtube.com/shorts/RzQVfVxga1Q
+344,552 | 18,122/h | hace 19 h | pt | GTA 6 Edits  (3,090 subs, x111.5) | Ele não pausou o GTA 6 nem pra comer... e ainda reclamou da pizza | https://youtube.com/shorts/9Zd2tJh5i7c
+355,514 | 17,768/h | hace 20 h | es | Kaiko (279,000 subs, x1.3) | Como jugar GTA 6 - Fandub Español - @ZeckFelms #fandub #doblaje #3d #animation | https://youtube.com/shorts/VjF64gn_TBI
 
 ## AYER (24-48 h), por vistas por hora
 vistas | vistas por hora | publicado | idioma | canal (subs, vistas/subs) | título | link
-46,841,866 | 1,477,918/h | hace 32 h | en | Didi Peel (20,100 subs, x2330.4) | Choose correct! Orange or Blue? GTA 6 Jason X Lucia 🧡💙 #gta6 #shorts #gta | https://youtube.com/shorts/TjY5HC52pBU
-4,218,714 | 128,571/h | hace 33 h | ru | i11ushenka (3,030,000 subs, x1.4) | Как ГТА 6 повлияла на автомобильную индустрию | https://youtube.com/shorts/C30vG3R3--s
-2,712,112 | 101,337/h | hace 27 h | en | AshwinY (68,400 subs, x39.7) | Lucia’s laugh in Real life vs Game is exactly the same 😂 #gta6 #gta #gtavi #lucia #shorts #funny | https://youtube.com/shorts/oXNRtKWue0o
-3,345,433 | 85,349/h | hace 39 h | zx | Scalpo (8,160,000 subs, x0.4) | GTA 5 Michael vs GTA 6 Jason: Who Is Stronger 😱 | https://youtube.com/shorts/KTqJ0gjBKIU
-2,661,742 | 78,984/h | hace 34 h | en | Sichuan couple (2,940,000 subs, x0.9) | 模仿大赛 #gta  #gta6  #shorts | https://youtube.com/shorts/KawA2qogX64
-1,959,435 | 60,890/h | hace 32 h | en | RMaxxEdits (38,600 subs, x50.8) | POV:Coolest Ending In GTA 6💝✨🥀 gta #shorts #gta5 #gta6 | https://youtube.com/shorts/yDLczSwCFc0
-1,945,411 | 53,954/h | hace 36 h | en | DanielVI (15,100 subs, x128.8) | Are Jason and Lucia's Actors Dating in Real Life? 👀 #gta6 | https://youtube.com/shorts/sdGxGFkC1oQ
-1,603,055 | 49,842/h | hace 32 h | en | John Casterline (8,610,000 subs, x0.2) | Seniors enjoying GTA 6 ❤️ | https://youtube.com/shorts/DJ6kiOZ1uqA
-645,897 | 24,190/h | hace 27 h | en | L9TA CLIPS  (2,250 subs, x287.1) | She's the REAL Lucia from GTA 6 😳 (Real life vs GTA 6) | https://youtube.com/shorts/xNWhuaYoS2Q
-879,364 | 18,768/h | hace 47 h | en | Game Record (13,000 subs, x67.6) | What Happens If You Revisit the Chapter 2 Motel in GTA 6? | https://youtube.com/shorts/oNYo4_loBOo
-476,177 | 16,677/h | hace 29 h | en | Maymay Mashup (2,370 subs, x200.9) | Can You Guess GTA 6 Jason’s REAL Face?! 🤯 #shorts #gta6 #gta6 #grandtheftautoVI | https://youtube.com/shorts/UKzQSG5X-Z8
-576,198 | 16,487/h | hace 35 h | en | Termite Gamer (114,000 subs, x5.1) | Hidden $300K GOLDMINE CAVE in GTA 6! 🤯 | https://youtube.com/shorts/avLAcUBoTwY
-766,619 | 16,062/h | hace 48 h | ko | Iskyu (11,000 subs, x69.7) | she deserve this award so far | GTA 6 - Lucia Edit | IMITADORA FUNK (SLOWED) | https://youtube.com/shorts/FPhVSirwqUE
-448,284 | 16,046/h | hace 28 h | en | New version F (2,490,000 subs, x0.2) | ¡EL FERRARI SECRETO QUE TE TELETRANSPORTA A GTA 6! 😱🔥 | https://youtube.com/shorts/2CaeaPU_4Iw
-365,541 | 9,959/h | hace 37 h | es | Vandal (3,440,000 subs, x0.1) | El MÉTODO SECRETO para conseguir una CÁMARA en GTA 6 📸🤫 #gta6 #secretosgta6 #curiosidades | https://youtube.com/shorts/k1glgbywfVM
-320,507 | 9,728/h | hace 33 h | pt | Studio Retrô (318,000 subs, x1.0) | Coitados Dos NPCs Do GTA 6 | https://youtube.com/shorts/Tsb4qhhUvpw
-377,604 | 7,988/h | hace 47 h | en | Matison (3,330 subs, x113.4) | GTA 6 in real life #gta #gta6 #funny | https://youtube.com/shorts/t_AvUHEiAdo
-215,556 | 5,646/h | hace 38 h | en | Akamania XTRA (80,300 subs, x2.7) | GTA 5 FERRARI CAR TELEPORT TO GTA 6 SECRET CHALLENGE 😱 | https://youtube.com/shorts/3i7GIeDzhFY
-151,397 | 3,728/h | hace 41 h | id | Non-Stop Football (1,640,000 subs, x0.1) | IShowSpeed Terkejut Melihat Kelakuan Karakter NPC di GTA 6 😂 | https://youtube.com/shorts/5NqD0IPWNwY
-94,903 | 3,283/h | hace 29 h | en | XeltraTass (2,370 subs, x40.0) | GTA 6 Has a SECRET Fireworks Easter Egg! 🎆😱 #gta6 #gta | https://youtube.com/shorts/lLsIiS1cCRY
-90,919 | 2,968/h | hace 31 h | en | ImBones (91,900 subs, x1.0) | You Can Get UNLIMITED MONEY From This SECRET Spot in GTA 6! | https://youtube.com/shorts/VrAraIKfw08
-76,816 | 2,217/h | hace 35 h | en | Kuza's Moves (79,400 subs, x1.0) | GTA 6's Creepiest Ghost Secret! 👻💀 | https://youtube.com/shorts/59-A4xKCW8M
-88,003 | 1,991/h | hace 44 h | en | GTA GAMER 7 (16,000 subs, x5.5) | Finding the Secret Leopard Car in GTA 6 🐆 #GTA6 #GTALeaks | https://youtube.com/shorts/OIaAdHMoSjg
+6,195,892 | 247,818/h | hace 25 h | en | Easy Crafts (103,000 subs, x60.2) | Choose correct! Grand auto theft 6 Lucia x Jason Duval#gta6 #shorts | https://youtube.com/shorts/WtpQdZ89XNs
+3,807,510 | 137,804/h | hace 28 h | ru | i11ushenka (3,030,000 subs, x1.3) | Режим ГТА-6 в Тесле: теперь машина заглядывает в окна 👀 | https://youtube.com/shorts/zrILZJldq9o
+3,242,385 | 119,852/h | hace 27 h | en | JZBN (30,900 subs, x104.9) | When Kai Cenat Got GTA 6 Earlier Than Everyone!😂🎮 | https://youtube.com/shorts/8N9R1zwUF3M
+3,435,918 | 86,906/h | hace 40 h | en | danxxpov (1,470 subs, x2337.4) | 1000 IQ 🧠 #gta6 #funny #gta6code #method | https://youtube.com/shorts/jo6L9ckjDKQ
+3,231,159 | 81,774/h | hace 40 h | en | AXOSS (14,700 subs, x219.8) | NPC Aura Farming 😭 | https://youtube.com/shorts/3cabKjTfOBg
+1,878,547 | 71,684/h | hace 26 h | en | Sw!tchs (102,000 subs, x18.4) | Throw a grenade into a pool in every GTA #gta #gaming #gta5 | https://youtube.com/shorts/Vw6P6Iux58A
+2,369,255 | 66,727/h | hace 36 h | zx | Scalpo (8,170,000 subs, x0.3) | Me in GTA 5 vs My Brother in GTA 6: Find Superbikes to Win Real Ones 😱 | https://youtube.com/shorts/XBomXFY9ndw
+1,722,488 | 66,228/h | hace 26 h | pt | Ricardo Games (2,790,000 subs, x0.6) | Mais de uma década para isso...🤯 #gta6 #gta #gta5 | https://youtube.com/shorts/Sxmgp2cstdI
+2,943,607 | 62,529/h | hace 47 h | en | AshwinY (68,600 subs, x42.9) | Lucia’s laugh in Real life vs Game is exactly the same 😂 #gta6 #gta #gtavi #lucia #shorts #funny | https://youtube.com/shorts/oXNRtKWue0o
+1,739,959 | 61,030/h | hace 29 h | en | Ryzo Edit (452,000 subs, x3.8) | 13 years old Memories..❤️‍🩹 | Gta 6 edit | #shorts #gta5 #gta #gta6 | https://youtube.com/shorts/1ot1qir9YpE
+2,016,012 | 46,876/h | hace 43 h | en | Tanner (133,000 subs, x15.2) | GTA 6 but real life LOL #shorts | https://youtube.com/shorts/3dip0_FhG2w
+1,378,331 | 43,741/h | hace 32 h | en | Dilara Glow Lab (69,900 subs, x19.7) | What If GTA 6 Had Its Own Mini Microphones?! 😳🎤 #GTA6 #Shorts #lipstick | https://youtube.com/shorts/IEt1TXKgM_I
+1,027,679 | 21,859/h | hace 47 h | en | L9TA CLIPS  (2,340 subs, x439.2) | She's the REAL Lucia from GTA 6 😳 (Real life vs GTA 6) | https://youtube.com/shorts/xNWhuaYoS2Q
+884,344 | 19,078/h | hace 46 h | es | EdgarFtw (4,310,000 subs, x0.2) | LUCIA PUEDE ENCONTRAR SU PROPIO CUERPO EN GTA 6! | https://youtube.com/shorts/AJRWmh1xqRk
+421,472 | 13,890/h | hace 30 h | tr | GTA Günlükleri (70,600 subs, x6.0) | Her GTA'da Polis Arabasının Önünde Dikilirseniz Ne Olur? | https://youtube.com/shorts/dtX4NFSVNY0
+593,686 | 13,258/h | hace 45 h | en | Nyxht170 (8,870 subs, x66.9) | Fake Loyalty Vs Real Loyalty 🤝| #rdr2 #gta6 #gaming | https://youtube.com/shorts/Vyc37Jb2j_g
+407,842 | 9,228/h | hace 44 h | en | Blin. (67,300 subs, x6.1) | What Happens If You Pull This 1950 Car Out Of The Swamp In GTA 6? | https://youtube.com/shorts/3FHDVPm0axY
+214,212 | 8,126/h | hace 26 h | en | cryotalks (3,690 subs, x58.1) | GTA 6 Hidden WW2 Tank With a Secret Inside 👀 | https://youtube.com/shorts/T2kYKZ61sC0
+176,638 | 4,930/h | hace 36 h | en | Wreckage MG (12,700 subs, x13.9) | The SECRET Tire Upgrade That Breaks GTA 6’s Car Stats! | https://youtube.com/shorts/v5SdMd5OY3k
+153,532 | 4,526/h | hace 34 h | ru | OKRESTNYY (496,000 subs, x0.3) | 😳 ТОТ самый NPC c VR в GTA 6 | https://youtube.com/shorts/G7Pn2r_YiZQ
+105,697 | 2,770/h | hace 38 h | en | Zeref 77 (175 subs, x604.0) | GTA 6 NPC Made the BIGGEST Mistake 💀😭 #GTA6 #JasonDuval #GTA6Memes #GTAVI #GTA6Shorts #GamingMemes | https://youtube.com/shorts/03WidnK_vB8
 
 ## EN ESPAÑOL (72 h): para ver si un tema ya está saturado en español
 vistas | vistas por hora | publicado | idioma | canal (subs, vistas/subs) | título | link
-1,727,164 | 90,591/h | hace 19 h | es | Long Gamer YI (15,400 subs, x112.2) | I Played Draw Bridge Game in GTA 6 Gameplay 😱 | Draw BridgeChallenge #crazygameplay #gta6 | https://youtube.com/shorts/_2eT2_WYCiA
-207,051 | 54,638/h | hace 4 h | es | YERRIKILLERXD (11,000,000 subs, x0.0) | La Policía en GTA 6🤣⚠️#comedia | https://youtube.com/shorts/9nq07CRNd8Q
-930,678 | 13,640/h | hace 68 h | es | ViralRushPic (1,460 subs, x637.5) | WE DID IT LUCIA 🥹❤️ #gta6 #mannilperez #lucia #gta #thegameawards | https://youtube.com/shorts/5hqLC3qw8V8
-779,541 | 11,686/h | hace 67 h | es | Trouble Zaker (151 subs, x5162.5) | GTA 6 beating the boxer NPC | https://youtube.com/shorts/W670GpAL_Ag
-214,453 | 11,289/h | hace 19 h | es | MENAESC1 (1,480,000 subs, x0.1) | MI DÚO ROMPIÓ EL GTA6 Y EL XBOX QUE LE REGALÉ 💔🥲 #gta6 #playstation #humor | https://youtube.com/shorts/sTyohF-sm9I
-365,541 | 9,959/h | hace 37 h | es | Vandal (3,440,000 subs, x0.1) | El MÉTODO SECRETO para conseguir una CÁMARA en GTA 6 📸🤫 #gta6 #secretosgta6 #curiosidades | https://youtube.com/shorts/k1glgbywfVM
-458,917 | 7,096/h | hace 65 h | es | Fernanhav (266,000 subs, x1.7) | Misterios Aterradores del GTA 6 Parte 14: "La muert* de Lucía" #gta #gta6 #gtavi #misterio #terror | https://youtube.com/shorts/5-KB1tx72AE
-69,992 | 3,955/h | hace 18 h | es | Codigo MEMERXD (307,000 subs, x0.2) | GTA 6 Funny Moments Pt 17, GTA VI Fails #gta6 #gtavi | https://youtube.com/shorts/ldlPN68VgBQ
-62,204 | 2,981/h | hace 21 h | es | Xsequias (787,000 subs, x0.1) | GTA 6 te pone vehiculos intencionalmente para optimizar el juego | https://youtube.com/shorts/uBjSiClfABs
-43,280 | 2,373/h | hace 18 h | es | Moylolcat (89,200 subs, x0.5) | Ahora todo tiene sentido ✌️🥸… #videojuegos #rockstargames #gta6 #gta5 #rdr2 | https://youtube.com/shorts/-_VstDaDM1w
-25,775 | 2,078/h | hace 12 h | es | Rumbo A Vice (174 subs, x148.1) | GTA 5 vs GTA 6: por fin Jason SOBREVIVE a algo 😳 Parte 5 | https://youtube.com/shorts/v2McXMyFRfE
-22,055 | 1,884/h | hace 12 h | es | David Comas | GTA 6 (870 subs, x25.4) | Si robas un banco en GTA 6… el dinero te EXPLOTA (y te tiñe de ROSA) | https://youtube.com/shorts/viYaEeeJy6k
-33,063 | 1,768/h | hace 19 h | es | Zoy Saul (34,400 subs, x1.0) | LOS NPC USAN ESTO EN GTA 6?🤔#gta6 #gtavi #gta | https://youtube.com/shorts/BppPnG7sls4
-10,062 | 1,695/h | hace 6 h | es |   GGabo (108,000 subs, x0.1) | Esto pasa si golpeas un patinete en GTA 6 | https://youtube.com/shorts/vsQHiBbt_zU
-35,174 | 1,608/h | hace 22 h | es | Oscar Penax (2,280,000 subs, x0.0) | El Aterrador Secreto que se Esconde en el Mar de GTA 6 | https://youtube.com/shorts/d0s3ZPt_x0w
-30,929 | 1,494/h | hace 21 h | es | Felipe HG (1,700,000 subs, x0.0) | SEGURO NO SABIAS ESTO DE GTA 6  #gta #gta6 #gtav | https://youtube.com/shorts/SOCmBsTDKJU
-28,301 | 1,320/h | hace 21 h | es | Pixer (5,770 subs, x4.9) | La viral risa de Lucía en los PREMIOS 🎤 #gta6lucia #gta6shorts | https://youtube.com/shorts/ZNwFiOgUYoY
-30,118 | 1,288/h | hace 23 h | es | Pixeram (292 subs, x103.1) | GTA 6 ya tiene MODS 😱🔥 #viral #humor #gta6 #funny #mods | https://youtube.com/shorts/XK__YZGacaU
-25,000 | 1,256/h | hace 20 h | es | Tuneadorrr (1,180 subs, x21.2) | Que pasa si nos golpean en GTA 6   #gta6 #gta | https://youtube.com/shorts/0Klydn3D4xA
-88,035 | 1,240/h | hace 71 h | es | Oscar Penax (2,280,000 subs, x0.0) | 5 Ubicaciones Legendarias Secretas en GTA 6 | https://youtube.com/shorts/sN_2R_KBmpc
+3,146,069 | 206,441/h | hace 15 h | es | Long Gamer YI (17,500 subs, x179.8) | I Played Draw Bridge Game in GTA 6 Gameplay 😱 | Draw BridgeChallenge #crazygameplay #gta6 | https://youtube.com/shorts/yff_Me8lMsM
+939,445 | 51,401/h | hace 18 h | es | Cano (2,950,000 subs, x0.3) | EL MEJOR DETALLE DE GTA 6 | https://youtube.com/shorts/TONDR0tG0qA
+939,287 | 43,490/h | hace 22 h | es | Rossi (654,000 subs, x1.4) | Cuando vas al TACÓN de GTA 6👠🔥#comedia | https://youtube.com/shorts/fvCN7aZeFZk
+884,344 | 19,078/h | hace 46 h | es | EdgarFtw (4,310,000 subs, x0.2) | LUCIA PUEDE ENCONTRAR SU PROPIO CUERPO EN GTA 6! | https://youtube.com/shorts/AJRWmh1xqRk
+355,514 | 17,768/h | hace 20 h | es | Kaiko (279,000 subs, x1.3) | Como jugar GTA 6 - Fandub Español - @ZeckFelms #fandub #doblaje #3d #animation | https://youtube.com/shorts/VjF64gn_TBI
+347,262 | 17,356/h | hace 20 h | es | JoRa (509,000 subs, x0.7) | Policias en GTA 5 vs Policias en GTA 6  - CircleToonsHD - Doblaje Fan Español | https://youtube.com/shorts/UgIRzEb8PHc
+263,691 | 11,461/h | hace 23 h | es | Zacko Pro Max (58,600 subs, x4.5) | Spiderman pasa mas tiempo con lucia #humor #comedia #memes #spiderman #gta #gta6  #marvel #shorts | https://youtube.com/shorts/fpxxt1ltsPE
+243,124 | 10,898/h | hace 22 h | es | El Stan18 (458,000 subs, x0.5) | ¿Así es como GTA 6 gano el Goty?🤔🤔🎮🎮#videojuegos #parodia #memes #gta6 | https://youtube.com/shorts/BhZMb6dwzNw
+184,626 | 7,770/h | hace 24 h | es | Aesio 92 (982,000 subs, x0.2) | SE DESCONTROLARON los Mods de GTA 6 y PC no Oficial | https://youtube.com/shorts/PcRgReCggdQ
+151,793 | 7,430/h | hace 20 h | es | EdgarFtw (4,310,000 subs, x0.0) | ESTE NPC SE DIO CUENTA QUE ESTA EN UNA SIMULACIÓN! | https://youtube.com/shorts/GvscLPcgiH8
+416,347 | 7,302/h | hace 57 h | es | Vandal (3,440,000 subs, x0.1) | El MÉTODO SECRETO para conseguir una CÁMARA en GTA 6 📸🤫 #gta6 #secretosgta6 #curiosidades | https://youtube.com/shorts/k1glgbywfVM
+36,370 | 2,019/h | hace 18 h | es | BautiSkr (4,710 subs, x7.7) | PS2 VS REAL #gta6 #gta #gta5 | https://youtube.com/shorts/xKp-3F7QkoY
+35,018 | 1,984/h | hace 18 h | es | AlexCrashers Gaming (262,000 subs, x0.1) | QUE PASA SI LLEGAS AL FINAL DEL MAPA DE GTA 6? 💀 | https://youtube.com/shorts/_lXEp9-zCLI
+41,019 | 1,865/h | hace 22 h | es | Bastián Diamond (331,000 subs, x0.1) | 💎 CARS Hudson Hornet Flip vs GTA 6 Flip ☠️🔥‼️ #cars #gta #gta6 #memes #disney #videojuegos #fyp #vs | https://youtube.com/shorts/fkj1sO9AleY
+36,222 | 1,646/h | hace 22 h | es | NoLoViste (397 subs, x91.2) | GTA 5 vs GTA 6: la diferencia en los detalles 🤯 #gta6 #gta5 | https://youtube.com/shorts/q_0kBQA7CZs
+27,758 | 1,541/h | hace 18 h | es | DatoSorpresa - Curiosidades (1,100,000 subs, x0.0) | NO LE MIENTAS AL ESPOSA DE ESTE NPC EN GTA 6 | https://youtube.com/shorts/CrgUvwioeBI
+30,816 | 1,449/h | hace 21 h | es | JASON FILES  (693 subs, x44.5) | EVOLUCIÓN de EQUIPAR un ARMA en cada GTA (2001-2026) Comparación | https://youtube.com/shorts/QEBhxu7Hxqs
+31,545 | 1,433/h | hace 22 h | es | Sebasmiu  (76,400 subs, x0.4) | ESTO PASA SI LLEVAMOS LA BANDERA AL MONTE KALAGA EN GTA 6 🤠 | https://youtube.com/shorts/af9r950guN0
+20,709 | 1,359/h | hace 15 h | es | ZhuRafa (1,480,000 subs, x0.0) | NUNCA SUBAS A UN AVION EN GTA 6 | https://youtube.com/shorts/CeQTWsq_3Pk
+27,500 | 1,182/h | hace 23 h | es | Modo Vice (2,730 subs, x10.1) | 🏢✈️¿Qué pasa si estrellas un AVIÓN contra un edificio en cada GTA? ✈️🏢 | https://youtube.com/shorts/fJAcBWDqQu0
 
 ## OUTLIERS (7 días, canales <200k subs): el tema pegó más que el canal
 vistas | vistas por hora | publicado | idioma | canal (subs, vistas/subs) | título | link
-11,200,306 | 97,647/h | hace 115 h | en | GTAInsider (1,580 subs, x7088.8) | Jason Forgot How to Eat in GTA 6 💀 | https://youtube.com/shorts/oPyrEtVYAL0
-779,541 | 11,686/h | hace 67 h | es | Trouble Zaker (151 subs, x5162.5) | GTA 6 beating the boxer NPC | https://youtube.com/shorts/W670GpAL_Ag
-4,632,892 | 85,479/h | hace 54 h | en | V6 GTA CLIPS (1,060 subs, x4370.7) | Lucia's LAUGH 😂 | https://youtube.com/shorts/LP-yVcpvrVY
-1,629,960 | 9,719/h | hace 168 h | en | VeyronGTA (428 subs, x3808.3) | Where Did Vicki Go After Chapter 2? (GTA 6) | https://youtube.com/shorts/P2F6063rXnE
-11,563,296 | 172,074/h | hace 67 h | en | ShayhUP! (3,590 subs, x3221.0) | Manni Perez Laughed Like Lucia at The Game Awards 😂 | https://youtube.com/shorts/cjHsWELZ--g
-854,902 | 10,789/h | hace 79 h | en | GTA6 Crafts (267 subs, x3201.9) | GTA6 Did Jason Propose Lucia ?😍💍💘 #gta6 #grandtheftauto6 #gtavi #jason #lucia | https://youtube.com/shorts/-Wjh3qHvYjI
-5,033,107 | 74,628/h | hace 67 h | en | Vice Verse (1,920 subs, x2621.4) | GTA 6 Wins Best Score & Music Awards! 🏆 #gta #gameawards | https://youtube.com/shorts/03-dTkhenTE
-127,408 | 818/h | hace 156 h | en | KiiPLAY (54 subs, x2359.4) | Tailing a GTA 6 Supercar NPC Until It Runs Out of Gas! ⛽😱 #gta6 #shorts | https://youtube.com/shorts/S1QRrVqYjHw
-46,841,866 | 1,477,918/h | hace 32 h | en | Didi Peel (20,100 subs, x2330.4) | Choose correct! Orange or Blue? GTA 6 Jason X Lucia 🧡💙 #gta6 #shorts #gta | https://youtube.com/shorts/TjY5HC52pBU
-2,831,022 | 18,667/h | hace 152 h | en | Jaxter (1,240 subs, x2283.1) | Never CHEAT on LUCIA in GTA 6 🤯💀 #shorts | https://youtube.com/shorts/j4IdiUxm37Q
-4,597,499 | 42,857/h | hace 107 h | en | DK Gaming YT (2,110 subs, x2178.9) | This NPC made a BIG mistake! 😳 | GTA VI Gameplay #gta6 #gta | https://youtube.com/shorts/hxLenmIdY_g
-439,920 | 3,146/h | hace 140 h | en | GTA 6 NClips (237 subs, x1856.2) | RANKING FUNNIEST GTA 6 NPC REACTIONS 😂 #gta6 #funny #ranking | https://youtube.com/shorts/wNl2ViDNFaw
-12,539,668 | 84,191/h | hace 149 h | en | RENZI (6,830 subs, x1836.0) | ROCKSTAR COOKED WITH GTA 6... | https://youtube.com/shorts/GO8Eu2pKO6M
-6,893,480 | 50,146/h | hace 137 h | en | CRUSHER PLAYZZZ (4,170 subs, x1653.1) | POV: Lucia Calls Me in GTA 6… I’M ALREADY ON MY WAY 💀💣😂 | https://youtube.com/shorts/yWW-qyJR_AA
-10,271,057 | 73,547/h | hace 140 h | en | lunches (6,420 subs, x1599.9) | The most CURSED GTA 6 lunchbox ever 💀🦔🔫 #shorts | https://youtube.com/shorts/__hMlzOHC1o
-97,365 | 1,634/h | hace 60 h | en | GTA VI ERA (66 subs, x1475.2) | npc in gta💀💀💀 | https://youtube.com/shorts/w_nJ-KoH3Go
-1,797,138 | 20,262/h | hace 89 h | en | sneaky cat (1,250 subs, x1437.7) | What If GTA 6 Takes Place BEFORE Red Dead Redemption 2? 🤯#gta6 #rdr2 | https://youtube.com/shorts/PKuKk47onbE
-12,540,417 | 86,498/h | hace 145 h | en | MrJemison (9,790 subs, x1280.9) | Can Characters Keep Their Balance? - GTA6 | https://youtube.com/shorts/m6xizM6HdQY
-2,917,828 | 20,164/h | hace 145 h | pt | Fora Do Lobby (2,300 subs, x1268.6) | O SEGREDO SOMBRIO DA MANDY NO GTA 6 😱 | https://youtube.com/shorts/zknIFFZpZrQ
-286,119 | 2,294/h | hace 125 h | en | GTA 6 Dial (227 subs, x1260.4) | What Happens If You Spare Kyle in GTA 6? 🍓 | https://youtube.com/shorts/4Ytl7vhgwN0
+10,688 | 454/h | hace 24 h | en | GTA VI Livestreams (0 subs, x10688.0) | How npcs be moving😭😭 #gta6  #npcs #fyp | https://youtube.com/shorts/YXQGs7OHQlg
+2,928,038 | 29,382/h | hace 100 h | en | Wan_zta (337 subs, x8688.5) | Infiltrating the Military Base with only Brews in GTA 6 | https://youtube.com/shorts/X-JpGBlSKv4
+11,419,802 | 84,582/h | hace 135 h | en | GTAInsider (1,610 subs, x7093.0) | Jason Forgot How to Eat in GTA 6 💀 | https://youtube.com/shorts/oPyrEtVYAL0
+932,864 | 10,720/h | hace 87 h | es | Trouble Zaker (167 subs, x5586.0) | GTA 6 beating the boxer NPC | https://youtube.com/shorts/W670GpAL_Ag
+25,726 | 1,224/h | hace 21 h | en | Beyond Memes (5 subs, x5145.2) | How do you stop this man? 😭 @Yassine Cheuko @whrisss #gta #npc #messi #gta6 #videogames | https://youtube.com/shorts/O_8iqsZTXQI
+5,658,777 | 75,945/h | hace 75 h | en | V6 GTA CLIPS (1,220 subs, x4638.3) | Lucia's LAUGH 😂 | https://youtube.com/shorts/LP-yVcpvrVY
+703,225 | 8,357/h | hace 84 h | en | Avai Gaming (176 subs, x3995.6) | NO MERCY 😂 Lucia Roasting Jason In GTA 6 | https://youtube.com/shorts/ph7G44UjeCA
+987,346 | 9,918/h | hace 100 h | en | GTA6 Crafts (281 subs, x3513.7) | GTA6 Did Jason Propose Lucia ?😍💍💘 #gta6 #grandtheftauto6 #gtavi #jason #lucia | https://youtube.com/shorts/-Wjh3qHvYjI
+2,928,405 | 17,627/h | hace 166 h | en | Hissel (889 subs, x3294.0) | I Turned My Rubik's Cube Into GTA 6 #rubikscube #gta6 #rubikscubeshorts | https://youtube.com/shorts/zxhwy2WbHTU
+11,936,215 | 136,395/h | hace 88 h | en | ShayhUP! (3,720 subs, x3208.7) | Manni Perez Laughed Like Lucia at The Game Awards 😂 | https://youtube.com/shorts/cjHsWELZ--g
+7,397,185 | 84,293/h | hace 88 h | en | Vice Verse (2,320 subs, x3188.4) | GTA 6 Wins Best Score & Music Awards! 🏆 #gta #gameawards | https://youtube.com/shorts/03-dTkhenTE
+3,435,918 | 86,906/h | hace 40 h | en | danxxpov (1,470 subs, x2337.4) | 1000 IQ 🧠 #gta6 #funny #gta6code #method | https://youtube.com/shorts/jo6L9ckjDKQ
+5,057,611 | 39,640/h | hace 128 h | en | DK Gaming YT (2,280 subs, x2218.3) | This NPC made a BIG mistake! 😳 | GTA VI Gameplay #gta6 #gta | https://youtube.com/shorts/hxLenmIdY_g
+495,234 | 3,092/h | hace 160 h | en | GTA 6 NClips (265 subs, x1868.8) | RANKING FUNNIEST GTA 6 NPC REACTIONS 😂 #gta6 #funny #ranking | https://youtube.com/shorts/wNl2ViDNFaw
+27,722 | 1,204/h | hace 23 h | en | Palmwake Shorts (16 subs, x1732.6) | LUCIA MOCKS JASON #gta6 #gta #shorts | https://youtube.com/shorts/zTUMWzJrLaY
+7,420,878 | 47,033/h | hace 158 h | en | CRUSHER PLAYZZZ (4,420 subs, x1678.9) | POV: Lucia Calls Me in GTA 6… I’M ALREADY ON MY WAY 💀💣😂 | https://youtube.com/shorts/yWW-qyJR_AA
+113,483 | 1,420/h | hace 80 h | en | GTA VI ERA (68 subs, x1668.9) | npc in gta💀💀💀 | https://youtube.com/shorts/w_nJ-KoH3Go
+10,716,623 | 66,993/h | hace 160 h | en | lunches (6,570 subs, x1631.1) | The most CURSED GTA 6 lunchbox ever 💀🦔🔫 #shorts | https://youtube.com/shorts/__hMlzOHC1o
+78,362 | 5,245/h | hace 15 h | en | GTA 666 (52 subs, x1507.0) | GTA 6 – Lucia Actress Manni L. Perez WINS Best Performance! (The Game Awards 2026) | https://youtube.com/shorts/GSEAQXL5rPA
+1,820,111 | 16,697/h | hace 109 h | en | sneaky cat (1,250 subs, x1456.1) | What If GTA 6 Takes Place BEFORE Red Dead Redemption 2? 🤯#gta6 #rdr2 | https://youtube.com/shorts/PKuKk47onbE
 
 ## ESTA SEMANA (2-7 días), por vistas
 vistas | vistas por hora | publicado | idioma | canal (subs, vistas/subs) | título | link
-31,866,656 | 374,044/h | hace 85 h | en | Sichuan couple (2,940,000 subs, x10.8) | 浴缸一起玩#gta  #gta6  #shorts | https://youtube.com/shorts/NFJV4jDU21I
-20,254,497 | 123,356/h | hace 164 h | hi | FactoHQ (2,490,000 subs, x8.1) | #gta6 | https://youtube.com/shorts/ddZjmRcbIsQ
-15,103,677 | 143,449/h | hace 105 h | en | PrajaGamer (91,600 subs, x164.9) | Jason Is Merciless ✅ GTA 6 | https://youtube.com/shorts/ajHK_yP3grg
-13,496,987 | 134,451/h | hace 100 h | en | 3oey Gaming (117,000 subs, x115.4) | Special gift for the police station 😭 - GTA 6 | https://youtube.com/shorts/60swZbVHUIk
-13,309,720 | 106,926/h | hace 124 h | en | Rank Render (15,200 subs, x875.6) | Ranking the Funniest GTA 6 Moments 😂🔥 | https://youtube.com/shorts/Y-c1KCKme5s
-12,540,417 | 86,498/h | hace 145 h | en | MrJemison (9,790 subs, x1280.9) | Can Characters Keep Their Balance? - GTA6 | https://youtube.com/shorts/m6xizM6HdQY
-12,539,668 | 84,191/h | hace 149 h | en | RENZI (6,830 subs, x1836.0) | ROCKSTAR COOKED WITH GTA 6... | https://youtube.com/shorts/GO8Eu2pKO6M
-11,563,296 | 172,074/h | hace 67 h | en | ShayhUP! (3,590 subs, x3221.0) | Manni Perez Laughed Like Lucia at The Game Awards 😂 | https://youtube.com/shorts/cjHsWELZ--g
-11,200,306 | 97,647/h | hace 115 h | en | GTAInsider (1,580 subs, x7088.8) | Jason Forgot How to Eat in GTA 6 💀 | https://youtube.com/shorts/oPyrEtVYAL0
-11,007,440 | 84,517/h | hace 130 h | en | GameCompare (26,200 subs, x420.1) | GTA 6 vs The Last of Us Part 2 – Sand Physics Comparison 💀 #gta6 #thelastofus2 #gaming #comparison | https://youtube.com/shorts/I99ZjgUzIuc
-10,747,598 | 81,520/h | hace 132 h | en | LOLIK (147,000 subs, x73.1) | They Kept This 18 Year Old Meme ALIVE in GTA 6?! #shorts #gaming #gta6 #gtavi | https://youtube.com/shorts/3RCcncnC91w
-10,401,848 | 129,057/h | hace 81 h | en | ObbersGTA (231,000 subs, x45.0) | Lucia's Perfect Revenge on Mandy in GTA 6 #gta #gta6 #gtavi | https://youtube.com/shorts/bgze4XxzbUQ
-10,271,057 | 73,547/h | hace 140 h | en | lunches (6,420 subs, x1599.9) | The most CURSED GTA 6 lunchbox ever 💀🦔🔫 #shorts | https://youtube.com/shorts/__hMlzOHC1o
-9,541,519 | 94,223/h | hace 101 h | en | Vice City Dispatch (8,290 subs, x1151.0) | I Called In SICK For GTA 6 🤒 | https://youtube.com/shorts/YWz8uwgGEao
-8,538,318 | 103,253/h | hace 83 h | en | Mu Mu Life Diary (2,660,000 subs, x3.2) | 鲁米好害怕#gta  #gta6  #shorts #kpop | https://youtube.com/shorts/qdkGAOjVbjM
-8,447,181 | 147,049/h | hace 57 h | en | FlushyXEditz (118,000 subs, x71.6) | Emotional Scene Of Every Gta 5 Characters! This is So Sad ❤️‍🩹😭 #gta #shorts #gta5 #gta6 | https://youtube.com/shorts/xLtXAuatAq0
-8,376,043 | 76,194/h | hace 110 h | en | Air Run (3,920,000 subs, x2.1) | Stealing a Different Vehicle Every Level in GTA 6 🚔  @RockstarGames | https://youtube.com/shorts/rxRVfGV2L2Y
-7,455,081 | 93,609/h | hace 80 h | en | Moment Editz (984,000 subs, x7.6) | "13 Years Of Memories Comes To An End" | Gta 6 Edit | Love Me Not (Slowed) | #gtavi #edit | https://youtube.com/shorts/sIKz-5DMCY0
-7,289,590 | 129,466/h | hace 56 h | en | ObbersGTA (231,000 subs, x31.6) | Never Revive the Furry in GTA 6 #gta #gta6 #gtavi | https://youtube.com/shorts/yRR6eknESLQ
-7,258,358 | 47,346/h | hace 153 h | pt | Studio CI (2,510,000 subs, x2.9) | GTA 6 Acabou Com O Controle | https://youtube.com/shorts/2xTpdWV9fmY
-7,248,932 | 45,532/h | hace 159 h | zx | Scalpo (8,160,000 subs, x0.9) | Every Time My Brother Crashes in GTA 6, He Pays Me ₹500 😱 | https://youtube.com/shorts/a88vO5LOGX4
-6,893,480 | 50,146/h | hace 137 h | en | CRUSHER PLAYZZZ (4,170 subs, x1653.1) | POV: Lucia Calls Me in GTA 6… I’M ALREADY ON MY WAY 💀💣😂 | https://youtube.com/shorts/yWW-qyJR_AA
-6,830,172 | 42,737/h | hace 160 h | pt | Vander EN 🇺🇸 (9,360 subs, x729.7) | Do bodies decompose in GTA 6 like in RDR2? 👀 #GTA6 #RDR2 #RockstarGames | https://youtube.com/shorts/OmH9rANWRaI
-6,784,896 | 81,550/h | hace 83 h | en | Kai Inc (5,880 subs, x1153.9) | Beer is All You Need to Rob a Store in GTA 6 | https://youtube.com/shorts/udHlax5W7JE
-6,463,478 | 50,621/h | hace 128 h | en | Easy Crafts (98,400 subs, x65.7) | Choose correct! in GTA 6 Lucia x Jason Duval x giant rock#gta6 #shorts | https://youtube.com/shorts/EBkZUQG4DIg
-6,394,379 | 41,068/h | hace 156 h | en | Hello Hooman  (12,900 subs, x495.7) | GTA 6 Players Are Already Finding Ways to Go Broke 😂 | https://youtube.com/shorts/EVp4osOI8l4
-6,203,978 | 46,928/h | hace 132 h | en | Mu Mu Life Diary (2,660,000 subs, x2.3) | 露西亚再找什么东西呢#gta  #gta6  #shorts #kpop | https://youtube.com/shorts/ZB-C7SN02Oc
-5,912,884 | 36,220/h | hace 163 h | en | 𝐁𝐈𝐊𝐑𝐀𝐌乂𝐗 (250,000 subs, x23.7) | #gta6 | https://youtube.com/shorts/koCnaTQ679s
-5,856,425 | 38,228/h | hace 153 h | hi | Rudra Khot  (114,000 subs, x51.4) | Gangnam style | VICE CITY | GTA 6 GAMEPLAY #shorts #viral | https://youtube.com/shorts/AydePV5UlTo
-5,663,530 | 54,615/h | hace 104 h | en | Rarcoe Gaming (53,100 subs, x106.7) | Which GTA 6 Ending Did You Choose? #gtavi #gta6 | https://youtube.com/shorts/O6F6mz9YxQo
-5,623,900 | 67,875/h | hace 83 h | en | FLAME_EDITZ (160,000 subs, x35.1) | One Of The Most Emotional Scene Of GTA 6 ❤️‍🩹✨ || GTA 6 Edit || Love Me Not (Slowed) || #edit #gta6 | https://youtube.com/shorts/294jv4HKZbY
-5,603,853 | 37,792/h | hace 148 h | zx | Rank All 67 (110,000 subs, x50.9) | Ranking GTA 6 Aura Farming Moments😱 | https://youtube.com/shorts/BLK1_nZ5n3Q
-5,162,932 | 31,444/h | hace 164 h | zh | 迷彩少女 (31,900 subs, x161.8) | #家庭#搞笑#日常#医生#护士#gta #gta6 #shorts | https://youtube.com/shorts/18LQU01Zrkw
-5,059,195 | 39,311/h | hace 129 h | en | Sichuan couple (2,940,000 subs, x1.7) | 一起来模仿吧#gta  #gta6  #shorts | https://youtube.com/shorts/D3KzcJgFfQE
-5,033,107 | 74,628/h | hace 67 h | en | Vice Verse (1,920 subs, x2621.4) | GTA 6 Wins Best Score & Music Awards! 🏆 #gta #gameawards | https://youtube.com/shorts/03-dTkhenTE
-5,018,197 | 33,807/h | hace 148 h | en | Buzz Sparrow (3,970,000 subs, x1.3) | His GTA VI Setup Has Two Wheels 🎮🤯 | https://youtube.com/shorts/VzlIjFYKxgM
-4,967,404 | 66,170/h | hace 75 h | en | CreativeCat Moms (1,660,000 subs, x3.0) | Gta 6 in Disney!🤫 Part 2 #shorts #art #gta6 #disney | https://youtube.com/shorts/EbE7OhfvVZM
-4,901,223 | 32,093/h | hace 153 h | en | PrajaGamer (91,600 subs, x53.5) | Jason : The Terminator 💀 GTA 6 | https://youtube.com/shorts/ViZyTdsHA_c
-4,882,186 | 32,184/h | hace 152 h | es | Ivan Santonick (867,000 subs, x5.6) | Truco para jugar al GTA 6 😂👨🏻‍⚖️ | https://youtube.com/shorts/99KXOGGGy9A
-4,781,459 | 81,452/h | hace 59 h | en | Mad Jason (26,800 subs, x178.4) | What If Jason & Lucia Got the Perfect Ending? | GTA 6 | https://youtube.com/shorts/yXbFiDyObW8
+59,239,755 | 392,299/h | hace 151 h | zh | GTA6-猎魔都市 (123,000 subs, x481.6) | 一起来跳舞吧#gta  #gta6  #shorts | https://youtube.com/shorts/pQ1pNLaHT0k
+43,520,693 | 584,721/h | hace 74 h | en | Creative art Zone  (149,000 subs, x292.1) | GTA 6 Jason Duval X Lucia #shorts | https://youtube.com/shorts/_MKZErwmc8g
+32,048,507 | 303,756/h | hace 106 h | en | Sichuan couple (2,940,000 subs, x10.9) | 浴缸一起玩#gta  #gta6  #shorts | https://youtube.com/shorts/NFJV4jDU21I
+17,380,922 | 104,071/h | hace 167 h | zh | GTA6·罪城超英狂徒 (24,000 subs, x724.2) | #gta6#avengers#shorts | https://youtube.com/shorts/bxnfYUMz9bQ
+15,706,762 | 125,051/h | hace 126 h | en | PrajaGamer (92,000 subs, x170.7) | Jason Is Merciless ✅ GTA 6 | https://youtube.com/shorts/ajHK_yP3grg
+13,656,590 | 113,146/h | hace 121 h | en | 3oey Gaming (117,000 subs, x116.7) | Special gift for the police station 😭 - GTA 6 | https://youtube.com/shorts/60swZbVHUIk
+13,347,441 | 92,186/h | hace 145 h | en | Rank Render (15,300 subs, x872.4) | Ranking the Funniest GTA 6 Moments 😂🔥 | https://youtube.com/shorts/Y-c1KCKme5s
+12,637,478 | 76,456/h | hace 165 h | en | MrJemison (9,860 subs, x1281.7) | Can Characters Keep Their Balance? - GTA6 | https://youtube.com/shorts/m6xizM6HdQY
+11,936,215 | 136,395/h | hace 88 h | en | ShayhUP! (3,720 subs, x3208.7) | Manni Perez Laughed Like Lucia at The Game Awards 😂 | https://youtube.com/shorts/cjHsWELZ--g
+11,455,820 | 76,092/h | hace 151 h | en | GameCompare (26,400 subs, x433.9) | GTA 6 vs The Last of Us Part 2 – Sand Physics Comparison 💀 #gta6 #thelastofus2 #gaming #comparison | https://youtube.com/shorts/I99ZjgUzIuc
+11,419,802 | 84,582/h | hace 135 h | en | GTAInsider (1,610 subs, x7093.0) | Jason Forgot How to Eat in GTA 6 💀 | https://youtube.com/shorts/oPyrEtVYAL0
+11,300,129 | 111,981/h | hace 101 h | en | ObbersGTA (232,000 subs, x48.7) | Lucia's Perfect Revenge on Mandy in GTA 6 #gta #gta6 #gtavi | https://youtube.com/shorts/bgze4XxzbUQ
+10,947,382 | 115,402/h | hace 95 h | en | Craigo Games (122,000 subs, x89.7) | How To Launch Your Car in GTA 6 🚗 | https://youtube.com/shorts/lmcem-yhs0Y
+10,852,239 | 71,325/h | hace 152 h | en | LOLIK (147,000 subs, x73.8) | They Kept This 18 Year Old Meme ALIVE in GTA 6?! #shorts #gaming #gta6 #gtavi | https://youtube.com/shorts/3RCcncnC91w
+10,716,623 | 66,993/h | hace 160 h | en | lunches (6,570 subs, x1631.1) | The most CURSED GTA 6 lunchbox ever 💀🦔🔫 #shorts | https://youtube.com/shorts/__hMlzOHC1o
+10,409,052 | 135,857/h | hace 77 h | en | ObbersGTA (232,000 subs, x44.9) | Never Revive the Furry in GTA 6 #gta #gta6 #gtavi | https://youtube.com/shorts/yRR6eknESLQ
+10,187,690 | 83,795/h | hace 122 h | en | Vice City Dispatch (8,660 subs, x1176.4) | I Called In SICK For GTA 6 🤒 | https://youtube.com/shorts/YWz8uwgGEao
+9,920,280 | 72,909/h | hace 136 h | en | 𝐁𝐈𝐊𝐑𝐀𝐌乂𝐗 (253,000 subs, x39.2) | #gta6 | https://youtube.com/shorts/rkbW5Xd8_bI
+9,911,548 | 127,468/h | hace 78 h | en | FlushyXEditz (122,000 subs, x81.2) | Emotional Scene Of Every Gta 5 Characters! This is So Sad ❤️‍🩹😭 #gta #shorts #gta5 #gta6 | https://youtube.com/shorts/xLtXAuatAq0
+9,123,862 | 64,247/h | hace 142 h | zh | GTA6·罪城超英狂徒 (24,000 subs, x380.2) | #gta6#avengers#shorts | https://youtube.com/shorts/UTgbdUq6ymI
+8,421,185 | 64,658/h | hace 130 h | en | Air Run (3,920,000 subs, x2.1) | Stealing a Different Vehicle Every Level in GTA 6 🚔  @RockstarGames | https://youtube.com/shorts/rxRVfGV2L2Y
+7,998,936 | 50,305/h | hace 159 h | zh | GTA6-猎魔都市 (123,000 subs, x65.0) | 他们究竟在害怕什么#gta  #gta6  #shorts | https://youtube.com/shorts/2wi5wp83rdg
+7,659,055 | 76,626/h | hace 100 h | en | Moment Editz (990,000 subs, x7.7) | "13 Years Of Memories Comes To An End" | Gta 6 Edit | Love Me Not (Slowed) | #gtavi #edit | https://youtube.com/shorts/sIKz-5DMCY0
+7,420,878 | 47,033/h | hace 158 h | en | CRUSHER PLAYZZZ (4,420 subs, x1678.9) | POV: Lucia Calls Me in GTA 6… I’M ALREADY ON MY WAY 💀💣😂 | https://youtube.com/shorts/yWW-qyJR_AA
+7,397,185 | 84,293/h | hace 88 h | en | Vice Verse (2,320 subs, x3188.4) | GTA 6 Wins Best Score & Music Awards! 🏆 #gta #gameawards | https://youtube.com/shorts/03-dTkhenTE
+7,072,053 | 68,321/h | hace 104 h | en | Kai Inc (6,190 subs, x1142.5) | Beer is All You Need to Rob a Store in GTA 6 #3 | https://youtube.com/shorts/udHlax5W7JE
+6,914,209 | 107,509/h | hace 64 h | en | Gstitz (74,400 subs, x92.9) | Super Realistic 🙏🔥 #gta6 #gta #gaming #viral #gtavi | https://youtube.com/shorts/rcXik06v3HM
+6,642,071 | 63,251/h | hace 105 h | un | 欢乐急诊室 (55,200 subs, x120.3) | #家庭#搞笑#日常#医生#护士#gta #gta6 #shorts | https://youtube.com/shorts/RRZXu2dXmp8
+6,544,758 | 44,222/h | hace 148 h | en | Easy Crafts (103,000 subs, x63.5) | Choose correct! in GTA 6 Lucia x Jason Duval x giant rock#gta6 #shorts | https://youtube.com/shorts/EBkZUQG4DIg
+6,468,418 | 38,965/h | hace 166 h | en | Miss.Khrystya  (15,200 subs, x425.6) | GTA 6 as Lipsticks?Which Color Would You Dare to Wear? 💚💄#gta6 #shorts | https://youtube.com/shorts/sHjPZ-7SSeE
+6,346,479 | 61,515/h | hace 103 h | en | FLAME_EDITZ (161,000 subs, x39.4) | One Of The Most Emotional Scene Of GTA 6 ❤️‍🩹✨ || GTA 6 Edit || Love Me Not (Slowed) || #edit #gta6 | https://youtube.com/shorts/294jv4HKZbY
+6,333,443 | 41,527/h | hace 153 h | en | Mu Mu Life Diary (2,660,000 subs, x2.4) | 露西亚再找什么东西呢#gta  #gta6  #shorts #kpop | https://youtube.com/shorts/ZB-C7SN02Oc
+6,121,354 | 41,557/h | hace 147 h | zx | VielFlo (20,000 subs, x306.1) | Sie wollte GTA 6 für die Switch 😳 | https://youtube.com/shorts/GoU09NkDTuc
+6,111,472 | 59,463/h | hace 103 h | hi | ABC555funny (87,200 subs, x70.1) | Gangnam style Trend | VICE CITY |GTA 6 GAMEPLAY#shorts​ #viral​ | https://youtube.com/shorts/sgk5A_f23es
+6,058,055 | 63,513/h | hace 95 h | en | CreativeCat Moms (1,660,000 subs, x3.6) | Gta 6 in Disney!🤫 Part 2 #shorts #art #gta6 #disney | https://youtube.com/shorts/EbE7OhfvVZM
+5,951,503 | 47,991/h | hace 124 h | en | Rarcoe Gaming (53,200 subs, x111.9) | Which GTA 6 Ending Did You Choose? #gtavi #gta6 | https://youtube.com/shorts/O6F6mz9YxQo
+5,756,988 | 50,396/h | hace 114 h | en | gta2025 (4,950,000 subs, x1.2) | se puede dañar el cuerpo en #gta6 como sucedía en #rdr2 | https://youtube.com/shorts/2ktjZT1bm74
+5,658,777 | 75,945/h | hace 75 h | en | V6 GTA CLIPS (1,220 subs, x4638.3) | Lucia's LAUGH 😂 | https://youtube.com/shorts/LP-yVcpvrVY
+5,435,142 | 32,495/h | hace 167 h | en | KMillion  (7,830 subs, x694.1) | #gta6 | https://youtube.com/shorts/ituURBS_k44
+5,321,019 | 50,194/h | hace 106 h | zh | 魔猎都市 (17,700 subs, x300.6) | 一个一个跳出最美的舞蹈#gta  #gta6  #shorts | https://youtube.com/shorts/og-AsAQlo6w
