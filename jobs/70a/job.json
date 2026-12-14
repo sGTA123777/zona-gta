@@ -1,166 +1,194 @@
 {
  "id": "70a",
- "slug": "tigre-camioneta",
- "formato": "narrado Orus con LA CLAVE (personaje Jason + susto + frase mexicana), CTA loop",
- "texto": "Jason ayudó a un desconocido… y le salió un tigre. Se atascó en el lodo y le pidió que empujara. Jason abrió la puerta de atrás… y adentro venía el tigre. Se le echó encima al dueño. Por andar de acomedido, casi termina de botana. Suscríbete, y nunca le abras la camioneta a un desconocido, porque…",
+ "slug": "regalo_policia",
+ "formato": "comparable 1M+: 'Special gift for the police station' (13.4M, 3oey Gaming). Narrado Orus, remate explosión al inicio, toque navideño mexicano",
+ "texto": "En GTA 6 le puedes llevar su regalo de Navidad a la policía. Una manzana gigante, robada de un huerto. La paseas de noche por toda la ciudad, la estacionas enfrente de la comisaría, te bajas bien tranquilito… y feliz Navidad, oficiales. Ni el Grinch se atrevió a tanto.",
  "brutas": {
-  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-70c/leon.mp4"
+  "v1": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/0cf4c118-5f79-4a63-b43d-bf4ec4ab2ba1.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1797807825&Signature=uitBkvD5U6uxagfvLIYvqoQlxiByTUSddkIbVQSLlEwtjxKO%2FM3pO2iirEgDkT%2BbNB0087h2Canskwp5ErOVqx83TPyRR4pRLm9Uy4eb9m%2B7sJ04ZbMO6%2BrONI0gHsbwuClZvBaBB7aCq7sAjteXQjz46stYFEes0CB1GFh4tv6xuqn87uYN76xMZAcRgm3%2BG6TCA1%2FjUMvgJK5mSiKntEZuJKeUskHoWuBok6JsLVXSe0Z6m2Z0W46BogLo0ybggWgt6wnHRiR5hqJ0rekX8u9DNtcFqo%2FvIyl4Ext0%2Fl9HWrU6x0AC4F1B2lktZCvktDlnfuopNSaaNDInZyZX7w%3D%3D"
  },
  "tomas": {
   "hook": [
    "v1",
-   21.8,
+   0.5,
    540,
-   250,
-   1080,
+   580,
+   1340,
    2.2,
    "",
-   "panel"
+   "full"
   ],
   "hook_b": [
    "v1",
-   22.4,
+   14.0,
    540,
-   250,
+   560,
    1080,
+   2.2,
+   "",
+   "full"
+  ],
+  "manzana": [
+   "v1",
+   3.0,
+   540,
+   580,
+   1340,
+   2.0,
+   "",
+   "panel"
+  ],
+  "huerto": [
+   "v1",
+   6.6,
+   540,
+   580,
+   1340,
    2.2,
    "",
    "panel"
   ],
-  "hook_c": [
+  "noche": [
    "v1",
-   26.2,
+   14.0,
    540,
-   250,
-   1080,
-   2.2,
+   580,
+   1340,
+   3.0,
    "",
-   "panel"
+   "full"
   ],
-  "lodo": [
-   "v1",
-   8.6,
-   540,
-   250,
-   1080,
-   2.6,
-   "",
-   "panel"
-  ],
-  "puerta": [
-   "v1",
-   18.8,
-   540,
-   250,
-   1080,
-   2.2,
-   "",
-   "panel"
-  ],
-  "tigre": [
-   "v1",
-   21.2,
-   540,
-   250,
-   1080,
-   1.6,
-   "",
-   "panel"
-  ],
-  "ataque": [
-   "v1",
-   22.8,
-   540,
-   250,
-   1080,
-   1.8,
-   "",
-   "panel"
-  ],
-  "remate": [
+  "llega": [
    "v1",
    26.0,
    540,
-   250,
+   580,
+   1180,
+   2.6,
+   "",
+   "full"
+  ],
+  "baja": [
+   "v1",
+   34.0,
+   540,
+   580,
+   1180,
+   2.6,
+   "",
+   "full"
+  ],
+  "boom": [
+   "v1",
+   46.4,
+   540,
+   560,
    1080,
    2.6,
    "",
    "panel"
   ],
-  "cierre": [
+  "fuego": [
    "v1",
-   16.2,
+   50.5,
    540,
-   250,
+   560,
    1080,
-   2.8,
+   2.6,
    "",
-   "panel"
+   "full"
   ]
  },
  "gancho": [
   "hook",
-  "hook_b",
-  "hook_c"
+  "hook_b"
  ],
  "voz": "orus",
  "shots": [
   [
-   "Jason ayudó a un desconocido… y le salió un tigre.",
+   "En GTA 6 le puedes llevar su regalo de Navidad a la policía.",
    "clip:hook@0",
    "hold"
   ],
   [
-   "Se atascó en el lodo y le pidió que empujara.",
-   "clip:lodo@0",
+   "Una manzana gigante,",
+   "clip:manzana@0",
    "hold"
   ],
   [
-   "Jason abrió la puerta de atrás…",
-   "clip:puerta@0",
+   "robada de un huerto.",
+   "clip:huerto@0",
    "hold"
   ],
   [
-   "y adentro venía el tigre.",
-   "clip:tigre@0",
+   "La paseas de noche por toda la ciudad,",
+   "clip:noche@0",
+   "hold"
+  ],
+  [
+   "la estacionas enfrente de la comisaría,",
+   "clip:llega@0",
+   "hold"
+  ],
+  [
+   "te bajas bien tranquilito…",
+   "clip:baja@0",
+   "hold"
+  ],
+  [
+   "y feliz Navidad, oficiales.",
+   "clip:boom@0",
    "punch"
   ],
   [
-   "Se le echó encima al dueño.",
-   "clip:ataque@0",
-   "hold"
-  ],
-  [
-   "Por andar de acomedido, casi termina de botana.",
-   "clip:remate@0",
-   "punch"
-  ],
-  [
-   "Suscríbete, y nunca le abras la camioneta a un desconocido, porque…",
-   "clip:cierre@0",
+   "Ni el Grinch se atrevió a tanto.",
+   "clip:fuego@0",
    "hold"
   ]
  ],
  "audio_juego": [
-  "hook.mp4",
-  "ataque.mp4"
+  "boom.mp4",
+  "fuego.mp4"
  ],
  "kw": [],
  "hits": [],
  "senales": [],
- "juego_vol": 0.12,
+ "juego_vol": 0.18,
  "voz_vel": 1.0,
  "voz_gapless": false,
  "lufs": -10,
- "whoosh_cortes": false,
+ "whoosh_cortes": true,
  "estilo": "viral",
- "musica": "funny",
- "zooms": [],
- "destello": [],
+ "musica": "misterio",
+ "zooms": [
+  [
+   "Una manzana gigante,",
+   1.25
+  ],
+  [
+   "y feliz Navidad, oficiales.",
+   1.35
+  ]
+ ],
+ "destello": [
+  "La paseas de noche por toda la ciudad,"
+ ],
  "jcut": 0.2,
  "loop": true,
  "cancion_url": "",
  "musica_credito": "",
  "subs": "grupos",
- "quitar_voces": true
+ "quitar_voces": true,
+ "frase_nuestra": "Ni el Grinch se atrevió a tanto",
+ "tension": [
+  "y feliz Navidad, oficiales."
+ ],
+ "etiquetas": [
+  [
+   "En GTA 6 le puedes llevar su regalo de Navidad a la policía.",
+   "REGALO PARA LA POLICÍA"
+  ]
+ ],
+ "risas": [
+  "Ni el Grinch se atrevió a tanto."
+ ]
 }
