@@ -1,60 +1,60 @@
-# Temas preparados — 2026-12-14 14:43 (Hermosillo)
+# Temas preparados — 2026-12-15 10:59 (Hermosillo)
 
-Radar de las 2026-12-14 14:43. Gemini vio y escuchó los 6 Shorts de GTA 6 con más vistas por hora (24-48 h).
+Radar de las 2026-12-15 10:59. Gemini vio y escuchó los 6 Shorts de GTA 6 con más vistas por hora (24-48 h).
 Orden: primero los que SÍ son de GTA 6, luego fuerza (1-5) y vistas por hora. Si te sirve uno, NO investigues más:
 usa el link "Video ya bajado" en "brutas" del job (revisa con curl -sfL -r 0-0 que exista); si no está, bájalo con vidiq_video_upload. Si ninguno sirve, usa jobs/competencia.md.
 
-## 1. My Brother vs His Friend: GTA Exam to Win a Real Dr. Doom Mask 😱
-- 2,570,888 vistas, 168,934/h, hace 15 h, zx, Scalpo — https://youtube.com/shorts/qxCXo1k0RoQ
-- GTA 6: True · fuerza 4/5 · risa · momento fuerte 0:33-0:38 · nítido 1080p
-- Qué pasa: Dos niños compunden trivia de GTA en un reto para ganar una máscara de Doctor Doom.
-- Se oye: A ver oye londe... hoy sus amigos van a jugar GTA trivia. · marca de agua: no
-- Idea: Retamos a estos niños expertos en GTA VI con preguntas imposibles y el ganador se lleva el mejor premio.
-- Problema: Contenido infantil de trivia algo repetitivo y de nicho local.
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/qxCXo1k0RoQ.mp4
+## 1. 😱Gangnam style🦶🏻Trend 🤪 | VICE CITY | GTA 6 GAMEPLAY#shorts#viral
+- 1,407,020 vistas, 149,778/h, hace 9 h, hi, Maawithme  — https://youtube.com/shorts/1kTyA1z3GMg
+- GTA 6: False · fuerza 1/5 · reto · momento fuerte 0:02-0:05 · nítido 1080p
+- Qué pasa: Una chica reacciona a una imagen superior con siete tipos de pies extraños numerados y señala cuál le parece más raro. Es un video típico de reto de interacción para redes sociales.
+- Se oye: Música electrónica animada de fondo sin diálogos (instrumental). · marca de agua: no
+- Idea: No aplica para GTA 6; si se adaptara la dinámica al juego, se mostrarían siete misterios ocultos de Vice City afirmando que solo los verdaderos fans conocen el número cuatro.
+- Problema: no es GTA 6, es engagement bait genérico de internet totalmente ajeno al mundo gaming
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/1kTyA1z3GMg.mp4
 
-## 2. Lucia's LAUGH 😂
-- 4,035,514 vistas, 185,030/h, hace 22 h, en, KoiJay — https://youtube.com/shorts/FioOy00wcSw
-- GTA 6: False · fuerza 2/5 · risa · momento fuerte 0:06-0:09 · nítido 1080p
-- Qué pasa: Una premiada en The Game Awards agradece su trofeo y de repente suelta una risa estridente e inesperada.
-- Se oye: "Wow, thank you so much... (risa aguda)" (inglés) · marca de agua: no
-- Idea: No aplica para un canal enfocado exclusivamente en noticias, filtraciones o contenido de GTA 6.
-- Problema: No es GTA 6 ni tiene ninguna relación con la franquicia o Rockstar Games.
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/FioOy00wcSw.mp4
-
-## 3. 爱满到溢出啦#gta  #gta6  #shorts
-- 25,548,271 vistas, 1,574,844/h, hace 16 h, en, GTA6-猎魔都市 — https://youtube.com/shorts/F1SJtn0JsFM
-- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:00-0:04 · nítido 1080p
-- Qué pasa: Dos huevos decorados con caras y yemas dentro de cáscaras fingen hablar y reír de forma cómica.
-- Se oye: Sonidos graciosos de expresiones y risas. · marca de agua: no
-- Idea: Las risas de estos huevos pintados parecen la reacción de los fans cuando Rockstar por fin confirme la fecha oficial de GTA 6.
-- Problema: No es contenido de GTA 6 y no aporta nada al nicho de videojuegos.
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/F1SJtn0JsFM.mp4
-
-## 4. GTA 6 New Character Style 🔥#gta #gta6 #grandtheftauto6 #shorts
-- 6,422,957 vistas, 430,078/h, hace 15 h, hi, SL RAI FF — https://youtube.com/shorts/95lkjewD5ao
-- GTA 6: False · fuerza 1/5 · curiosidad · momento fuerte 0:01-0:06 · grabado de pantalla
-- Qué pasa: Una lupa busca detalles ocultos en un dibujo humorístico de esqueletos haciendo ejercicio.
-- Se oye: Música pop alegre de fondo sin voz. · marca de agua: no
-- Idea: El mapa filtrado de GTA 6 confirma la playa más grande de la historia en alta definición.
+## 2. Gangnam Style Trend | VICE CITY | GTA 6 GAMEPLAY #shorts #viral
+- 969,935 vistas, 72,750/h, hace 13 h, hi, MAGIC QUEEN CHAMELI  — https://youtube.com/shorts/VC7wGbwu_YM
+- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:02-0:05 · grabado de pantalla
+- Qué pasa: Tres personas se graban haciendo un gesto cómico de baile de forma consecutiva.
+- Se oye: Oppa Gangnam Style · marca de agua: no
+- Idea: Hacer un recopilatorio en México de chistes virales usando la canción de Gangnam Style relacionada con GTA 6.
 - Problema: no es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/95lkjewD5ao.mp4
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/VC7wGbwu_YM.mp4
 
-## 5. I Played Draw Bridge Game in GTA 6 Gameplay 😱 | Draw BridgeChallenge #crazygameplay #gta6
-- 3,590,035 vistas, 189,431/h, hace 19 h, es, Long Gamer YI — https://youtube.com/shorts/yff_Me8lMsM
-- GTA 6: ? · fuerza 1/5 · curiosidad · momento fuerte 0:02-0:03 · grabado de pantalla
-- Qué pasa: Un usuario juega un juego móvil de dibujar líneas para puentes fallidos y exitosos con varios vehículos.
-- Se oye: Old MacDonald had a farm... · marca de agua: sí, esquina inferior izquierda
-- Idea: No aplica porque no es contenido de GTA 6.
-- Problema: No es contenido de GTA 6; el vídeo muestra un juego móvil completamente diferente.
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/yff_Me8lMsM.mp4
+## 3. Anaya Ab Kaise Bahar Niklegi 😢#cartoon #gta5 #gtaonline #shorts #gta6
+- 1,245,054 vistas, 72,564/h, hace 17 h, hi, Sumario Animation — https://youtube.com/shorts/rC3a3ALhRec
+- GTA 6: False · fuerza 1/5 · ternura · momento fuerte 0:22-0:26 · nítido 1080p
+- Qué pasa: Una niña pequeña juega a esconderse en un armario mientras su padre la busca por la casa.
+- Se oye: Se oye un diálogo en hindi donde la niña y el hombre hablan de esconderse y buscarse. · marca de agua: no
+- Idea: Mostramos al personaje de GTA 6 probando escondites secretos en una mansión de Vice City y nadie creará que este lugar es real.
+- Problema: No es GTA 6, se trata de una animación infantil casera y en otro idioma.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/rC3a3ALhRec.mp4
 
-## 6. GTA 6-Hulk Vs Spiderman Challenge 😂 #hulk #spiderman #gta #gta6 #shorts
-- 2,354,488 vistas, 125,736/h, hace 19 h, en, ZeroClutch — https://youtube.com/shorts/rg8nKEz28M4
-- GTA 6: False · fuerza 1/5 · asombro · momento fuerte 0:00-0:04 · nítido 1080p
-- Qué pasa: Personajes gigantes de Hulk y un tiburón estilo Spider-Man interactúan en una plataforma.
-- Se oye: Se escuchan sonidos de golpes y efectos de caricatura. · marca de agua: no
-- Idea: Hulk y Tiburón-Spider-Man demuestran la verdadera locura que veremos en GTA 6 en la próxima generación.
-- Problema: No es contenido de GTA 6, se trata de animaciones genéricas de personajes.
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/rg8nKEz28M4.mp4
+## 4. Getting the Best Ending in GTA 6 🛑 (The End)
+- 450,749 vistas, 80,143/h, hace 6 h, hi, Live Insaan — https://youtube.com/shorts/6TMgU2yptyY
+- GTA 6: ? · fuerza ?/5 · ? · momento fuerte ? · ?
+- Qué pasa: (Gemini no lo analizó)
+- Se oye: ? · marca de agua: ?
+- Idea: ?
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/6TMgU2yptyY.mp4
+
+## 5. GTAVI JASON LUCIA MANDY ROMANCE SCENE  PART 63 NO COMMENTRY PS5 LIVE GAMEPLAY
+- 354,502 vistas, 78,010/h, hace 5 h, en, Rk gaming world — https://youtube.com/shorts/Gc_3v6ACeAE
+- GTA 6: ? · fuerza ?/5 · ? · momento fuerte ? · ?
+- Qué pasa: (Gemini no lo analizó)
+- Se oye: ? · marca de agua: ?
+- Idea: ?
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/Gc_3v6ACeAE.mp4
+
+## 6. 【GTA6】善良な市民 ヒカキンのグラセフ6実況生配信【Day7】〜大晦日に向けて〜
+- 629,164 vistas, 66,748/h, hace 9 h, ja, HikakinGames — https://youtube.com/shorts/h0IWrkOHRr8
+- GTA 6: ? · fuerza ?/5 · ? · momento fuerte ? · ?
+- Qué pasa: (Gemini no lo analizó)
+- Se oye: ? · marca de agua: ?
+- Idea: ?
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/h0IWrkOHRr8.mp4
 
