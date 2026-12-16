@@ -1,5 +1,6 @@
 # Sondeo 5: prueba de controles del rig Rain (brazos FK, cara) con renders chicos
 import bpy, os, math, mathutils, requests
+exec(open("motor/animar/bajar_assets.py").read())
 bpy.ops.wm.open_mainfile(filepath="assets/rain.blend")
 S = bpy.context.scene; R = bpy.data.objects["RIG-rain"]; P = R.pose.bones
 print("ACT", [b.name for b in P if b.name.startswith(("ACT-", "SK-")) or "Jaw" in b.name and not b.name.startswith(("DEF","TAN","AIM","N-","P-","BB-")) or "Mouth" in b.name or "Eye_Target" in b.name or "Eyes" in b.name][:80])
