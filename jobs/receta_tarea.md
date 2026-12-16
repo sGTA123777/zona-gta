@@ -8,6 +8,8 @@ Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas co
 - Nítido siempre (fuentes 1080p+). Lo que se dice se ve. Solo debe oírse NUESTRA voz (quitar_voces para el juego), salvo el formato e) "reacción de streamer".
 - Clips de otros: transformarlos (2+ fuentes si se puede, nuestro orden, gancho y remate, narración propia) y crédito "Clips: <canal>" en la descripción.
 
+- Nunca te quedes en "no se puede" (Pulines, 16-dic): si algo falla, investiga y prueba otra forma antes de reportarlo.
+
 ## ELEGIR TEMA (13-dic, San rechazó 3 Shorts seguidos: tigre de mod, tigre con Jason, Lucia en el motel). VA ANTES QUE TODO.
 El radar trae lo que SUBE, no lo que PEGA. Regla: solo se hace un tema si ya existe un Short de GTA 6 con ≥1 MILLÓN de vistas en los últimos 7 días con esa MISMA IDEA (búscalo en jobs/competencia.md, columna vistas). Copiamos la idea, no el video: la hacemos en español, con giro mexicano y nuestro clip.
 Ideas que SÍ (con millones esta semana):
