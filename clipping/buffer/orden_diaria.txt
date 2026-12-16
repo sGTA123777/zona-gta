@@ -1,2 +1,1 @@
-rellenar clipping/buffer/foltyn_cola.json clipping/buffer/foltyn_estado.json --cuenta2
-rellenar clipping/buffer/pm_cola.json clipping/buffer/pm_estado.json
+# APAGADO 16-dic: terminaron Foltyn y Perfectos Mentirosos (San). Nada que rellenar.

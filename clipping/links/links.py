@@ -27,10 +27,12 @@ TOKENS = f"{AQUI}/tokens.enc"
 ENVIADOS = f"{AQUI}/enviados.json"
 SALIDA = f"{AQUI}/resultado.md"
 LATIDO = f"{BUF}/latido.txt"
-CUENTAS = {
+CUENTAS_APAGADAS = {  # 16-dic: terminó la campaña de Foltyn
     "foltyn": {"estado": f"{BUF}/foltyn_estado.json", "buffer": "BUFFER_API_KEY_2",
                "campana": "https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
                "categoria": "20"},
+}
+CUENTAS = {
     "pm": {"estado": f"{BUF}/pm_estado.json", "buffer": "BUFFER_API_KEY",
            "campana": "https://contentrewards.com/c/campaigns/9bf3ce23-c93b-4276-ae83-693492f1f62e",
            "categoria": None},
@@ -380,7 +382,7 @@ def probar():
             log(f"- YouTube {alias}: FALLA {e}")
     try:
         with CR() as cr:
-            bien = cr.sesion_ok(CUENTAS["foltyn"]["campana"])
+            bien = cr.sesion_ok(CUENTAS["pm"]["campana"])
         log(f"- Content Rewards: {'ok' if bien else 'FALLA, la sesión no sirve'}")
         ok = ok and bien
     except Exception as e:
