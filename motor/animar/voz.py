@@ -36,14 +36,17 @@ for fn, m in [(interactions, "gemini-3.8-flash-tts"), (generate, "gemini-3.8-fla
     except Exception as e: print("falla", m, e)
     if d: break
 if not d: raise SystemExit("Sin voz: se acabó la cuota gratis de TTS de hoy")
-open("/tmp/v.bin", "wb").write(base64.b64decode(d))
+open("/tmp/v.bin", "wb").write(base64.b64decode(d)); open("out/voz_cruda.bin", "wb").write(base64.b64decode(d))
 f = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
 subprocess.run(f"ffmpeg -v error -y -i /tmp/v.bin -af '{f}' -ar 48000 -ac 1 out/voz.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/v.bin -af '{f}' -ar 48000 out/voz.wav", shell=True, check=True)
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "out/voz.wav"]))
 # alineación con Whisper: palabras con tiempo -> inicio de cada frase por conteo de palabras
 from faster_whisper import WhisperModel
 w = WhisperModel("small", device="cpu", compute_type="int8")
-segs, _ = w.transcribe("out/voz.wav", language="es", word_timestamps=True, initial_prompt=TXT)
+subprocess.run("ffmpeg -v error -y -i out/voz.wav -ar 16000 -ac 1 -f s16le /tmp/v16.raw", shell=True, check=True)
+import numpy as np
+audio = np.frombuffer(open("/tmp/v16.raw", "rb").read(), dtype=np.int16).astype(np.float32) / 32768.0
+segs, _ = w.transcribe(audio, language="es", word_timestamps=True, initial_prompt=TXT)
 pal = [x for s in segs for x in s.words]
 cuenta = [len(re.findall(r"\w+", l["voz"])) for l in G["lineas"]]; tot = sum(cuenta)
 inicios, duraciones, acum = [], [], 0
