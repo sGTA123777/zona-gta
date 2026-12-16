@@ -25,6 +25,16 @@ CÓMO ELEGIR (16-dic, Pulines: "el mejor tema y el más reciente posible, el que
 2. Califica cada uno del 1 al 5 en: RECIENTE (horas desde que explotó), YA EXPLOTÓ (vistas/hora del original o ≥1M en 7 días con la misma idea), ENTRETIENE (risa, sorpresa, emoción o polémica que se comenta) y SE PUEDE HACER BIEN HOY (clip nítido disponible).
 3. Haz el de más puntos. En el mensaje a Pulines pon la tabla corta de los 5 con su puntaje y por qué ganó. Si el mejor saca menos de 14/20, dilo claro.
 
+## GUION Y EDICIÓN (16-dic, Pulines: el 71a "Lucia y el flamingo" sonó forzado). Manda sobre LA CLAVE si chocan.
+Error del 71a: el original (2.9M) pega por el diálogo real del juego ("I don't think this is gonna work, Jay") y la cara de Lucia; nosotros lo tapamos con voz contando lo que ya se ve, metimos una comparación a la fuerza ("ni tu mamá en pijama en la salida...") que no tiene sentido, dijimos "ella escogió el flamingo" cuando en pantalla está Jason, el final se cortó a media frase ("como cuando...") y Gemini no respondió y aun así se mandó.
+1. Si el chiste ya está en el video (diálogo o reacción del juego), DÉJALO OÍR: baja la música, sin voz encima en ese momento, y pon subtítulo en español de lo que dicen. La voz solo pone contexto en 1-2 frases cortas, nunca narra lo que se ve.
+2. Habla como un compa contándolo, no como locutor: máximo ~35 palabras, frases naturales. Nada de comparaciones metidas a la fuerza; si dudas, quítala.
+3. Lo que dice la voz = lo que se ve en ese segundo (quién, qué). Revisa sujeto y orden contra los cuadros antes del render.
+4. Nunca termines a media frase. El loop se hace con la imagen (el último cuadro empata con el primero), la última frase va completa.
+5. Nada de subtítulos en inglés quemados del original visibles; recorta o tapa.
+6. Si la revisión de Gemini falla o no responde, córrela otra vez; sin revisión no se manda. Si dice CORREGIR, arregla antes.
+7. Antes de mandar, lee el guion en voz alta (en tu cabeza): ¿lo diría así un youtuber mexicano real? Si suena a IA, reescríbelo.
+
 ## LA CLAVE (13-dic, aprobado por Pulines; manda sobre lo de abajo si chocan)
 Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27k, perro 21k) suelen tener estas 3 cosas. Son GUÍAS, no requisitos (Pulines, 16-dic): el tema fuerte y reciente manda.
 1. PERSONAJE o referencia que la gente ya conoce al frente (Jason, Lucia, Trevor, CJ/Big Smoke, Tommy, una caricatura famosa...).
