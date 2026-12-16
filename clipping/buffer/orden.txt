@@ -1,1 +1,1 @@
-borrar clipping/buffer/borrar_foltyn_fin.txt --cuenta2
+# sin orden (no hace nada)
