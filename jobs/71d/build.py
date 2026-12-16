@@ -9,7 +9,7 @@ TA=[(36.88,37.45,"¿EN ESTO",0),(37.45,38.0,"ME QUIERES",0),(38.0,39.0,"LLEVAR?"
 # a,b,cx,mute,label,subs,zoom,hold
 segs=[
  (0.0,1.4,520,True,"",[],None,0),
- (5.2,6.6,640,True,"",[],None,0),
+ (5.6,6.95,640,True,"",[],None,0),
  (9.85,12.5,470,False,"¿HELICÓPTERO?",HE,None,0),
  (17.8,18.45,560,True,"¿PATRULLA?",[],None,0),
  (18.45,20.75,560,False,"¿PATRULLA?",PA,None,0),
@@ -17,7 +17,7 @@ segs=[
  (27.5,27.9,615,False,"¿FLAMINGO?",FL,(1.35,0.8),0),
  (27.9,29.45,615,False,"¿FLAMINGO?",FL,(1.12,0.9),0.9),
  (34.5,36.62,1080,True,"¿UN TANQUE?",[],None,0),
- (36.75,40.95,640,False,"¿UN TANQUE?",TA,None,0.65),
+ (36.75,40.95,640,False,"¿UN TANQUE?",TA,None,0.4),
 ]
 parts=[];T=0;starts=[]
 for i,(a,b,cx,mute,lab,subs,zoom,hold) in enumerate(segs):
