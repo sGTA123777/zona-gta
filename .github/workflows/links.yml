@@ -1,9 +1,10 @@
 name: links
 # Manda a Content Rewards los clips que Buffer publica y marca "promoción pagada" en YouTube. Sin PC.
 on:
-  schedule:
-    - cron: '7,37 * * * *'   # cada media hora mira si viene un post en la próxima hora y lo espera
-    - cron: '50 12 * * *'    # 5:50 am Hermosillo: revisa sesiones y da latido (para que Buffer programe el día)
+  # APAGADO 16-dic (San): ya no se mandan links a Content Rewards.
+  # schedule:
+  #   - cron: '7,37 * * * *'   # cada media hora mira si viene un post en la próxima hora y lo espera
+  #   - cron: '50 12 * * *'    # 5:50 am Hermosillo: revisa sesiones y da latido (para que Buffer programe el día)
   push:
     paths: ['clipping/links/orden.txt']   # escribir ahí "explorar", "probar" o "autorizar foltyn" y hacer push
   workflow_dispatch:
