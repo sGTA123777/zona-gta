@@ -1,0 +1,164 @@
+{
+ "id": "71d",
+ "slug": "lucia_carcel_vehiculos",
+ "formato": "sin voz: gancho Lucia saliendo entre policías + pregunta arriba; audio real con subtítulos ES palabra por palabra sincronizados (transcripción con tiempos); helicóptero, patrulla, flamingo (zoom+scratch+risa), tanque (Lucia de espaldas mirándolo, 'Nah, bro. No…' completo)",
+ "texto": "Texto arriba: '¿En qué recoges a Lucia al salir de la cárcel?' luego ¿HELICÓPTERO?/¿PATRULLA?/¿FLAMINGO?/¿UN TANQUE?. Subtítulos: 'Eh… no creo que esto funcione, Jay.' / 'Ojalá no nos metamos en broncas por esto.' / 'Sí… ya me quiero ir de aquí, Jay…' / '¿En esto me quieres llevar? Nah, bro. No…'",
+ "brutas": {
+  "v1": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/a593d922-4df1-40c1-a324-3337eee0886e.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1798050873&Signature=HIHbs48cpVfxBrsJ8KOhnJUncdeSFAAMtNkEkiZ7Q8M2xImEmlz91Dryp4g7PiC0cHDChvUdybxN5GLAnZASXXTcKZGNL6rwwoNX7wx2zECRwMfmXCRzU7ROzkdYxN2kF8n5qARlavno4nqwPVRsMg1YniAU4kL0S0Rv3HBiwQX3CoKsNkIbJlbyAtHO%2BTl7URLHAfyNKvGiSuLJzAYcbknMyrYQ0VrgS7Q1mPuWDV6UhXi3HP4g42%2FpeuCoEfemTHlrk%2BRvFhYX3tMvzuBfNN0MsjEX3zO50scOGV6w%2F7l%2F7kEiKtaskKeYYmJh7GyWhKAbdL%2FjGJfp2O4n2mcnVw%3D%3D"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   27.0,
+   600,
+   200,
+   1100,
+   3.2,
+   "",
+   "full"
+  ],
+  "hook_b": [
+   "v1",
+   23.0,
+   560,
+   150,
+   1150,
+   3.2,
+   "",
+   "full"
+  ],
+  "heli": [
+   "v1",
+   7.0,
+   540,
+   0,
+   1440,
+   2.2,
+   "",
+   "full"
+  ],
+  "patrulla": [
+   "v1",
+   17.6,
+   620,
+   200,
+   1220,
+   2.2,
+   "",
+   "panel"
+  ],
+  "tanque": [
+   "v1",
+   33.8,
+   540,
+   0,
+   1440,
+   2.0,
+   "",
+   "full"
+  ],
+  "traje": [
+   "v1",
+   22.8,
+   560,
+   150,
+   1150,
+   2.8,
+   "",
+   "full"
+  ],
+  "acuesta": [
+   "v1",
+   27.6,
+   600,
+   200,
+   1100,
+   2.0,
+   "",
+   "full"
+  ],
+  "carcel": [
+   "v1",
+   0.0,
+   380,
+   0,
+   1360,
+   3.0,
+   "",
+   "full"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "ninguna",
+ "shots": [
+  [
+   "Jason fue por Lucia a la cárcel… y ella escogió el flamingo.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "¿Helicóptero? No va a funcionar.",
+   "clip:heli@0",
+   "hold"
+  ],
+  [
+   "¿Patrulla? Nos van a parar.",
+   "clip:patrulla@0",
+   "hold"
+  ],
+  [
+   "¿Un tanque? Ni loca.",
+   "clip:tanque@0",
+   "hold"
+  ],
+  [
+   "Pero llega en traje de baño con un flamingo inflable,",
+   "clip:traje@0",
+   "hold"
+  ],
+  [
+   "y se acuesta bien feliz.",
+   "clip:acuesta@0",
+   "punch"
+  ],
+  [
+   "Ni tu mamá en pijama en la salida te dio tanta vergüenza como cuando",
+   "clip:carcel@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "traje.mp4",
+  "acuesta.mp4"
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.15,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": true,
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [
+  [
+   "y se acuesta bien feliz.",
+   1.3
+  ]
+ ],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "frase_nuestra": "Ni tu mamá en pijama en la salida te dio tanta vergüenza",
+ "risas": [
+  "y se acuesta bien feliz."
+ ]
+}
