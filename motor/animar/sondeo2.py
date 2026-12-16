@@ -1,16 +1,14 @@
-# Sondeo 2: links de descarga de personajes de Blender Studio (CC-BY) y Poly Haven (CC0)
 import requests, re, json
 H = {"User-Agent": "Mozilla/5.0"}
-for u in ["https://studio.blender.org/characters/", "https://studio.blender.org/characters/snow/v3/", "https://studio.blender.org/characters/rain/v2/",
-          "https://studio.blender.org/characters/critter/", "https://studio.blender.org/characters/dog/v1/", "https://studio.blender.org/characters/ellie/"]:
-    try:
-        r = requests.get(u, headers=H, timeout=60); print("PAGINA", u, r.status_code, len(r.text))
-        links = sorted(set(re.findall(r'href="([^"]+)"', r.text)))
-        for l in links:
-            if any(k in l.lower() for k in ["download", ".blend", ".zip", "characters/", "files/"]): print("   ", l)
-    except Exception as e: print("PAGINA", u, "falla", e)
-r = requests.get("https://api.polyhaven.com/assets?t=models", headers=H, timeout=60).json()
-print("POLYHAVEN modelos", len(r)); print(", ".join(sorted(r)[:400]))
-r = requests.get("https://api.polyhaven.com/assets?t=hdris&c=studio", headers=H, timeout=60).json()
-print("HDRIS studio", ", ".join(sorted(r)[:60]))
-print(json.dumps(requests.get("https://api.polyhaven.com/files/rubber_duck_toy", headers=H, timeout=60).json().get("gltf", {}), indent=0)[:800])
+for n in ["pip/v3", "phil/v1", "victoria/v1", "gabby/v3", "cat/v1", "rex/v1", "jay/v1", "lunte/v4", "phileas/v3", "vincent/v2", "einar/v1", "rain/v4", "snow/v4"]:
+    u = "https://studio.blender.org/characters/" + n + "/"
+    r = requests.get(u, headers=H, timeout=60); t = r.text
+    d = re.findall(r'/download-source/files/[^"]+', t)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', t); img = re.search(r'<meta property="og:image" content="([^"]*)"', t)
+    size = re.findall(r'Download \(([^)]+)\)', t)
+    ver = re.findall(r'Blender (\d\.\d+)', t)[:3]
+    print("PJ", n, r.status_code, d[:2], size[:2], ver, (desc.group(1)[:200] if desc else ""), (img.group(1) if img else ""))
+try:
+    r = requests.get("https://api.polyhaven.com/assets?t=models", headers=H, timeout=60); print("POLY", r.status_code); m = r.json()
+    print("POLYHAVEN modelos", len(m)); print(", ".join(sorted(m)))
+except Exception as e: print("POLY falla", e)
