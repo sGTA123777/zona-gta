@@ -20,13 +20,17 @@ Ideas que SÍ (con millones esta semana):
 - Venganza o historia corta de Lucia (Lucia se venga de Mandy, 10M) y "NUNCA hagas esto en GTA 6" (6M).
 Ideas que NO: eventos random sin Jason/Lucia, mods o GTA V vendidos como GTA 6, detalles de capítulos/escenas sin chiste (motel, misiones), noticias/precio/fecha, animales sueltos.
 Prueba final antes de render: ¿un niño de 13 años se lo mandaría a un amigo? Si no, cambia de tema.
+CÓMO ELEGIR (16-dic, Pulines: "el mejor tema y el más reciente posible, el que más va a explotar o ya explotó"):
+1. Junta 5 candidatos de GTA 6 REAL de las últimas 24-48 h: preparado.md, `head -40 jobs/competencia.md` (ordena por vistas/hora) y 2 WebSearch ("GTA 6" viral hoy en TikTok/X/Reddit/YouTube). Cualquier plataforma y cualquier formato que esté pegando.
+2. Califica cada uno del 1 al 5 en: RECIENTE (horas desde que explotó), YA EXPLOTÓ (vistas/hora del original o ≥1M en 7 días con la misma idea), ENTRETIENE (risa, sorpresa, emoción o polémica que se comenta) y SE PUEDE HACER BIEN HOY (clip nítido disponible).
+3. Haz el de más puntos. En el mensaje a Pulines pon la tabla corta de los 5 con su puntaje y por qué ganó. Si el mejor saca menos de 14/20, dilo claro.
 
 ## LA CLAVE (13-dic, aprobado por Pulines; manda sobre lo de abajo si chocan)
-Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27k, perro 21k) tienen las 3 cosas:
+Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27k, perro 21k) suelen tener estas 3 cosas. Son GUÍAS, no requisitos (Pulines, 16-dic): el tema fuerte y reciente manda.
 1. PERSONAJE o referencia que la gente ya conoce al frente (Jason, Lucia, Trevor, CJ/Big Smoke, Tommy, una caricatura famosa...).
 2. EMOCIÓN fuerte en el segundo 1 (risa, tristeza, sorpresa): el remate visual va al inicio.
 3. FRASE NUESTRA: una comparación mexicana u opinión que el video original NO dice ("se cansa más rápido que tu tío", "mandilón").
-   Escríbela antes que el resto del guion y anótala en historial.json como "frase_nuestra". Si no se te ocurre una buena, cambia de tema.
+   Es solo UNA idea opcional: no la uses siempre ni cambies un buen tema por no tenerla. Si la usas, anótala como "frase_nuestra".
 - YouTube desde el 1-oct-2026 baja el alcance de Shorts re-subidos sin aporte propio. Material de otros creadores (clips, animaciones)
   SÍ se puede usar mientras no traiga reclamos y dé vistas, pero siempre con nuestra historia/gancho encima; narrar solo lo que se ve NO cuenta.
 - Formatos a probar (pegan hoy en el radar): "GTA 5 vs GTA 6" (mismo momento lado a lado) y "¿cuál es el correcto?" (pregunta para comentar,
@@ -36,7 +40,7 @@ Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27
   a) "momento meme": SIN voz, 8-13 s, un solo momento de gameplay + UNA línea de texto arriba (POV mexicano/universal), sonido del juego.
      FILTRO OBLIGATORIO del momento meme (13-dic, lección del 69a "tigre de Santa Julia": era un MOD de GTA V de un canal indonesio, borroso, con barras difuminadas, arranque lento y texto fijo):
      1. Tiene que ser GTA 6 REAL (tráiler, capturas o gameplay oficial/filtrado reconocido). Nada de mods, GTA V/IV ni otros juegos. Si la fuente es dudosa, pregunta a Gemini "¿esto es GTA 6 real?" y si duda, cambia de clip.
-     2. Personaje conocido en pantalla (Jason, Lucia o uno ya famoso del tráiler) o momento icónico. Un evento random sin personaje NO.
+     2. Que el momento entretenga por sí solo (personaje conocido ayuda, pero no es obligatorio). Un evento aburrido NO.
      3. Fuente nítida (1080p o más) a pantalla completa: prohibido el marco con barras difuminadas arriba/abajo.
      4. El remate en el segundo 0-0.5 (nada de 2 s de preparación). Texto animado (entra con pop y cambia en el remate), no fijo todo el video. Golpe de sonido/efecto justo en el remate.
      5. Si la revisión de Gemini dice CORREGIR, "no es GTA 6" o imagen <6, NO se le manda a San: se corrige o se cambia de clip (o se usa el respaldo narrado).
