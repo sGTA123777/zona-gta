@@ -1,0 +1,36 @@
+name: animar
+on:
+  push:
+    branches: ['**']
+    paths: ['jobs/animar.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  animar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Instalar Blender (bpy) y dependencias
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 ffmpeg fonts-dejavu >/dev/null
+          pip install -q bpy==5.3.1 gradio_client requests pillow numpy
+      - name: Correr paso
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          P=$(head -1 jobs/animar.txt | tr -d '[:space:]')
+          python motor/animar/$P.py 2>&1 | tee out/log.txt | grep -vE "^Fra:|INFO: Blender create" | tail -120
+      - name: Publicar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T=anim-$(head -1 jobs/animar.txt | tr -d '[:space:]')
+          gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create $T out/* -t "$T" -n "animación de prueba" -R ${{ github.repository }}
