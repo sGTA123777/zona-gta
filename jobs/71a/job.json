@@ -1,174 +1,164 @@
 {
  "id": "71a",
- "slug": "lucia-motel",
- "formato": "narrado Orus con LA CLAVE (Lucia + botín en el segundo 1 + frase mexicana), CTA loop",
- "texto": "Lucia regresó al motel del capítulo 2… y salió con dinero y joyas. Ya está abandonado y con cinta de la policía. Te metes a la oficina, y hasta atrás hay una caja. Adentro, 900 dólares. Y de pilón, joyas. Como cuando regresas a casa de tu ex por tu cargador… y sales con la tele. Suscríbete, porque ahora ya sabes por qué Lucia…",
+ "slug": "lucia_flamingo",
+ "formato": "narrado Orus, LA CLAVE (Lucia + frase mexicana), comparable 1M+: 'Rockstar Knew Players Would Try This With Lucia' 2.9M en 22 h (Project Americas); remate visual al inicio; cierre sin CTA en loop",
+ "texto": "Jason fue por Lucia a la cárcel… y ella escogió el flamingo. ¿Helicóptero? No va a funcionar. ¿Patrulla? Nos van a parar. ¿Un tanque? Ni loca. Pero llega en traje de baño con un flamingo inflable, y se acuesta bien feliz. Ni tu mamá en pijama en la salida te dio tanta vergüenza como cuando",
  "brutas": {
-  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-70c/motel.mp4"
+  "v1": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/a593d922-4df1-40c1-a324-3337eee0886e.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1798050873&Signature=HIHbs48cpVfxBrsJ8KOhnJUncdeSFAAMtNkEkiZ7Q8M2xImEmlz91Dryp4g7PiC0cHDChvUdybxN5GLAnZASXXTcKZGNL6rwwoNX7wx2zECRwMfmXCRzU7ROzkdYxN2kF8n5qARlavno4nqwPVRsMg1YniAU4kL0S0Rv3HBiwQX3CoKsNkIbJlbyAtHO%2BTl7URLHAfyNKvGiSuLJzAYcbknMyrYQ0VrgS7Q1mPuWDV6UhXi3HP4g42%2FpeuCoEfemTHlrk%2BRvFhYX3tMvzuBfNN0MsjEX3zO50scOGV6w%2F7l%2F7kEiKtaskKeYYmJh7GyWhKAbdL%2FjGJfp2O4n2mcnVw%3D%3D"
  },
  "tomas": {
   "hook": [
    "v1",
-   16.9,
-   540,
-   216,
-   1024,
-   1.8,
+   27.0,
+   600,
+   300,
+   1180,
+   3.2,
    "",
-   "panel"
+   "full"
   ],
-  "motel": [
+  "hook_b": [
    "v1",
-   3.0,
-   540,
-   216,
-   1024,
-   2.4,
+   23.0,
+   560,
+   100,
+   1380,
+   3.2,
    "",
-   "panel"
+   "full"
   ],
-  "oficina": [
+  "heli": [
    "v1",
-   7.1,
+   7.0,
    540,
-   216,
-   1024,
-   1.3,
+   0,
+   1440,
+   2.2,
    "",
-   "panel"
+   "full"
   ],
-  "caja": [
-   "v1",
-   12.3,
-   540,
-   216,
-   1024,
-   1.4,
-   "",
-   "panel"
-  ],
-  "dinero": [
-   "v1",
-   14.4,
-   540,
-   216,
-   1024,
-   1.6,
-   "",
-   "panel"
-  ],
-  "botin": [
-   "v1",
-   15.8,
-   540,
-   216,
-   1024,
-   1.4,
-   "",
-   "panel"
-  ],
-  "camina": [
-   "v1",
-   1.0,
-   540,
-   216,
-   1024,
-   2.0,
-   "",
-   "panel"
-  ],
-  "remate": [
+  "patrulla": [
    "v1",
    17.6,
-   540,
-   216,
-   1024,
-   1.2,
+   620,
+   200,
+   1220,
+   2.2,
    "",
    "panel"
   ],
-  "cierre": [
+  "tanque": [
    "v1",
-   4.6,
+   33.8,
    540,
-   216,
-   1024,
-   2.4,
+   0,
+   1440,
+   2.0,
    "",
-   "panel"
+   "full"
+  ],
+  "traje": [
+   "v1",
+   22.8,
+   560,
+   100,
+   1380,
+   2.8,
+   "",
+   "full"
+  ],
+  "acuesta": [
+   "v1",
+   27.6,
+   600,
+   300,
+   1180,
+   2.0,
+   "",
+   "full"
+  ],
+  "carcel": [
+   "v1",
+   0.0,
+   380,
+   0,
+   1360,
+   3.0,
+   "",
+   "full"
   ]
  },
  "gancho": [
-  "hook"
+  "hook",
+  "hook_b"
  ],
  "voz": "orus",
  "shots": [
   [
-   "Lucia regresó al motel del capítulo 2… y salió con dinero y joyas.",
+   "Jason fue por Lucia a la cárcel… y ella escogió el flamingo.",
    "clip:hook@0",
    "hold"
   ],
   [
-   "Ya está abandonado y con cinta de la policía.",
-   "clip:motel@0",
+   "¿Helicóptero? No va a funcionar.",
+   "clip:heli@0",
    "hold"
   ],
   [
-   "Te metes a la oficina,",
-   "clip:oficina@0",
+   "¿Patrulla? Nos van a parar.",
+   "clip:patrulla@0",
    "hold"
   ],
   [
-   "y hasta atrás hay una caja.",
-   "clip:caja@0",
+   "¿Un tanque? Ni loca.",
+   "clip:tanque@0",
    "hold"
   ],
   [
-   "Adentro, 900 dólares.",
-   "clip:dinero@0",
+   "Pero llega en traje de baño con un flamingo inflable,",
+   "clip:traje@0",
    "hold"
   ],
   [
-   "Y de pilón, joyas.",
-   "clip:botin@0",
-   "hold"
-  ],
-  [
-   "Como cuando regresas a casa de tu ex por tu cargador…",
-   "clip:camina@0",
-   "hold"
-  ],
-  [
-   "y sales con la tele.",
-   "clip:remate@0",
+   "y se acuesta bien feliz.",
+   "clip:acuesta@0",
    "punch"
   ],
   [
-   "Suscríbete, porque ahora ya sabes por qué Lucia…",
-   "clip:cierre@0",
+   "Ni tu mamá en pijama en la salida te dio tanta vergüenza como cuando",
+   "clip:carcel@0",
    "hold"
   ]
  ],
  "audio_juego": [
-  "hook.mp4",
-  "dinero.mp4"
+  "traje.mp4",
+  "acuesta.mp4"
  ],
  "kw": [],
  "hits": [],
  "senales": [],
- "juego_vol": 0.12,
+ "juego_vol": 0.15,
  "voz_vel": 1.0,
  "voz_gapless": false,
  "lufs": -10,
- "whoosh_cortes": false,
+ "whoosh_cortes": true,
  "estilo": "viral",
- "musica": "funny",
- "zooms": [],
+ "musica": "misterio",
+ "zooms": [
+  [
+   "y se acuesta bien feliz.",
+   1.3
+  ]
+ ],
  "destello": [],
  "jcut": 0.2,
  "loop": true,
  "cancion_url": "",
  "musica_credito": "",
  "subs": "grupos",
- "quitar_voces": true
+ "quitar_voces": true,
+ "frase_nuestra": "Ni tu mamá en pijama en la salida te dio tanta vergüenza",
+ "risas": [
+  "y se acuesta bien feliz."
+ ]
 }
