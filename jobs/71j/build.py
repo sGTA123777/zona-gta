@@ -11,7 +11,7 @@ segs=[
  (9.85,12.3,470,False,"HELICÓPTERO",HE,None,0.25),
  (17.8,18.45,560,True,"PATRULLA",[],None,0),
  (18.45,20.75,560,False,"PATRULLA",PA,None,0.25),
- (34.5,36.62,540,True,"TANQUE",[],None,0),
+ (35.4,36.62,540,True,"TANQUE",[],None,0),
  (36.75,39.5,540,False,"TANQUE",TA,None,0),
  (39.5,40.95,540,False,"TANQUE",TA,None,0.5),
  (24.7,25.7,380,True,"FLAMINGO",[],None,0),
