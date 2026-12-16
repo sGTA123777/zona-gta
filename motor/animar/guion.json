@@ -1,0 +1,11 @@
+{
+  "voz": "Orus",
+  "pausa": 0.25,
+  "lineas": [
+    {"voz": "¿Ves el hoyito que tiene la tapa de tu pluma?", "texto": "¿Ves el hoyito que tiene la tapa de tu pluma?"},
+    {"voz": "No, no es para que no se seque la tinta... Es por algo mucho más serio.", "texto": "No es para que no se seque la tinta... es por algo MUCHO más serio"},
+    {"voz": "Si alguien se la traga y se le atora en la garganta, el aire pasa por ese hoyito... y puede seguir respirando.", "texto": "Si alguien se la traga y se le atora en la garganta, el aire pasa por ese hoyito y puede seguir respirando"},
+    {"voz": "O sea, ese hoyito literalmente salva vidas. ¿Tú lo sabías?", "texto": "Ese hoyito literalmente SALVA VIDAS. ¿Tú lo sabías?"}
+  ],
+  "titulo": "¿PARA QUÉ ES ESTE HOYITO?"
+}
