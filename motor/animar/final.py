@@ -1,11 +1,11 @@
 # Arma el Short: cuadros -> video 1080x1920, voz, subtítulos grandes por bloques, efectos de sonido en cada corte.
 import json, os, subprocess, glob
-G = json.load(open("motor/animar/guion.json", encoding="utf-8")); T = json.load(open("out/tiempos.json"))
+G = json.load(open(os.environ.get("GUION", "motor/animar/guion.json"), encoding="utf-8")); T = json.load(open("out/tiempos.json"))
 FPS = 24
 def ts(s): h = int(s // 3600); m = int(s % 3600 // 60); return f"{h}:{m:02d}:{s % 60:05.2f}"
 ass = ["[Script Info]", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: Sub,Anton,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,7,3,2,60,60,560,1",
+       "Style: Sub,Anton,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,8,3,2,50,50,520,1",
        "Style: Tit,Anton,104,&H0000E6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,8,4,8,60,60,230,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 ass.append(f"Dialogue: 1,{ts(0)},{ts(T['inicios'][1])},Tit,,0,0,0,,{{\\fad(80,120)}}{G['titulo']}")
@@ -29,11 +29,19 @@ subprocess.run("ffmpeg -v error -y -f lavfi -i 'anoisesrc=d=0.45:c=pink:a=0.6' -
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.5*sin(2*PI*(220+380*t)*t)*exp(-5*t)':d=0.5\" -ar 48000 -ac 1 /tmp/boing.wav", shell=True, check=True)
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.35*(sin(2*PI*1320*t)+0.5*sin(2*PI*1980*t))*exp(-6*t)':d=0.8\" -ar 48000 -ac 1 /tmp/ding.wav", shell=True, check=True)
 for t in T["inicios"][1:]: sfx.append(("/tmp/whoosh.wav", max(0, t - 0.2)))
-sfx.append(("/tmp/boing.wav", T["inicios"][1] + (T["inicios"][2] - T["inicios"][1]) * 0.18))
-sfx.append(("/tmp/ding.wav", T["inicios"][3] + 0.1))
+sfx.append(("/tmp/boing.wav", T["inicios"][1] + 0.3))
+sfx.append(("/tmp/ding.wav", T["inicios"][-1] + 0.1))
 ins = " ".join(f"-i {f}" for f, _ in sfx)
 mix = "".join(f"[{k + 1}:a]adelay={int(t * 1000)}|{int(t * 1000)},volume=0.55[s{k}];" for k, (f, t) in enumerate(sfx))
-mix += "[0:a]" + "".join(f"[s{k}]" for k in range(len(sfx))) + f"amix=inputs={len(sfx) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
+musica = os.environ.get("MUSICA", "")
+extra = ""
+if musica and os.path.exists(musica):
+    ins += f" -stream_loop -1 -i '{musica}'"; m = len(sfx) + 1
+    extra = f"[{m}:a]volume=0.22,atrim=0:{T['total'] + 0.5},afade=t=out:st={T['total'] - 1}:d=1.4[mus];"
+    mix = extra + mix + "[0:a]asplit=2[v1][v2];[mus][v2]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[musd];"
+    mix += "[v1]" + "".join(f"[s{k}]" for k in range(len(sfx))) + f"[musd]amix=inputs={len(sfx) + 2}:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
+else:
+    mix += "[0:a]" + "".join(f"[s{k}]" for k in range(len(sfx))) + f"amix=inputs={len(sfx) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
 subprocess.run(f"ffmpeg -v error -y -i out/voz.wav {ins} -filter_complex '{mix}' -map '[a]' -ar 48000 /tmp/audio.wav", shell=True, check=True)
 fr = sorted(glob.glob("frames/f_*.jpg")); print("cuadros", len(fr))
 subprocess.run(f"ffmpeg -v error -y -framerate {FPS} -start_number 0 -i frames/f_%04d.jpg -i /tmp/audio.wav "

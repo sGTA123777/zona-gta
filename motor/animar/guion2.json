@@ -1,0 +1,15 @@
+{
+  "voz": "Orus",
+  "pausa": 0.2,
+  "estilo": "Fun Mexican Spanish narrator for a viral animated YouTube Short, like a friend telling a crazy fact. Energetic, playful, natural, fast but clear, big curiosity on questions, dramatic pause before the reveal. Not an announcer.",
+  "titulo": "¿PARA QUÉ ES ESTE HOYITO?",
+  "lineas": [
+    {"voz": "¿Ves este hoyito en la tapa de tu pluma?", "texto": "¿Ves este hoyito en la tapa de tu pluma?"},
+    {"voz": "Seguro pensabas que era para que no se seque la tinta.", "texto": "Seguro pensabas que era para que no se seque la tinta"},
+    {"voz": "Pues no... es por algo mucho más serio.", "texto": "Pues no... es por algo MUCHO más serio"},
+    {"voz": "Si alguien se la traga y se le atora en la garganta...", "texto": "Si alguien se la traga y se le atora en la garganta..."},
+    {"voz": "el aire puede pasar por ese hoyito, y la persona sigue respirando.", "texto": "el AIRE puede pasar por ese hoyito y la persona sigue respirando"},
+    {"voz": "Por eso, desde los noventa, una norma internacional obliga a que las tapas lo traigan.", "texto": "Por eso, desde los 90, una NORMA internacional obliga a que las tapas lo traigan"},
+    {"voz": "Así que ese hoyito... literalmente puede salvar una vida. ¿Tú lo sabías?", "texto": "Ese hoyito literalmente puede SALVAR UNA VIDA. ¿Tú lo sabías?"}
+  ]
+}

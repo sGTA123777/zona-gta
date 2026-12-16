@@ -1,7 +1,7 @@
 # Voz del Short animado: una toma por frase (Gemini TTS, voz Orus) -> out/voz.wav + out/tiempos.json (inicio de cada plano).
 import os, json, base64, subprocess, requests, time
 os.makedirs("out", exist_ok=True)
-G = json.load(open("motor/animar/guion.json", encoding="utf-8"))
+G = json.load(open(os.environ.get("GUION", "motor/animar/guion.json"), encoding="utf-8"))
 key = os.environ["GEMINI_KEY"].strip()
 ESTILO = G.get("estilo", "Fun Mexican Spanish explainer narrator for a viral animated YouTube Short. Energetic, playful, fast but clear, "
          "big curiosity on questions, a little dramatic pause before the reveal. Not an announcer.")
