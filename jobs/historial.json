@@ -491,6 +491,31 @@
    "comentario": "trevor no se merecía esto, 13 años aguantando a michael y lo dejan así",
    "revision": "Gemini: gancho 6, retención 6, 100k 5/10 (marcó el loop como 'corte')",
    "estado": "publicado 10-dic 15:13 con el 'súbelo ya' de Pulines (primera prueba de horario ~3 pm)"
+  },
+  {
+   "id": "68a",
+   "fecha": "2026-12-12 17:10",
+   "yt": "E6xtsrydjiA",
+   "url": "https://www.youtube.com/watch?v=E6xtsrydjiA",
+   "titulo": "La policía de GTA 6 te describe sin piedad 😂 #gta6",
+   "tema": "la radio de la policía (operadora) describe al ladrón como flaco, nada varonil y feo; se ofende y se gana 3 estrellas (Dispatcher Roast)",
+   "formato": "humor narrado Orus sobre animación, loop",
+   "referencia": "zXN36O3D3XA (Siege Tales, 1.0M en 10 h, 103k/h)",
+   "clips": "Siege Tales",
+   "cierre": "con CTA (A/B)",
+   "frase_cierre": "Suscríbete, porque aquí todos sabemos que…",
+   "hora": "17:1x (sin hora programada, aprobado después de las 17:00)"
+  },
+  {
+   "id": "70a",
+   "fecha": "2026-12-13 17:47",
+   "yt": "FhFD5b3XeWg",
+   "url": "https://www.youtube.com/watch?v=FhFD5b3XeWg",
+   "titulo": "El regalo de Navidad para la policía en GTA 6 🎁💥",
+   "tema": "manzana gigante llevada a la comisaría que explota (regalo de Navidad)",
+   "formato": "narrado Orus, regla temas 1M+ (3oey Gaming 13M)",
+   "frase_nuestra": "Ni el Grinch se atrevió a tanto",
+   "cierre": "sin CTA"
   }
  ],
  "28": {
@@ -507,6 +532,54 @@
    "yt": "YxqPJavN8ho",
    "fecha": "2026-12-01",
    "formato": "insertos twitch + pro"
+  },
+  {
+   "id": "64r",
+   "fecha": "2026-12-11",
+   "tema": "Manni L. Pérez (Lucia) gana Mejor Actuación en TGA 2026 y su risa real = la de Lucia; GTA 6 ganó Juego del Año. Abre con las 2 risas reales (excepción aprobada por Pulines)",
+   "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
+   "yt": "o6CLdf9vgwE",
+   "cierre": "sin CTA (A/B)",
+   "formato": "risas reales al inicio + narración Orus, loop",
+   "hora": "13:56 (sin hora programada)"
+  },
+  {
+   "id": "65s",
+   "fecha": "2026-12-11",
+   "tema": "The Game Awards 2026 metió una escena de la misión final de GTA 6 en la apertura (spoiler); fans furiosos",
+   "titulo": "Los Game Awards le arruinaron el final de GTA 6 😡 #gta6",
+   "yt": "VUy6oIj-baA",
+   "cierre": "con CTA (A/B)",
+   "frase_cierre": "Suscríbete antes de que te enteres de que…",
+   "formato": "polémica narrada Orus + SPOILER borroso sobre la pantalla + 2 comentarios reales de fans en X; sin audio del show (ambiente de público generado, golpe+ooh en 'misión final', motor solo en gameplay, abucheo en 'furiosos')",
+   "hora": "17:3x (sin hora programada, publicado tras el sí de Pulines)"
+  },
+  {
+   "id": "66a",
+   "fecha": "2026-12-12",
+   "tema": "Michael (GTA 5) vs Jason (GTA 6): Michael se ahoga en el mar pero corre sin parar; Jason se cansa a los 23 s de correr (condición física real)",
+   "titulo": "Jason se cansa más rápido que tu tío 😮‍💨 #gta6",
+   "yt": "gPCTdbBjcRQ",
+   "cierre": "sin CTA (A/B)",
+   "frase_cierre": "Rockstar le puso condición física real… y Jason no tiene (loop con Jason agotado)",
+   "formato": "comparación narrada Orus, humor mexicano (tío en la cascarita), loop",
+   "referencia": "KTqJ0gjBKIU (Scalpo, 1.75M en 11 h, 157k/h)",
+   "clips": "Scalpo",
+   "hora": "14:1x (sin hora programada, aprobado después de las 14:00)"
+  },
+  {
+   "id": "68a",
+   "fecha": "2026-12-12 17:10",
+   "yt": "E6xtsrydjiA",
+   "url": "https://www.youtube.com/watch?v=E6xtsrydjiA",
+   "titulo": "La policía de GTA 6 te describe sin piedad 😂 #gta6",
+   "tema": "la radio de la policía (operadora) describe al ladrón como flaco, nada varonil y feo; se ofende y se gana 3 estrellas (Dispatcher Roast)",
+   "formato": "humor narrado Orus sobre animación, loop",
+   "referencia": "zXN36O3D3XA (Siege Tales, 1.0M en 10 h, 103k/h)",
+   "clips": "Siege Tales",
+   "cierre": "con CTA (A/B)",
+   "frase_cierre": "Suscríbete, porque aquí todos sabemos que…",
+   "hora": "17:1x (sin hora programada, aprobado después de las 17:00)"
   }
  ]
 }

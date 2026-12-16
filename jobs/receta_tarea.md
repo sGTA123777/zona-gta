@@ -5,13 +5,66 @@ Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas co
 - Nunca publicar sin su "sí" (salvo una fecha que él haya avisado como día sin señal). Nunca entrar a su cuenta ni usar cookies.
 - SOLO 2 Shorts al día: 2:00 pm y 5:00 pm (Hermosillo). Tema de las últimas 24-48 h, con prueba (link y vistas por hora), nunca repetido.
 - PROHIBIDO: bloques de texto grandes arriba, cámara lenta, emojis/polaroids en la edición, desnudos, gore, voces de personas reales o clonadas.
-- Nítido siempre (fuentes 1080p+). Lo que se dice se ve. Solo debe oírse NUESTRA voz (quitar_voces para el juego).
+- Nítido siempre (fuentes 1080p+). Lo que se dice se ve. Solo debe oírse NUESTRA voz (quitar_voces para el juego), salvo el formato e) "reacción de streamer".
 - Clips de otros: transformarlos (2+ fuentes si se puede, nuestro orden, gancho y remate, narración propia) y crédito "Clips: <canal>" en la descripción.
+
+## ELEGIR TEMA (13-dic, San rechazó 3 Shorts seguidos: tigre de mod, tigre con Jason, Lucia en el motel). VA ANTES QUE TODO.
+El radar trae lo que SUBE, no lo que PEGA. Regla: solo se hace un tema si ya existe un Short de GTA 6 con ≥1 MILLÓN de vistas en los últimos 7 días con esa MISMA IDEA (búscalo en jobs/competencia.md, columna vistas). Copiamos la idea, no el video: la hacemos en español, con giro mexicano y nuestro clip.
+Ideas que SÍ (con millones esta semana):
+- "Elige el correcto": Jason/Lucia con 2 opciones (naranja o azul, A o B) y el público comenta (42M y 6.4M).
+- Juego vs vida real: la risa de Lucia igual a la real, el actor imitando al personaje (11M, 2.2M en 1 día).
+- Jason/Lucia haciendo algo absurdo o despiadado: "Jason olvidó cómo comer", "Jason no tiene piedad", "regalito a la comisaría" (11-15M).
+- Física y comparación: arena GTA 6 vs Last of Us, "¿los personajes aguantan el equilibrio?", "¿los cuerpos se pudren como en RDR2?" (6-12M).
+- Rankings: "los momentos más chistosos / con más aura de GTA 6" (5-13M).
+- Memes viejos que siguen vivos en GTA 6 y nostalgia de GTA 5 ("escena más triste de cada personaje") (8-10M).
+- Venganza o historia corta de Lucia (Lucia se venga de Mandy, 10M) y "NUNCA hagas esto en GTA 6" (6M).
+Ideas que NO: eventos random sin Jason/Lucia, mods o GTA V vendidos como GTA 6, detalles de capítulos/escenas sin chiste (motel, misiones), noticias/precio/fecha, animales sueltos.
+Prueba final antes de render: ¿un niño de 13 años se lo mandaría a un amigo? Si no, cambia de tema.
+CÓMO ELEGIR (16-dic, Pulines: "el mejor tema y el más reciente posible, el que más va a explotar o ya explotó"):
+1. Junta 5 candidatos de GTA 6 REAL de las últimas 24-48 h: preparado.md, `head -40 jobs/competencia.md` (ordena por vistas/hora) y 2 WebSearch ("GTA 6" viral hoy en TikTok/X/Reddit/YouTube). Cualquier plataforma y cualquier formato que esté pegando.
+2. Califica cada uno del 1 al 5 en: RECIENTE (horas desde que explotó), YA EXPLOTÓ (vistas/hora del original o ≥1M en 7 días con la misma idea), ENTRETIENE (risa, sorpresa, emoción o polémica que se comenta) y SE PUEDE HACER BIEN HOY (clip nítido disponible).
+3. Haz el de más puntos. En el mensaje a Pulines pon la tabla corta de los 5 con su puntaje y por qué ganó. Si el mejor saca menos de 14/20, dilo claro.
+
+## LA CLAVE (13-dic, aprobado por Pulines; manda sobre lo de abajo si chocan)
+Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27k, perro 21k) suelen tener estas 3 cosas. Son GUÍAS, no requisitos (Pulines, 16-dic): el tema fuerte y reciente manda.
+1. PERSONAJE o referencia que la gente ya conoce al frente (Jason, Lucia, Trevor, CJ/Big Smoke, Tommy, una caricatura famosa...).
+2. EMOCIÓN fuerte en el segundo 1 (risa, tristeza, sorpresa): el remate visual va al inicio.
+3. FRASE NUESTRA: una comparación mexicana u opinión que el video original NO dice ("se cansa más rápido que tu tío", "mandilón").
+   Es solo UNA idea opcional: no la uses siempre ni cambies un buen tema por no tenerla. Si la usas, anótala como "frase_nuestra".
+- YouTube desde el 1-oct-2026 baja el alcance de Shorts re-subidos sin aporte propio. Material de otros creadores (clips, animaciones)
+  SÍ se puede usar mientras no traiga reclamos y dé vistas, pero siempre con nuestra historia/gancho encima; narrar solo lo que se ve NO cuenta.
+- Formatos a probar (pegan hoy en el radar): "GTA 5 vs GTA 6" (mismo momento lado a lado) y "¿cuál es el correcto?" (pregunta para comentar,
+  solo al final, nunca en la 1a frase). Anotar "formato" en historial.json para medirlos el lunes.
+- FORMATOS DE MILLONES (radar 13-dic: canales de 400-7k subs sacaron 1-12M). La tarea de 2 PM prueba UNO distinto cada día, en orden;
+  la de 5 pm sigue narrada con LA CLAVE. Anotar "formato" en historial.json.
+  a) "momento meme": SIN voz, 8-13 s, un solo momento de gameplay + UNA línea de texto arriba (POV mexicano/universal), sonido del juego.
+     FILTRO OBLIGATORIO del momento meme (13-dic, lección del 69a "tigre de Santa Julia": era un MOD de GTA V de un canal indonesio, borroso, con barras difuminadas, arranque lento y texto fijo):
+     1. Tiene que ser GTA 6 REAL (tráiler, capturas o gameplay oficial/filtrado reconocido). Nada de mods, GTA V/IV ni otros juegos. Si la fuente es dudosa, pregunta a Gemini "¿esto es GTA 6 real?" y si duda, cambia de clip.
+     2. Que el momento entretenga por sí solo (personaje conocido ayuda, pero no es obligatorio). Un evento aburrido NO.
+     3. Fuente nítida (1080p o más) a pantalla completa: prohibido el marco con barras difuminadas arriba/abajo.
+     4. El remate en el segundo 0-0.5 (nada de 2 s de preparación). Texto animado (entra con pop y cambia en el remate), no fijo todo el video. Golpe de sonido/efecto justo en el remate.
+     5. Si la revisión de Gemini dice CORREGIR, "no es GTA 6" o imagen <6, NO se le manda a San: se corrige o se cambia de clip (o se usa el respaldo narrado).
+     Ej. de millones: "Jason Forgot How to Eat in GTA 6" 10.9M, "Lucia's LAUGH" 4M, "POV: Lucia Calls Me…" 6M.
+  b) "NUNCA hagas esto en GTA 6": misterio + advertencia (Cano "NUNCA VENGAS A ESTE FARO DE NOCHE" 4.1M).
+  c) "lo mismo en cada GTA / GTA 6 vs otro juego": física o evolución, 15 s máximo (los de millones: 10-14M).
+  d) "juego ↔ vida real": algo real de hoy (actor, Rockstar, México) lado a lado con el juego.
+  e) "reacción de streamer" (San lo permitió el 13-dic: "usa el material que sea"): momento de GTA 6 + la reacción REAL de un streamer
+     en español con SU audio (sin nuestra voz IA), zoom a su cara en la risa, sus palabras como texto meme de 2-4 palabras, título-chiste,
+     10-15 s, crédito "Clips: <canal>" en la descripción. Excepción a "solo nuestra voz" SOLO en este formato. Si un clip trae reclamo, dejar ese canal.
+- Títulos: 3-6 palabras, personaje + acción absurda + 1 emoji. Hashtags a la descripción, no al título.
+- EDICIÓN (13-dic, Gemini vio segundo por segundo "Jason Forgot How to Eat" 10.9M, Cano "faro" 4.1M y nuestro "Jason se cansa"):
+  nuestra técnica ya está a nivel (corte cada ~1.8 s, subtítulos con palabra clave amarilla, SFX, loop). Lo que FALTA es lo humano y la idea:
+  a) Título = un CHISTE u opinión sobre lo que pasa, no la descripción ("Jason Forgot How to Eat" es Jason comiendo cereal mientras Lucia entrena).
+  b) Remate visual adelantado 0.3-0.5 s en el segundo 0 (flash del momento más fuerte) y luego arranca la historia.
+  c) Zoom rápido a la CARA en cada reacción/remate; círculo o flecha roja donde debe mirar el ojo.
+  d) El audio real del momento (risa, grito, golpe) se oye fuerte: bajar la voz en ese instante, no taparlo.
+  e) Videos de misterio ("NUNCA hagas…") pueden durar hasta 60 s SOLO si hay 3 pasos de recompensa (algo raro → buscar → aparición final).
 
 ## Lo que más pesa (datos del canal)
 - Gancho: la 1a frase AFIRMA algo fuerte (humor, polémica, morbo visual, nostalgia). Nunca pregunta, lista ("X detalles") ni noticia fría.
 - 15-18 s (45-55 palabras). Más de 25 s, no. Funcionan: easter eggs/referencias, emocional, secretos de Rockstar, humor mexicano suave.
-- Lecciones de la semana, solo las reglas: `sed -n '/## 5 reglas/,/## Datos usados/p' jobs/lecciones.md`
+- Lecciones de la semana (las notas de Claude del reporte del lunes + las 5 reglas):
+  `sed -n '0,/^# Lecciones de la semana/p;/## 5 reglas/,/## Datos usados/p' jobs/lecciones.md`
 - Guion como habla la gente: frases cortas, sin "¿Sabías que…?", "nadie habla de esto", "brutal", moraleja. Sin "chavas/morras".
 - Cierre: lo dice el punto 3b de la tarea (prueba A/B del 11 al 17-dic). Anotar "cierre" en historial.json.
 
@@ -19,9 +72,11 @@ Si dudas de un detalle, búscalo con grep en jobs/receta_short.md; no la leas co
 1. `git pull -q` y `cat jobs/preparado.md` (Gemini ya vio los Shorts que más pegan y dejó qué pasa, momento fuerte e idea).
    Si su fecha tiene más de 3 h o ninguno sirve: `head -25 jobs/competencia.md` y máximo 2 WebSearch. Revisa que no esté hecho:
    `grep -i "<palabra>" jobs/canal_videos.tsv jobs/historial.json`.
-2. Fuentes: `vidiq_video_upload` del Short escogido y de 1-2 videos más de apoyo (todas las llamadas en el MISMO mensaje). Sus links
-   (o links directos de Twitch/X/mp4) van en "brutas". Si necesitas ver los segundos antes de cortar: `motor/fuentes.sh <tag> "v1 <url>" "v2 <url>"`
-   (UNA corrida, da la hoja de cuadros de cada video con el segundo marcado; mira solo esas hojas).
+2. Fuentes (gratis primero): los temas de preparado.md ya traen "Video ya bajado" (la PC de Pulines los baja al release
+   "descargas"). Para ese y para 1-2 videos de apoyo de YouTube: `motor/pc_bajar.sh <url> [url...]` (espera hasta 15 min;
+   da "OK <mp4>" o "NO <url>"). Solo para los "NO" (PC apagada): `vidiq_video_upload` (todas en el MISMO mensaje).
+   Esos links (o mp4 directos de Twitch/X) van en "brutas". Si necesitas ver los segundos antes de cortar:
+   `motor/fuentes.sh <tag> "v1 <url>" "v2 <url>"` (UNA corrida, hoja de cuadros con el segundo marcado; mira solo esas hojas).
 3. Job: `cp jobs/plantilla_job.json jobs/<id>/job.json` y cambia id, slug, texto, brutas, tomas, gancho (2-3 candidatas para el 1er segundo:
    la cara con emoción, el remate puesto al inicio), shots y audio_juego. Encuadre: "full" primer plano, "panel" escena abierta; "punch" solo en el remate.
 4. `motor/hacer_short.sh <id>`: en UNA corrida baja las fuentes, corta las tomas (avisa si alguna sale BORROSA), el juez escoge el gancho,

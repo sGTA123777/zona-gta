@@ -1,0 +1,41 @@
+name: buffer
+on:
+  push:
+    paths: ['clipping/buffer/orden.txt']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * *'   # 7:17 am Hermosillo: programa lo del día si la PC dio latido (solo corre en main)
+    - cron: '17 16,18,20 * * *'   # 9:17, 11:17 y 1:17 pm: por si la PC se prendió tarde (no repite clips)
+permissions:
+  contents: write
+concurrency: buffer
+jobs:
+  buffer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - run: pip install -q requests
+      - name: Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}
+        run: |
+          rc=0
+          ORDEN=clipping/buffer/orden.txt; [ "${{ github.event_name }}" = schedule ] && ORDEN=clipping/buffer/orden_diaria.txt
+          grep -v '^#' $ORDEN | grep -v '^\s*$' | while read -r l; do python clipping/buffer/buffer.py $l || echo FALLO >> /tmp/fallo; done
+          test ! -f /tmp/fallo
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name "buffer-bot"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/bk && cp clipping/buffer/*.json clipping/buffer/*.md /tmp/bk/
+          git stash -q || true
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          cp /tmp/bk/* clipping/buffer/
+          git add clipping/buffer/*.json clipping/buffer/*.md
+          git commit -m "buffer: resultado" || exit 0
+          git push origin HEAD:"$GITHUB_REF_NAME"

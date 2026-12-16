@@ -2,6 +2,8 @@ name: mini_refs
 on:
   workflow_dispatch:
   push:
+    # 12-dic: solo ramas (nunca etiquetas): crear un release desde la PC creaba una etiqueta y disparaba esto otra vez
+    branches: ['**']
     paths: ['jobs/mini_refs.txt']
 permissions:
   contents: write

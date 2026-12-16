@@ -1,6 +1,8 @@
 name: borrar_comentarios
 on:
   push:
+    # 12-dic: solo ramas (nunca etiquetas): crear un release desde la PC creaba una etiqueta y disparaba esto otra vez
+    branches: [main]
     paths: ['jobs/borrar_comentarios.txt']
   workflow_dispatch:
 jobs:

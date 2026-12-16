@@ -1,0 +1,145 @@
+{
+ "id": "67a",
+ "slug": "abuelita-gta6",
+ "formato": "emocional narrado Orus, abuelita de 82 años en asilo de Francia, cierre suscríbete en loop (A/B)",
+ "texto": "Esta abuelita de ochenta y dos años encontró en GTA 6 lo que nadie le pudo dar. Se llama Jacqueline, vive en un asilo en Francia y hace poco perdió a su esposo. Dice que cuando agarra el control, se le olvida toda la tristeza. Suscríbete, y entérate por qué…",
+ "brutas": {
+  "v3": "https://github.com/sGTA123777/zona-gta/releases/download/fu-67a/v3.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v3",
+   23.4,
+   560,
+   170,
+   1100,
+   2.6,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "v3",
+   16.0,
+   520,
+   170,
+   1100,
+   2.6,
+   "",
+   "panel"
+  ],
+  "tele": [
+   "v3",
+   16.0,
+   520,
+   170,
+   1100,
+   2.8,
+   "",
+   "panel"
+  ],
+  "sala": [
+   "v3",
+   11.0,
+   540,
+   170,
+   1100,
+   2.2,
+   "",
+   "panel"
+  ],
+  "seria": [
+   "v3",
+   24.6,
+   560,
+   170,
+   1100,
+   2.4,
+   "",
+   "panel"
+  ],
+  "manos": [
+   "v3",
+   15.0,
+   540,
+   170,
+   1100,
+   1.4,
+   "",
+   "panel"
+  ],
+  "olvida": [
+   "v3",
+   27.4,
+   560,
+   170,
+   1100,
+   2.6,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Esta abuelita de ochenta y dos años",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "encontró en GTA 6 lo que nadie le pudo dar.",
+   "clip:tele@0",
+   "hold"
+  ],
+  [
+   "Se llama Jacqueline, vive en un asilo en Francia",
+   "clip:sala@0",
+   "hold"
+  ],
+  [
+   "y hace poco perdió a su esposo.",
+   "clip:seria@0",
+   "hold"
+  ],
+  [
+   "Dice que cuando agarra el control,",
+   "clip:manos@0",
+   "hold"
+  ],
+  [
+   "se le olvida toda la tristeza.",
+   "clip:olvida@0",
+   "punch"
+  ],
+  [
+   "Suscríbete, y entérate por qué…",
+   "clip:hook@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "tele.mp4",
+  "manos.mp4"
+ ],
+ "kw": [],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true
+}

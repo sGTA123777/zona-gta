@@ -1,70 +1,60 @@
-# Temas preparados — 2026-12-11 01:49 (Hermosillo)
+# Temas preparados — 2026-12-16 10:16 (Hermosillo)
 
-Radar de las 2026-12-11 01:49. Gemini vio y escuchó los 8 Shorts de GTA 6 con más vistas por hora (24-48 h).
+Radar de las 2026-12-16 10:15. Gemini vio y escuchó los 6 Shorts de GTA 6 con más vistas por hora (24-48 h).
 Orden: primero los que SÍ son de GTA 6, luego fuerza (1-5) y vistas por hora. Si te sirve uno, NO investigues más:
-bájalo con vidiq_video_upload (link de YouTube) y pon el link que te dé en "brutas" del job. Si ninguno sirve, usa jobs/competencia.md.
+usa el link "Video ya bajado" en "brutas" del job (revisa con curl -sfL -r 0-0 que exista); si no está, bájalo con vidiq_video_upload. Si ninguno sirve, usa jobs/competencia.md.
 
-## 1. Beer is All You Need to Rob a Store in GTA 6
-- 2,415,927 vistas, 108,249/h, hace 22 h, en, Kai Inc — https://youtube.com/shorts/udHlax5W7JE
-- GTA 6: True · fuerza 5/5 · asombro · momento fuerte 0:36-0:40 · grabado de pantalla
-- Qué pasa: Un jugador recorre una joyería en primera persona simulando GTA 6 de forma muy realista.
-- Se oye: POV: You realise beer is the only thing you need to rob a jewelry store · marca de agua: sí en la esquina superior derecha
-- Idea: Así es como los gráficos de GTA 6 superan por completo a la realidad en las misiones de atracos.
-- Problema: Ninguno, el contenido es llamativo y encaja perfectamente con la temática de GTA 6.
-
-## 2. Jugar GTA 6 o Tu NOVIA?🤣#comedia
-- 1,899,646 vistas, 105,814/h, hace 18 h, es, YERRIKILLERXD — https://youtube.com/shorts/JUGG-CtMa3Y
-- GTA 6: True · fuerza 5/5 · polemica · momento fuerte 0:00-0:02 · nítido 1080p
-- Qué pasa: Una chica da un ultimátum entre GTA 6 y ella; el novio elige el juego y se refugia en casa de su amigo.
-- Se oye: GTA 6 o tu novia: ¿GTA 6 o yo? · marca de agua: no
-- Idea: Mi novia me echó de casa por culpa del GTA 6 y encontré el mejor refugio del mundo.
+## 1. Rockstar Knew Players Would Try This With Lucia in GTA 6
+- 2,894,310 vistas, 131,287/h, hace 22 h, en, Project Americas — https://youtube.com/shorts/_5gq_5_bz0k
+- GTA 6: True · fuerza 5/5 · risa · momento fuerte 0:36-0:40 · grabado de pantalla
+- Qué pasa: Experimento intentando recoger a Lucia en GTA 6 con vehículos cada vez más locos.
+- Se oye: Uh... I don't think this is gonna work, Jay. · marca de agua: sí, arriba y abajo
+- Idea: Demuestra que la IA de Lucia en GTA 6 reacciona de forma desternillante a los peores vehículos posibles.
 - Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/_5gq_5_bz0k.mp4
 
-## 3. One Of The Most Emotional Scene Of GTA 6 ❤️‍🩹✨ || GTA 6 Edit || Love Me Not (Slowed) || #edit #gta6
-- 2,157,371 vistas, 98,171/h, hace 22 h, en, FLAME_EDITZ — https://youtube.com/shorts/294jv4HKZbY
-- GTA 6: True · fuerza 4/5 · ternura · momento fuerte 0:47-0:53 · nítido 1080p
-- Qué pasa: Una animación fan muestra a Jason sacrificándose arrojando a Lucía al agua desde un puente para que escape de la policía, terminando con su emotivo reencuentro años después con su hijo.
-- Se oye: Música dramática en inglés y Lucía diciendo por teléfono: 'Abe, I need you to set up a meeting' (inglés) · marca de agua: sí, texto arriba 'THE GOOD ENDING WE ALL WANTED' y marcas de agua centrales ('FLAME', 'ABE')
-- Idea: Este es el trágico final de GTA 6 que Rockstar jamás se atreverá a darnos, con Jason pagando condena para salvar a su familia.
-- Problema: animación fan / no es contenido oficial del juego
+## 2. SPIDER-MAN VS RED HULK SUPERHEROES BATTLE #gta5 #shorts #spiderman #3
+- 3,233,928 vistas, 331,542/h, hace 10 h, en, it's anika — https://youtube.com/shorts/jd7ieKKZ6Hs
+- GTA 6: False · fuerza 2/5 · asombro · momento fuerte 0:05-0:07 · grabado de pantalla
+- Qué pasa: Un Spiderman gigante en tamaño de Hulk noquea a otros monstruos gigantes estilo Hulk.
+- Se oye: Se oye un bebé llamando 'papá' y 'mamá' y luego sonidos de golpes. · marca de agua: no
+- Idea: Spiderman se convierte en Hulk en GTA 6 y destruye la ciudad para salvar el día.
+- Problema: No es GTA 6, utiliza mods extraños y contenido infantil de baja calidad.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/jd7ieKKZ6Hs.mp4
 
-## 4. Tu novia te ve jugar GTA 6 #gta6 #comedy #shorts
-- 819,789 vistas, 72,882/h, hace 11 h, es, El Tigre y Kathy — https://youtube.com/shorts/Oaiol33dssc
-- GTA 6: True · fuerza 4/5 · risa · momento fuerte 0:27-0:31 · grabado de pantalla
-- Qué pasa: Una pareja bromea mientras el novio customiza el personaje en un juego simulando GTA 6, comparando los gastos del juego con los de la vida real.
-- Se oye: Amor, ¿qué ropa le pongo a la chilla? Si es que ya le compré mucha ropa... · marca de agua: sí, abajo y centro
-- Idea: Demostrar que jugar con tu novia a GTA 6 y gastar en ropa virtual sale más caro que ir de compras reales con ella, desatando la locura en casa.
-- Problema: -
+## 3. SIMPSONS in GTA 6!🤫 #shorts #art #gta6 #simpsons
+- 2,833,505 vistas, 125,911/h, hace 23 h, en, CreativeCat Moms — https://youtube.com/shorts/InN4rK--r2M
+- GTA 6: False · fuerza 2/5 · curiosidad · momento fuerte 0:04-0:15 · nítido 1080p
+- Qué pasa: Una artista dibuja y colorea a personajes de Los Simpson al estilo GTA.
+- Se oye: Can you guess the character? Marge and Maggie! Cat Hair. · marca de agua: sí, abajo en el centro
+- Idea: Transformar a Los Simpson en personajes de GTA 6 es la mejor fusión que verás hoy en el arte urbano.
+- Problema: No es contenido oficial ni jugabilidad de GTA 6, es solo un fan art.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/InN4rK--r2M.mp4
 
-## 5. nunca pensé qué #gta4 y #gta5 superarían a #gta6 en esto
-- 890,010 vistas, 62,212/h, hace 14 h, en, gta2025 — https://youtube.com/shorts/fcUFbYGfcu4
-- GTA 6: False · fuerza 3/5 · polemica · momento fuerte 0:31-0:40 · nítido 1080p
-- Qué pasa: Se comparan las físicas de colisión de las ruedas de un auto sobre rieles de tren desde GTA 3 hasta un supuesto GTA 6.
-- Se oye: Voz en off en español analizando cómo cada entrega de GTA maneja el paso de autos sobre rieles y criticando la deformación en GTA 6. · marca de agua: sí, firma casi imperceptible arriba a la derecha en el clip de GTA 6
-- Idea: Las físicas de neumáticos en GTA 6 van a decepcionar a todos si Rockstar no corrige esta deformación absurda antes del lanzamiento.
-- Problema: El metraje de GTA 6 es falso (mod/render de GTA 5) y desinforma a la audiencia.
+## 4. 这波操作，我给满分 #gta#gta6#shorts
+- 2,395,880 vistas, 383,271/h, hace 6 h, zx, Sichuan boy — https://youtube.com/shorts/ys2IXEMdVec
+- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:01-0:03 · nítido 1080p
+- Qué pasa: Una persona y diferentes avatares generados por IA bailan coreografías sincronizadas en un estudio frente a un espejo.
+- Se oye: Una canción animada en chino acompaña los bailes rápidos y dinámicos. · marca de agua: no
+- Idea: Transformar este trend de IA en un baile comparativo entre personajes icónicos de GTA 6 y los leaks del juego, mostrando cómo bailaría Jason en Vice City.
+- Problema: No tiene ninguna relación con GTA 6 y no aporta valor al nicho del canal.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/ys2IXEMdVec.mp4
 
-## 6. #gta#gta6#shorts
-- 1,815,807 vistas, 107,958/h, hace 17 h, en, GTA6-直驱赛道 — https://youtube.com/shorts/bU2PkNYrGdA
-- GTA 6: False · fuerza 2/5 · asombro · momento fuerte 0:29-0:34 · nítido 1080p
-- Qué pasa: Dos jóvenes intentan esconderse de un animatrónico de conejo gigante en un parque de juegos, pero al final todos terminan convertidos en monstruos con máscaras.
-- Se oye: Música infantil de terror en inglés cantando 'Silly boy, close your eyes now...' · marca de agua: no
-- Idea: No aplica para GTA 6, es contenido de comedia/terror infantil basado en personajes estilo Five Nights at Freddy's.
-- Problema: no es GTA 6, contenido infantil ficticio de acción real
+## 5. GTA 6 Jason & Lucia ❤️ Which One Is Correct? 1 or 2? 👀 #shorts
+- 3,137,183 vistas, 192,945/h, hace 16 h, en, MimiVII — https://youtube.com/shorts/ZEbHf8s2-pY
+- GTA 6: False · fuerza 1/5 · curiosidad · momento fuerte 0:01-0:06 · nítido 1080p
+- Qué pasa: Una mano usa una lupa mágica para revelar y colorear partes de un dibujo en blanco y negro de una pareja bailando.
+- Se oye: Música pop en inglés de fondo sin voz clara. · marca de agua: no
+- Idea: Revelaríamos un mapa secreto de GTA 6 oculto en la ropa de los protagonistas antes de que Rockstar lo confirme.
+- Problema: No es de GTA 6 en absoluto; es un video de arte manual o coloreado.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/ZEbHf8s2-pY.mp4
 
-## 7. 鲁米好害怕#gta  #gta6  #shorts #kpop
-- 7,764,491 vistas, 355,964/h, hace 22 h, en, Mu Mu Life Diary — https://youtube.com/shorts/qdkGAOjVbjM
-- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:38-0:44 · nítido 1080p
-- Qué pasa: Una chica con peluca busca asustada el origen de un llanto de bebé por varias habitaciones y al final encuentra a un grupo sosteniendo teléfonos con el audio.
-- Se oye: Efectos de sonido de llanto de bebé en bucle y quejidos cómicos de la chica (sin diálogo) · marca de agua: no
-- Idea: No es adaptable a un canal de GTA 6 por ser un sketch de comedia y cosplay sin relación alguna con el juego.
-- Problema: no es GTA 6, es un sketch de comedia asiático que no tiene nada que ver con la temática del canal
-
-## 8. #gta#gta6#shorts
-- 4,879,138 vistas, 353,261/h, hace 14 h, en, GTA6-直驱赛道 — https://youtube.com/shorts/Kt9KUrGEMIc
-- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:01-0:04 · nítido 1080p
-- Qué pasa: Una chica y dos chicos hacen un sketch cómico disparándose con cañones temáticos de fuego y hielo en un parque de diversiones.
-- Se oye: Música pop en inglés con el meme del grito de cabra y efectos de sonido cómicos. · marca de agua: no
-- Idea: No es adaptable a GTA 6 por ser un sketch de comedia física en la vida real sin relación con videojuegos.
-- Problema: no es GTA 6, es un sketch cómico viral de acción real
+## 6. GTA 6 New Character Style 🔥#gta #gta6 #grandtheftauto6 #shorts
+- 4,038,894 vistas, 190,376/h, hace 21 h, hi, SL RAI FF — https://youtube.com/shorts/min8kPC6IIY
+- GTA 6: False · fuerza 1/5 · curiosidad · momento fuerte 0:01-0:05 · nítido 1080p
+- Qué pasa: Se revela la estructura ósea de un hombre levantando pesas y una mujer mediante lupa.
+- Se oye: Música alegre de fondo con efectos musicales sencillos. · marca de agua: no
+- Idea: No aplica, el video no trata sobre GTA 6.
+- Problema: No es GTA 6.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/min8kPC6IIY.mp4
 

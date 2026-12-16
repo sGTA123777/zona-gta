@@ -1,6 +1,8 @@
 name: juez
 on:
   push:
+    # 12-dic: solo ramas (nunca etiquetas): crear un release desde la PC creaba una etiqueta y disparaba esto otra vez
+    branches: ['**']
     paths: ['jobs/juez.txt']
   workflow_dispatch:
 permissions:
