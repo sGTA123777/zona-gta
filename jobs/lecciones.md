@@ -1,3 +1,14 @@
+## Notas de Claude — semana del 16-dic-2026
+Datos: tablero 16-dic 9:39 am (vistas, % visto, % se quedó, subs por video). Del 14 al 16-dic (antes de las 11 am) no salió ningún Short (modo ahorro).
+1. PERSONAJE + comparación mexicana = lo único que pegó fuerte. Jason "se cansa más rápido que tu tío" 35k, 30 subs; risa de Lucia 40k, 17 subs; Trevor 84k, 275 subs. Cada Short debe girar alrededor de un personaje (Jason, Lucia, Trevor, Michael, CJ) con algo que le pasa a "tu tío/tu compa".
+2. NO noticias de evento ni polémica fría aunque sean frescas: Game Awards 4.8k (40 % se quedó), glitch de dinero 3.4k. Excepción: si la noticia trae un momento humano real (la risa de Lucia, 40k).
+3. Tema de 1M+ de otro canal NO basta: regalo de Navidad a la policía (tema de 13M) dio 6k y 1 sub. Úsalo solo si le cabe un personaje o un ángulo mexicano propio.
+4. El gancho es el cuello de botella, no la duración: los 5 Shorts del 11 al 13-dic duraron 14-18 s y todos tuvieron 97-147 % visto, pero ninguno pasó de 53 % se quedó. El mejor: "La radio de la policía de GTA 6 te describe sin piedad" (53 %). Peores: Game Awards 40 %, Jason/regalo 43 %. Primer segundo = la burla o la imagen absurda, ya en pantalla.
+5. Duración: seguir en 14-18 s (sin excepción de la semana se fue a menos de 97 % visto en ese rango). Lo que pasó de 25 s (Saltar en cada GTA, 27 s) se quedó en 6k.
+6. En el nicho esta semana (radar 15-dic) y NO lo hemos hecho: "GTA 6 o tu novia" (Alex Crashers 1.1M, DiBarney 1M); "lo mismo en todos los GTA" (Ricardo Games: carro de lujo en barrio peligroso 1M, turbina de avión 474k) — hacerlo a 15 s con gancho y voz nuestros, no 27 s mudo; "puedes jugar GTA dentro de GTA 6" 1.45M.
+7. 2 pm vs 5 pm (11-13 dic): 2 pm promedió 37.7k vistas (Lucia, Jason) y 5 pm 6.6k (Game Awards, policía, regalo). Al Short de 5 pm dale el tema más fuerte del radar, no el sobrante.
+Prueba de cierres (preliminar, 11-13 dic, falta 16-17): SIN "suscríbete" 81.4k vistas, 48 subs = 0.59 subs/1k, 104 % visto, 43 % se quedó (3 videos). CON "suscríbete" 13.7k vistas, 10 subs = 0.73 subs/1k, 125 % visto, 47 % se quedó (2 videos). Mismo día: Jason sin CTA 0.86/1k vs policía con CTA 0.90/1k: casi igual. Muy pocos datos; el tema pesa más (Trevor 3.3 subs/1k). Seguir la prueba como está hasta el 17-dic.
+
 # Lecciones de la semana — 2026-12-14 (datos reales de YouTube Analytics + Gemini)
 
 ## Qué ganchos detienen el dedo (con ejemplos de arriba y su % se quedó)
