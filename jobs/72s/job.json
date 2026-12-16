@@ -2,7 +2,7 @@
  "id": "72s",
  "slug": "jason_come_sin_parar",
  "formato": "humor narrado Orus (Jason come sin parar y engorda), CTA de cierre A/B, loop",
- "texto": "Jason comió sin parar en GTA 6 Empezó flaquito, normal. Primera hamburguesa… y el juego le avisa: vas a engordar. Y siguió comiendo en todos lados. El celular ya dice: sobrepeso, grasa al máximo. Y así quedó: con panza de verdad. Suscríbete, que mañana lo ponemos a dieta.",
+ "texto": "Jason comió sin parar en GTA 6 Empezó flaquito, normal. Hamburguesa, y el juego avisa: vas a engordar. Y siguió comiendo en todos lados. El celular dice: sobrepeso. Grasa al máximo. Y así quedó: con panza. Suscríbete, que mañana lo ponemos a dieta.",
  "brutas": {
   "v1": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/c849a994-418a-4e3f-b2b9-ddcb068d2dc4.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1798065416&Signature=Y7pI46P%2BXNHsbrv851k7up319rB2WkiWuL5disl%2BE0x7kTKaG8rvfo7kg5nRwbTicKcuu2ySEfX%2F6LfI9la4Coh5AZx5TQquxCEYLHjlCMYHgKDYok6y9boQmsYs2xnsBzUe%2FCs9vW%2BNa6nEsh7oMvA3LNdrozNWkQv4fIfvyXp8bwGPsMOiwbU1TnPX%2BbScTA%2FqhSiFzWar%2BZS9kafpjUQJZ9vwebUhO1N2yF5izCzks%2FHYAbqLLEnFxV4H2KM0yNa50nnIuVS0dfPzko9vZl2eymZr3XzLo8nM%2BUcfq1%2FgjzL5VKhIP8i2trI3degQ%2FNiKinXPf9uQy4Yr4WGM3A%3D%3D"
  },
@@ -39,11 +39,11 @@
   ],
   "come1": [
    "v1",
-   72.7,
+   72.6,
    540,
    0,
    900,
-   3.1,
+   3.0,
    "",
    "panel"
   ],
@@ -63,17 +63,17 @@
    590,
    0,
    900,
-   2.5,
+   1.9,
    "",
    "full"
   ],
   "remate": [
    "v1",
-   127.0,
+   126.9,
    420,
    0,
    900,
-   1.7,
+   1.6,
    "",
    "full"
   ],
@@ -105,7 +105,7 @@
    "hold"
   ],
   [
-   "Primera hamburguesa… y el juego le avisa: vas a engordar.",
+   "Hamburguesa, y el juego avisa: vas a engordar.",
    "clip:come1@0",
    "hold"
   ],
@@ -115,12 +115,17 @@
    "hold"
   ],
   [
-   "El celular ya dice: sobrepeso, grasa al máximo.",
+   "El celular dice: sobrepeso.",
    "clip:cel@0",
    "hold"
   ],
   [
-   "Y así quedó: con panza de verdad.",
+   "Grasa al máximo.",
+   "clip:cel@0",
+   "punch"
+  ],
+  [
+   "Y así quedó: con panza.",
    "clip:remate@0",
    "punch"
   ],
@@ -145,7 +150,7 @@
  "voz_vel": 1.0,
  "voz_gapless": false,
  "lufs": -10,
- "whoosh_cortes": false,
+ "whoosh_cortes": true,
  "estilo": "viral",
  "musica": "funny",
  "zooms": [],
