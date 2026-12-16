@@ -15,6 +15,19 @@ def imagen(desc, path):
             for p in r.json()["candidates"][0]["content"]["parts"]:
                 if "inlineData" in p: open(path, "wb").write(base64.b64decode(p["inlineData"]["data"])); return True
         else: print(r.text[:300])
+    # Respaldo gratis sin llave: Pollinations (FLUX) y el Space FLUX.1-schnell
+    import urllib.parse
+    for url in ["https://image.pollinations.ai/prompt/" + urllib.parse.quote(P) + "?width=1024&height=1024&nologo=true&model=flux&seed=7"]:
+        try:
+            r = requests.get(url, timeout=300); print("pollinations", r.status_code, r.headers.get("content-type"), flush=True)
+            if r.ok and r.headers.get("content-type", "").startswith("image"): open(path, "wb").write(r.content); return True
+        except Exception as e: print("pollinations falla", e)
+    try:
+        c = Client("black-forest-labs/FLUX.1-schnell", verbose=False)
+        img = c.predict(P, 7, False, 1024, 1024, 4, api_name="/infer")
+        img = img[0] if isinstance(img, (list, tuple)) else img
+        shutil.copy(img, path); print("flux space OK", flush=True); return True
+    except Exception as e: print("flux space falla", str(e)[:300])
     return False
 for nombre, desc in L:
     png = f"out/{nombre}.png"
