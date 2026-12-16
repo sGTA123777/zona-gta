@@ -59,7 +59,7 @@ for c in cuts:
     add('whoosh.mp3',c-0.15,1.6)
 add('pop.mp3',0.05,1.0)
 add('impact.mp3',starts[6],1.0); add('scratch.mp3',starts[6]+0.02,0.8); add('laugh.mp3',starts[7]+1.45,0.6)
-add('boom.mp3',starts[9]+0.05,0.8); add('impact.mp3',starts[9]+(39.55-36.75),0.9)
+add('riser.mp3',starts[8]+0.3,0.7); add('boom.mp3',starts[9]+0.05,0.8); add('impact.mp3',starts[9]+(39.55-36.75),0.9)
 fl.append(f"[0:a][m]{''.join(labs)}amix=inputs={2+len(labs)}:normalize=0,alimiter=limit=0.95,loudnorm=I=-12:TP=-1[a]")
 subprocess.run(['ffmpeg','-loglevel','error','-y']+inp+['-filter_complex',';'.join(fl),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',f'{T:.2f}','/tmp/w71/short_71d.mp4'],check=True)
 print([round(s,2) for s in starts],round(T,2))
