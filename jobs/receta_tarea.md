@@ -35,6 +35,9 @@ Error del 71a: el original (2.9M) pega por el diálogo real del juego ("I don't 
 6. Si la revisión de Gemini falla o no responde, córrela otra vez; sin revisión no se manda. Si dice CORREGIR, arregla antes.
 7. Antes de mandar, lee el guion en voz alta (en tu cabeza): ¿lo diría así un youtuber mexicano real? Si suena a IA, reescríbelo.
 
+## ANTES DE MANDAR: COMPÁRALO TÚ CON EL VIRAL (16-dic, Pulines: "se supone que ya hiciste el mejor video")
+Pon lado a lado nuestro Short y el original viral (hoja de cuadros de los dos + transcripción). Califica de 0 a 100 qué tanto le llegamos en: gancho de 0-2 s, que se vea lo que hace gracioso al original (caras/reacciones), remate al final, sonido (SFX, risas, golpes), subtítulos animados y que no se corte. Corrige TODO lo que veas y lo que diga Gemini, y repite hasta llegar a 85 o más. Solo entonces mándalo, con el número y lo que todavía le falta. Pulines no debe tener que pedir mejoras.
+
 ## LA CLAVE (13-dic, aprobado por Pulines; manda sobre lo de abajo si chocan)
 Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27k, perro 21k) suelen tener estas 3 cosas. Son GUÍAS, no requisitos (Pulines, 16-dic): el tema fuerte y reciente manda.
 1. PERSONAJE o referencia que la gente ya conoce al frente (Jason, Lucia, Trevor, CJ/Big Smoke, Tommy, una caricatura famosa...).
