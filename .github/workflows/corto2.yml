@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg >/dev/null
       - env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
-        run: pip install -q requests && GUION=motor/animar/guion2.json python motor/animar/voz.py
+        run: pip install -q requests faster-whisper && GUION=motor/animar/guion2.json python motor/animar/voz.py
       - id: t
         run: echo "total=$(python3 -c "import json;print(json.load(open('out/tiempos.json'))['total'])")" >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
