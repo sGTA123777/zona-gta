@@ -14,8 +14,8 @@ segs=[
  (19.3,20.6,560,False,"¿PATRULLA?",[(0.0,0.7,"METAMOS EN BRONCAS"),(0.7,1.3,"POR ESTO.")],(1.35,0.72),0),
  (25.0,26.0,380,True,"¿FLAMINGO?",[],Z,0),
  (27.45,28.2,615,False,"¿FLAMINGO?",[(0.05,0.75,"SÍ… YA ME")],Z,0),
- (28.2,29.45,615,False,"¿FLAMINGO?",[(0.0,0.6,"QUIERO IR"),(0.6,1.25,"DE AQUÍ, JAY…")],(1.25,1.0),0.4),
- (34.5,36.4,640,True,"¿UN TANQUE?",[],Z,0),
+ (28.2,29.45,615,False,"¿FLAMINGO?",[(0.0,0.6,"QUIERO IR"),(0.6,1.25,"DE AQUÍ, JAY…")],(1.25,1.0),0.8),
+ (35.2,36.4,640,True,"¿UN TANQUE?",[],Z,0),
  (37.0,40.95,640,False,"¿UN TANQUE?",[(0.0,0.9,"¿EN ESTO"),(0.9,1.9,"ME QUIERES LLEVAR?"),(1.9,3.0,"NAH, BRO."),(3.0,3.95,"NO…")],Z,0.6),
 ]
 parts=[];T=0;starts=[]
@@ -26,11 +26,11 @@ for i,(a,b,cx,mute,lab,subs,zoom,hold) in enumerate(segs):
         s,yf=zoom; w2=int(1080*s)//2*2; h2=int(1920*s)//2*2
         vf+=f",scale={w2}:{h2},crop=1080:1920:(iw-1080)/2:(ih-1920)*{yf}"
     vf+=",setsar=1,fps=30"
-    vf+=f",drawtext=fontfile={F}:text='{esc('¿En qué recoges a Lucia')}':fontsize=70:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=150"
-    vf+=f",drawtext=fontfile={F}:text='{esc('al salir de la cárcel?')}':fontsize=70:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=235"
+    if not lab: vf+=f",drawtext=fontfile={F}:text='{esc('¿En qué recoges a Lucia')}':fontsize=70:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=150"
+    if not lab: vf+=f",drawtext=fontfile={F}:text='{esc('al salir de la cárcel?')}':fontsize=70:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=235"
     if lab:
-        pop = "'if(lt(t,0.15),140-t*240,104)'" if (i==0 or segs[i-1][4]!=lab) else "104"
-        vf+=f",drawtext=fontfile={F}:text='{esc(lab)}':fontsize={pop}:fontcolor=yellow:borderw=8:bordercolor=black:x=(w-tw)/2:y=330"
+        pop = "'if(lt(t,0.15),170-t*300,125)'" if (i==0 or segs[i-1][4]!=lab) else "125"
+        vf+=f",drawtext=fontfile={F}:text='{esc(lab)}':fontsize={pop}:fontcolor=yellow:borderw=8:bordercolor=black:x=(w-tw)/2:y=190"
     for (t0,t1,tx) in subs:
         vf+=f",drawtext=fontfile={F}:text='{esc(tx)}':fontsize='if(lt(t-{t0},0.08),max(70+(t-{t0})*300\,70),94)':fontcolor=white:borderw=9:bordercolor=black:x=(w-tw)/2:y=1180:enable='between(t,{t0},{t1})'"
     if hold: vf+=f",tpad=stop_mode=clone:stop_duration={hold}"
@@ -51,7 +51,7 @@ inp=['-i','/tmp/w71/cat3.mp4','-i','/tmp/w71/voz.mp3','-stream_loop','-1','-i','
 fl=["[1]volume=1.5,adelay=150|150[v]","[2]volume=0.13,atrim=0:%.2f[m]"%T]
 k=3; labs=[]
 for c in cuts:
-    inp+=['-i',X+'whoosh.mp3']; fl.append(f"[{k}]volume=1.0,adelay={int(max(0,c-0.15)*1000)}|{int(max(0,c-0.15)*1000)}[s{k}]"); labs.append(f"[s{k}]"); k+=1
+    inp+=['-i',X+'whoosh.mp3']; fl.append(f"[{k}]volume=1.7,adelay={int(max(0,c-0.15)*1000)}|{int(max(0,c-0.15)*1000)}[s{k}]"); labs.append(f"[s{k}]"); k+=1
 for c,f,vol in [(starts[6],'impact.mp3',0.8),(starts[9],'scratch.mp3',0.7),(starts[9]+1.0,'laugh.mp3',0.4),(starts[11]+1.9,'boom.mp3',0.7)]:
     inp+=['-i',X+f]; fl.append(f"[{k}]volume={vol},adelay={int(c*1000)}|{int(c*1000)}[s{k}]"); labs.append(f"[s{k}]"); k+=1
 fl.append(f"[0:a][v][m]{''.join(labs)}amix=inputs={3+len(labs)}:normalize=0,alimiter=limit=0.95,loudnorm=I=-12:TP=-1[a]")
