@@ -122,7 +122,7 @@
   "hook",
   "hook_b"
  ],
- "voz": "orus",
+ "voz": "silverio-el",
  "shots": [
   [
    "Jason no paró de comer.",
@@ -198,7 +198,7 @@
  ],
  "senales": [],
  "juego_vol": 0.12,
- "voz_vel": 1.0,
+ "voz_vel": 1.07,
  "voz_gapless": false,
  "lufs": -10,
  "whoosh_cortes": true,
@@ -212,5 +212,5 @@
  "musica_credito": "",
  "subs": "grupos",
  "quitar_voces": true,
- "reintento": 1
+ "voz_url": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/eBmG1ut6wX7eRfvSe3YI/XdN0ueCOucokqh5JeJ6t/content.mp3?Expires=1797476400&KeyName=assets-cdn-key-1&Signature=ft0edFT4hNbvM41ZKHIigy1W5a4="
 }
