@@ -13,7 +13,17 @@ Responde en español, corto y concreto:
 2. PROBLEMAS con segundo exacto [m:ss]: imagen que no coincide con lo que dice la voz, cuadros negros/oscuros/borrosos, textos o marcas de otros canales, flechas mal puestas, palabras mal pronunciadas, partes aburridas, audio raro.
 3. LO QUE LO HACE SENTIR "IA" y cómo lo haría un editor humano (máx 5 puntos).
 4. VEREDICTO: PUBLICAR o CORREGIR (y qué corregir primero)."""
-body = {"contents": [{"parts": [{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open("/tmp/rev.mp4", "rb").read()).decode()}}, {"text": P}]}]}
+partes = [{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open("/tmp/rev.mp4", "rb").read()).decode()}}]
+# 17-dic (ahorro): si el job trae "original" (link mp4 del viral), Gemini compara los dos en vez de que Claude mire hojas de cuadros
+orig = job.get("original")
+if orig and subprocess.run(f'curl -sfL -o /tmp/orig_raw.mp4 "{orig}" && ffmpeg -v error -y -i /tmp/orig_raw.mp4 -t 90 -vf scale=-2:640 -c:v libx264 -crf 32 -preset veryfast -c:a aac -b:a 64k /tmp/orig.mp4', shell=True).returncode == 0:
+    partes.append({"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open("/tmp/orig.mp4", "rb").read()).decode()}})
+    P += """
+El SEGUNDO video es el ORIGINAL VIRAL en el que nos basamos. Compáralos:
+5. COMPARACIÓN 0-100: qué tanto le llega nuestro Short al original en gancho 0-2 s, que se vea lo que hace gracioso al original (caras/reacciones), remate, sonido (SFX, risas, golpes), subtítulos y que no se corte. Da el número como "PUNTAJE: NN".
+6. LO QUE FALTA para llegar a 85+: lista corta de cambios concretos con segundo exacto."""
+partes.append({"text": P})
+body = {"contents": [{"parts": partes}]}
 txt = "(Gemini no respondió)"
 for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": KEY}, json=body, timeout=600)
