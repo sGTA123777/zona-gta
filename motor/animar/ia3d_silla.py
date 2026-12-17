@@ -29,7 +29,8 @@ SPACES = ["tencent/Hunyuan3D-2.1", "tencent/Hunyuan3D-2", "trellis-community/TRE
 for sp in SPACES:
     print("\n=====", sp)
     try:
-        c = Client(sp, hf_token=TOK, verbose=False)
+        try: c = Client(sp, token=TOK, verbose=False)
+        except TypeError: c = Client(sp, hf_token=TOK, verbose=False)
         api = c.view_api(return_format="dict", print_info=False)
         eps = list(api.get("named_endpoints", {}).keys()); print("endpoints", eps)
         for ep in eps:
