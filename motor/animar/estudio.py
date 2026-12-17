@@ -3,23 +3,38 @@ import os, json, time, requests, re
 H = {"Authorization": "Bearer " + requests.post("https://oauth2.googleapis.com/token", data={"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
      "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30).json()["access_token"]}
 K = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True)
+MODO = open("jobs/estudio.txt").read().split()[1] if len(open("jobs/estudio.txt").read().split()) > 1 else "general"
 Q = ["zackdfilms", "Stupy Doo", "3d animation how it works shorts", "animación 3D cómo funciona", "para qué sirve de verdad animación 3d", "what happens inside 3d animation shorts"]
+if MODO == "stupy":
+    Q = ["para qué sirve de verdad", "no está de adorno animación", "por qué tiene ese hoyito", "cómo funciona por dentro animación", "objetos cotidianos secretos animación 3d"]
 ids = []
 for q in Q:  # 100 unidades cada búsqueda (cuota compartida con el radar: solo 6)
     r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "q": q, "type": "video", "videoDuration": "short",
                      "order": "viewCount", "maxResults": 15}, timeout=30).json()
     ids += [i["id"]["videoId"] for i in r.get("items", [])]; print("busqueda", q, len(r.get("items", [])), r.get("error", {}).get("message", ""))
+if MODO == "stupy":  # videos del propio Stupy Doo (más vistos)
+    ch = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "snippet", "q": "Stupy Doo", "type": "channel", "maxResults": 1}, timeout=30).json()
+    cid = ch["items"][0]["id"]["channelId"]; print("canal stupy", cid, ch["items"][0]["snippet"]["title"])
+    r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "channelId": cid, "type": "video", "order": "viewCount", "maxResults": 25}, timeout=30).json()
+    stupy = [i["id"]["videoId"] for i in r.get("items", [])]; ids = stupy + ids
 ids = list(dict.fromkeys(ids)); vids = []
 for k in range(0, len(ids), 50):
     r = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=H, params={"part": "snippet,statistics,contentDetails", "id": ",".join(ids[k:k + 50])}, timeout=30).json()
     for v in r.get("items", []):
         d = v["contentDetails"]["duration"]; m = re.match(r"PT(?:(\d+)M)?(?:(\d+)S)?", d); s = int(m.group(1) or 0) * 60 + int(m.group(2) or 0) if m else 999
         vids.append({"id": v["id"], "t": v["snippet"]["title"], "c": v["snippet"]["channelTitle"], "v": int(v["statistics"].get("viewCount", 0)), "s": s})
-vids = [v for v in vids if v["s"] <= 75 and v["v"] >= 1_000_000]; vids.sort(key=lambda v: -v["v"])
+vids = [v for v in vids if v["s"] <= 100 and v["v"] >= (300_000 if MODO == "stupy" else 1_000_000)]; vids.sort(key=lambda v: -v["v"])
 sel, porcanal = [], {}
 for v in vids:
-    if porcanal.get(v["c"], 0) < 3 and len(sel) < 14: sel.append(v); porcanal[v["c"]] = porcanal.get(v["c"], 0) + 1
+    lim = 6 if "stupy" in v["c"].lower() else 2
+    if porcanal.get(v["c"], 0) < lim and len(sel) < 16: sel.append(v); porcanal[v["c"]] = porcanal.get(v["c"], 0) + 1
 print("seleccion", [(v["c"], v["v"]) for v in sel])
+PR2 = ("Eres director de arte 3D. Tu trabajo: describir este Short animado con tanto detalle que un artista de Blender pueda REPLICAR su estilo exacto. Español, concreto, máx 320 palabras: "
+      "1) Render: ¿Eevee/Cycles/toon? materiales (brillo, rugosidad), contornos, colores dominantes con HEX aproximados, saturación. "
+      "2) Fondo y escenario: ¿color liso, degradado, cuarto modelado? luces y sombras. 3) Personajes: diseño (proporciones, ojos, boca, extremidades, ropa), cómo se mueven y expresan; ¿hay narrador o personaje que habla? "
+      "4) Objetos: nivel de detalle, ¿realistas o caricatura? 5) Cámara: número de planos, duración media, tipos (macro, cenital, órbita, corte transversal). "
+      "6) Guion segundo a segundo en 5-8 viñetas (qué se ve, qué dice la voz). 7) Voz (tono, velocidad), música, efectos. 8) Texto/subtítulos (fuente, color, posición, animación). "
+      "9) Las 3 cosas que más lo hacen verse profesional.")
 PR = ("Eres director de animación 3D. Mira este Short viral completo y responde en español, breve y concreto (máx 220 palabras): "
       "1) Estilo visual exacto (tipo de render, materiales, colores, fondo, iluminación). 2) Personajes: ¿hay? ¿cómo son y cómo se animan? "
       "3) Número de planos y duración promedio por plano; movimientos de cámara. 4) Qué pasa en los primeros 2 segundos (gancho). "
@@ -36,12 +51,29 @@ def gem(parts, tries=3):
     return "(sin respuesta)"
 notas = []
 for v in sel:
-    t = gem([{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + v["id"]}}, {"text": PR}])
+    t = gem([{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + v["id"]}}, {"text": PR2 if MODO == "stupy" else PR}])
     notas.append(f"### {v['c']} — {v['t']} ({v['v']:,} vistas, {v['s']} s)\nhttps://youtube.com/shorts/{v['id']}\n\n{t}\n")
     print("visto", v["c"], v["v"], flush=True); time.sleep(8)
-sint = gem([{"text": "Estos son análisis de Shorts animados virales (millones de vistas). Sintetiza en español: "
+if MODO == "stupy":
+    sint = gem([{"text": "Estos son análisis detallados de Shorts de Stupy Doo y canales parecidos. Escribe en español una GUÍA DE ESTILO para replicarlo en Blender: "
+                 "A) estilo visual exacto (render, materiales, paleta con HEX, fondos, luz); B) diseño de personaje si hay (proporciones, ojos, cómo se anima); "
+                 "C) cámara y montaje (planos por video, duración, tipos); D) estructura de guion segundo a segundo típica; E) sonido; F) texto en pantalla; "
+                 "G) qué los diferencia de un video barato; H) 15 temas de su tipo que funcionaron. Sé muy concreto.\n\n" + "\n".join(notas)}])
+else: sint = gem([{"text": "Estos son análisis de Shorts animados virales (millones de vistas). Sintetiza en español: "
              "A) las 12 reglas comunes más importantes para que un Short animado 3D se vea profesional y se vuelva viral; "
              "B) qué estilo visual concreto conviene copiar si el video se hace con Blender por código, sin animador humano (personajes simples o sin personajes); "
              "C) los 10 errores que lo hacen verse barato o 'hecho con IA'; D) 10 ideas de temas que funcionaron. Sé concreto.\n\n" + "\n".join(notas)}])
+try:
+    from PIL import Image
+    import io
+    ims = []
+    for v in sel:
+        b = requests.get(f"https://i.ytimg.com/vi/{v['id']}/hq720.jpg", timeout=30)
+        if not b.ok: b = requests.get(f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", timeout=30)
+        ims.append(Image.open(io.BytesIO(b.content)).convert("RGB").resize((480, 270)))
+    hoja = Image.new("RGB", (480 * 4, 270 * ((len(ims) + 3) // 4)))
+    for k, im in enumerate(ims): hoja.paste(im, (480 * (k % 4), 270 * (k // 4)))
+    hoja.save("out/miniaturas.jpg", quality=85)
+except Exception as e: print("miniaturas falla", e)
 open("out/estudio.md", "w").write("# Estudio de Shorts animados virales\n\n## Síntesis\n\n" + sint + "\n\n## Cada video\n\n" + "\n".join(notas))
 print(sint[:3000])
