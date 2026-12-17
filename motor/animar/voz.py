@@ -25,7 +25,7 @@ def interactions(model):
     print("tts", model, r.status_code, r.text[:160] if r.status_code != 200 else "", flush=True)
     return buscar(r.json()) if r.status_code == 200 else None
 def generate(model):
-    body = {"contents": [{"parts": [{"text": ESTILO + "\nSay it exactly like that:\n" + TXT}]}],
+    body = {"contents": [{"parts": [{"text": "Say in a fun, energetic, playful way, like a friend telling a crazy fact:\n" + TXT}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOZ}}}}}
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", headers={"x-goog-api-key": key}, json=body, timeout=300)
     print("tts", model, r.status_code, r.text[:160] if r.status_code != 200 else "", flush=True)

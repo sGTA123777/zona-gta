@@ -1,12 +1,15 @@
 # Junta las voces en inglés y español en los mismos tiempos de plano (el más largo de los dos por frase).
 import json, subprocess
-E = json.load(open("out_en/tiempos.json")); S = json.load(open("out_es/tiempos.json"))
+import os
+E = json.load(open("out_en/tiempos.json"))
+# sin voz en español todavía: se deja espacio para meterla después (el español es ~15 % más largo)
+S = json.load(open("out_es/tiempos.json")) if os.path.exists("out_es/tiempos.json") else {"inicios": E["inicios"], "duraciones": [d * 1.15 for d in E["duraciones"]]}
 n = len(E["inicios"]); slots = []; t = 0.0
 for i in range(n):
     slots.append(round(t, 3)); t += max(E["duraciones"][i], S["duraciones"][i]) + 0.3
 total = round(t + 0.5, 3)
 json.dump({"inicios": slots, "total": total, "duraciones": [max(a, b) for a, b in zip(E["duraciones"], S["duraciones"])]}, open("out/tiempos.json", "w"))
-for L, T in (("en", E), ("es", S)):
+for L, T in [(l, t) for l, t in (("en", E), ("es", S)) if os.path.exists(f"out_{l}/voz.wav")]:
     ins, fil = "", ""
     for i in range(n):
         a = T["inicios"][i]; d = T["duraciones"][i] + 0.06

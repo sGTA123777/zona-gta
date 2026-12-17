@@ -18,8 +18,7 @@ jobs:
       - env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
         run: |
           pip install -q requests faster-whisper
-          GUION=motor/animar/guion3_en.json python motor/animar/voz.py && mv out out_en
-          GUION=motor/animar/guion3_es.json python motor/animar/voz.py && mv out out_es
+          for L in $(cut -d' ' -f2- jobs/corto3.txt); do GUION=motor/animar/guion3_$L.json python motor/animar/voz.py && mv out out_$L; done
           mkdir -p out && python motor/animar/mezclar.py
       - id: t
         run: echo "total=$(python3 -c "import json;print(json.load(open('out/tiempos.json'))['total'])")" >> $GITHUB_OUTPUT
@@ -59,7 +58,8 @@ jobs:
         run: curl -sSfL -o /tmp/musica.mp3 "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3" || echo "sin música"
       - name: armar en inglés y en español
         run: |
-          for L in en es; do
+          ffmpeg -v error -y -framerate 24 -start_number 0 -i frames/f_%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p limpio.mp4
+          for L in $(cut -d' ' -f2- jobs/corto3.txt); do
             mkdir -p w_$L/out
             cp out_$L/voz_fit.wav w_$L/out/voz.wav; cp out_$L/tiempos_fit.json w_$L/out/tiempos.json; cp out/sfx.json w_$L/out/
             ln -s $PWD/frames w_$L/frames; ln -s $PWD/motor w_$L/motor
@@ -68,7 +68,8 @@ jobs:
           done
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          T=corto3-$(head -1 jobs/corto3.txt | tr -d '[:space:]')
+          T=corto3-$(cut -d' ' -f1 jobs/corto3.txt)
           gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
-          cp out_en/voz.wav voz_en.wav; cp out_es/voz.wav voz_es.wav; cp out_en/tiempos.json tiempos_en.json; cp out_es/tiempos.json tiempos_es.json
-          gh release create $T silla_en.mp4 silla_es.mp4 out/tiempos.json voz_en.wav voz_es.wav tiempos_en.json tiempos_es.json -t "$T" -n "Short caricatura 3D (inglés y español)" -R ${{ github.repository }}
+          F="limpio.mp4 out/tiempos.json out/sfx.json"
+          for L in $(cut -d' ' -f2- jobs/corto3.txt); do cp out_$L/voz.wav voz_$L.wav; F="$F silla_$L.mp4 voz_$L.wav"; done
+          gh release create $T $F -t "$T" -n "Short caricatura 3D" -R ${{ github.repository }} -t "$T" -n "Short caricatura 3D (inglés y español)" -R ${{ github.repository }}
