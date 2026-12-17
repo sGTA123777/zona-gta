@@ -15,10 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg >/dev/null
+      - id: prev
+        run: echo "run=$(cat jobs/corto3_reusar.txt 2>/dev/null | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+      - if: steps.prev.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with: {name: voz, path: prev/, run-id: '${{ steps.prev.outputs.run }}', github-token: '${{ github.token }}'}
       - env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
         run: |
           pip install -q requests faster-whisper
-          for L in $(cut -d' ' -f2- jobs/corto3.txt); do GUION=motor/animar/guion3_$L.json python motor/animar/voz.py && mv out out_$L; done
+          for L in $(cut -d' ' -f2- jobs/corto3.txt); do
+            if [ -f prev/out_$L/voz.wav ]; then cp -r prev/out_$L out_$L; echo "voz $L reusada"; continue; fi
+            GUION=motor/animar/guion3_$L.json python motor/animar/voz.py && mv out out_$L
+          done
           mkdir -p out && python motor/animar/mezclar.py
       - id: t
         run: echo "total=$(python3 -c "import json;print(json.load(open('out/tiempos.json'))['total'])")" >> $GITHUB_OUTPUT
