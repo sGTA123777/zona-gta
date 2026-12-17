@@ -6,20 +6,11 @@
  "brutas": {
   "g4": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/g4.mp4",
   "g5": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/g5.mp4",
-  "com": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/com.mp4"
+  "com": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/com.mp4",
+  "lu": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/lu.mp4"
  },
  "tomas": {
   "hook": [
-   "g4",
-   27.4,
-   600,
-   0,
-   600,
-   1.8,
-   "",
-   "panel"
-  ],
-  "hook_b": [
    "g5",
    75.5,
    1000,
@@ -29,12 +20,22 @@
    "",
    "panel"
   ],
+  "hook_b": [
+   "g4",
+   27.4,
+   600,
+   0,
+   720,
+   1.8,
+   "",
+   "panel"
+  ],
   "logo": [
    "com",
    38.3,
    960,
-   70,
-   780,
+   130,
+   820,
    2.6,
    "",
    "panel"
@@ -44,7 +45,7 @@
    7.5,
    600,
    0,
-   600,
+   720,
    3.0,
    "",
    "panel"
@@ -60,21 +61,21 @@
    "panel"
   ],
   "app": [
-   "com",
-   35.6,
-   1150,
-   70,
-   780,
+   "lu",
+   7.2,
+   1110,
+   0,
+   1080,
    1.3,
    "",
    "panel"
   ],
   "entrega": [
    "com",
-   0.6,
-   1100,
-   70,
-   780,
+   2.2,
+   970,
+   130,
+   820,
    1.8,
    "",
    "panel"
@@ -83,8 +84,8 @@
    "com",
    32.0,
    1290,
-   70,
-   780,
+   130,
+   820,
    2.2,
    "",
    "panel"
@@ -94,7 +95,7 @@
    25.6,
    600,
    0,
-   600,
+   720,
    1.6,
    "",
    "panel"
@@ -180,5 +181,6 @@
  "subs": "grupos",
  "quitar_voces": true,
  "permitir_baja_calidad": true,
- "cierre": "sin CTA (A/B)"
+ "cierre": "sin CTA (A/B)",
+ "permitir_borroso": true
 }
