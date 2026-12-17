@@ -194,14 +194,16 @@ def plano(i, u, D):
         camara((1.75 + temblor, -1.15, 1.25), (0, -0.08, 0.72), 44)
     elif i == 4:  # el aire sale por los hoyos y la de arriba se despega con rebote
         for k in range(4): ver(sillas[k], (0, -k * 0.028, k * 0.06))
-        lev = e_out_back((u - 0.45) / 0.55, 1.6)
-        ver(sillas[4], (0, -4 * 0.028 - 0.0 * lev, 4 * 0.06 + 0.55 * lev), (math.radians(-6 * lev), 0, 0))
+        # sube con rebote, se va a un lado y aterriza en el piso
+        lev = e_out_back((u - 0.45) / 0.55, 1.6); lado = e_in_out((u - 1.15) / 0.55); baja = e_in((u - 1.4) / 0.35)
+        z = (4 * 0.06 + 0.55 * lev) * (1 - baja) if u < 1.75 else 0.0
+        ver(sillas[4], (0.1 * lado, -4 * 0.028 - 0.5 * lado, z), (math.radians(-6 * lev * (1 - lado)), 0, 0), sz=squash(u, 1.75, 0.2))
         for j, p in enumerate(puffs):
             kk = cl((u - 0.05 * j) / 1.0)
             if kk <= 0: continue
             base = Vector((0, -min(j, 3) * 0.028, min(j, 3) * 0.06)) + HOYO
-            ver(p, base + Vector((0.05 * math.sin(j * 2.1), 0.18 + 0.55 * e_out(kk), 0.08 * kk + 0.03 * j)), sxy=0.4 + 1.1 * e_out_back(kk), sz=0.4 + 1.1 * e_out_back(kk))
-        camara((2.1, -1.2, 1.4), (0, 0.3, 0.85), 38)
+            ver(p, base + Vector((0.05 * math.sin(j * 2.1), 0.12 + 0.32 * e_out(kk), 0.08 * kk + 0.03 * j)), sxy=0.4 + 1.1 * e_out_back(kk), sz=0.4 + 1.1 * e_out_back(kk))
+        camara((2.4, -1.5, 1.5), (0, 0.0, 0.72), 30)
     elif i == 5:  # viento y lluvia pasan por el hoyo; la silla apenas se mece
         ver(sillas[0], (0, 0, 0), (math.radians(1.5 * math.sin(u * 5)), 0, 0))
         for j, r in enumerate(rayas):
