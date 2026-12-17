@@ -7,15 +7,16 @@ MODO = open("jobs/estudio.txt").read().split()[1] if len(open("jobs/estudio.txt"
 Q = ["zackdfilms", "Stupy Doo", "3d animation how it works shorts", "animación 3D cómo funciona", "para qué sirve de verdad animación 3d", "what happens inside 3d animation shorts"]
 if MODO == "stupy":
     Q = ["para qué sirve de verdad", "no está de adorno animación", "por qué tiene ese hoyito", "cómo funciona por dentro animación", "objetos cotidianos secretos animación 3d"]
+if MODO == "escenario": Q = []
 ids = []
 for q in Q:  # 100 unidades cada búsqueda (cuota compartida con el radar: solo 6)
     r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "q": q, "type": "video", "videoDuration": "short",
                      "order": "viewCount", "maxResults": 15}, timeout=30).json()
     ids += [i["id"]["videoId"] for i in r.get("items", [])]; print("busqueda", q, len(r.get("items", [])), r.get("error", {}).get("message", ""))
-if MODO == "stupy":  # videos del propio Stupy Doo (más vistos)
+if MODO in ("stupy", "escenario"):  # videos del propio Stupy Doo
     ch = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "snippet", "q": "Stupy Doo", "type": "channel", "maxResults": 1}, timeout=30).json()
     cid = ch["items"][0]["id"]["channelId"]; print("canal stupy", cid, ch["items"][0]["snippet"]["title"])
-    r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "channelId": cid, "type": "video", "order": "viewCount", "maxResults": 25}, timeout=30).json()
+    r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "channelId": cid, "type": "video", "order": "date" if MODO == "escenario" else "viewCount", "maxResults": 25}, timeout=30).json()
     stupy = [i["id"]["videoId"] for i in r.get("items", [])]; ids = stupy + ids
 ids = list(dict.fromkeys(ids)); vids = []
 for k in range(0, len(ids), 50):
@@ -23,10 +24,11 @@ for k in range(0, len(ids), 50):
     for v in r.get("items", []):
         d = v["contentDetails"]["duration"]; m = re.match(r"PT(?:(\d+)M)?(?:(\d+)S)?", d); s = int(m.group(1) or 0) * 60 + int(m.group(2) or 0) if m else 999
         vids.append({"id": v["id"], "t": v["snippet"]["title"], "c": v["snippet"]["channelTitle"], "v": int(v["statistics"].get("viewCount", 0)), "s": s})
-vids = [v for v in vids if v["s"] <= 100 and v["v"] >= (300_000 if MODO == "stupy" else 1_000_000)]; vids.sort(key=lambda v: -v["v"])
+vids = [v for v in vids if v["s"] <= 100 and v["v"] >= {"stupy": 300_000, "escenario": 0}.get(MODO, 1_000_000)]
+if MODO != "escenario": vids.sort(key=lambda v: -v["v"])
 sel, porcanal = [], {}
 for v in vids:
-    lim = 6 if "stupy" in v["c"].lower() else 2
+    lim = (10 if MODO == "escenario" else 6) if "stupy" in v["c"].lower() else 2
     if porcanal.get(v["c"], 0) < lim and len(sel) < 16: sel.append(v); porcanal[v["c"]] = porcanal.get(v["c"], 0) + 1
 print("seleccion", [(v["c"], v["v"]) for v in sel])
 PR2 = ("Eres director de arte 3D. Tu trabajo: describir este Short animado con tanto detalle que un artista de Blender pueda REPLICAR su estilo exacto. Español, concreto, máx 320 palabras: "
@@ -49,12 +51,19 @@ def gem(parts, tries=3):
             if t.strip(): return t
         print(m, r.status_code, r.text[:150]); time.sleep(10)
     return "(sin respuesta)"
+PR3 = ("Eres director de arte 3D. Este es un Short reciente de Stupy Doo. Describe SOLO lo necesario para replicar en Blender su ESCENARIO y presentación del objeto, en español, concreto, máx 250 palabras: "
+       "1) Dónde está el objeto: ¿fondo liso/degradado (color HEX), estudio infinito, cuarto, exterior? ¿qué piso/superficie? ¿qué hay alrededor? "
+       "2) Luz: dirección, dureza de sombras, color, ¿hora del día? 3) ¿Realista o caricatura? materiales del objeto y del fondo. "
+       "4) Cámara: ángulos y movimientos típicos (órbita, acercamiento, vista cenital, corte), cuántos planos. "
+       "5) Cómo aparece y se explica el objeto (flechas, texto, piezas que se separan, mano o personaje). 6) Texto en pantalla (fuente, color, posición).")
 notas = []
 for v in sel:
-    t = gem([{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + v["id"]}}, {"text": PR2 if MODO == "stupy" else PR}])
+    t = gem([{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + v["id"]}}, {"text": {"stupy": PR2, "escenario": PR3}.get(MODO, PR)}])
     notas.append(f"### {v['c']} — {v['t']} ({v['v']:,} vistas, {v['s']} s)\nhttps://youtube.com/shorts/{v['id']}\n\n{t}\n")
     print("visto", v["c"], v["v"], flush=True); time.sleep(8)
-if MODO == "stupy":
+if MODO == "escenario":
+    sint = gem([{"text": "Estos son análisis de los Shorts más recientes de Stupy Doo. En español: A) ¿hay un ESCENARIO que repite casi siempre? descríbelo con precisión para construirlo en Blender (fondo, piso, colores HEX, luz, realismo, cámara). B) variantes que usa según el tema y con qué frecuencia. C) cómo presenta el objeto paso a paso. D) lista de cada video: título y escenario en una línea.\n\n" + "\n".join(notas)}])
+elif MODO == "stupy":
     sint = gem([{"text": "Estos son análisis detallados de Shorts de Stupy Doo y canales parecidos. Escribe en español una GUÍA DE ESTILO para replicarlo en Blender: "
                  "A) estilo visual exacto (render, materiales, paleta con HEX, fondos, luz); B) diseño de personaje si hay (proporciones, ojos, cómo se anima); "
                  "C) cámara y montaje (planos por video, duración, tipos); D) estructura de guion segundo a segundo típica; E) sonido; F) texto en pantalla; "
