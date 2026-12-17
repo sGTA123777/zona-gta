@@ -113,17 +113,19 @@ nt.nodes["Background"].inputs[1].default_value = 1.1
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), 0, math.radians(-35))); sol = bpy.context.object
 sol.data.energy = 4.5; sol.data.angle = math.radians(2.0); sol.data.color = (1.0, 0.95, 0.86)
 
-def avivar(mat, sat=1.25, val=1.25):  # pasto más verde y brillante (como el de Stupy Doo)
-    if not mat or not mat.use_nodes: return
+AVIVADOS = set()
+def avivar(mat, sat=1.2, val=1.0):  # pasto más verde (como el de Stupy Doo), una sola vez por material
+    if not mat or not mat.use_nodes or mat.name in AVIVADOS: return
+    AVIVADOS.add(mat.name)
     nt = mat.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not b or not b.inputs["Base Color"].links: return
     src = b.inputs["Base Color"].links[0].from_socket; hs = nt.nodes.new("ShaderNodeHueSaturation")
-    hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val; hs.inputs["Hue"].default_value = 0.51
+    hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val; hs.inputs["Hue"].default_value = 0.5
     nt.links.new(src, hs.inputs["Color"]); nt.links.new(hs.outputs[0], b.inputs["Base Color"])
 
 m_tierra = textura("tierra", ["aerial_grass_rock", "forest_ground_04", "brown_mud_leaves_01"], ["grass"], escala=1.5)
-avivar(m_tierra, 1.3, 1.1)
-m_madera = textura("madera", ["wood_planks", "weathered_brown_planks", "brown_planks_03", "wood_planks_grey"], ["wood"], escala=1.0)
+avivar(m_tierra, 1.25, 1.0)
+m_madera = textura("madera", ["brown_planks_03", "weathered_brown_planks", "wood_planks"], ["wood"], escala=1.0)
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0)); suelo = bpy.context.object; suelo.data.materials.append(m_tierra)
 
 # pasto real por todo el jardín (más denso cerca de la cámara)
