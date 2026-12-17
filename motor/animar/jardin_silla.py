@@ -226,27 +226,28 @@ if FIJAS:
     pila = [copia((0, atras * 0.01 * k, 0.075 * k)) for k in (1, 2)]
     # 3) agua de lluvia: charco que se junta alrededor del hoyo + chorrito que cae por abajo + gotas
     agua = bpy.data.materials.new("agua"); agua.use_nodes = True; ba = agua.node_tree.nodes["Principled BSDF"]
-    ba.inputs["Base Color"].default_value = (0.3, 0.58, 0.92, 1); ba.inputs["Roughness"].default_value = 0.05; ba.inputs["IOR"].default_value = 1.33
-    ba.inputs["Transmission Weight"].default_value = 0.6
+    ba.inputs["Base Color"].default_value = (0.55, 0.75, 0.97, 1); ba.inputs["Roughness"].default_value = 0.03; ba.inputs["IOR"].default_value = 1.33
+    ba.inputs["Transmission Weight"].default_value = 0.85
     bvhw = BVHTree.FromObject(silla, bpy.context.evaluated_depsgraph_get())  # (local; se transforma abajo)
-    nivel = bajo.z + 0.006
+    # película de agua pegada al asiento alrededor del hoyo (escurriendo hacia él): cada vértice se apoya en la superficie real
     import bmesh
-    N = 72; radios = []
-    for k in range(N):
-        t = 2 * math.pi * k / N; r = 0.022
-        while r < 0.11:
-            h = bvhw.ray_cast(Vector((bajo.x + r * math.cos(t), bajo.y + r * math.sin(t), 0.75)), Vector((0, 0, -1)))
-            if h[0] is None or h[0].z > nivel - 0.001: break
-            r += 0.002
-        radios.append(r)
-    for _ in range(4): radios = [(radios[k - 1] + 2 * radios[k] + radios[(k + 1) % N]) / 4 for k in range(N)]
-    me = bpy.data.meshes.new("charco"); bm = bmesh.new()
-    fuera = [bm.verts.new((radios[k] * math.cos(2 * math.pi * k / N), radios[k] * math.sin(2 * math.pi * k / N), 0)) for k in range(N)]
-    dentro = [bm.verts.new((0.02 * math.cos(2 * math.pi * k / N), 0.02 * math.sin(2 * math.pi * k / N), 0)) for k in range(N)]
-    for k in range(N): bm.faces.new((dentro[k], dentro[(k + 1) % N], fuera[(k + 1) % N], fuera[k]))
+    N, ANILLOS = 72, 10
+    me = bpy.data.meshes.new("charco"); bm = bmesh.new(); filas = []
+    borde = [0.045 + 0.012 * math.sin(3 * (2 * math.pi * k / N) + 1.3) + 0.006 * math.sin(7 * (2 * math.pi * k / N)) for k in range(N)]
+    for a_ in range(ANILLOS + 1):
+        f_ = a_ / ANILLOS; fila = []
+        for k in range(N):
+            t = 2 * math.pi * k / N; r = 0.0195 + (borde[k] - 0.0195) * f_
+            x, y = bajo.x + r * math.cos(t), bajo.y + r * math.sin(t)
+            h = bvhw.ray_cast(Vector((x, y, 0.75)), Vector((0, 0, -1)))
+            z = (h[0].z if h[0] is not None and h[0].z > 0.3 else bajo.z) + 0.0015
+            fila.append(bm.verts.new((x, y, z)))
+        filas.append(fila)
+    for a_ in range(ANILLOS):
+        for k in range(N): bm.faces.new((filas[a_][k], filas[a_][(k + 1) % N], filas[a_ + 1][(k + 1) % N], filas[a_ + 1][k]))
     bm.to_mesh(me); bm.free(); charco = bpy.data.objects.new("charco", me); sc.collection.objects.link(charco)
-    charco.location = (bajo.x, bajo.y, nivel); print("CHARCO radio medio", sum(radios) / N)
-    sol_ = charco.modifiers.new("grosor", "SOLIDIFY"); sol_.thickness = 0.003; sol_.offset = -1
+    for o in bpy.context.selected_objects: o.select_set(False)
+    bpy.context.view_layer.objects.active = charco; charco.select_set(True)
     charco.data.materials.append(agua); charco.parent = silla; charco.matrix_parent_inverse.identity()
     bpy.ops.object.shade_smooth()
     agua_objs = [charco]
