@@ -1,2 +1,1 @@
-escritorio_pluma
-# v2
+fijas_pluma

@@ -146,10 +146,10 @@ for pref, pal, loc, rz in [(["desk_lamp_arm_01", "desk_lamp"], ["lamp"], (-0.35,
 
 # aire estilizado (estilo Stupy Doo): tubitos azul claro que brillan
 aire = bpy.data.materials.new("aire"); aire.use_nodes = True; na = aire.node_tree; na.nodes.clear()
-oa = na.nodes.new("ShaderNodeOutputMaterial"); ea = na.nodes.new("ShaderNodeEmission"); ea.inputs[0].default_value = (0.55, 0.85, 1.0, 1); ea.inputs[1].default_value = 6.0
-tr = na.nodes.new("ShaderNodeBsdfTransparent"); mx = na.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.55
+oa = na.nodes.new("ShaderNodeOutputMaterial"); ea = na.nodes.new("ShaderNodeEmission"); ea.inputs[0].default_value = (0.25, 0.7, 1.0, 1); ea.inputs[1].default_value = 2.2
+tr = na.nodes.new("ShaderNodeBsdfTransparent"); mx = na.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.6
 na.links.new(tr.outputs[0], mx.inputs[1]); na.links.new(ea.outputs[0], mx.inputs[2]); na.links.new(mx.outputs[0], oa.inputs[0])
-def linea_aire(puntos, grosor=0.0009):
+def linea_aire(puntos, grosor=0.0005):
     cu = bpy.data.curves.new("aire", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = grosor; cu.bevel_resolution = 4; cu.use_fill_caps = True
     sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(puntos) - 1)
     for b, p in zip(sp.bezier_points, puntos): b.co = p; b.handle_left_type = b.handle_right_type = 'AUTO'
@@ -160,8 +160,8 @@ lado = Vector((-eje.y, eje.x, 0)).normalized(); arriba = Vector((0, 0, 1))
 HT, HC = P["hoyo_tapa"], P["hoyo_cuerpo"]
 aire_tapa = [linea_aire([HT + eje * 0.02 + lado * dy, HT + eje * 0.004 + lado * dy * 0.3, HT - eje * 0.006, HT - eje * 0.02 + lado * dy * 0.6 + arriba * dz, HT - eje * 0.035 + lado * dy * 1.3 + arriba * dz * 2])
              for dy, dz in [(0.0, 0.003), (0.004, 0.0005), (-0.004, 0.0015)]]
-aire_cuerpo = [linea_aire([HC + arriba * 0.03 + lado * dy - eje * 0.01, HC + arriba * 0.012 + lado * dy * 0.4, HC + arriba * 0.001, HC - arriba * 0.0015 + eje * 0.003], 0.0008)
-               for dy in (0.0, 0.004, -0.004)]
+aire_cuerpo = [linea_aire([HC + arriba * 0.022 + lado * dy + eje * dx, HC + arriba * 0.009 + lado * dy * 0.45 + eje * dx * 0.45, HC + arriba * 0.0015, HC - arriba * 0.0012], 0.00045)
+               for dy, dx in ((0.0, -0.006), (0.005, 0.002), (-0.005, 0.003), (0.002, 0.007))]
 def mostrar(*grupos):
     for o in aire_tapa + aire_cuerpo: o.hide_render = True
     for g in grupos:
