@@ -100,6 +100,7 @@ sc.cycles.transmission_bounces = 16; sc.cycles.max_bounces = 16
 sc.render.resolution_x = W; sc.render.resolution_y = H; sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
+sc.view_settings.exposure = -0.4
 random.seed(4)
 hd = elegir("hdris", ["small_empty_room_1", "small_empty_room_3", "brown_photostudio_02"], ["indoor"])
 USADOS.append(("hdri", hd)); fh = S.get(f"{API}/files/{hd}", timeout=60).json(); hp = bajar(fh["hdri"]["2k"]["hdr"]["url"])
@@ -107,9 +108,9 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree
 env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hp); nt.links.new(env.outputs[0], nt.nodes["Background"].inputs[0])
 nt.nodes["Background"].inputs[1].default_value = 0.8
 # luz de ventana: área grande, cálida, de lado y atrás + rebote suave
-bpy.ops.object.light_add(type='AREA', location=(-0.9, 0.9, 0.9)); ven = bpy.context.object; ven.data.size = 1.2; ven.data.energy = 220; ven.data.color = (1.0, 0.92, 0.8)
+bpy.ops.object.light_add(type='AREA', location=(-0.9, 0.9, 0.9)); ven = bpy.context.object; ven.data.size = 1.2; ven.data.energy = 120; ven.data.color = (1.0, 0.92, 0.8)
 ven.rotation_euler = (Vector((0, 0, 0)) - ven.location).to_track_quat('-Z', 'Y').to_euler()
-bpy.ops.object.light_add(type='AREA', location=(0.6, -0.8, 0.7)); reb = bpy.context.object; reb.data.size = 1.0; reb.data.energy = 35; reb.data.color = (0.85, 0.9, 1.0)
+bpy.ops.object.light_add(type='AREA', location=(0.6, -0.8, 0.7)); reb = bpy.context.object; reb.data.size = 1.0; reb.data.energy = 20; reb.data.color = (0.85, 0.9, 1.0)
 reb.rotation_euler = (Vector((0, 0, 0)) - reb.location).to_track_quat('-Z', 'Y').to_euler()
 
 m_mesa = textura("mesa", ["wood_table_001", "wood_table_worn", "oak_veneer_01", "plywood"], ["wood"], escala=1.2)
@@ -131,24 +132,24 @@ pasta = bpy.data.materials.new("pasta"); pasta.use_nodes = True; pasta.node_tree
 caja("pasta", (0.215, 0.285, 0.003), (0.06, 0.04, 0.0015), pasta, 0.0015)
 hojas = caja("hojas", (0.205, 0.275, 0.007), (0.06, 0.04, 0.0065), papel, 0.001)
 # la pluma sobre el cuaderno, un poco girada
-P = pluma.hacer(); P["raiz"].location.z += 0.0095; P["raiz"].rotation_euler.z = math.radians(-12)
+P = pluma.hacer(); P["raiz"].location.x += 0.0; P["raiz"].location.y -= 0.2; P["raiz"].rotation_euler.z = math.radians(-12)
 bpy.context.view_layer.update()
 R = P["raiz"].matrix_world; L = P["raiz"].matrix_world.inverted()
 # recalcular hoyos con la pluma ya colocada
 P["hoyo_tapa"] = R @ Vector((0, 0, -0.0162)); P["hoyo_cuerpo"] = R @ Vector((-0.0039, 0, 0.07)); eje = (R.to_3x3() @ Vector((0, 0, 1))).normalized()
 # utilería de librería (borrosa atrás)
 for pref, pal, loc, rz in [(["desk_lamp_arm_01", "desk_lamp"], ["lamp"], (-0.35, 0.42, 0.0), 0.6), (["potted_plant_02", "potted_plant_01"], ["potted"], (0.42, 0.45, 0.0), 0),
-                           (["book_encyclopedia_set_01", "books"], ["book"], (0.1, 0.5, 0.0), 0.1), (["coffee_cup", "ceramic_mug_01", "mug"], ["mug"], (0.32, 0.12, 0.0), 0)]:
+                           (["book_encyclopedia_set_01", "books"], ["book"], (0.1, 0.5, 0.0), 0.1)]:
     try:
         r, nv = modelo(pref, pal); r.location = loc; r.rotation_euler = (0, 0, rz)
     except BaseException as e: print("UTILERIA FALLÓ", pref, e)
 
 # aire estilizado (estilo Stupy Doo): tubitos azul claro que brillan
 aire = bpy.data.materials.new("aire"); aire.use_nodes = True; na = aire.node_tree; na.nodes.clear()
-oa = na.nodes.new("ShaderNodeOutputMaterial"); ea = na.nodes.new("ShaderNodeEmission"); ea.inputs[0].default_value = (0.55, 0.85, 1.0, 1); ea.inputs[1].default_value = 4.0
-tr = na.nodes.new("ShaderNodeBsdfTransparent"); mx = na.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.75
+oa = na.nodes.new("ShaderNodeOutputMaterial"); ea = na.nodes.new("ShaderNodeEmission"); ea.inputs[0].default_value = (0.55, 0.85, 1.0, 1); ea.inputs[1].default_value = 6.0
+tr = na.nodes.new("ShaderNodeBsdfTransparent"); mx = na.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.55
 na.links.new(tr.outputs[0], mx.inputs[1]); na.links.new(ea.outputs[0], mx.inputs[2]); na.links.new(mx.outputs[0], oa.inputs[0])
-def linea_aire(puntos, grosor=0.0007):
+def linea_aire(puntos, grosor=0.0009):
     cu = bpy.data.curves.new("aire", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = grosor; cu.bevel_resolution = 4; cu.use_fill_caps = True
     sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(puntos) - 1)
     for b, p in zip(sp.bezier_points, puntos): b.co = p; b.handle_left_type = b.handle_right_type = 'AUTO'
@@ -158,8 +159,8 @@ def linea_aire(puntos, grosor=0.0007):
 lado = Vector((-eje.y, eje.x, 0)).normalized(); arriba = Vector((0, 0, 1))
 HT, HC = P["hoyo_tapa"], P["hoyo_cuerpo"]
 aire_tapa = [linea_aire([HT + eje * 0.02 + lado * dy, HT + eje * 0.004 + lado * dy * 0.3, HT - eje * 0.006, HT - eje * 0.02 + lado * dy * 0.6 + arriba * dz, HT - eje * 0.035 + lado * dy * 1.3 + arriba * dz * 2])
-             for dy, dz in [(0.0, 0.002), (0.0025, 0.0005), (-0.0025, 0.001)]]
-aire_cuerpo = [linea_aire([HC + arriba * 0.03 + lado * dy - eje * 0.01, HC + arriba * 0.012 + lado * dy * 0.4, HC + arriba * 0.001, HC - arriba * 0.0015 + eje * 0.003], 0.0005)
+             for dy, dz in [(0.0, 0.003), (0.004, 0.0005), (-0.004, 0.0015)]]
+aire_cuerpo = [linea_aire([HC + arriba * 0.03 + lado * dy - eje * 0.01, HC + arriba * 0.012 + lado * dy * 0.4, HC + arriba * 0.001, HC - arriba * 0.0015 + eje * 0.003], 0.0008)
                for dy in (0.0, 0.004, -0.004)]
 def mostrar(*grupos):
     for o in aire_tapa + aire_cuerpo: o.hide_render = True
@@ -168,10 +169,10 @@ def mostrar(*grupos):
 
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.001
 foco = bpy.data.objects.new("foco", None); sc.collection.objects.link(foco); cam.data.dof.use_dof = True; cam.data.dof.focus_object = foco
-FIJAS_T = [("pluma1_tapa", [], HT - eje * 0.07 + lado * 0.035 + arriba * 0.03, HT, HT, 85, 2.8),
-           ("pluma2_aire", [aire_tapa], HT - eje * 0.08 + lado * 0.05 + arriba * 0.045, HT - eje * 0.012, HT, 70, 4.0),
-           ("pluma3_costado", [aire_cuerpo], HC + lado * 0.05 + arriba * 0.05 - eje * 0.02, HC + arriba * 0.006, HC, 85, 4.0),
-           ("pluma4_escritorio", [], Vector((0.22, -0.38, 0.32)), Vector((0.06, 0.08, 0.02)), (HT + HC) / 2, 35, 5.6)]
+FIJAS_T = [("pluma1_tapa", [], HT - eje * 0.08 - lado * 0.03 + arriba * 0.018, HT + arriba * 0.002, HT, 85, 2.8),
+           ("pluma2_aire", [aire_tapa], HT - eje * 0.07 - lado * 0.07 + arriba * 0.03, HT - eje * 0.015 + arriba * 0.003, HT, 65, 4.0),
+           ("pluma3_costado", [aire_cuerpo], HC - lado * 0.07 + arriba * 0.035 - eje * 0.025, HC + arriba * 0.008, HC, 80, 4.0),
+           ("pluma4_escritorio", [], Vector((0.2, -0.62, 0.3)), Vector((0.05, -0.05, 0.03)), (HT + HC) / 2, 35, 5.6)]
 SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
 for nombre, grupos, pos, mira, enfoque, lente, fst in FIJAS_T:
     if SOLO and nombre not in SOLO: continue

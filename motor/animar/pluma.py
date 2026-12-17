@@ -65,10 +65,10 @@ def hacer(color_tapa=(0.015, 0.09, 0.55), tinta=0.7):
     Z_HOYO_TAPA = -0.016
     _restar(tapa, _cil(0.0011, 0.01, -0.02, vert=24))
     # clip: puente en el extremo cerrado y lengüeta a lo largo de la tapa
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.0068, 0, -0.012)); puente = bpy.context.object; puente.scale = (0.003, 0.0026, 0.006)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.0076, 0, 0.006)); leng = bpy.context.object; leng.scale = (0.0012, 0.0026, 0.036)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.0068, 0, -0.012)); puente = bpy.context.object; puente.scale = (0.0024, 0.0024, 0.005)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.0076, 0, 0.006)); leng = bpy.context.object; leng.scale = (0.001, 0.0024, 0.036)
     leng.rotation_euler.y = math.radians(-1.5)
-    for o in (puente, leng): _activo(o); bpy.ops.object.transform_apply(scale=True, rotation=True); _bisel(o, 0.0004)
+    for o in (puente, leng): _activo(o); bpy.ops.object.transform_apply(scale=True, rotation=True); _bisel(o, 0.00045, 4)
     _activo(tapa); puente.select_set(True); leng.select_set(True); bpy.ops.object.join()
     tapa.data.materials.clear(); tapa.data.materials.append(M["tapa"]); piezas.append(tapa)
     for o in piezas:
