@@ -1,0 +1,41 @@
+{
+ "voz": "Orus",
+ "idioma": "es",
+ "pausa": 0.2,
+ "estilo": "Fun Mexican Spanish narrator for a viral animated YouTube Short, like a friend telling a crazy fact. Energetic, playful, natural, fast but clear, big curiosity on the question, tiny dramatic pause before each reveal. Not an announcer.",
+ "titulo": "¿PARA QUÉ ES ESTE HOYO?",
+ "lineas": [
+  {
+   "voz": "¿Por qué las sillas de plástico tienen este hoyo?",
+   "texto": "¿Por qué las sillas de plástico tienen este HOYO?"
+  },
+  {
+   "voz": "No, no es de adorno.",
+   "texto": "No, NO es de adorno"
+  },
+  {
+   "voz": "Cuando las apilas, el aire se queda atrapado entre una y otra...",
+   "texto": "Cuando las apilas, el AIRE se queda atrapado entre una y otra..."
+  },
+  {
+   "voz": "y se pegan, como si fueran una ventosa.",
+   "texto": "y se PEGAN como si fueran una ventosa"
+  },
+  {
+   "voz": "El hoyo deja salir el aire, y se despegan fácil.",
+   "texto": "El hoyo deja SALIR el aire y se despegan fácil"
+  },
+  {
+   "voz": "También deja pasar el viento y la lluvia, para que no salga volando en el patio.",
+   "texto": "También deja pasar el VIENTO y la LLUVIA, para que no salga volando"
+  },
+  {
+   "voz": "Además, usa menos plástico: es más ligera y más barata.",
+   "texto": "Además usa MENOS plástico: más ligera y más BARATA"
+  },
+  {
+   "voz": "Hay miles de millones de estas sillas... y ahora ya sabes su secreto.",
+   "texto": "Hay MILES DE MILLONES de estas sillas... y ahora ya sabes su SECRETO"
+  }
+ ]
+}

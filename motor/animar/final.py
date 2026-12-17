@@ -29,7 +29,12 @@ subprocess.run("ffmpeg -v error -y -f lavfi -i 'anoisesrc=d=0.45:c=pink:a=0.6' -
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.5*sin(2*PI*(220+380*t)*t)*exp(-5*t)':d=0.5\" -ar 48000 -ac 1 /tmp/boing.wav", shell=True, check=True)
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.35*(sin(2*PI*1320*t)+0.5*sin(2*PI*1980*t))*exp(-6*t)':d=0.8\" -ar 48000 -ac 1 /tmp/ding.wav", shell=True, check=True)
 for t in T["inicios"][1:]: sfx.append(("/tmp/whoosh.wav", max(0, t - 0.2)))
-sfx.append(("/tmp/boing.wav", T["inicios"][1] + 0.3))
+subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.9*sin(2*PI*(70+90*exp(-25*t))*t)*exp(-14*t)':d=0.35\" -ar 48000 -ac 1 /tmp/golpe.wav", shell=True, check=True)
+subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.6*sin(2*PI*(500+900*t)*t)*exp(-22*t)':d=0.2\" -ar 48000 -ac 1 /tmp/pop.wav", shell=True, check=True)
+if os.path.exists("out/sfx.json"):
+    for tipo, t in json.load(open("out/sfx.json")): sfx.append((f"/tmp/{tipo}.wav", t))
+else:
+    sfx.append(("/tmp/boing.wav", T["inicios"][1] + 0.3))
 sfx.append(("/tmp/ding.wav", T["inicios"][-1] + 0.1))
 ins = " ".join(f"-i {f}" for f, _ in sfx)
 mix = "".join(f"[{k + 1}:a]adelay={int(t * 1000)}|{int(t * 1000)},volume=0.55[s{k}];" for k, (f, t) in enumerate(sfx))

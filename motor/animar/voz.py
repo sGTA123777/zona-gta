@@ -46,7 +46,7 @@ w = WhisperModel("small", device="cpu", compute_type="int8")
 subprocess.run("ffmpeg -v error -y -i out/voz.wav -ar 16000 -ac 1 -f s16le /tmp/v16.raw", shell=True, check=True)
 import numpy as np
 audio = np.frombuffer(open("/tmp/v16.raw", "rb").read(), dtype=np.int16).astype(np.float32) / 32768.0
-segs, _ = w.transcribe(audio, language="es", word_timestamps=True, initial_prompt=TXT)
+segs, _ = w.transcribe(audio, language=G.get("idioma", "es"), word_timestamps=True, initial_prompt=TXT)
 pal = [x for s in segs for x in s.words]
 cuenta = [len(re.findall(r"\w+", l["voz"])) for l in G["lineas"]]; tot = sum(cuenta)
 inicios, duraciones, acum = [], [], 0
