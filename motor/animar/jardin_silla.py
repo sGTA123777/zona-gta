@@ -202,8 +202,18 @@ if FIJAS:
         for j in range(-40, 41):
             h = bvh.ray_cast(Vector((i * 0.005, j * 0.005, 0.75)), Vector((0, 0, -1)))
             if h[0] is not None and 0.3 < h[0].z < 0.45 and (bajo is None or h[0].z < bajo.z - 1e-4): bajo = h[0].copy()
+    pasa = []
+    for i in range(-30, 31):
+        for j in range(-10, 50):
+            p = Vector((i * 0.004, j * 0.004, 0.75)); h = bvh.ray_cast(p, Vector((0, 0, -1)))
+            if h[0] is None or h[0].z < 0.25:
+                vec = [bvh.ray_cast(p + Vector((dx, dy, 0)), Vector((0, 0, -1)))[0] for dx, dy in ((0.03, 0), (-0.03, 0), (0, 0.03), (0, -0.03))]
+                if all(v is not None and 0.3 < v.z < 0.45 for v in vec): pasa.append(p)
+    if pasa:
+        c = sum(pasa, Vector()) / len(pasa); hh = bvh.ray_cast(c + Vector((0.025, 0, 0)), Vector((0, 0, -1)))[0]
+        bajo = Vector((c.x, c.y, hh.z)); print("AGUJERO DEL MODELO", len(pasa))
     print("HOYO en", bajo, "respaldo hacia y", atras)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.016, depth=0.4, location=bajo); cil = bpy.context.object
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.019, depth=0.4, location=bajo); cil = bpy.context.object
     bo = silla.modifiers.new("hoyo", "BOOLEAN"); bo.object = cil; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
     for o in bpy.context.selected_objects: o.select_set(False)
     bpy.context.view_layer.objects.active = silla; silla.select_set(True); bpy.ops.object.modifier_apply(modifier="hoyo"); bpy.data.objects.remove(cil)
@@ -216,19 +226,27 @@ if FIJAS:
     pila = [copia((0, atras * 0.01 * k, 0.075 * k)) for k in (1, 2)]
     # 3) agua de lluvia: charco que se junta alrededor del hoyo + chorrito que cae por abajo + gotas
     agua = bpy.data.materials.new("agua"); agua.use_nodes = True; ba = agua.node_tree.nodes["Principled BSDF"]
-    ba.inputs["Base Color"].default_value = (0.55, 0.75, 0.95, 1); ba.inputs["Roughness"].default_value = 0.04; ba.inputs["IOR"].default_value = 1.33
-    ba.inputs["Transmission Weight"].default_value = 1.0
+    ba.inputs["Base Color"].default_value = (0.3, 0.58, 0.92, 1); ba.inputs["Roughness"].default_value = 0.05; ba.inputs["IOR"].default_value = 1.33
+    ba.inputs["Transmission Weight"].default_value = 0.6
     bvhw = BVHTree.FromObject(silla, bpy.context.evaluated_depsgraph_get())  # (local; se transforma abajo)
     nivel = bajo.z + 0.006
-    bpy.ops.mesh.primitive_grid_add(x_subdivisions=60, y_subdivisions=60, size=0.3, location=(bajo.x, bajo.y, nivel)); charco = bpy.context.object
     import bmesh
-    bm = bmesh.new(); bm.from_mesh(charco.data); quitar = []
-    for v in bm.verts:
-        w = Vector((v.co.x + bajo.x, v.co.y + bajo.y, 0.75)); h = bvhw.ray_cast(w, Vector((0, 0, -1)))
-        d = math.hypot(v.co.x, v.co.y)
-        if d < 0.017 or h[0] is None or h[0].z > nivel - 0.0005 or d > 0.12: quitar.append(v)  # sin agua sobre el hoyo (por ahí se va)
-    bmesh.ops.delete(bm, geom=quitar, context='VERTS'); bm.to_mesh(charco.data); bm.free()
-    charco.location = (bajo.x, bajo.y, nivel); print("CHARCO caras", len(charco.data.polygons))
+    N = 72; radios = []
+    for k in range(N):
+        t = 2 * math.pi * k / N; r = 0.022
+        while r < 0.11:
+            h = bvhw.ray_cast(Vector((bajo.x + r * math.cos(t), bajo.y + r * math.sin(t), 0.75)), Vector((0, 0, -1)))
+            if h[0] is None or h[0].z > nivel - 0.001: break
+            r += 0.002
+        radios.append(r)
+    for _ in range(4): radios = [(radios[k - 1] + 2 * radios[k] + radios[(k + 1) % N]) / 4 for k in range(N)]
+    me = bpy.data.meshes.new("charco"); bm = bmesh.new()
+    fuera = [bm.verts.new((radios[k] * math.cos(2 * math.pi * k / N), radios[k] * math.sin(2 * math.pi * k / N), 0)) for k in range(N)]
+    dentro = [bm.verts.new((0.02 * math.cos(2 * math.pi * k / N), 0.02 * math.sin(2 * math.pi * k / N), 0)) for k in range(N)]
+    for k in range(N): bm.faces.new((dentro[k], dentro[(k + 1) % N], fuera[(k + 1) % N], fuera[k]))
+    bm.to_mesh(me); bm.free(); charco = bpy.data.objects.new("charco", me); sc.collection.objects.link(charco)
+    charco.location = (bajo.x, bajo.y, nivel); print("CHARCO radio medio", sum(radios) / N)
+    sol_ = charco.modifiers.new("grosor", "SOLIDIFY"); sol_.thickness = 0.003; sol_.offset = -1
     charco.data.materials.append(agua); charco.parent = silla; charco.matrix_parent_inverse.identity()
     bpy.ops.object.shade_smooth()
     agua_objs = [charco]
@@ -240,10 +258,6 @@ if FIJAS:
         if h[0] is None: continue
         bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(0.004, 0.008), location=h[0] + Vector((0, 0, 0.002))); g = bpy.context.object
         g.scale.z = 0.45; g.data.materials.append(agua); bpy.ops.object.shade_smooth(); g.parent = silla; g.matrix_parent_inverse.identity(); agua_objs.append(g)
-    for k in range(40):
-        p = Vector((random.uniform(-0.45, 0.45), random.uniform(-0.45, 0.45), random.uniform(0.5, 1.6)))
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.004, location=p); g = bpy.context.object; g.scale.z = 6
-        g.data.materials.append(agua); g.parent = silla; g.matrix_parent_inverse.identity(); agua_objs.append(g)
     # 4) muchas sillas en el pasto (algunas apiladas), blancas y unas de color
     colores = [(0.9, 0.9, 0.87), (0.9, 0.9, 0.87), (0.9, 0.9, 0.87), (0.25, 0.45, 0.2), (0.85, 0.25, 0.15), (0.2, 0.35, 0.75)]
     mats = [silla_pro.plastico(c, f"plast{i}") for i, c in enumerate(colores)]
@@ -270,7 +284,7 @@ if not FIJAS:
         cam.location = Vector(pos); cam.rotation_euler = (Vector(mira) - cam.location).to_track_quat('-Z', 'Y').to_euler()
         sc.render.filepath = os.path.join(OUT, nombre + ("_brillante" if BRILLO else "") + ".png"); bpy.ops.render.render(write_still=True)
 else:
-    sc.view_settings.exposure = 0.1
+    sc.view_settings.exposure = -0.1
     foco = bpy.data.objects.new("foco", None); sc.collection.objects.link(foco); cam.data.dof.focus_object = foco
     H0 = hoyo_w
     FIJAS_T = [("fija1_hoyo", [], H0 + silla.matrix_world.to_3x3() @ Vector((0.2, -0.55, 0.35)), H0, H0, 45, 2.8),
