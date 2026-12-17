@@ -234,6 +234,14 @@ if FIJAS:
     N, ANILLOS = 72, 10
     me = bpy.data.meshes.new("charco"); bm = bmesh.new(); filas = []
     borde = [0.045 + 0.012 * math.sin(3 * (2 * math.pi * k / N) + 1.3) + 0.006 * math.sin(7 * (2 * math.pi * k / N)) for k in range(N)]
+    for k in range(N):  # el agua no sube: se corta donde el asiento ya está 8 mm más alto que el hoyo (ej. el respaldo)
+        t = 2 * math.pi * k / N; r = 0.02
+        while r < borde[k]:
+            h = bvhw.ray_cast(Vector((bajo.x + r * math.cos(t), bajo.y + r * math.sin(t), 0.75)), Vector((0, 0, -1)))
+            if h[0] is None or h[0].z > bajo.z + 0.008: break
+            r += 0.002
+        borde[k] = max(0.024, r - 0.002)
+    for _ in range(3): borde = [(borde[k - 1] + 2 * borde[k] + borde[(k + 1) % N]) / 4 for k in range(N)]
     for a_ in range(ANILLOS + 1):
         f_ = a_ / ANILLOS; fila = []
         for k in range(N):
