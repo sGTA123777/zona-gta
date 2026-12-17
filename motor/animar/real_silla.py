@@ -10,7 +10,7 @@ OUT = os.path.abspath("out"); CACHE = "/tmp/ph"; os.makedirs(CACHE, exist_ok=Tru
 S = requests.Session(); S.headers["User-Agent"] = "ZonaGtaRenderBot/1.0 (https://github.com/sGTA123777/zona-gta)"
 API = "https://api.polyhaven.com"
 W, H = int(os.environ.get("W", 720)), int(os.environ.get("H", 1280))
-SAMPLES = int(os.environ.get("SAMPLES", 96))
+SAMPLES = int(os.environ.get("SAMPLES", 128))
 
 def bajar(url):
     p = os.path.join(CACHE, url.split("/")[-1])
@@ -140,9 +140,9 @@ try:
         bpy.ops.mesh.primitive_plane_add(size=1, location=(lado * 2.1, -1.2, 0.002)); pp = bpy.context.object; pp.scale = (2.6, 4.9, 1)
         bpy.ops.object.transform_apply(scale=True); pp.data.materials.append(m_tierra)
         ps = pp.modifiers.new("pasto", "PARTICLE_SYSTEM").particle_system.settings
-        ps.type = 'HAIR'; ps.count = 9000; ps.render_type = 'COLLECTION'; ps.instance_collection = cP
+        ps.type = 'HAIR'; ps.count = 32000; ps.render_type = 'COLLECTION'; ps.instance_collection = cP
         ps.use_advanced_hair = True; ps.use_rotations = True; ps.rotation_mode = 'OB_Z'; ps.phase_factor_random = 2.0
-        ps.particle_size = 0.9; ps.size_random = 0.5; ps.hair_length = 1.0
+        ps.particle_size = 0.75; ps.size_random = 0.35; ps.hair_length = 1.0
 except Exception as e:
     print("PASTO FALLÓ", e)
 # plantas en maceta junto a la pared
@@ -166,7 +166,7 @@ for v in silla.data.vertices: v.co.x -= cx; v.co.y -= cy; v.co.z -= z0
 try: bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40))
 except Exception: bpy.ops.object.shade_smooth()
 silla.data.materials.clear(); silla.data.materials.append(silla_pro.plastico((0.9, 0.9, 0.87)))
-silla.location = (0.0, -0.35, 0.05); silla.rotation_euler = (0, 0, math.radians(float(os.environ.get("GIRO", 200))))
+silla.location = (0.0, -0.35, 0.025); silla.rotation_euler = (0, 0, math.radians(float(os.environ.get("GIRO", 200))))
 
 # cámara
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 28
