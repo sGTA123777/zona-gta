@@ -1,0 +1,182 @@
+# Prueba de look realista (estilo "archviz" de Stupy Doo): silla monobloc en un patio mexicano
+# con assets profesionales CC0 de Poly Haven (texturas PBR, plantas, HDRI de atardecer), Cycles.
+# Corre en GitHub Actions (animar.yml). Salida: out/real_*.png + out/log de assets usados.
+import bpy, math, os, sys, json, random, requests
+from mathutils import Vector
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
+import pluma
+
+OUT = os.path.abspath("out"); CACHE = "/tmp/ph"; os.makedirs(CACHE, exist_ok=True)
+S = requests.Session(); S.headers["User-Agent"] = "ZonaGtaRenderBot/1.0 (https://github.com/sGTA123777/zona-gta)"
+API = "https://api.polyhaven.com"
+W, H = int(os.environ.get("W", 720)), int(os.environ.get("H", 1280))
+SAMPLES = int(os.environ.get("SAMPLES", 128))
+
+def bajar(url):
+    p = os.path.join(CACHE, url.split("/")[-1])
+    if not os.path.exists(p):
+        r = S.get(url, timeout=120); r.raise_for_status(); open(p, "wb").write(r.content)
+    return p
+
+LISTA = {}
+def lista(t):
+    if t not in LISTA: LISTA[t] = S.get(f"{API}/assets?t={t}", timeout=60).json()
+    return LISTA[t]
+
+def elegir(t, preferidos, palabras):
+    L = lista(t)
+    for p in preferidos:
+        if p in L: return p
+    for k, v in L.items():
+        txt = (k + " " + " ".join(v.get("tags", [])) + " " + " ".join(v.get("categories", []))).lower()
+        if all(w in txt for w in palabras): return k
+    raise SystemExit(f"sin asset {t} {palabras}")
+
+USADOS = []
+def textura(nombre, preferidos, palabras, escala=1.0, res="2k", desplaza=0.0):
+    a = elegir("textures", preferidos, palabras); USADOS.append(("textura", a)); f = S.get(f"{API}/files/{a}", timeout=60).json()
+    def mapa(*claves):
+        for c in claves:
+            if c in f and res in f[c]:
+                d = f[c][res]; return bajar((d.get("jpg") or d.get("png") or list(d.values())[0])["url"])
+    m = bpy.data.materials.new(nombre); m.use_nodes = True; nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (escala, escala, escala)
+    nt.links.new(tc.outputs["Object"], mp.inputs[0])
+    def img(path, color=True):
+        n = nt.nodes.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(path); n.projection = "BOX"; n.projection_blend = 0.15
+        if not color: n.image.colorspace_settings.name = "Non-Color"
+        nt.links.new(mp.outputs[0], n.inputs[0]); return n
+    d = mapa("Diffuse", "diff"); r = mapa("Rough", "rough"); n = mapa("nor_gl", "Normal"); ao = mapa("AO", "ao"); dp = mapa("Displacement", "disp")
+    if d:
+        di = img(d)
+        if ao:
+            mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.inputs["Factor"].default_value = 0.7
+            nt.links.new(di.outputs[0], mix.inputs["A"]); nt.links.new(img(ao, False).outputs[0], mix.inputs["B"]); nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+        else: nt.links.new(di.outputs[0], bsdf.inputs["Base Color"])
+    if r: nt.links.new(img(r, False).outputs[0], bsdf.inputs["Roughness"])
+    if n:
+        nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(img(n, False).outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], bsdf.inputs["Normal"])
+    if dp and desplaza > 0:
+        dn = nt.nodes.new("ShaderNodeDisplacement"); dn.inputs["Scale"].default_value = desplaza; dn.inputs["Midlevel"].default_value = 0.5
+        nt.links.new(img(dp, False).outputs[0], dn.inputs["Height"]); nt.links.new(dn.outputs[0], nt.nodes["Material Output"].inputs["Displacement"])
+        try: m.displacement_method = 'BOTH'
+        except Exception: pass
+    return m
+
+def modelo(preferidos, palabras, res="1k"):
+    a = elegir("models", preferidos, palabras); USADOS.append(("modelo", a)); f = S.get(f"{API}/files/{a}", timeout=60).json()
+    g = f["gltf"].get(res) or list(f["gltf"].values())[0]; g = g["gltf"]
+    carpeta = os.path.join(CACHE, a); os.makedirs(carpeta, exist_ok=True)
+    main = os.path.join(carpeta, g["url"].split("/")[-1])
+    if not os.path.exists(main): open(main, "wb").write(S.get(g["url"], timeout=120).content)
+    for rel, inc in g.get("include", {}).items():
+        p = os.path.join(carpeta, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+        if not os.path.exists(p): open(p, "wb").write(S.get(inc["url"], timeout=120).content)
+    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=main)
+    nuevos = [o for o in bpy.data.objects if o not in antes]
+    raiz = bpy.data.objects.new(a, None); bpy.context.scene.collection.objects.link(raiz)
+    for o in nuevos:
+        if o.parent is None: o.parent = raiz
+    return raiz, nuevos
+
+def coleccion(raiz, nuevos, nombre):
+    c = bpy.data.collections.new(nombre)
+    for o in nuevos:
+        for uc in list(o.users_collection): uc.objects.unlink(o)
+        c.objects.link(o)
+    return c
+
+def caja(nombre, tam, loc, mat, bisel=0.01):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.object; o.name = nombre; o.scale = tam
+    bpy.ops.object.transform_apply(scale=True)
+    if bisel:
+        b = o.modifiers.new("b", "BEVEL"); b.width = bisel; b.segments = 3
+    o.data.materials.append(mat); return o
+
+# ---------------- escena: escritorio con cuaderno y luz de ventana ----------------
+bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
+sc.cycles.transmission_bounces = 16; sc.cycles.max_bounces = 16
+sc.render.resolution_x = W; sc.render.resolution_y = H; sc.view_settings.view_transform = 'AgX'
+try: sc.view_settings.look = 'AgX - Medium High Contrast'
+except Exception: pass
+random.seed(4)
+hd = elegir("hdris", ["small_empty_room_1", "small_empty_room_3", "brown_photostudio_02"], ["indoor"])
+USADOS.append(("hdri", hd)); fh = S.get(f"{API}/files/{hd}", timeout=60).json(); hp = bajar(fh["hdri"]["2k"]["hdr"]["url"])
+w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree
+env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hp); nt.links.new(env.outputs[0], nt.nodes["Background"].inputs[0])
+nt.nodes["Background"].inputs[1].default_value = 0.8
+# luz de ventana: área grande, cálida, de lado y atrás + rebote suave
+bpy.ops.object.light_add(type='AREA', location=(-0.9, 0.9, 0.9)); ven = bpy.context.object; ven.data.size = 1.2; ven.data.energy = 220; ven.data.color = (1.0, 0.92, 0.8)
+ven.rotation_euler = (Vector((0, 0, 0)) - ven.location).to_track_quat('-Z', 'Y').to_euler()
+bpy.ops.object.light_add(type='AREA', location=(0.6, -0.8, 0.7)); reb = bpy.context.object; reb.data.size = 1.0; reb.data.energy = 35; reb.data.color = (0.85, 0.9, 1.0)
+reb.rotation_euler = (Vector((0, 0, 0)) - reb.location).to_track_quat('-Z', 'Y').to_euler()
+
+m_mesa = textura("mesa", ["wood_table_001", "wood_table_worn", "oak_veneer_01", "plywood"], ["wood"], escala=1.2)
+caja("mesa", (1.4, 0.9, 0.04), (0.1, 0.15, -0.02), m_mesa, 0.004)
+# cuaderno: pasta + hojas de raya (líneas azul claro y margen rojo)
+papel = bpy.data.materials.new("papel"); papel.use_nodes = True; ntp = papel.node_tree; bp = ntp.nodes["Principled BSDF"]
+tc = ntp.nodes.new("ShaderNodeTexCoord"); sep = ntp.nodes.new("ShaderNodeSeparateXYZ"); ntp.links.new(tc.outputs["Object"], sep.inputs[0])
+def raya(eje, paso, grosor, color):
+    m1 = ntp.nodes.new("ShaderNodeMath"); m1.operation = 'MULTIPLY'; m1.inputs[1].default_value = 1 / paso; ntp.links.new(sep.outputs[eje], m1.inputs[0])
+    fr = ntp.nodes.new("ShaderNodeMath"); fr.operation = 'FRACT'; ntp.links.new(m1.outputs[0], fr.inputs[0])
+    lt = ntp.nodes.new("ShaderNodeMath"); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = grosor / paso; ntp.links.new(fr.outputs[0], lt.inputs[0])
+    return lt
+mixa = ntp.nodes.new("ShaderNodeMix"); mixa.data_type = 'RGBA'; mixa.inputs["A"].default_value = (0.93, 0.92, 0.88, 1); mixa.inputs["B"].default_value = (0.55, 0.7, 0.9, 1)
+ntp.links.new(raya(1, 0.008, 0.0005, None).outputs[0], mixa.inputs["Factor"])
+mixb = ntp.nodes.new("ShaderNodeMix"); mixb.data_type = 'RGBA'; mixb.inputs["B"].default_value = (0.85, 0.35, 0.35, 1); ntp.links.new(mixa.outputs["Result"], mixb.inputs["A"])
+mg = ntp.nodes.new("ShaderNodeMath"); mg.operation = 'COMPARE'; mg.inputs[1].default_value = -0.07; mg.inputs[2].default_value = 0.0005; ntp.links.new(sep.outputs[0], mg.inputs[0])
+ntp.links.new(mg.outputs[0], mixb.inputs["Factor"]); ntp.links.new(mixb.outputs["Result"], bp.inputs["Base Color"]); bp.inputs["Roughness"].default_value = 0.8
+pasta = bpy.data.materials.new("pasta"); pasta.use_nodes = True; pasta.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.12, 0.25, 0.12, 1)
+caja("pasta", (0.215, 0.285, 0.003), (0.06, 0.04, 0.0015), pasta, 0.0015)
+hojas = caja("hojas", (0.205, 0.275, 0.007), (0.06, 0.04, 0.0065), papel, 0.001)
+# la pluma sobre el cuaderno, un poco girada
+P = pluma.hacer(); P["raiz"].location.z += 0.0095; P["raiz"].rotation_euler.z = math.radians(-12)
+bpy.context.view_layer.update()
+R = P["raiz"].matrix_world; L = P["raiz"].matrix_world.inverted()
+# recalcular hoyos con la pluma ya colocada
+P["hoyo_tapa"] = R @ Vector((0, 0, -0.0162)); P["hoyo_cuerpo"] = R @ Vector((-0.0039, 0, 0.07)); eje = (R.to_3x3() @ Vector((0, 0, 1))).normalized()
+# utilería de librería (borrosa atrás)
+for pref, pal, loc, rz in [(["desk_lamp_arm_01", "desk_lamp"], ["lamp"], (-0.35, 0.42, 0.0), 0.6), (["potted_plant_02", "potted_plant_01"], ["potted"], (0.42, 0.45, 0.0), 0),
+                           (["book_encyclopedia_set_01", "books"], ["book"], (0.1, 0.5, 0.0), 0.1), (["coffee_cup", "ceramic_mug_01", "mug"], ["mug"], (0.32, 0.12, 0.0), 0)]:
+    try:
+        r, nv = modelo(pref, pal); r.location = loc; r.rotation_euler = (0, 0, rz)
+    except BaseException as e: print("UTILERIA FALLÓ", pref, e)
+
+# aire estilizado (estilo Stupy Doo): tubitos azul claro que brillan
+aire = bpy.data.materials.new("aire"); aire.use_nodes = True; na = aire.node_tree; na.nodes.clear()
+oa = na.nodes.new("ShaderNodeOutputMaterial"); ea = na.nodes.new("ShaderNodeEmission"); ea.inputs[0].default_value = (0.55, 0.85, 1.0, 1); ea.inputs[1].default_value = 4.0
+tr = na.nodes.new("ShaderNodeBsdfTransparent"); mx = na.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.75
+na.links.new(tr.outputs[0], mx.inputs[1]); na.links.new(ea.outputs[0], mx.inputs[2]); na.links.new(mx.outputs[0], oa.inputs[0])
+def linea_aire(puntos, grosor=0.0007):
+    cu = bpy.data.curves.new("aire", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = grosor; cu.bevel_resolution = 4; cu.use_fill_caps = True
+    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(puntos) - 1)
+    for b, p in zip(sp.bezier_points, puntos): b.co = p; b.handle_left_type = b.handle_right_type = 'AUTO'
+    # adelgaza al final
+    for k, b in enumerate(sp.bezier_points): b.radius = 1.0 - 0.7 * k / max(1, len(puntos) - 1)
+    o = bpy.data.objects.new("aire", cu); sc.collection.objects.link(o); o.data.materials.append(aire); return o
+lado = Vector((-eje.y, eje.x, 0)).normalized(); arriba = Vector((0, 0, 1))
+HT, HC = P["hoyo_tapa"], P["hoyo_cuerpo"]
+aire_tapa = [linea_aire([HT + eje * 0.02 + lado * dy, HT + eje * 0.004 + lado * dy * 0.3, HT - eje * 0.006, HT - eje * 0.02 + lado * dy * 0.6 + arriba * dz, HT - eje * 0.035 + lado * dy * 1.3 + arriba * dz * 2])
+             for dy, dz in [(0.0, 0.002), (0.0025, 0.0005), (-0.0025, 0.001)]]
+aire_cuerpo = [linea_aire([HC + arriba * 0.03 + lado * dy - eje * 0.01, HC + arriba * 0.012 + lado * dy * 0.4, HC + arriba * 0.001, HC - arriba * 0.0015 + eje * 0.003], 0.0005)
+               for dy in (0.0, 0.004, -0.004)]
+def mostrar(*grupos):
+    for o in aire_tapa + aire_cuerpo: o.hide_render = True
+    for g in grupos:
+        for o in g: o.hide_render = False
+
+bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.001
+foco = bpy.data.objects.new("foco", None); sc.collection.objects.link(foco); cam.data.dof.use_dof = True; cam.data.dof.focus_object = foco
+FIJAS_T = [("pluma1_tapa", [], HT - eje * 0.07 + lado * 0.035 + arriba * 0.03, HT, HT, 85, 2.8),
+           ("pluma2_aire", [aire_tapa], HT - eje * 0.08 + lado * 0.05 + arriba * 0.045, HT - eje * 0.012, HT, 70, 4.0),
+           ("pluma3_costado", [aire_cuerpo], HC + lado * 0.05 + arriba * 0.05 - eje * 0.02, HC + arriba * 0.006, HC, 85, 4.0),
+           ("pluma4_escritorio", [], Vector((0.22, -0.38, 0.32)), Vector((0.06, 0.08, 0.02)), (HT + HC) / 2, 35, 5.6)]
+SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
+for nombre, grupos, pos, mira, enfoque, lente, fst in FIJAS_T:
+    if SOLO and nombre not in SOLO: continue
+    mostrar(*grupos); cam.data.lens = lente; cam.data.dof.aperture_fstop = fst; foco.location = enfoque
+    cam.location = pos; cam.rotation_euler = (mira - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = os.path.join(OUT, nombre + ".png"); bpy.ops.render.render(write_still=True)
+json.dump(USADOS, open(os.path.join(OUT, "assets_usados.json"), "w"), indent=1)
+print("ASSETS", USADOS)
