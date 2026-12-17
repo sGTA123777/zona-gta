@@ -116,17 +116,30 @@ bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), 0, math.radians
 sol.data.energy = 5.5 if BRILLO else 4.5; sol.data.angle = math.radians(2.0); sol.data.color = (1.0, 0.95, 0.86)
 
 AVIVADOS = set()
-def avivar(mat, sat=1.5 if BRILLO else 1.2, val=1.25 if BRILLO else 1.0):  # pasto más verde (como el de Stupy Doo), una sola vez por material
+VERDE = (0.16, 0.55, 0.05, 1)  # verde césped vivo (lineal), como el de Stupy Doo
+def avivar(mat, sat=1.5 if BRILLO else 1.2, val=1.25 if BRILLO else 1.0, verde=0.45 if BRILLO else 0.0):
+    """Pasto más verde y vivo, una sola vez por material. Mezcla con un verde plano para quitar lo oliva."""
     if not mat or not mat.use_nodes or mat.name in AVIVADOS: return
-    AVIVADOS.add(mat.name)
-    nt = mat.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-    if not b or not b.inputs["Base Color"].links: return
+    AVIVADOS.add(mat.name); nt = mat.node_tree
+    print("MATERIAL", mat.name, [n.type for n in nt.nodes])
+    b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if not b: return
+    if not b.inputs["Base Color"].links:
+        if verde: b.inputs["Base Color"].default_value = VERDE
+        return
     src = b.inputs["Base Color"].links[0].from_socket; hs = nt.nodes.new("ShaderNodeHueSaturation")
-    hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val; hs.inputs["Hue"].default_value = 0.49 if BRILLO else 0.5
-    nt.links.new(src, hs.inputs["Color"]); nt.links.new(hs.outputs[0], b.inputs["Base Color"])
+    hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val; hs.inputs["Hue"].default_value = 0.5
+    nt.links.new(src, hs.inputs["Color"]); salida = hs.outputs[0]
+    if verde:
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'; mx.inputs["Factor"].default_value = verde
+        mx.inputs["B"].default_value = VERDE; nt.links.new(salida, mx.inputs["A"]); salida = mx.outputs["Result"]
+    nt.links.new(salida, b.inputs["Base Color"])
+    if BRILLO:  # el pasto real deja pasar luz: un poco de "brillo" por transmisión de las hojas
+        try: b.inputs["Subsurface Weight"].default_value = 0.25
+        except Exception: pass
 
 m_tierra = textura("tierra", ["aerial_grass_rock", "forest_ground_04", "brown_mud_leaves_01"], ["grass"], escala=1.5)
-avivar(m_tierra, 1.5 if BRILLO else 1.25, 1.2 if BRILLO else 1.0)
+avivar(m_tierra, 1.5 if BRILLO else 1.25, 1.2 if BRILLO else 1.0, 0.6 if BRILLO else 0.0)
 m_madera = textura("madera", ["brown_planks_03", "weathered_brown_planks", "wood_planks"], ["wood"], escala=1.0)
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0)); suelo = bpy.context.object; suelo.data.materials.append(m_tierra)
 
