@@ -1,0 +1,170 @@
+{
+ "id": "73b",
+ "slug": "tatuajes_jason_lucia",
+ "formato": "elige el correcto (¿cuál tatuaje quedó mejor?) Jason/Lucia, narrado, con CTA (A/B), loop",
+ "texto": "Lucia le quiso tatuar a Jason algo… muy grande. Y él se dio cuenta a tiempo. Luego Jason la tatuó a ella… y se le fue la mano. Así quedaron. ¿Cuál está mejor: el que hizo Lucia… o el que hizo Jason? Comenta. Y suscríbete, que Lucia ya tiene otra idea.",
+ "brutas": {
+  "v2": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v73b/v2.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v2",
+   3.6,
+   330,
+   240,
+   700,
+   2.4,
+   "",
+   "full"
+  ],
+  "hook_b": [
+   "v2",
+   2.2,
+   330,
+   240,
+   700,
+   2.4,
+   "",
+   "full"
+  ],
+  "jlu": [
+   "v2",
+   5.8,
+   450,
+   240,
+   700,
+   2.0,
+   "",
+   "full"
+  ],
+  "whoa": [
+   "v2",
+   10.0,
+   420,
+   1065,
+   700,
+   1.6,
+   "",
+   "full"
+  ],
+  "fine": [
+   "v2",
+   11.2,
+   420,
+   1065,
+   700,
+   2.8,
+   "",
+   "full"
+  ],
+  "mano1": [
+   "v2",
+   15.0,
+   560,
+   240,
+   700,
+   2.3,
+   "",
+   "panel"
+  ],
+  "mano2": [
+   "v2",
+   15.0,
+   560,
+   1065,
+   700,
+   2.3,
+   "",
+   "panel"
+  ],
+  "lu": [
+   "v2",
+   0.0,
+   330,
+   240,
+   700,
+   2.2,
+   "",
+   "full"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Lucia le quiso tatuar a Jason algo… muy grande.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Y él se dio cuenta a tiempo.",
+   "clip:jlu@0",
+   "punch"
+  ],
+  [
+   "Luego Jason la tatuó a ella…",
+   "clip:whoa@0",
+   "hold"
+  ],
+  [
+   "y se le fue la mano.",
+   "clip:fine@0",
+   "punch"
+  ],
+  [
+   "Así quedaron. ¿Cuál está mejor: el que hizo Lucia…",
+   "clip:mano1@0",
+   "hold"
+  ],
+  [
+   "o el que hizo Jason? Comenta.",
+   "clip:mano2@0",
+   "hold"
+  ],
+  [
+   "Y suscríbete, que Lucia ya tiene otra idea.",
+   "clip:lu@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "jlu.mp4",
+  "whoa.mp4",
+  "fine.mp4"
+ ],
+ "kw": [
+  [
+   "muy grande",
+   "😳 ¿MUY GRANDE?",
+   "yellow"
+  ]
+ ],
+ "hits": [
+  "grande",
+  "mano"
+ ],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": true,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "permitir_baja_calidad": true,
+ "permitir_borroso": true,
+ "cierre": "con CTA (A/B)",
+ "cta": "Y suscríbete, que Lucia ya tiene otra idea.",
+ "frase_nuestra": "se le fue la mano"
+}
