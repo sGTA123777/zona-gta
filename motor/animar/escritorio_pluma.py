@@ -98,23 +98,29 @@ bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
 sc.cycles.transmission_bounces = 16; sc.cycles.max_bounces = 16
 sc.render.resolution_x = W; sc.render.resolution_y = H; sc.view_settings.view_transform = 'AgX'
-try: sc.view_settings.look = 'AgX - Medium High Contrast'
+try: sc.view_settings.look = 'AgX - Punchy'
 except Exception: pass
-sc.view_settings.exposure = -0.4
+sc.view_settings.exposure = 0.15
 random.seed(4)
 hd = elegir("hdris", ["small_empty_room_1", "small_empty_room_3", "brown_photostudio_02"], ["indoor"])
 USADOS.append(("hdri", hd)); fh = S.get(f"{API}/files/{hd}", timeout=60).json(); hp = bajar(fh["hdri"]["2k"]["hdr"]["url"])
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree
 env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hp); nt.links.new(env.outputs[0], nt.nodes["Background"].inputs[0])
-nt.nodes["Background"].inputs[1].default_value = 0.8
+nt.nodes["Background"].inputs[1].default_value = 1.2
 # luz de ventana: área grande, cálida, de lado y atrás + rebote suave
 bpy.ops.object.light_add(type='AREA', location=(-0.9, 0.9, 0.9)); ven = bpy.context.object; ven.data.size = 1.2; ven.data.energy = 120; ven.data.color = (1.0, 0.92, 0.8)
 ven.rotation_euler = (Vector((0, 0, 0)) - ven.location).to_track_quat('-Z', 'Y').to_euler()
 bpy.ops.object.light_add(type='AREA', location=(0.6, -0.8, 0.7)); reb = bpy.context.object; reb.data.size = 1.0; reb.data.energy = 20; reb.data.color = (0.85, 0.9, 1.0)
 reb.rotation_euler = (Vector((0, 0, 0)) - reb.location).to_track_quat('-Z', 'Y').to_euler()
+# sol claro y parejo (look luminoso de Stupy Doo)
+bpy.ops.object.light_add(type='SUN', rotation=(math.radians(40), math.radians(-15), math.radians(-30))); sol = bpy.context.object
+sol.data.energy = 3.2; sol.data.angle = math.radians(6); sol.data.color = (1.0, 0.96, 0.9)
 
-m_mesa = textura("mesa", ["wood_table_001", "wood_table_worn", "oak_veneer_01", "plywood"], ["wood"], escala=1.2)
+m_mesa = textura("mesa", ["oak_veneer_01", "plywood", "wood_table_001"], ["wood"], escala=1.2)
 caja("mesa", (1.4, 0.9, 0.04), (0.1, 0.15, -0.02), m_mesa, 0.004)
+pared_m = bpy.data.materials.new("pared"); pared_m.use_nodes = True; bw = pared_m.node_tree.nodes["Principled BSDF"]
+bw.inputs["Base Color"].default_value = (0.62, 0.8, 0.86, 1); bw.inputs["Roughness"].default_value = 0.9
+caja("pared", (3.0, 0.05, 1.6), (0.1, 0.62, 0.78), pared_m, 0)
 # cuaderno: pasta + hojas de raya (líneas azul claro y margen rojo)
 papel = bpy.data.materials.new("papel"); papel.use_nodes = True; ntp = papel.node_tree; bp = ntp.nodes["Principled BSDF"]
 tc = ntp.nodes.new("ShaderNodeTexCoord"); sep = ntp.nodes.new("ShaderNodeSeparateXYZ"); ntp.links.new(tc.outputs["Object"], sep.inputs[0])
@@ -132,7 +138,7 @@ pasta = bpy.data.materials.new("pasta"); pasta.use_nodes = True; pasta.node_tree
 caja("pasta", (0.215, 0.285, 0.003), (0.06, 0.04, 0.0015), pasta, 0.0015)
 hojas = caja("hojas", (0.205, 0.275, 0.007), (0.06, 0.04, 0.0065), papel, 0.001)
 # la pluma sobre el cuaderno, un poco girada
-P = pluma.hacer(); P["raiz"].location.x += 0.0; P["raiz"].location.y -= 0.2; P["raiz"].rotation_euler.z = math.radians(-12)
+P = pluma.hacer((0.0, 0.12, 0.85)); P["raiz"].location.x = -0.15; P["raiz"].location.y = -0.2; P["raiz"].rotation_euler.z = math.radians(90)
 bpy.context.view_layer.update()
 R = P["raiz"].matrix_world; L = P["raiz"].matrix_world.inverted()
 # recalcular hoyos con la pluma ya colocada
@@ -162,17 +168,33 @@ aire_tapa = [linea_aire([HT + eje * 0.02 + lado * dy, HT + eje * 0.004 + lado * 
              for dy, dz in [(0.0, 0.003), (0.004, 0.0005), (-0.004, 0.0015)]]
 aire_cuerpo = [linea_aire([HC + arriba * 0.022 + lado * dy + eje * dx, HC + arriba * 0.009 + lado * dy * 0.45 + eje * dx * 0.45, HC + arriba * 0.0015, HC - arriba * 0.0012], 0.00045)
                for dy, dx in ((0.0, -0.006), (0.005, 0.002), (-0.005, 0.003), (0.002, 0.007))]
+fl_m = bpy.data.materials.new("flecha"); fl_m.use_nodes = True; bf = fl_m.node_tree.nodes["Principled BSDF"]
+bf.inputs["Base Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Roughness"].default_value = 0.4; bf.inputs["Emission Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Emission Strength"].default_value = 0.4
+li_m = bpy.data.materials.new("contorno"); li_m.use_nodes = True; li_m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0, 0, 0, 1); li_m.use_backface_culling = True
+def flecha(punta, desde, r=0.0018):
+    d = (punta - desde); largo = d.length; d.normalize(); cab = min(0.012, largo * 0.4)
+    q = d.to_track_quat('Z', 'Y')
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=largo - cab, location=desde + d * (largo - cab) / 2); a = bpy.context.object; a.rotation_euler = q.to_euler()
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=r * 2.6, radius2=0, depth=cab, location=punta - d * cab / 2); b = bpy.context.object; b.rotation_euler = q.to_euler()
+    for o in (a, b):
+        o.data.materials.append(fl_m); o.data.materials.append(li_m)
+        md = o.modifiers.new("hull", "SOLIDIFY"); md.thickness = 0.0006; md.use_flip_normals = True; md.material_offset = 1; md.offset = 1
+        bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.shade_smooth()
+    return [a, b]
+fl_tapa = flecha(HT - eje * 0.004 + lado * 0.004 + arriba * 0.004, HT - eje * 0.03 + lado * 0.03 + arriba * 0.03)
+fl_cuerpo = flecha(HC + lado * 0.002 + arriba * 0.004, HC + lado * 0.035 + arriba * 0.03 - eje * 0.01)
 def mostrar(*grupos):
-    for o in aire_tapa + aire_cuerpo: o.hide_render = True
+    for o in aire_tapa + aire_cuerpo + fl_tapa + fl_cuerpo: o.hide_render = True
     for g in grupos:
         for o in g: o.hide_render = False
 
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.001
 foco = bpy.data.objects.new("foco", None); sc.collection.objects.link(foco); cam.data.dof.use_dof = True; cam.data.dof.focus_object = foco
-FIJAS_T = [("pluma1_tapa", [], HT - eje * 0.08 - lado * 0.03 + arriba * 0.018, HT + arriba * 0.002, HT, 85, 2.8),
-           ("pluma2_aire", [aire_tapa], HT - eje * 0.07 - lado * 0.07 + arriba * 0.03, HT - eje * 0.015 + arriba * 0.003, HT, 65, 4.0),
-           ("pluma3_costado", [aire_cuerpo], HC - lado * 0.07 + arriba * 0.035 - eje * 0.025, HC + arriba * 0.008, HC, 80, 4.0),
-           ("pluma4_escritorio", [], Vector((0.2, -0.62, 0.3)), Vector((0.05, -0.05, 0.03)), (HT + HC) / 2, 35, 5.6)]
+CP = (HT + P["raiz"].matrix_world @ Vector((0, 0, 0.135))) / 2   # centro de la pluma
+FIJAS_T = [("pluma1_tapa", [fl_tapa], CP + Vector((0.035, -0.2, 0.2)), CP + Vector((0, -0.01, 0)), CP, 42, 16),
+           ("pluma2_aire", [aire_tapa], HT + Vector((0.09, -0.08, 0.06)), HT + Vector((0, -0.012, 0.002)), HT, 45, 16),
+           ("pluma3_costado", [aire_cuerpo, fl_cuerpo], HC + Vector((0.09, -0.07, 0.08)), HC + Vector((0, 0, 0.008)), HC, 45, 16),
+           ("pluma4_escritorio", [], Vector((-0.05, -0.62, 0.36)), Vector((-0.04, -0.02, 0.02)), CP, 30, 16)]
 SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
 for nombre, grupos, pos, mira, enfoque, lente, fst in FIJAS_T:
     if SOLO and nombre not in SOLO: continue

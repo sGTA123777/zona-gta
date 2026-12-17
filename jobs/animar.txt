@@ -1,1 +1,2 @@
 fijas_pluma
+# v2 estilo stupy
