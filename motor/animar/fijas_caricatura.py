@@ -50,7 +50,7 @@ def chair(x,y,z,M):
     fin(back,"back",M)
     for sx in (-1,1):
         for sy in (-1,1):
-            cyl("leg",(x+sx*0.21,y+sy*0.19,z+0.22),0.022,0.48,M,rot=(math.radians(-sy*6),math.radians(sx*6),0),r2=0.016)
+            cyl("leg",(x+sx*0.21,y+sy*0.19,z+0.22),0.022,0.48,M,rot=(math.radians(-sy*9),math.radians(sx*9),0),r2=0.016)
 def escena(cam_loc,cam_look,lens,extra,stack):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
     sc.render.engine='CYCLES'; sc.cycles.samples=32; sc.cycles.use_denoising=True
@@ -60,7 +60,7 @@ def escena(cam_loc,cam_look,lens,extra,stack):
     w.node_tree.nodes["Background"].inputs[0].default_value=(0.9,0.95,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=0.8
     bpy.ops.mesh.primitive_plane_add(size=40); bpy.context.object.is_shadow_catcher=True
     M=mat("plastico",hexc('#E8402F'),0.3)
-    for i in range(stack): chair(0,-i*0.04,i*0.075,M)
+    for i in range(stack): chair(0,-i*0.028,i*0.06,M)
     if extra: extra()
     bpy.ops.object.light_add(type='SUN',rotation=(math.radians(35),math.radians(-30),math.radians(35)))
     bpy.context.object.data.energy=3.2; bpy.context.object.data.angle=0.03
@@ -68,11 +68,12 @@ def escena(cam_loc,cam_look,lens,extra,stack):
     cam.rotation_euler=(Vector(cam_look)-cam.location).to_track_quat('-Z','Y').to_euler(); sc.camera=cam
 def flecha():
     A=mat("flecha",hexc('#FFD100'),0.5)
-    cyl("f",(0,-0.5,1.16),0.03,0.9,A,rot=(math.radians(90),0,0))
-    cyl("p",(0,0.0,1.16),0.07,0.16,A,rot=(math.radians(-90),0,0),r2=0.0)
+    zt=0.86+4*0.06; yt=0.23-4*0.028+0.005
+    cyl("f",(0,yt-0.30,zt),0.028,0.8,A,rot=(math.radians(90),0,0))
+    cyl("p",(0,yt+0.17,zt),0.065,0.15,A,rot=(math.radians(-90),0,0),r2=0.0)
 tomas=[("1",(1.5,-2.3,1.1),(0,0.05,0.62),38,None,1),
-       ("2",(2.4,-0.3,1.2),(0,-0.05,0.72),40,flecha,5),
+       ("2",(2.2,-1.3,1.25),(0,0.0,0.75),40,flecha,5),
        ("3",(0.55,-0.9,1.05),(0,0.24,0.84),50,None,1)]
-for n,cl,lk,lens,ex,st in tomas:
+for n,cl,lk,lens,ex,st in [t for t in tomas if t[0] in sys.argv[-2]]:
     escena(cl,lk,lens,ex,st)
     bpy.context.scene.render.filepath=f"{OUT}/fija{n}.png"; bpy.ops.render.render(write_still=True)
