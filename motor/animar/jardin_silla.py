@@ -198,11 +198,11 @@ if FIJAS:
     bvh = BVHTree.FromObject(silla, bpy.context.evaluated_depsgraph_get())
     atras = 1 if sum(v.co.y for v in silla.data.vertices if v.co.z > 0.65) > 0 else -1  # lado del respaldo en y local
     bajo = None
-    for i in range(-12, 13):
-        for j in range(-20, 21):
-            h = bvh.ray_cast(Vector((i * 0.01, j * 0.01, 0.75)), Vector((0, 0, -1)))
+    for i in range(-24, 25):
+        for j in range(-40, 41):
+            h = bvh.ray_cast(Vector((i * 0.005, j * 0.005, 0.75)), Vector((0, 0, -1)))
             if h[0] is not None and 0.3 < h[0].z < 0.45 and (bajo is None or h[0].z < bajo.z - 1e-4): bajo = h[0].copy()
-    bajo.x = 0.0; print("HOYO en", bajo, "respaldo hacia y", atras)
+    print("HOYO en", bajo, "respaldo hacia y", atras)
     bpy.ops.mesh.primitive_cylinder_add(radius=0.016, depth=0.4, location=bajo); cil = bpy.context.object
     bo = silla.modifiers.new("hoyo", "BOOLEAN"); bo.object = cil; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
     for o in bpy.context.selected_objects: o.select_set(False)
@@ -216,16 +216,19 @@ if FIJAS:
     pila = [copia((0, atras * 0.01 * k, 0.075 * k)) for k in (1, 2)]
     # 3) agua de lluvia: charco que se junta alrededor del hoyo + chorrito que cae por abajo + gotas
     agua = bpy.data.materials.new("agua"); agua.use_nodes = True; ba = agua.node_tree.nodes["Principled BSDF"]
-    ba.inputs["Base Color"].default_value = (0.8, 0.9, 1.0, 1); ba.inputs["Roughness"].default_value = 0.02; ba.inputs["IOR"].default_value = 1.33
+    ba.inputs["Base Color"].default_value = (0.55, 0.75, 0.95, 1); ba.inputs["Roughness"].default_value = 0.04; ba.inputs["IOR"].default_value = 1.33
     ba.inputs["Transmission Weight"].default_value = 1.0
     bvhw = BVHTree.FromObject(silla, bpy.context.evaluated_depsgraph_get())  # (local; se transforma abajo)
-    bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.075, fill_type='NGON', location=(0, 0, 0)); charco = bpy.context.object
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.subdivide(number_cuts=6); bpy.ops.object.mode_set(mode='OBJECT')
-    for v in charco.data.vertices:
-        r = math.hypot(v.co.x, v.co.y); ang = math.atan2(v.co.y, v.co.x)
-        r *= 0.75 + 0.25 * math.sin(3 * ang + 1.0)  # orilla irregular
-        p = Vector((bajo.x + r * math.cos(ang), bajo.y + r * math.sin(ang) * 1.3, 0.75)); h = bvhw.ray_cast(p, Vector((0, 0, -1)))
-        v.co = (h[0] if h[0] is not None else Vector((p.x, p.y, bajo.z))) + Vector((0, 0, 0.004))
+    nivel = bajo.z + 0.006
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=60, y_subdivisions=60, size=0.3, location=(bajo.x, bajo.y, nivel)); charco = bpy.context.object
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(charco.data); quitar = []
+    for v in bm.verts:
+        w = Vector((v.co.x + bajo.x, v.co.y + bajo.y, 0.75)); h = bvhw.ray_cast(w, Vector((0, 0, -1)))
+        d = math.hypot(v.co.x, v.co.y)
+        if d < 0.017 or h[0] is None or h[0].z > nivel - 0.0005 or d > 0.12: quitar.append(v)  # sin agua sobre el hoyo (por ahí se va)
+    bmesh.ops.delete(bm, geom=quitar, context='VERTS'); bm.to_mesh(charco.data); bm.free()
+    charco.location = (bajo.x, bajo.y, nivel); print("CHARCO caras", len(charco.data.polygons))
     charco.data.materials.append(agua); charco.parent = silla; charco.matrix_parent_inverse.identity()
     bpy.ops.object.shade_smooth()
     agua_objs = [charco]
@@ -237,6 +240,10 @@ if FIJAS:
         if h[0] is None: continue
         bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(0.004, 0.008), location=h[0] + Vector((0, 0, 0.002))); g = bpy.context.object
         g.scale.z = 0.45; g.data.materials.append(agua); bpy.ops.object.shade_smooth(); g.parent = silla; g.matrix_parent_inverse.identity(); agua_objs.append(g)
+    for k in range(40):
+        p = Vector((random.uniform(-0.45, 0.45), random.uniform(-0.45, 0.45), random.uniform(0.5, 1.6)))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.004, location=p); g = bpy.context.object; g.scale.z = 6
+        g.data.materials.append(agua); g.parent = silla; g.matrix_parent_inverse.identity(); agua_objs.append(g)
     # 4) muchas sillas en el pasto (algunas apiladas), blancas y unas de color
     colores = [(0.9, 0.9, 0.87), (0.9, 0.9, 0.87), (0.9, 0.9, 0.87), (0.25, 0.45, 0.2), (0.85, 0.25, 0.15), (0.2, 0.35, 0.75)]
     mats = [silla_pro.plastico(c, f"plast{i}") for i, c in enumerate(colores)]
@@ -263,13 +270,16 @@ if not FIJAS:
         cam.location = Vector(pos); cam.rotation_euler = (Vector(mira) - cam.location).to_track_quat('-Z', 'Y').to_euler()
         sc.render.filepath = os.path.join(OUT, nombre + ("_brillante" if BRILLO else "") + ".png"); bpy.ops.render.render(write_still=True)
 else:
+    sc.view_settings.exposure = 0.1
     foco = bpy.data.objects.new("foco", None); sc.collection.objects.link(foco); cam.data.dof.focus_object = foco
     H0 = hoyo_w
-    FIJAS_T = [("fija1_hoyo", [], H0 + Vector((0.25, -0.45, 0.42)), H0, H0, 50, 2.0),
+    FIJAS_T = [("fija1_hoyo", [], H0 + silla.matrix_world.to_3x3() @ Vector((0.2, -0.55, 0.35)), H0, H0, 45, 2.8),
                ("fija2_apiladas", [pila], Vector((1.2, -1.9, 1.25)), Vector((0, 0, 0.55)), Vector((0, 0, 0.55)), 40, 4.0),
-               ("fija3_lluvia", [agua_objs], H0 + Vector((0.35, -0.6, 0.45)), H0 + Vector((0, 0, -0.05)), H0, 50, 2.8),
+               ("fija3_lluvia", [agua_objs], H0 + silla.matrix_world.to_3x3() @ Vector((0.3, -0.75, 0.3)), H0 + Vector((0, 0, -0.02)), H0, 40, 4.0),
                ("fija4_muchas", [muchas], Vector((1.8, -3.8, 2.4)), Vector((0, 1.3, 0.3)), Vector((0, 1.0, 0.4)), 30, 8.0)]
+    SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
     for nombre, grupos, pos, mira, enfoque, lente, fst in FIJAS_T:
+        if SOLO and nombre not in SOLO: continue
         mostrar(*grupos); cam.data.lens = lente; cam.data.dof.aperture_fstop = fst; foco.location = enfoque
         cam.location = pos; cam.rotation_euler = (mira - cam.location).to_track_quat('-Z', 'Y').to_euler()
         sc.render.filepath = os.path.join(OUT, nombre + ".png"); bpy.ops.render.render(write_still=True)
