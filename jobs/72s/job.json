@@ -211,5 +211,6 @@
  "cancion_url": "",
  "musica_credito": "",
  "subs": "grupos",
- "quitar_voces": true
+ "quitar_voces": true,
+ "reintento": 1
 }
