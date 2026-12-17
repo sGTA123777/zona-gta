@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T16:13:44+00:00",
+ "actualizado": "2026-12-17T17:14:53+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -22,10 +22,10 @@
     "titulo": "Jason no paró de comer… y le salió panza 🍔",
     "url": "https://youtube.com/shorts/vM7fPwGo3bs",
     "thumb": "https://i.ytimg.com/vi/vM7fPwGo3bs/mqdefault.jpg",
-    "vistas": 2519,
-    "v24": 2519,
-    "ritmo": 2519,
-    "vph": 188.4,
+    "vistas": 2969,
+    "v24": 2969,
+    "ritmo": 2969,
+    "vph": 206.3,
     "viral": true,
     "retencion": null
    },
@@ -37,10 +37,10 @@
     "titulo": "Pasando por Lucia en flamingo 🦩",
     "url": "https://youtube.com/shorts/Sb9fAqHV240",
     "thumb": "https://i.ytimg.com/vi/Sb9fAqHV240/mqdefault.jpg",
-    "vistas": 1149,
-    "v24": 1149,
-    "ritmo": 1149,
-    "vph": 73.0,
+    "vistas": 1175,
+    "v24": 1175,
+    "ritmo": 1175,
+    "vph": 70.1,
     "viral": true,
     "retencion": null
    },
@@ -52,10 +52,10 @@
     "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
     "url": "https://youtube.com/shorts/o6CLdf9vgwE",
     "thumb": "https://i.ytimg.com/vi/o6CLdf9vgwE/mqdefault.jpg",
-    "vistas": 41043,
-    "v24": 645,
-    "ritmo": 645,
-    "vph": 294.6,
+    "vistas": 41066,
+    "v24": 643,
+    "ritmo": 643,
+    "vph": 292.7,
     "viral": false,
     "retencion": 96.3
    },
@@ -68,9 +68,9 @@
     "url": "https://youtube.com/shorts/FhFD5b3XeWg",
     "thumb": "https://i.ytimg.com/vi/FhFD5b3XeWg/mqdefault.jpg",
     "vistas": 6475,
-    "v24": 514,
-    "ritmo": 514,
-    "vph": 74.0,
+    "v24": 501,
+    "ritmo": 501,
+    "vph": 73.2,
     "viral": false,
     "retencion": 106.3
    },
@@ -85,7 +85,7 @@
     "vistas": 8967,
     "v24": 55,
     "ritmo": 55,
-    "vph": 80.3,
+    "vph": 79.6,
     "viral": false,
     "retencion": 103.2
    },
@@ -100,7 +100,7 @@
     "vistas": 84052,
     "v24": 32,
     "ritmo": 32,
-    "vph": 518.8,
+    "vph": 515.5,
     "viral": false,
     "retencion": 127.9
    },
@@ -112,10 +112,10 @@
     "titulo": "Jason se cansa más rápido que tu tío 😮‍💨 #gta6",
     "url": "https://youtube.com/shorts/gPCTdbBjcRQ",
     "thumb": "https://i.ytimg.com/vi/gPCTdbBjcRQ/mqdefault.jpg",
-    "vistas": 34990,
-    "v24": 16,
-    "ritmo": 16,
-    "vph": 304.0,
+    "vistas": 34992,
+    "v24": 18,
+    "ritmo": 18,
+    "vph": 301.4,
     "viral": false,
     "retencion": 107.8
    },
@@ -130,7 +130,7 @@
     "vistas": 17753,
     "v24": 8,
     "ritmo": 8,
-    "vph": 41.6,
+    "vph": 41.5,
     "viral": false,
     "retencion": 119.8
    }
@@ -158,7 +158,7 @@
    ],
    [
     14,
-    6493,
+    6495,
     7
    ],
    [
@@ -234,7 +234,7 @@
    "url": "https://studio.youtube.com/",
    "camp": null,
    "seguidores": 441,
-   "vistas_total": 474757,
+   "vistas_total": 475262,
    "n_videos": 46,
    "videos": [
     {
@@ -242,16 +242,16 @@
      "titulo": "Jason no paró de comer… y le salió panza 🍔",
      "url": "https://youtube.com/shorts/vM7fPwGo3bs",
      "pub": "2026-12-17T02:51:19+00:00",
-     "vistas": 2519,
-     "likes": 67,
+     "vistas": 2969,
+     "likes": 79,
      "coms": 1,
      "shares": 0,
      "dur": 17,
      "thumb": "https://i.ytimg.com/vi/vM7fPwGo3bs/mqdefault.jpg",
-     "inter": 2.7,
-     "v24": 2519,
-     "horas": 13.4,
-     "vph": 188.4,
+     "inter": 2.69,
+     "v24": 2969,
+     "horas": 14.4,
+     "vph": 206.3,
      "viral": true
     },
     {
@@ -259,16 +259,16 @@
      "titulo": "Pasando por Lucia en flamingo 🦩",
      "url": "https://youtube.com/shorts/Sb9fAqHV240",
      "pub": "2026-12-17T00:29:15+00:00",
-     "vistas": 1149,
+     "vistas": 1175,
      "likes": 8,
      "coms": 1,
      "shares": 0,
      "dur": 15,
      "thumb": "https://i.ytimg.com/vi/Sb9fAqHV240/mqdefault.jpg",
-     "inter": 0.78,
-     "v24": 1149,
-     "horas": 15.7,
-     "vph": 73.0,
+     "inter": 0.77,
+     "v24": 1175,
+     "horas": 16.8,
+     "vph": 70.1,
      "viral": true
     },
     {
@@ -286,9 +286,9 @@
      "se_quedo": 43.0,
      "subs": 2,
      "inter": 0.73,
-     "v24": 514,
-     "horas": 87.4,
-     "vph": 74.0,
+     "v24": 501,
+     "horas": 88.5,
+     "vph": 73.2,
      "viral": false
     },
     {
@@ -307,8 +307,8 @@
      "subs": 8,
      "inter": 1.49,
      "v24": 55,
-     "horas": 111.7,
-     "vph": 80.3,
+     "horas": 112.7,
+     "vph": 79.6,
      "viral": false
     },
     {
@@ -316,7 +316,7 @@
      "titulo": "Jason se cansa más rápido que tu tío 😮‍💨 #gta6",
      "url": "https://youtube.com/shorts/gPCTdbBjcRQ",
      "pub": "2026-12-12T21:08:39+00:00",
-     "vistas": 34990,
+     "vistas": 34992,
      "likes": 358,
      "coms": 2,
      "shares": 1,
@@ -326,9 +326,9 @@
      "se_quedo": 43.1,
      "subs": 31,
      "inter": 1.03,
-     "v24": 16,
-     "horas": 115.1,
-     "vph": 304.0,
+     "v24": 18,
+     "horas": 116.1,
+     "vph": 301.4,
      "viral": false
     },
     {
@@ -347,8 +347,8 @@
      "subs": 2,
      "inter": 0.52,
      "v24": 1,
-     "horas": 135.7,
-     "vph": 35.3,
+     "horas": 136.7,
+     "vph": 35.1,
      "viral": false
     },
     {
@@ -356,7 +356,7 @@
      "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
      "url": "https://youtube.com/shorts/o6CLdf9vgwE",
      "pub": "2026-12-11T20:55:35+00:00",
-     "vistas": 41043,
+     "vistas": 41066,
      "likes": 920,
      "coms": 16,
      "shares": 18,
@@ -366,9 +366,9 @@
      "se_quedo": 43.9,
      "subs": 17,
      "inter": 2.32,
-     "v24": 645,
-     "horas": 139.3,
-     "vph": 294.6,
+     "v24": 643,
+     "horas": 140.3,
+     "vph": 292.7,
      "viral": false
     },
     {
@@ -387,8 +387,8 @@
      "subs": 275,
      "inter": 1.13,
      "v24": 32,
-     "horas": 162.0,
-     "vph": 518.8,
+     "horas": 163.0,
+     "vph": 515.5,
      "viral": false
     },
     {
@@ -407,8 +407,8 @@
      "subs": 1,
      "inter": 0.56,
      "v24": 1,
-     "horas": 185.1,
-     "vph": 34.1,
+     "horas": 186.2,
+     "vph": 33.9,
      "viral": false
     },
     {
@@ -416,7 +416,7 @@
      "titulo": "Rockstar quitó el glitch de dinero de GTA 6… y no avisó 💸 #gta6",
      "url": "https://youtube.com/shorts/gTzWNIuGOYE",
      "pub": "2026-12-08T21:00:27+00:00",
-     "vistas": 3407,
+     "vistas": 3409,
      "likes": 27,
      "coms": 3,
      "shares": 0,
@@ -426,8 +426,8 @@
      "se_quedo": 51.0,
      "subs": 4,
      "inter": 0.88,
-     "v24": 5,
-     "horas": 211.2,
+     "v24": 7,
+     "horas": 212.2,
      "vph": 16.1,
      "viral": false
     },
@@ -446,9 +446,9 @@
      "se_quedo": 50.2,
      "subs": 2,
      "inter": 0.83,
-     "v24": 5,
-     "horas": 230.0,
-     "vph": 42.3,
+     "v24": 4,
+     "horas": 231.0,
+     "vph": 42.1,
      "viral": false
     },
     {
@@ -467,8 +467,8 @@
      "subs": 5,
      "inter": 0.87,
      "v24": 5,
-     "horas": 233.5,
-     "vph": 72.7,
+     "horas": 234.5,
+     "vph": 72.4,
      "viral": false
     },
     {
@@ -487,7 +487,7 @@
      "subs": 2,
      "inter": 1.77,
      "v24": 2,
-     "horas": 254.2,
+     "horas": 255.2,
      "vph": 6.2,
      "viral": false
     },
@@ -496,7 +496,7 @@
      "titulo": "El tren de Big Smoke volvió en GTA 6 🚂 #gta6",
      "url": "https://youtube.com/shorts/KdxQwpdpmms",
      "pub": "2026-12-06T21:00:26+00:00",
-     "vistas": 6493,
+     "vistas": 6495,
      "likes": 130,
      "coms": 1,
      "shares": 1,
@@ -506,8 +506,8 @@
      "se_quedo": 52.8,
      "subs": 6,
      "inter": 2.03,
-     "v24": 2,
-     "horas": 259.2,
+     "v24": 3,
+     "horas": 260.2,
      "vph": 25.0,
      "viral": false
     },
@@ -527,8 +527,8 @@
      "subs": 2,
      "inter": 0.71,
      "v24": 1,
-     "horas": 263.2,
-     "vph": 77.7,
+     "horas": 264.2,
+     "vph": 77.4,
      "viral": false
     },
     {
@@ -547,8 +547,8 @@
      "subs": 25,
      "inter": 0.61,
      "v24": 2,
-     "horas": 283.5,
-     "vph": 73.4,
+     "horas": 284.5,
+     "vph": 73.1,
      "viral": false
     },
     {
@@ -564,7 +564,7 @@
      "thumb": "https://i.ytimg.com/vi/KqvvL6QFJkg/mqdefault.jpg",
      "inter": 0.0,
      "v24": 0,
-     "horas": 283.5,
+     "horas": 284.5,
      "vph": 0.0,
      "viral": false
     },
@@ -584,7 +584,7 @@
      "subs": 0,
      "inter": 3.04,
      "v24": 0,
-     "horas": 377.3,
+     "horas": 378.3,
      "vph": 6.1,
      "viral": false
     },
@@ -604,7 +604,7 @@
      "subs": 0,
      "inter": 1.3,
      "v24": 0,
-     "horas": 396.9,
+     "horas": 397.9,
      "vph": 7.9,
      "viral": false
     },
@@ -624,7 +624,7 @@
      "subs": 3,
      "inter": 0.75,
      "v24": 2,
-     "horas": 422.2,
+     "horas": 423.2,
      "vph": 21.9,
      "viral": false
     },
@@ -644,8 +644,8 @@
      "subs": 11,
      "inter": 1.06,
      "v24": 8,
-     "horas": 426.8,
-     "vph": 41.6,
+     "horas": 427.8,
+     "vph": 41.5,
      "viral": false
     },
     {
@@ -664,7 +664,7 @@
      "subs": 1,
      "inter": 1.46,
      "v24": 0,
-     "horas": 446.2,
+     "horas": 447.2,
      "vph": 3.1,
      "viral": false
     },
@@ -684,8 +684,8 @@
      "subs": 19,
      "inter": 1.6,
      "v24": 1,
-     "horas": 451.2,
-     "vph": 70.5,
+     "horas": 452.2,
+     "vph": 70.3,
      "viral": false
     },
     {
@@ -704,8 +704,8 @@
      "subs": 14,
      "inter": 0.8,
      "v24": 1,
-     "horas": 470.2,
-     "vph": 37.6,
+     "horas": 471.2,
+     "vph": 37.5,
      "viral": false
     },
     {
@@ -724,8 +724,8 @@
      "subs": 6,
      "inter": 0.51,
      "v24": 2,
-     "horas": 471.0,
-     "vph": 22.4,
+     "horas": 472.0,
+     "vph": 22.3,
      "viral": false
     },
     {
@@ -744,7 +744,7 @@
      "subs": 1,
      "inter": 1.0,
      "v24": 0,
-     "horas": 492.1,
+     "horas": 493.1,
      "vph": 3.5,
      "viral": false
     },
@@ -764,8 +764,8 @@
      "subs": 2,
      "inter": 0.68,
      "v24": 0,
-     "horas": 499.3,
-     "vph": 8.6,
+     "horas": 500.3,
+     "vph": 8.5,
      "viral": false
     },
     {
@@ -784,7 +784,7 @@
      "subs": 0,
      "inter": 0.71,
      "v24": 0,
-     "horas": 592.2,
+     "horas": 593.2,
      "vph": 2.4,
      "viral": false
     },
@@ -804,7 +804,7 @@
      "subs": 3,
      "inter": 1.6,
      "v24": 0,
-     "horas": 595.2,
+     "horas": 596.2,
      "vph": 2.1,
      "viral": false
     },
@@ -824,7 +824,7 @@
      "subs": 1,
      "inter": 2.27,
      "v24": 0,
-     "horas": 598.2,
+     "horas": 599.2,
      "vph": 2.8,
      "viral": false
     },
@@ -844,7 +844,7 @@
      "subs": 0,
      "inter": 1.17,
      "v24": 0,
-     "horas": 613.7,
+     "horas": 614.7,
      "vph": 2.2,
      "viral": false
     },
@@ -864,8 +864,8 @@
      "subs": 14,
      "inter": 0.89,
      "v24": 0,
-     "horas": 617.2,
-     "vph": 39.7,
+     "horas": 618.2,
+     "vph": 39.6,
      "viral": false
     },
     {
@@ -884,7 +884,7 @@
      "subs": 1,
      "inter": 0.44,
      "v24": 0,
-     "horas": 621.2,
+     "horas": 622.2,
      "vph": 2.6,
      "viral": false
     },
@@ -904,8 +904,8 @@
      "subs": 14,
      "inter": 1.32,
      "v24": 0,
-     "horas": 637.2,
-     "vph": 32.4,
+     "horas": 638.2,
+     "vph": 32.3,
      "viral": false
     },
     {
@@ -924,7 +924,7 @@
      "subs": 4,
      "inter": 1.79,
      "v24": 8,
-     "horas": 639.7,
+     "horas": 640.7,
      "vph": 13.4,
      "viral": false
     },
@@ -944,7 +944,7 @@
      "subs": 0,
      "inter": 1.2,
      "v24": 0,
-     "horas": 642.2,
+     "horas": 643.2,
      "vph": 2.1,
      "viral": false
     },
@@ -964,7 +964,7 @@
      "subs": 56,
      "inter": 2.05,
      "v24": 7,
-     "horas": 645.2,
+     "horas": 646.2,
      "vph": 48.5,
      "viral": false
     },
@@ -984,7 +984,7 @@
      "subs": 1,
      "inter": 1.45,
      "v24": 0,
-     "horas": 659.7,
+     "horas": 660.7,
      "vph": 1.8,
      "viral": false
     },
@@ -1004,7 +1004,7 @@
      "subs": 1,
      "inter": 1.24,
      "v24": 0,
-     "horas": 662.2,
+     "horas": 663.2,
      "vph": 1.6,
      "viral": false
     },
@@ -1024,7 +1024,7 @@
      "subs": 0,
      "inter": 1.64,
      "v24": 0,
-     "horas": 665.2,
+     "horas": 666.2,
      "vph": 1.9,
      "viral": false
     },
@@ -1044,7 +1044,7 @@
      "subs": 2,
      "inter": 1.42,
      "v24": 0,
-     "horas": 669.2,
+     "horas": 670.2,
      "vph": 1.8,
      "viral": false
     },
@@ -1064,7 +1064,7 @@
      "subs": 1,
      "inter": 1.91,
      "v24": 0,
-     "horas": 671.2,
+     "horas": 672.2,
      "vph": 2.3,
      "viral": false
     },
@@ -1084,7 +1084,7 @@
      "subs": 1,
      "inter": 0.72,
      "v24": 0,
-     "horas": 684.2,
+     "horas": 685.2,
      "vph": 0.8,
      "viral": false
     },
@@ -1104,7 +1104,7 @@
      "subs": 0,
      "inter": 1.12,
      "v24": 0,
-     "horas": 686.7,
+     "horas": 687.7,
      "vph": 2.2,
      "viral": false
     },
@@ -1124,7 +1124,7 @@
      "subs": 1,
      "inter": 1.32,
      "v24": 0,
-     "horas": 687.7,
+     "horas": 688.7,
      "vph": 2.0,
      "viral": false
     },
@@ -1144,7 +1144,7 @@
      "subs": 4,
      "inter": 2.12,
      "v24": 0,
-     "horas": 689.7,
+     "horas": 690.7,
      "vph": 2.1,
      "viral": false
     },
@@ -1164,13 +1164,13 @@
      "subs": 1,
      "inter": 1.14,
      "v24": 0,
-     "horas": 690.4,
+     "horas": 691.4,
      "vph": 0.6,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-17T16:13:44+00:00",
-   "v24": 4983,
+   "actualizado": "2026-12-17T17:14:53+00:00",
+   "v24": 5448,
    "s24": 8,
    "serie": [
     [
@@ -1757,9 +1757,14 @@
      "2026-12-17T16:13:44+00:00",
      474757,
      441
+    ],
+    [
+     "2026-12-17T17:14:53+00:00",
+     475262,
+     441
     ]
    ],
-   "v24_prev": 1422,
+   "v24_prev": 1462,
    "dias": [
     [
      "2026-12-12",
@@ -1783,7 +1788,7 @@
     ],
     [
      "2026-12-17",
-     1548
+     2053
     ]
    ]
   },
@@ -1811,7 +1816,7 @@
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 40.7,
+     "horas": 41.7,
      "vph": 0.0,
      "viral": false
     },
@@ -1829,7 +1834,7 @@
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 69.7,
+     "horas": 70.7,
      "vph": 0.1,
      "viral": false
     },
@@ -1847,7 +1852,7 @@
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 88.7,
+     "horas": 89.7,
      "vph": 0.0,
      "viral": false
     },
@@ -1865,7 +1870,7 @@
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 112.1,
+     "horas": 113.1,
      "vph": 0.1,
      "viral": false
     },
@@ -1883,8 +1888,8 @@
      "inter": 0.68,
      "v24": 0,
      "meta": false,
-     "horas": 136.8,
-     "vph": 6.5,
+     "horas": 137.8,
+     "vph": 6.4,
      "viral": false
     },
     {
@@ -1901,8 +1906,8 @@
      "inter": 0.49,
      "v24": 0,
      "meta": true,
-     "horas": 139.8,
-     "vph": 8.8,
+     "horas": 140.8,
+     "vph": 8.7,
      "viral": false
     },
     {
@@ -1919,12 +1924,12 @@
      "inter": 0.63,
      "v24": 0,
      "meta": false,
-     "horas": 141.7,
+     "horas": 142.8,
      "vph": 4.4,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-17T16:13:44+00:00",
+   "actualizado": "2026-12-17T17:14:53+00:00",
    "v24": -1,
    "s24": 0,
    "serie": [
@@ -2512,6 +2517,11 @@
      "2026-12-17T16:13:44+00:00",
      2759,
      29
+    ],
+    [
+     "2026-12-17T17:14:53+00:00",
+     2759,
+     29
     ]
    ],
    "v24_prev": 2,
@@ -2566,7 +2576,7 @@
      "inter": 0.0,
      "v24": 6,
      "meta": false,
-     "horas": 85.7,
+     "horas": 86.7,
      "vph": 0.5,
      "viral": false
     },
@@ -2584,7 +2594,7 @@
      "inter": 0.0,
      "v24": 1,
      "meta": false,
-     "horas": 90.7,
+     "horas": 91.7,
      "vph": 0.2,
      "viral": false
     },
@@ -2602,12 +2612,12 @@
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 111.8,
+     "horas": 112.8,
      "vph": 0.0,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-17T16:13:44+00:00",
+   "actualizado": "2026-12-17T17:14:53+00:00",
    "v24": 7,
    "s24": 0,
    "serie": [
@@ -3135,6 +3145,11 @@
      "2026-12-17T16:13:44+00:00",
      61,
      3
+    ],
+    [
+     "2026-12-17T17:14:53+00:00",
+     61,
+     3
     ]
    ],
    "v24_prev": 10,
@@ -3181,11 +3196,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 26,
-     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/ocfIBAYYegNfqQgex7e0Qt8f4faCIPSmVX0S0wu~tplv-tiktokx-origin.image?dr=9636&x-expires=1797696000&x-signature=qHtnCtFNgyUYcg%2F7MAZB9S33Ad0%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/ocfIBAYYegNfqQgex7e0Qt8f4faCIPSmVX0S0wu~tplv-tiktokx-origin.image?dr=9636&x-expires=1797699600&x-signature=H25%2BsPK9%2B%2FNyUsc5MuxnrAFf9pM%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 85.7,
+     "horas": 86.7,
      "vph": 0.0,
      "viral": false
     },
@@ -3199,11 +3214,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 22,
-     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/oYbf5l5EpU9CAQNQ3BFrEDYDgqUF5BSofwHvhg~tplv-tiktokx-origin.image?dr=9636&x-expires=1797696000&x-signature=6Bv5KGo9MJIvA14TkbjJ2LizCxE%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/oYbf5l5EpU9CAQNQ3BFrEDYDgqUF5BSofwHvhg~tplv-tiktokx-origin.image?dr=9636&x-expires=1797699600&x-signature=Tu5Nwl0DGU0LS3CTWOE6kDEkXlI%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 90.7,
+     "horas": 91.7,
      "vph": 0.0,
      "viral": false
     },
@@ -3217,11 +3232,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 33,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/osdeBLbjS2876GEeQOCGJ195IJIfPWXwABFeQn~tplv-tiktokx-origin.image?dr=9636&x-expires=1797696000&x-signature=4D9FaELdDZ5FyCYmBHXN5QewH0I%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/osdeBLbjS2876GEeQOCGJ195IJIfPWXwABFeQn~tplv-tiktokx-origin.image?dr=9636&x-expires=1797699600&x-signature=DiJp4M3dvF3VVhlyl8Wt9smt%2BAg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 109.1,
+     "horas": 110.2,
      "vph": 0.0,
      "viral": false
     },
@@ -3235,11 +3250,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 24,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o0fHfb3I2IveDiBM8ACfDgbdgl7sdbGOeBSMLN~tplv-tiktokx-origin.image?dr=9636&x-expires=1797696000&x-signature=Cp5wDRxGTzJV2uJYFMuLUfQFlvo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o0fHfb3I2IveDiBM8ACfDgbdgl7sdbGOeBSMLN~tplv-tiktokx-origin.image?dr=9636&x-expires=1797699600&x-signature=EglzqUnyrjJQBLZ1llRyuTBFUjs%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 110.2,
+     "horas": 111.2,
      "vph": 0.0,
      "viral": false
     },
@@ -3253,16 +3268,16 @@
      "coms": 0,
      "shares": 0,
      "dur": 31,
-     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o4Q7QBGz7ySOSmDW8Fw8fw3E4XhfhEqAkgeeGb~tplv-tiktokx-origin.image?dr=9636&x-expires=1797696000&x-signature=Zn4us22hOzDE%2FHcG77R7FZ%2FSoO4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o4Q7QBGz7ySOSmDW8Fw8fw3E4XhfhEqAkgeeGb~tplv-tiktokx-origin.image?dr=9636&x-expires=1797699600&x-signature=NH9sngKQrEVCbH7AIkuuvia5iLQ%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 111.8,
+     "horas": 112.8,
      "vph": 0.0,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-17T16:13:44+00:00",
+   "actualizado": "2026-12-17T17:14:53+00:00",
    "vistas_total": 0,
    "v24": 0,
    "s24": 0,
@@ -3851,6 +3866,11 @@
      "2026-12-17T16:13:44+00:00",
      0,
      0
+    ],
+    [
+     "2026-12-17T17:14:53+00:00",
+     0,
+     0
     ]
    ],
    "v24_prev": 0,
@@ -3902,7 +3922,7 @@
      "inter": 0.0,
      "v24": null,
      "meta": false,
-     "horas": 109.1,
+     "horas": 110.1,
      "vph": 0.0,
      "viral": false
     },
@@ -3919,7 +3939,7 @@
      "inter": 20.0,
      "v24": null,
      "meta": false,
-     "horas": 110.2,
+     "horas": 111.2,
      "vph": 0.0,
      "viral": false
     }
