@@ -31,7 +31,7 @@ def lamina(nx=15):
         for i in range(nx // 2 - 3, nx // 2 + 3): bmesh.ops.delete(bm, geom=[caras[(j, i)]], context='FACES')
     me = bpy.data.meshes.new("lamina"); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new("lamina", me); bpy.context.scene.collection.objects.link(o)
-    s = o.modifiers.new("grosor", "SOLIDIFY"); s.thickness = 0.011; s.offset = -1
+    s = o.modifiers.new("grosor", "SOLIDIFY"); s.thickness = 0.016; s.offset = -1
     d = o.modifiers.new("suave", "SUBSURF"); d.levels = 2; d.render_levels = 2
     return o
 
@@ -43,12 +43,12 @@ def faldon():
         a = t * 2 * math.pi; cx, cy = math.cos(a), math.sin(a)
         px = math.copysign(min(abs(cx) * (rx + 0.05), rx), cx); py = math.copysign(min(abs(cy) * (ry + 0.05), ry), cy)
         return px, py - 0.02
-    arriba = [bm.verts.new((*punto(k / n), 0.442)) for k in range(n)]
-    abajo = [bm.verts.new((*punto(k / n), 0.398)) for k in range(n)]
+    arriba = [bm.verts.new((*punto(k / n), 0.44)) for k in range(n)]
+    abajo = [bm.verts.new((*punto(k / n), 0.385)) for k in range(n)]
     for k in range(n): bm.faces.new((arriba[k], arriba[(k + 1) % n], abajo[(k + 1) % n], abajo[k]))
     me = bpy.data.meshes.new("faldon"); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new("faldon", me); bpy.context.scene.collection.objects.link(o)
-    s = o.modifiers.new("grosor", "SOLIDIFY"); s.thickness = 0.01; s.offset = 1
+    s = o.modifiers.new("grosor", "SOLIDIFY"); s.thickness = 0.014; s.offset = 1
     d = o.modifiers.new("suave", "SUBSURF"); d.levels = 2; d.render_levels = 2
     return o
 
@@ -59,7 +59,7 @@ def pata(sx, sy):
     a1 = eje.cross(Vector((sy, -sx, 0)).normalized()).normalized(); a2 = eje.cross(a1).normalized()
     for k in range(pasos + 1):
         t = k / pasos; c = bot.lerp(top, t)
-        rA = 0.021 + 0.026 * t ** 2.2; rB = 0.017 + 0.016 * t ** 2.2  # se ensancha arriba, ovalada
+        rA = 0.026 + 0.034 * t ** 2.0; rB = 0.02 + 0.02 * t ** 2.0  # se ensancha arriba, ovalada
         anillos.append([bm.verts.new(c + a1 * math.cos(2 * math.pi * i / n) * rA + a2 * math.sin(2 * math.pi * i / n) * rB) for i in range(n)])
     for k in range(pasos):
         for i in range(n): bm.faces.new((anillos[k][i], anillos[k][(i + 1) % n], anillos[k + 1][(i + 1) % n], anillos[k + 1][i]))
