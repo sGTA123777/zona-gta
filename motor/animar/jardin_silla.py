@@ -10,6 +10,7 @@ OUT = os.path.abspath("out"); CACHE = "/tmp/ph"; os.makedirs(CACHE, exist_ok=Tru
 S = requests.Session(); S.headers["User-Agent"] = "ZonaGtaRenderBot/1.0 (https://github.com/sGTA123777/zona-gta)"
 API = "https://api.polyhaven.com"
 W, H = int(os.environ.get("W", 720)), int(os.environ.get("H", 1280))
+BRILLO = os.environ.get("BRILLANTE", "1") == "1"  # versión de colores vivos (aprobada para probar 17-dic)
 SAMPLES = int(os.environ.get("SAMPLES", 128))
 
 def bajar(url):
@@ -115,7 +116,6 @@ bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), 0, math.radians
 sol.data.energy = 5.5 if BRILLO else 4.5; sol.data.angle = math.radians(2.0); sol.data.color = (1.0, 0.95, 0.86)
 
 AVIVADOS = set()
-BRILLO = os.environ.get("BRILLANTE", "1") == "1"
 def avivar(mat, sat=1.5 if BRILLO else 1.2, val=1.25 if BRILLO else 1.0):  # pasto más verde (como el de Stupy Doo), una sola vez por material
     if not mat or not mat.use_nodes or mat.name in AVIVADOS: return
     AVIVADOS.add(mat.name)
