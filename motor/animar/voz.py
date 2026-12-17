@@ -55,6 +55,17 @@ for i, c in enumerate(cuenta):
     t0 = 0.0 if i == 0 else max(0.0, pal[a].start - 0.08) if a < len(pal) else dur
     t1 = pal[min(b, len(pal) - 1)].end if pal else dur
     inicios.append(round(t0, 3)); duraciones.append(round(max(0.3, t1 - t0), 3))
+if len(pal) < 0.75 * tot:
+    # Whisper entendió poco: cortar por los silencios más largos entre frases
+    log = subprocess.run(f"ffmpeg -i out/voz.wav -af silencedetect=noise=-38dB:d=0.15 -f null -", shell=True, capture_output=True, text=True).stderr
+    ss = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]; se = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    sil = sorted(zip(ss, se), key=lambda p: p[1] - p[0], reverse=True)[:len(cuenta) - 1]
+    sil = sorted(sil)
+    if len(sil) == len(cuenta) - 1:
+        inicios = [0.0] + [round(e - 0.05, 3) for _, e in sil]
+        fines = [round(s0 + 0.03, 3) for s0, _ in sil] + [round(dur, 3)]
+        duraciones = [round(max(0.3, f - i), 3) for i, f in zip(inicios, fines)]
+        print("alineado por silencios", sil)
 total = round(dur + 0.7, 3)
 json.dump({"inicios": inicios, "total": total, "duraciones": duraciones}, open("out/tiempos.json", "w"))
 print("tiempos", inicios, total, "palabras", len(pal), tot)

@@ -70,4 +70,5 @@ jobs:
         run: |
           T=corto3-$(head -1 jobs/corto3.txt | tr -d '[:space:]')
           gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
-          gh release create $T silla_en.mp4 silla_es.mp4 out/tiempos.json -t "$T" -n "Short caricatura 3D (inglés y español)" -R ${{ github.repository }}
+          cp out_en/voz.wav voz_en.wav; cp out_es/voz.wav voz_es.wav; cp out_en/tiempos.json tiempos_en.json; cp out_es/tiempos.json tiempos_es.json
+          gh release create $T silla_en.mp4 silla_es.mp4 out/tiempos.json voz_en.wav voz_es.wav tiempos_en.json tiempos_es.json -t "$T" -n "Short caricatura 3D (inglés y español)" -R ${{ github.repository }}
