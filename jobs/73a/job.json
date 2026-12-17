@@ -20,20 +20,10 @@
    "",
    "panel"
   ],
-  "hook_b": [
-   "g4",
-   27.4,
-   600,
-   0,
-   720,
-   1.8,
-   "",
-   "panel"
-  ],
   "logo": [
    "com",
-   38.3,
-   960,
+   13.2,
+   1100,
    130,
    820,
    2.6,
@@ -82,8 +72,8 @@
   ],
   "patin": [
    "com",
-   32.0,
-   1290,
+   33.6,
+   1100,
    130,
    820,
    2.2,
@@ -102,8 +92,7 @@
   ]
  },
  "gancho": [
-  "hook",
-  "hook_b"
+  "hook"
  ],
  "voz": "orus",
  "shots": [
@@ -166,7 +155,7 @@
  ],
  "senales": [],
  "juego_vol": 0.12,
- "voz_vel": 1.05,
+ "voz_vel": 1.0,
  "voz_gapless": false,
  "lufs": -10,
  "whoosh_cortes": true,
