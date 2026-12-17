@@ -109,22 +109,24 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree
 env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hp)
 mpw = nt.nodes.new("ShaderNodeMapping"); tcw = nt.nodes.new("ShaderNodeTexCoord"); mpw.inputs["Rotation"].default_value = (0, 0, math.radians(120))
 nt.links.new(tcw.outputs["Generated"], mpw.inputs[0]); nt.links.new(mpw.outputs[0], env.inputs[0]); nt.links.new(env.outputs[0], nt.nodes["Background"].inputs[0])
-nt.nodes["Background"].inputs[1].default_value = 1.1
+nt.nodes["Background"].inputs[1].default_value = 1.5 if BRILLO else 1.1
+if BRILLO: sc.view_settings.exposure = 0.35
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), 0, math.radians(-35))); sol = bpy.context.object
-sol.data.energy = 4.5; sol.data.angle = math.radians(2.0); sol.data.color = (1.0, 0.95, 0.86)
+sol.data.energy = 5.5 if BRILLO else 4.5; sol.data.angle = math.radians(2.0); sol.data.color = (1.0, 0.95, 0.86)
 
 AVIVADOS = set()
-def avivar(mat, sat=1.2, val=1.0):  # pasto más verde (como el de Stupy Doo), una sola vez por material
+BRILLO = os.environ.get("BRILLANTE", "1") == "1"
+def avivar(mat, sat=1.5 if BRILLO else 1.2, val=1.25 if BRILLO else 1.0):  # pasto más verde (como el de Stupy Doo), una sola vez por material
     if not mat or not mat.use_nodes or mat.name in AVIVADOS: return
     AVIVADOS.add(mat.name)
     nt = mat.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not b or not b.inputs["Base Color"].links: return
     src = b.inputs["Base Color"].links[0].from_socket; hs = nt.nodes.new("ShaderNodeHueSaturation")
-    hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val; hs.inputs["Hue"].default_value = 0.5
+    hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val; hs.inputs["Hue"].default_value = 0.49 if BRILLO else 0.5
     nt.links.new(src, hs.inputs["Color"]); nt.links.new(hs.outputs[0], b.inputs["Base Color"])
 
 m_tierra = textura("tierra", ["aerial_grass_rock", "forest_ground_04", "brown_mud_leaves_01"], ["grass"], escala=1.5)
-avivar(m_tierra, 1.25, 1.0)
+avivar(m_tierra, 1.5 if BRILLO else 1.25, 1.2 if BRILLO else 1.0)
 m_madera = textura("madera", ["brown_planks_03", "weathered_brown_planks", "wood_planks"], ["wood"], escala=1.0)
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0)); suelo = bpy.context.object; suelo.data.materials.append(m_tierra)
 
@@ -181,6 +183,6 @@ cam.data.dof.use_dof = True; cam.data.dof.focus_object = silla; cam.data.dof.ape
 TOMAS = [("jardin_general", (0.9, -2.9, 1.1), (0.0, 0.4, 0.5)), ("jardin_bajo", (1.0, -1.5, 0.35), (0.0, 0.0, 0.42))]
 for nombre, pos, mira in TOMAS:
     cam.location = Vector(pos); cam.rotation_euler = (Vector(mira) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-    sc.render.filepath = os.path.join(OUT, nombre + ".png"); bpy.ops.render.render(write_still=True)
+    sc.render.filepath = os.path.join(OUT, nombre + ("_brillante" if BRILLO else "") + ".png"); bpy.ops.render.render(write_still=True)
 json.dump(USADOS, open(os.path.join(OUT, "assets_usados.json"), "w"), indent=1)
 print("ASSETS", USADOS)
