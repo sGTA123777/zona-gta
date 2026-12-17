@@ -9,8 +9,8 @@ import silla_pro
 OUT = os.path.abspath("out"); CACHE = "/tmp/ph"; os.makedirs(CACHE, exist_ok=True)
 S = requests.Session(); S.headers["User-Agent"] = "ZonaGtaRenderBot/1.0 (https://github.com/sGTA123777/zona-gta)"
 API = "https://api.polyhaven.com"
-W, H = int(os.environ.get("W", 1080)), int(os.environ.get("H", 1920))
-SAMPLES = int(os.environ.get("SAMPLES", 160))
+W, H = int(os.environ.get("W", 720)), int(os.environ.get("H", 1280))
+SAMPLES = int(os.environ.get("SAMPLES", 96))
 
 def bajar(url):
     p = os.path.join(CACHE, url.split("/")[-1])
@@ -127,7 +127,6 @@ m_tierra = textura("tierra", ["brown_mud_leaves_01", "forest_ground_04", "aerial
 bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0)); suelo = bpy.context.object; suelo.data.materials.append(m_tierra)
 grava = caja("grava", (6, 0.7, 0.04), (0, 1.45, 0.0), m_grava, 0)
 sub = grava.modifiers.new("s", "SUBSURF"); sub.subdivision_type = 'SIMPLE'; sub.levels = 0; sub.render_levels = 5
-grava.cycles.use_adaptive_subdivision = False
 for i in range(-3, 4):
     for j in range(-2, 1):
         caja(f"losa{i}{j}", (0.58, 0.58, 0.05), (i * 0.62 + (0.31 if j % 2 else 0), j * 0.62 + 0.4, 0.0), m_losa, 0.006)
