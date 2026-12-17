@@ -1,0 +1,1 @@
+mezcla: game loudnorm -15, música awkward (ElevenLabs) -20dB con sidechain a la voz, tada (ElevenLabs) tras la frase del flamingo
