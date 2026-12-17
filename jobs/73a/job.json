@@ -1,0 +1,184 @@
+{
+ "id": "73a",
+ "slug": "scooter_brothers_18_anios",
+ "formato": "lo mismo en cada GTA (GTA 4 → GTA 5 → GTA 6), narrado, sin CTA (A/B), loop",
+ "texto": "¡Scooter Brothers! Rockstar lleva dieciocho años con este chiste. En GTA 4 un jugador lo gritó al toparse a otro en scooter. Luego, en GTA 5, se lo pusieron a Trevor. En GTA 6 ya es app: Scooter Bros te lleva el carro… y se va en su scooter. Todo por un grito:",
+ "brutas": {
+  "g4": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/g4.mp4",
+  "g5": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/g5.mp4",
+  "com": "https://github.com/sGTA123777/zona-gta/releases/download/fu-v17b/com.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "g4",
+   27.4,
+   600,
+   0,
+   600,
+   1.8,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "g5",
+   75.5,
+   1000,
+   0,
+   1080,
+   1.8,
+   "",
+   "panel"
+  ],
+  "logo": [
+   "com",
+   38.3,
+   960,
+   70,
+   780,
+   2.6,
+   "",
+   "panel"
+  ],
+  "g4b": [
+   "g4",
+   7.5,
+   600,
+   0,
+   600,
+   3.0,
+   "",
+   "panel"
+  ],
+  "g5a": [
+   "g5",
+   65.5,
+   1000,
+   0,
+   1080,
+   2.9,
+   "",
+   "panel"
+  ],
+  "app": [
+   "com",
+   35.6,
+   1150,
+   70,
+   780,
+   1.3,
+   "",
+   "panel"
+  ],
+  "entrega": [
+   "com",
+   0.6,
+   1100,
+   70,
+   780,
+   1.8,
+   "",
+   "panel"
+  ],
+  "patin": [
+   "com",
+   32.0,
+   1290,
+   70,
+   780,
+   2.2,
+   "",
+   "panel"
+  ],
+  "grito": [
+   "g4",
+   25.6,
+   600,
+   0,
+   600,
+   1.6,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "¡Scooter Brothers!",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Rockstar lleva dieciocho años con este chiste.",
+   "clip:logo@0",
+   "hold"
+  ],
+  [
+   "En GTA 4 un jugador lo gritó al toparse a otro en scooter.",
+   "clip:g4b@0",
+   "hold"
+  ],
+  [
+   "Luego, en GTA 5, se lo pusieron a Trevor.",
+   "clip:g5a@0",
+   "hold"
+  ],
+  [
+   "En GTA 6 ya es app:",
+   "clip:app@0",
+   "hold"
+  ],
+  [
+   "Scooter Bros te lleva el carro…",
+   "clip:entrega@0",
+   "hold"
+  ],
+  [
+   "y se va en su scooter.",
+   "clip:patin@0",
+   "punch"
+  ],
+  [
+   "Todo por un grito:",
+   "clip:grito@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "g4b.mp4",
+  "g5a.mp4",
+  "grito.mp4"
+ ],
+ "kw": [
+  [
+   "Scooter Brothers",
+   "¡SCOOTER BROTHERS!",
+   "yellow"
+  ]
+ ],
+ "hits": [
+  "Trevor",
+  "scooter"
+ ],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.05,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": true,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "permitir_baja_calidad": true,
+ "cierre": "sin CTA (A/B)"
+}
