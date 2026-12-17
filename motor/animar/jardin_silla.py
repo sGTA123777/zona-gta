@@ -191,11 +191,87 @@ except Exception: bpy.ops.object.shade_smooth()
 silla.data.materials.clear(); silla.data.materials.append(silla_pro.plastico((0.9, 0.9, 0.87)))
 silla.location = (0.0, 0.0, 0.0); silla.rotation_euler = (0, 0, math.radians(float(os.environ.get("GIRO", 200))))
 
+FIJAS = os.environ.get("FIJAS") == "1"
+if FIJAS:
+    from mathutils.bvhtree import BVHTree
+    # 1) hoyito en el punto MÁS BAJO del asiento (ahí se junta el agua, ahí lo pone la fábrica)
+    bvh = BVHTree.FromObject(silla, bpy.context.evaluated_depsgraph_get())
+    atras = 1 if sum(v.co.y for v in silla.data.vertices if v.co.z > 0.65) > 0 else -1  # lado del respaldo en y local
+    bajo = None
+    for i in range(-12, 13):
+        for j in range(-20, 21):
+            h = bvh.ray_cast(Vector((i * 0.01, j * 0.01, 0.75)), Vector((0, 0, -1)))
+            if h[0] is not None and 0.3 < h[0].z < 0.45 and (bajo is None or h[0].z < bajo.z - 1e-4): bajo = h[0].copy()
+    bajo.x = 0.0; print("HOYO en", bajo, "respaldo hacia y", atras)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.016, depth=0.4, location=bajo); cil = bpy.context.object
+    bo = silla.modifiers.new("hoyo", "BOOLEAN"); bo.object = cil; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
+    for o in bpy.context.selected_objects: o.select_set(False)
+    bpy.context.view_layer.objects.active = silla; silla.select_set(True); bpy.ops.object.modifier_apply(modifier="hoyo"); bpy.data.objects.remove(cil)
+    hoyo_w = silla.matrix_world @ bajo
+    def copia(desp_local, rot_extra=0.0, loc=None):
+        c = silla.copy(); c.data = silla.data; sc.collection.objects.link(c)
+        c.location = (loc if loc is not None else silla.location) + silla.matrix_world.to_3x3() @ Vector(desp_local)
+        c.rotation_euler = (0, 0, silla.rotation_euler.z + rot_extra); return c
+    # 2) pila de 3: cada silla 7.5 cm más arriba y 1 cm hacia el respaldo (así se ven las pilas reales; las patas de arriba tapan a las de abajo)
+    pila = [copia((0, atras * 0.01 * k, 0.075 * k)) for k in (1, 2)]
+    # 3) agua de lluvia: charco que se junta alrededor del hoyo + chorrito que cae por abajo + gotas
+    agua = bpy.data.materials.new("agua"); agua.use_nodes = True; ba = agua.node_tree.nodes["Principled BSDF"]
+    ba.inputs["Base Color"].default_value = (0.8, 0.9, 1.0, 1); ba.inputs["Roughness"].default_value = 0.02; ba.inputs["IOR"].default_value = 1.33
+    ba.inputs["Transmission Weight"].default_value = 1.0
+    bvhw = BVHTree.FromObject(silla, bpy.context.evaluated_depsgraph_get())  # (local; se transforma abajo)
+    bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.075, fill_type='NGON', location=(0, 0, 0)); charco = bpy.context.object
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.subdivide(number_cuts=6); bpy.ops.object.mode_set(mode='OBJECT')
+    for v in charco.data.vertices:
+        r = math.hypot(v.co.x, v.co.y); ang = math.atan2(v.co.y, v.co.x)
+        r *= 0.75 + 0.25 * math.sin(3 * ang + 1.0)  # orilla irregular
+        p = Vector((bajo.x + r * math.cos(ang), bajo.y + r * math.sin(ang) * 1.3, 0.75)); h = bvhw.ray_cast(p, Vector((0, 0, -1)))
+        v.co = (h[0] if h[0] is not None else Vector((p.x, p.y, bajo.z))) + Vector((0, 0, 0.004))
+    charco.data.materials.append(agua); charco.parent = silla; charco.matrix_parent_inverse.identity()
+    bpy.ops.object.shade_smooth()
+    agua_objs = [charco]
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.006, depth=bajo.z - 0.02, location=(bajo.x, bajo.y, (bajo.z - 0.02) / 2)); chorro = bpy.context.object
+    chorro.data.materials.append(agua); chorro.parent = silla; chorro.matrix_parent_inverse.identity(); agua_objs.append(chorro)
+    for k in range(14):
+        a = random.uniform(0, 6.28); r = random.uniform(0.1, 0.2)
+        p = Vector((bajo.x + r * math.cos(a), bajo.y + r * math.sin(a), 0.75)); h = bvhw.ray_cast(p, Vector((0, 0, -1)))
+        if h[0] is None: continue
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(0.004, 0.008), location=h[0] + Vector((0, 0, 0.002))); g = bpy.context.object
+        g.scale.z = 0.45; g.data.materials.append(agua); bpy.ops.object.shade_smooth(); g.parent = silla; g.matrix_parent_inverse.identity(); agua_objs.append(g)
+    # 4) muchas sillas en el pasto (algunas apiladas), blancas y unas de color
+    colores = [(0.9, 0.9, 0.87), (0.9, 0.9, 0.87), (0.9, 0.9, 0.87), (0.25, 0.45, 0.2), (0.85, 0.25, 0.15), (0.2, 0.35, 0.75)]
+    mats = [silla_pro.plastico(c, f"plast{i}") for i, c in enumerate(colores)]
+    muchas = []
+    for i in range(-2, 3):
+        for j in range(-1, 3):
+            if (i, j) == (0, 0): continue
+            base = Vector((i * 1.05 + random.uniform(-0.08, 0.08), j * 1.05 + random.uniform(-0.08, 0.08), 0))
+            alto = random.choice([1, 1, 1, 2, 3])
+            m = random.choice(mats); rz = random.uniform(-0.35, 0.35)
+            for k in range(alto):
+                c = copia((0, atras * 0.01 * k, 0.075 * k), rz, loc=base); c.data = silla.data.copy(); c.data.materials.clear(); c.data.materials.append(m); muchas.append(c)
+    def mostrar(*grupos):
+        todos = pila + agua_objs + muchas
+        for o in todos: o.hide_render = True
+        for g in grupos:
+            for o in g: o.hide_render = False
+
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 40
 cam.data.dof.use_dof = True; cam.data.dof.focus_object = silla; cam.data.dof.aperture_fstop = 2.8
-TOMAS = [("jardin_general", (0.9, -2.9, 1.1), (0.0, 0.4, 0.5)), ("jardin_bajo", (1.0, -1.5, 0.35), (0.0, 0.0, 0.42))]
-for nombre, pos, mira in TOMAS:
-    cam.location = Vector(pos); cam.rotation_euler = (Vector(mira) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-    sc.render.filepath = os.path.join(OUT, nombre + ("_brillante" if BRILLO else "") + ".png"); bpy.ops.render.render(write_still=True)
+if not FIJAS:
+    TOMAS = [("jardin_general", (0.9, -2.9, 1.1), (0.0, 0.4, 0.5)), ("jardin_bajo", (1.0, -1.5, 0.35), (0.0, 0.0, 0.42))]
+    for nombre, pos, mira in TOMAS:
+        cam.location = Vector(pos); cam.rotation_euler = (Vector(mira) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        sc.render.filepath = os.path.join(OUT, nombre + ("_brillante" if BRILLO else "") + ".png"); bpy.ops.render.render(write_still=True)
+else:
+    foco = bpy.data.objects.new("foco", None); sc.collection.objects.link(foco); cam.data.dof.focus_object = foco
+    H0 = hoyo_w
+    FIJAS_T = [("fija1_hoyo", [], H0 + Vector((0.25, -0.45, 0.42)), H0, H0, 50, 2.0),
+               ("fija2_apiladas", [pila], Vector((1.2, -1.9, 1.25)), Vector((0, 0, 0.55)), Vector((0, 0, 0.55)), 40, 4.0),
+               ("fija3_lluvia", [agua_objs], H0 + Vector((0.35, -0.6, 0.45)), H0 + Vector((0, 0, -0.05)), H0, 50, 2.8),
+               ("fija4_muchas", [muchas], Vector((1.8, -3.8, 2.4)), Vector((0, 1.3, 0.3)), Vector((0, 1.0, 0.4)), 30, 8.0)]
+    for nombre, grupos, pos, mira, enfoque, lente, fst in FIJAS_T:
+        mostrar(*grupos); cam.data.lens = lente; cam.data.dof.aperture_fstop = fst; foco.location = enfoque
+        cam.location = pos; cam.rotation_euler = (mira - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        sc.render.filepath = os.path.join(OUT, nombre + ".png"); bpy.ops.render.render(write_still=True)
 json.dump(USADOS, open(os.path.join(OUT, "assets_usados.json"), "w"), indent=1)
 print("ASSETS", USADOS)
