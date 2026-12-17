@@ -1,2 +1,2 @@
 fijas_pluma
-# v2 estilo stupy
+# v3 flechas verdes, toma 1 desde arriba

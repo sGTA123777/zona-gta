@@ -169,8 +169,12 @@ aire_tapa = [linea_aire([HT + eje * 0.02 + lado * dy, HT + eje * 0.004 + lado * 
 aire_cuerpo = [linea_aire([HC + arriba * 0.022 + lado * dy + eje * dx, HC + arriba * 0.009 + lado * dy * 0.45 + eje * dx * 0.45, HC + arriba * 0.0015, HC - arriba * 0.0012], 0.00045)
                for dy, dx in ((0.0, -0.006), (0.005, 0.002), (-0.005, 0.003), (0.002, 0.007))]
 fl_m = bpy.data.materials.new("flecha"); fl_m.use_nodes = True; bf = fl_m.node_tree.nodes["Principled BSDF"]
-bf.inputs["Base Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Roughness"].default_value = 0.4; bf.inputs["Emission Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Emission Strength"].default_value = 0.4
-li_m = bpy.data.materials.new("contorno"); li_m.use_nodes = True; li_m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0, 0, 0, 1); li_m.use_backface_culling = True
+bf.inputs["Base Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Roughness"].default_value = 0.4; bf.inputs["Emission Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Emission Strength"].default_value = 1.0
+li_m = bpy.data.materials.new("contorno"); li_m.use_nodes = True; _n = li_m.node_tree.nodes; _l = li_m.node_tree.links
+_n.remove(_n["Principled BSDF"]); _em = _n.new("ShaderNodeEmission"); _em.inputs["Color"].default_value = (0, 0, 0, 1)
+_tr = _n.new("ShaderNodeBsdfTransparent"); _mx = _n.new("ShaderNodeMixShader"); _geo = _n.new("ShaderNodeNewGeometry")
+_l.new(_geo.outputs["Backfacing"], _mx.inputs[0]); _l.new(_em.outputs[0], _mx.inputs[1]); _l.new(_tr.outputs[0], _mx.inputs[2])
+_l.new(_mx.outputs[0], _n["Material Output"].inputs["Surface"])   # Cycles no respeta backface culling: la cara trasera del casco es transparente
 def flecha(punta, desde, r=0.0018):
     d = (punta - desde); largo = d.length; d.normalize(); cab = min(0.012, largo * 0.4)
     q = d.to_track_quat('Z', 'Y')
@@ -191,7 +195,7 @@ def mostrar(*grupos):
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.001
 foco = bpy.data.objects.new("foco", None); sc.collection.objects.link(foco); cam.data.dof.use_dof = True; cam.data.dof.focus_object = foco
 CP = (HT + P["raiz"].matrix_world @ Vector((0, 0, 0.135))) / 2   # centro de la pluma
-FIJAS_T = [("pluma1_tapa", [fl_tapa], CP + Vector((0.035, -0.2, 0.2)), CP + Vector((0, -0.01, 0)), CP, 42, 16),
+FIJAS_T = [("pluma1_tapa", [fl_tapa], CP + Vector((0.03, -0.13, 0.36)), CP + Vector((0.008, -0.01, 0)), CP, 50, 16),
            ("pluma2_aire", [aire_tapa], HT + Vector((0.09, -0.08, 0.06)), HT + Vector((0, -0.012, 0.002)), HT, 45, 16),
            ("pluma3_costado", [aire_cuerpo, fl_cuerpo], HC + Vector((0.09, -0.07, 0.08)), HC + Vector((0, 0, 0.008)), HC, 45, 16),
            ("pluma4_escritorio", [], Vector((-0.05, -0.62, 0.36)), Vector((-0.04, -0.02, 0.02)), CP, 30, 16)]
