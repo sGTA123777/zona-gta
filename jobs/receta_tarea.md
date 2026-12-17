@@ -100,7 +100,9 @@ Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27
    publishAt de la tarea). SIEMPRE (Pulines, 17-dic): súbele el short.mp4 al chat con SendUserFile (display "render",
    nombre "<id> <tema>.mp4"), además del link. Mensaje a Pulines: link, título, por qué el tema (de cuándo y qué tan viral), ¿vistas/likes/subs?, ¿engancha?,
    puntos débiles, y "¿Lo publico? Responde sí".
-6. Solo con su "sí": si la hora ya pasó, quita publishAt; publica (vidiq_social_post_publish). Luego, un solo commit + push con:
+6. Solo con su "sí": si la hora ya pasó, quita publishAt; publica (vidiq_social_post_publish). Espera a que vidiq_social_post_status diga
+   "completed" con postUrl (17-dic: el comentario falló con 403 porque se empujó antes de que YouTube terminara). Si el log de
+   "comentar" dice ERROR, vuelve a dispararlo (gh api -X POST .../actions/workflows/comentar.yml/dispatches -f ref=main). Luego, un solo commit + push con:
    jobs/historial.json (id, fecha, tema, título, yt, cierre), jobs/miniatura.txt ("videoId|url_toma_limpia|segundo|TEXTO|opciones",
    estilos en la cabecera de motor/mini_diseno.py) y jobs/comentar.txt (línea 1 videoId, línea 2 comentario corto, casi todo en minúsculas,
    sin "👇", máximo 1 emoji, nunca inventar que jugamos algo).
