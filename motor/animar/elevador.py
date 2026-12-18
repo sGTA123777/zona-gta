@@ -100,6 +100,11 @@ sc.view_settings.exposure = 0.3
 FASE = os.environ.get("FASE", "normal")   # normal | corte
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes["Background"]
 bg.inputs[0].default_value = (0.55, 0.78, 0.95, 1); bg.inputs[1].default_value = 0.9
+try:
+    hd = elegir("hdris", ["kloofendal_48d_partly_cloudy_puresky", "kloofendal_43d_clear_puresky", "qwantani_puresky"], ["sky"]); USADOS.append(("hdri", hd))
+    hp = bajar(S.get(f"{API}/files/{hd}", timeout=60).json()["hdri"]["2k"]["hdr"]["url"])
+    env = w.node_tree.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hp); w.node_tree.links.new(env.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
+except Exception as e: print("sin cielo", e)
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), math.radians(10), math.radians(-35))); sol = bpy.context.object
 sol.data.energy = 4.0; sol.data.angle = math.radians(5); sol.data.color = (1.0, 0.96, 0.9)
 bpy.ops.object.light_add(type='AREA', location=(4, -9, 7)); rel = bpy.context.object; rel.data.size = 8; rel.data.energy = 6000; rel.data.color = (0.95, 0.97, 1.0)
@@ -124,14 +129,47 @@ def cil(n, r, h, loc, m, rot=(0, 0, 0), v=48):
 
 PISOS = [1.0, 4.2, 7.4]; TECHO = 10.6
 # cubo: muro trasero, muros laterales, foso, losas cortadas
-caja("muro", (6.0, 0.25, TECHO + 1.2), (0, 1.05, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
+# edificio en corte: el plano de corte pasa por el frente del cubo (y = -1.05); todo lo de enfrente se quitó
+YC, YF = -1.05, 3.2           # corte y fachada trasera
+caja("muro", (2.5, 0.25, TECHO + 1.2), (0, 1.17, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
 for sx in (-1, 1):
-    caja("lateral", (0.25, 2.1, TECHO + 1.2), (sx * 1.38, 0.0, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
-    for z in PISOS + [TECHO]:
-        caja("losa", (1.6, 3.0, 0.25), (sx * 2.25, -0.35, z - 0.125), concreto, 0.02)
-        caja("piso", (1.6, 3.0, 0.02), (sx * 2.25, -0.35, z + 0.01), piso_m, 0.005)
-caja("foso", (2.5, 2.1, 0.3), (0, 0, -0.75), concreto, 0.02)
-caja("cuarto_maquinas", (2.5, 2.1, 0.25), (0, 0, TECHO - 0.125), concreto, 0.02)
+    caja("lateral", (0.25, 2.35, TECHO + 1.2), (sx * 1.38, 0.0, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
+for z in PISOS + [TECHO]:
+    for sx in (-1, 1):
+        caja("losa", (2.6, YF - YC, 0.25), (sx * 2.8, (YC + YF) / 2, z - 0.125), concreto, 0.02)
+        caja("piso", (2.6, YF - YC, 0.02), (sx * 2.8, (YC + YF) / 2, z + 0.01), piso_m, 0.004)
+        if z < TECHO:   # lámparas del pasillo y botón de llamada junto al cubo
+            caja("lampara_pasillo", (0.8, 0.25, 0.03), (sx * 2.8, 0.4, z + 3.2 - 0.27), mat("luzp", (1, 0.97, 0.9), em=4.0), 0.005)
+            caja("boton_placa", (0.02, 0.1, 0.2), (sx * 1.24 + (0.0), -0.6, z + 1.1), acero, 0.004) if sx < 0 else None
+    caja("losa_atras", (2.5, YF - 1.3, 0.25), (0, (1.3 + YF) / 2, z - 0.125), concreto, 0.02)
+# fachadas laterales con ventanas (columnas, antepechos y vidrio)
+vidrio = mat("vidrio", (0.55, 0.75, 0.9), 0.0, 0.05); vidrio.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.85
+fach = mat("fachada", (0.93, 0.92, 0.88), r=0.8)
+for sx in (-1, 1):
+    X = sx * 4.1
+    for z in PISOS:
+        caja("antepecho", (0.25, YF - YC, 0.9), (X, (YC + YF) / 2, z + 0.45), fach, 0.02)
+        caja("vidrio", (0.04, YF - YC - 0.2, 2.05), (X, (YC + YF) / 2, z + 1.95), vidrio, 0.0)
+        caja("dintel", (0.25, YF - YC, 0.3), (X, (YC + YF) / 2, z + 3.05), fach, 0.02)
+    for y in (YC + 0.1, (YC + YF) / 2, YF - 0.1): caja("columna", (0.3, 0.3, TECHO - 1.0), (X, y, (TECHO + 1.0) / 2), fach, 0.02)
+    caja("pretil", (0.25, YF - YC, 0.6), (X, (YC + YF) / 2, TECHO + 0.3), fach, 0.02)
+caja("fachada_atras", (8.45, 0.25, TECHO - 1.0), (0, YF + 0.12, (TECHO + 1.0) / 2), fach, 0.02)
+# cuarto de máquinas en la azotea (corte igual)
+for x in (-1.38, 1.83): caja("cm_muro", (0.2, 2.35, 2.2), (x, 0.0, TECHO + 1.1), concreto, 0.02)
+caja("cm_fondo", (3.4, 0.2, 2.2), (0.225, 1.17, TECHO + 1.1), concreto, 0.02)
+caja("cm_techo", (3.4, 2.35, 0.2), (0.225, 0.0, TECHO + 2.3), concreto, 0.02)
+caja("cuarto_maquinas", (2.5, 2.35, 0.25), (0, 0, TECHO - 0.125), concreto, 0.02)
+# terreno en corte: tierra con el foso, pasto y banqueta encima
+tierra = mat("tierra", (0.36, 0.25, 0.16), r=0.95)
+try: tierra = textura("tierra", ["brown_mud_leaves_01", "aerial_ground_rock", "rocky_trail"], ["ground"], escala=0.5)
+except Exception as e: print("tierra lisa", e)
+for (x0, x1) in ((-14, -1.25), (1.25, 14)): caja("tierra", (x1 - x0, 16, 3.0), ((x0 + x1) / 2, YC + 8, -0.5), tierra, 0.0)
+caja("tierra_atras", (2.5, 16 - 2.2, 3.0), (0, YC + 2.2 + (16 - 2.2) / 2, -0.5), tierra, 0.0)
+caja("tierra_bajo_foso", (2.5, 2.2, 1.2), (0, 0, -1.4), tierra, 0.0)
+pasto = mat("pasto", (0.2, 0.55, 0.12), r=0.9)
+for sx in (-1, 1): caja("pasto", (9.5, 16, 0.04), (sx * 9.2, YC + 8, 1.0), pasto, 0.0)
+caja("pasto_atras", (8.4, 16 - (YF - YC), 0.04), (0, YF + (16 - (YF - YC)) / 2, 1.0), pasto, 0.0)
+caja("foso", (2.5, 2.35, 0.3), (0, 0, -0.75), concreto, 0.02)
 # rieles en T (cabina a los lados, contrapeso a la derecha)
 def riel(x, y):
     caja("riel_alma", (0.03, 0.14, TECHO + 0.4), (x, y, TECHO / 2 - 0.4), riel_m, 0.004)
@@ -209,37 +247,31 @@ for y in YS[:5]:
         a = math.pi * k / 24; sp.points[k].co = (SX - SR * math.cos(a), y, SZ + SR * math.sin(a), 1)
     o = bpy.data.objects.new("vuelta", cu); sc.collection.objects.link(o); o.data.materials.append(cable_m)
 # regulador de velocidad (rueda chica arriba, cable hasta el foso)
-GX = RX[0] - 0.22
-cil("regulador", 0.18, 0.06, (GX, -0.35, TECHO + 0.45), rojo, rot=(math.pi / 2, 0, 0), v=64)
-caja("reg_base", (0.3, 0.2, 0.25), (GX, -0.35, TECHO + 0.13), hierro, 0.01)
+GX, GY = CX - 0.45, 0.88
+cil("regulador", 0.18, 0.06, (GX, GY, TECHO + 0.45), rojo, rot=(math.pi / 2, 0, 0), v=64)
+caja("reg_base", (0.3, 0.2, 0.25), (GX, GY, TECHO + 0.13), hierro, 0.01)
 for dx in (-0.17, 0.17):
-    cable(Vector((GX + dx, -0.35, -0.3)), Vector((GX + dx, -0.35, TECHO + 0.45)))
-cil("tensora", 0.18, 0.06, (GX, -0.35, -0.3), amarillo, rot=(math.pi / 2, 0, 0), v=64)
+    cable(Vector((GX + dx, GY, -0.3)), Vector((GX + dx, GY, TECHO + 0.45)))
+cil("tensora", 0.18, 0.06, (GX, GY, -0.3), amarillo, rot=(math.pi / 2, 0, 0), v=64)
 
-# flechas verdes estilo Stupy (contorno con casco transparente por detrás)
-fl_m = mat("flecha", (0.25, 0.85, 0.15), 0.0, 0.4, 1.0)
-li_m = bpy.data.materials.new("contorno"); li_m.use_nodes = True; _n = li_m.node_tree.nodes; _l = li_m.node_tree.links
-_n.remove(_n["Principled BSDF"]); _em = _n.new("ShaderNodeEmission"); _em.inputs["Color"].default_value = (0, 0, 0, 1)
-_tr = _n.new("ShaderNodeBsdfTransparent"); _mx = _n.new("ShaderNodeMixShader"); _geo = _n.new("ShaderNodeNewGeometry")
-_l.new(_geo.outputs["Backfacing"], _mx.inputs[0]); _l.new(_em.outputs[0], _mx.inputs[1]); _l.new(_tr.outputs[0], _mx.inputs[2]); _l.new(_mx.outputs[0], _n["Material Output"].inputs["Surface"])
-def flecha(punta, desde, r=0.05):
-    d = (punta - desde); largo = d.length; d.normalize(); cab = min(r * 6, largo * 0.4); q = d.to_track_quat('Z', 'Y')
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=largo - cab, location=desde + d * (largo - cab) / 2); a = bpy.context.object; a.rotation_euler = q.to_euler()
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=r * 2.6, radius2=0, depth=cab, location=punta - d * cab / 2); b = bpy.context.object; b.rotation_euler = q.to_euler()
-    for o in (a, b):
-        o.data.materials.append(fl_m); o.data.materials.append(li_m)
-        md = o.modifiers.new("hull", "SOLIDIFY"); md.thickness = r * 0.3; md.use_flip_normals = True; md.material_offset = 1; md.offset = 1
-        bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.shade_smooth()
-    return [a, b]
-FL = {"polea": flecha(Vector((SX - 0.3, -0.1, SZ + 0.1)), Vector((SX - 1.4, -1.6, SZ + 0.9)), 0.04),
-      "freno": flecha(Vector((RX[0] + 0.07, -0.1, CAR_Z - 0.32)), Vector((RX[0] + 0.5, -0.8, CAR_Z - 0.85)), 0.018),
-      "contrapeso": flecha(Vector((CW - 0.02, 0.4, CW_Z + 0.9)), Vector((CW - 0.3, -0.9, CW_Z + 0.25)), 0.03)}
-def mostrar(*ks):
-    for k, g in FL.items():
-        for o in g: o.hide_render = k not in ks
-
+# flechas planas estilo Stupy: siempre de frente a la cámara (se leen desde cualquier ángulo), verde con borde negro, sin sombra
+fl_m = mat("flecha", (0.3, 0.9, 0.18), 0.0, 0.5, 1.2); ne_m = mat("borde", (0, 0, 0), 0.0, 1.0)
+def forma(punta, desde, n, w, extra=0.0):
+    d = punta - desde; d = (d - n * d.dot(n)).normalized(); lado = n.cross(d); L = (punta - desde).length; hl = min(w * 4.5, L * 0.45)
+    a = desde - d * extra; b = punta - d * hl; t = punta + d * extra * 1.6
+    pts = [a + lado * (w + extra), b + lado * (w + extra), b + lado * (w * 2.6 + extra * 1.8), t, b - lado * (w * 2.6 + extra * 1.8), b - lado * (w + extra), a - lado * (w + extra)]
+    me = bpy.data.meshes.new("fl"); me.from_pydata(pts, [], [list(range(7))]); o = bpy.data.objects.new("flecha", me); sc.collection.objects.link(o)
+    o.visible_shadow = False; return o
+def flecha_plana(punta, desde, w, campos):
+    n = (campos - (punta + desde) / 2).normalized(); ob = []
+    v = forma(punta, desde, n, w); v.data.materials.append(fl_m); ob.append(v)
+    k = forma(punta - n * w * 0.15, desde - n * w * 0.15, n, w, extra=w * 0.35); k.data.materials.append(ne_m); ob.append(k)
+    return ob
+FL = {"polea": (Vector((SX - SR * 0.55, -0.05, SZ + 0.15)), Vector((SX - SR - 1.0, -1.0, SZ + 1.0)), 0.06),
+      "freno": (Vector((RX[0] + 0.07, -0.08, CAR_Z - 0.32)), Vector((RX[0] + 0.55, -0.6, CAR_Z - 0.95)), 0.025),
+      "contrapeso": (Vector((CW - 0.2, 0.45, CW_Z + 1.0)), Vector((CW - 0.85, -0.3, CW_Z + 0.4)), 0.04)}
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.01
-TOMAS = {"normal": [("elev1_cubo", [], Vector((5.5, -15.5, 7.0)), Vector((0.0, 0.2, 5.4)), 40),
+TOMAS = {"normal": [("elev1_cubo", [], Vector((7.0, -20.0, 8.0)), Vector((0.0, 0.5, 5.8)), 32),
                     ("elev2_polea", ["polea"], Vector((SX - 1.6, -3.4, SZ + 1.6)), Vector((SX + 0.1, 0.4, SZ - 0.2)), 30),
                     ("elev3_contrapeso", ["contrapeso"], Vector((0.6, -4.6, CW_Z + 1.6)), Vector((CW - 0.1, 0.5, CW_Z + 1.0)), 28)],
          "corte": [("elev4_freno", ["freno"], Vector((RX[0] + 0.55, -1.7, CAR_Z + 0.25)), Vector((RX[0], 0.0, CAR_Z - 0.2)), 30),
@@ -247,6 +279,8 @@ TOMAS = {"normal": [("elev1_cubo", [], Vector((5.5, -15.5, 7.0)), Vector((0.0, 0
 SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
 for nombre, fl, pos, mira, lente in TOMAS[FASE]:
     if SOLO and nombre not in SOLO: continue
-    mostrar(*fl); cam.data.lens = lente; cam.location = pos; cam.rotation_euler = (mira - pos).to_track_quat('-Z', 'Y').to_euler()
+    hechas = [o for k in fl for o in flecha_plana(*FL[k], pos)]
+    cam.data.lens = lente; cam.location = pos; cam.rotation_euler = (mira - pos).to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = os.path.join(OUT, nombre + ".png"); bpy.ops.render.render(write_still=True)
+    for o in hechas: bpy.data.objects.remove(o)
 json.dump(USADOS, open(os.path.join(OUT, "assets_usados.json"), "w"), indent=1)

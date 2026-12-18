@@ -3,19 +3,20 @@
  "pausa": 0.2,
  "idioma": "en",
  "lineas": [
-  "Your elevator hangs from steel cables. But what if they snap?",
-  "First, a box: the car. It slides on two steel rails, so it can't swing.",
-  "Up top, a motor turns a big wheel called the sheave.",
-  "The cables go over it... and on the other side hangs a heavy counterweight.",
-  "It balances the car, so the motor barely works.",
-  "And there isn't one cable. There are four to eight... and each one can hold the whole car by itself.",
+  "In a tall building, your elevator hangs from steel cables. But what if they all snap?",
+  "First, the car. It rides on two steel rails, so it can't swing.",
+  "Up top, a motor turns a grooved wheel: the sheave.",
+  "The cables go over it... and on the other side hangs a counterweight.",
+  "It weighs about as much as the car plus half a load... so the motor only lifts the difference.",
+  "And there isn't one cable. There are four to eight... and just one is usually enough to hold the car.",
   "Now let's cut them all.",
-  "The car falls... a little. A governor feels the speed... and safety brakes bite into the rails.",
-  "Elisha Otis showed this in 1853, cutting the rope while standing on it.",
-  "So no, your elevator won't drop to the bottom."
+  "The car drops a few inches... a governor senses it's going too fast... and safety brakes clamp the rails.",
+  "In 1854, Elisha Otis had his rope cut while standing on the platform. \"All safe,\" he said.",
+  "So no, a snapped cable won't send you to the bottom."
  ],
  "fuentes": [
   "https://science.howstuffworks.com/science-vs-myth/everyday-myths/question730.htm",
-  "https://www.otis.com/tools-resources/high-rise-safety-systems"
+  "https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html",
+  "https://www.otis.com/en/our-company/history"
  ]
 }

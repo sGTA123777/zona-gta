@@ -1,2 +1,2 @@
 fijas_elevador
-# v4 flecha cw
+# v5 edificio en corte, flechas planas
