@@ -112,7 +112,7 @@ acero = mat("acero", (0.78, 0.79, 0.8), 1.0, 0.3); inox = mat("inox", (0.85, 0.8
 riel_m = mat("riel", (0.35, 0.37, 0.4), 1.0, 0.4); hierro = mat("hierro", (0.18, 0.19, 0.21), 0.6, 0.55)
 cable_m = mat("cable", (0.25, 0.26, 0.28), 1.0, 0.35); rojo = mat("rojo", (0.85, 0.08, 0.05), 0.2, 0.4)
 azul = mat("azul", (0.05, 0.3, 0.85), 0.1, 0.35); amarillo = mat("amarillo", (1.0, 0.72, 0.05), 0.1, 0.4)
-verde_motor = mat("motor", (0.1, 0.45, 0.3), 0.3, 0.45); piso_m = mat("piso", (0.92, 0.9, 0.86), r=0.7)
+verde_motor = mat("motor", (0.12, 0.17, 0.24), 0.5, 0.45); piso_m = mat("piso", (0.92, 0.9, 0.86), r=0.7)
 
 def cil(n, r, h, loc, m, rot=(0, 0, 0), v=48):
     bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=h, location=loc, rotation=rot); o = bpy.context.object; o.name = n
@@ -148,7 +148,7 @@ for z in PISOS:
     caja("umbral", (1.1, 0.12, 0.03), ((DX0 + DX1) / 2, -1.0, z + 0.015), acero, 0.004)
     # lámpara del cubo en cada piso
     caja("lampara_cubo", (0.3, 0.08, 0.06), (1.2, 0.6, z + 2.6), mat("luzc", (1, 0.95, 0.85), em=25.0), 0.005)
-    bpy.ops.object.light_add(type='POINT', location=(1.1, 0.55, z + 2.55)); bpy.context.object.data.energy = 60; bpy.context.object.data.color = (1, 0.93, 0.82)
+    bpy.ops.object.light_add(type='POINT', location=(1.1, 0.55, z + 2.55)); bpy.context.object.data.energy = 160; bpy.context.object.data.color = (1, 0.93, 0.82)
 # pasillo del piso 2 (afuera del cubo): piso de loseta, muros, techo con luz, botonera y marco de la puerta
 ZP = PISOS[1]; YP0, YP1 = -1.3, -6.0
 try: loseta = textura("loseta", ["marble_01", "floor_tiles_06", "tiles_0059"], ["tiles"], escala=1.0)
@@ -226,6 +226,7 @@ for x in RX:
     for sx2 in (-1, 1):
         car.append(caja("freno", (0.045, 0.11, 0.24), (x + sx2 * g, -0.02, CAR_Z - 0.3 + FRENO_DZ), rojo, 0.008))
     car.append(caja("caja_freno", (0.24, 0.16, 0.06), (x, 0.0, CAR_Z - 0.15), hierro, 0.01))
+bpy.ops.object.light_add(type="AREA", location=(RX[0] + 0.5, -0.7, CAR_Z - 1.2)); _l = bpy.context.object; _l.data.size = 0.4; _l.data.energy = 60; _l.rotation_euler = (Vector((RX[0], 0, CAR_Z - 0.3)) - _l.location).to_track_quat("-Z", "Y").to_euler()
 # contrapeso: marco + bloques apilados
 CW_Z = 3.4 - (CAR_Z - 4.2)
 caja("cw_marco_i", (0.06, 0.2, 2.0), (CW - 0.17, 0.55, CW_Z + 1.0), hierro, 0.008)
@@ -236,7 +237,7 @@ caja("cw_tapa", (0.42, 0.22, 0.1), (CW, 0.55, CW_Z + 2.05), hierro, 0.01)
 SZ = TECHO + 0.85; SX = (CX + CW) / 2; SR = (CW - CX) / 2
 caja("base_maq", (2.0, 0.6, 0.15), (SX + 0.3, 0.27, TECHO + 0.08), hierro, 0.01)
 for k in range(6): cil("ranura", SR - (0.0 if k % 2 else 0.02), 0.035, (SX, 0.15 + k * 0.035, SZ), acero, rot=(math.pi / 2, 0, 0), v=96)
-cil("polea_c", SR * 0.95, 0.24, (SX, 0.24, SZ), azul, rot=(math.pi / 2, 0, 0), v=96)
+cil("polea_c", SR * 0.95, 0.24, (SX, 0.24, SZ), hierro, rot=(math.pi / 2, 0, 0), v=96)
 cil("eje", 0.06, 0.9, (SX, 0.45, SZ), acero, rot=(math.pi / 2, 0, 0))
 cil("motor", 0.32, 0.7, (SX, 0.95, SZ), verde_motor, rot=(math.pi / 2, 0, 0))
 for k in range(16):
@@ -244,7 +245,7 @@ for k in range(16):
 caja("soporte", (0.5, 0.9, 0.55), (SX, 0.7, TECHO + 0.42), hierro, 0.02)
 # cables: 6 por lado, de la cruceta a la polea y de la polea al contrapeso
 YS = [0.13 + k * 0.035 + 0.0175 for k in range(0, 6, 1)]
-cables = []
+cables = []; PUNTAS = []
 def cable(p, q):
     d = q - p; bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.008, depth=d.length, location=(p + q) / 2); o = bpy.context.object
     o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); o.data.materials.append(cable_m); bpy.ops.object.shade_smooth(); cables.append(o); return o
@@ -254,6 +255,7 @@ for y in YS[:5]:
     if FASE == "corte":
         g = 1.6   # hueco del corte arriba de la cabina; puntas deshilachadas
         cable(car_p, car_p + Vector((0, 0, 0.5))); cable(top_l - Vector((0, 0, SZ - car_p.z - 0.5 - g)), top_l)
+        PUNTAS.append(car_p + Vector((0, 0, 0.5)))
     else:
         cable(car_p, top_l)
     cable(cw_p, top_r)
@@ -262,6 +264,23 @@ for y in YS[:5]:
     for k in range(25):
         a = math.pi * k / 24; sp.points[k].co = (SX - SR * math.cos(a), y, SZ + SR * math.sin(a), 1)
     o = bpy.data.objects.new("vuelta", cu); sc.collection.objects.link(o); o.data.materials.append(cable_m)
+if FASE == "corte":
+    import sketchfab
+    for k, pt in enumerate(PUNTAS[:5]):
+        ob = sketchfab.importar("75f276aee2a74ef9b9486bb5a4d6f05d"); ms = [o for o in ob if o.type == 'MESH']
+        raiz = bpy.data.objects.new("punta", None); sc.collection.objects.link(raiz)
+        for o in ob:
+            if o.parent is None: o.parent = raiz
+        bpy.context.view_layer.update()
+        pts = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]
+        lo = Vector([min(q[i] for q in pts) for i in range(3)]); hi = Vector([max(q[i] for q in pts) for i in range(3)]); cen = (lo + hi) / 2
+        esc = 0.016 / max(hi.y - lo.y, hi.z - lo.z)    # diámetro real del cable
+        for o in ob:
+            if o.parent is raiz: o.location -= cen
+        raiz.rotation_euler = (0, math.radians(-90), 0)   # el eje largo (x) queda vertical
+        raiz.scale = (esc, esc, esc); raiz.location = pt + Vector((0, 0, (hi.x - lo.x) * esc / 2 - 0.004))
+        PUNTA = pt
+CAM_FILL = True
 # regulador de velocidad (rueda chica arriba, cable hasta el foso)
 GX, GY = CX - 0.45, 0.88
 cil("regulador", 0.18, 0.06, (GX, GY, TECHO + 0.45), rojo, rot=(math.pi / 2, 0, 0), v=64)
@@ -290,15 +309,16 @@ FL = {"polea": (Vector((SX - SR * 0.55, -0.05, SZ + 0.15)), Vector((SX - SR - 1.
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.01
 MID = (DX0 + DX1) / 2
 TOMAS = {"normal": [("elev1_pasillo", [], Vector((1.4, -4.8, ZP + 1.55)), Vector((MID, -1.3, ZP + 1.25)), 24),
-                    ("elev2_cubo", [], Vector((CX + 0.55, -0.55, CAR_Z + 3.4)), Vector((SX - 0.1, 0.25, TECHO - 0.2)), 16),
+                    ("elev2_cubo", [], Vector((0.95, -0.95, 1.5)), Vector((-0.25, 0.35, 8.5)), 14),
                     ("elev3_polea", ["polea"], Vector((1.55, -1.05, TECHO + 1.9)), Vector((SX, 0.35, SZ - 0.1)), 18),
-                    ("elev4_contrapeso", ["contrapeso"], Vector((CX + 0.35, -0.75, CAR_Z + 3.0)), Vector((CW, 0.55, CW_Z + 1.0)), 16)],
-         "corte": [("elev5_corte", [], Vector((CX + 0.55, -0.55, CAR_Z + 3.4)), Vector((SX - 0.1, 0.25, CAR_Z + 4.6)), 16),
+                    ("elev4_contrapeso", ["contrapeso"], Vector((1.12, -0.95, CW_Z + 1.7)), Vector((CW, 0.55, CW_Z + 0.9)), 18)],
+         "corte": [("elev5_corte", [], Vector((CX + 0.14, YS[0] - 0.13 - 0.16, CAR_Z + 3.38)), Vector((CX + 0.02, YS[0] - 0.13, CAR_Z + 3.34)), 50),
                    ("elev6_freno", ["freno"], Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0], 0.0, CAR_Z - 0.3)), 18)]}
 SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
 for nombre, fl, pos, mira, lente in TOMAS[FASE]:
     if SOLO and nombre not in SOLO: continue
     hechas = [o for k in fl for o in flecha_plana(*FL[k], pos)]
+    bpy.ops.object.light_add(type='AREA', location=pos + Vector((0, 0, 0.15))); fill = bpy.context.object; fill.data.size = 0.5; fill.data.energy = 25 if lente < 40 else 3; fill.rotation_euler = (mira - pos).to_track_quat('-Z', 'Y').to_euler(); hechas.append(fill)
     cam.data.lens = lente; cam.location = pos; cam.rotation_euler = (mira - pos).to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = os.path.join(OUT, nombre + ".png"); bpy.ops.render.render(write_still=True)
     for o in hechas: bpy.data.objects.remove(o)

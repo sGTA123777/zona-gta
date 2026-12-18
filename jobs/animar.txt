@@ -1,2 +1,2 @@
 fijas_elevador
-# v7 cubo cerrado, pasillo, cuarto de maquinas
+# v8 cable real, luz
