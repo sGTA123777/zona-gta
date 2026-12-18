@@ -1,4 +1,6 @@
-import subprocess, sys, os
+import requests, re, os
 os.makedirs("out", exist_ok=True)
-subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "musica_cc0.py"), "out/musica.mp3"])
+S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0"
+h = S.get("https://freepd.com/", timeout=30).text
+print("LINKS", re.findall(r'href=["\']([^"\']+)["\']', h)[:60], flush=True)
 open("out/ok.txt", "w").write("ok")
