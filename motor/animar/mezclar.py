@@ -27,7 +27,7 @@ print("planos", slots, "total", total)
 I = slots; D = [(I[i + 1] if i + 1 < n else total) - I[i] for i in range(n)]
 if os.environ.get("SFX") == "elev":   # mismos tiempos que escena_elev.py
     paso = max(0.12, (D[3] - 0.7) / 12)
-    sfx = [["golpe", I[1] + 1.5]] + [["pop", I[3] + 0.3 + k * paso + 0.18] for k in range(12)] + [["golpe", I[6] + 0.55 * D[6]], ["golpe", I[7] + 0.72 * D[7]]]
+    sfx = [["golpe", I[1] + 1.5]] + [["pop", I[3] + 0.3 + k * paso + 0.18] for k in range(0, 12, 3)] + [["golpe", I[6] + 0.55 * D[6]], ["golpe", I[7] + 0.72 * D[7]]]
     json.dump(sfx, open("out/sfx.json", "w")); raise SystemExit
 sfx = [["golpe", I[0] + 0.32]]
 gap = max(0.28, (D[2] - 0.6) / 5); sfx += [["golpe", I[2] + k * gap + 0.3] for k in range(5)]

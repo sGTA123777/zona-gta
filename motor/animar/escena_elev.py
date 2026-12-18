@@ -127,10 +127,11 @@ P_CABLE = (_c0 + Vector((0.08, -0.06, 0.02)), _c0, _m0, 50)
 P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.6)), Vector((RX[0], 0.0, CAR_Z - 0.3 - CAIDA)), 18)
 PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_CABLE, P_CABLE, P_FRENO, P_FOSO, P_PAS]
 def flecha(punta, desde, w, campos):
-    a = punta.lerp(campos, 0.12); b = desde.lerp(campos, 0.12)
-    return flecha_plana(a, b, w * 0.6, campos)
+    # se acerca a la cámara sobre el mismo rayo: se ve en el mismo lugar, pero queda delante de rieles y muros
+    a = punta.lerp(campos, 0.45); b = desde.lerp(campos, 0.45)
+    return flecha_plana(a, b, w * 0.6 * 0.55 / 0.88, campos)
 FLECHAS = {3: flecha(Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035, P_CW[1]),
-           7: flecha(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.27)), Vector((RX[0] + 0.55, -0.6, CAR_Z - CAIDA - 0.9)), 0.025, P_FRENO[1])}
+           7: flecha(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.27)), Vector((RX[0] + 0.75, -0.35, CAR_Z - CAIDA - 0.32)), 0.025, P_FRENO[1])}
 
 def reset():
     for o in bpy.data.objects:
