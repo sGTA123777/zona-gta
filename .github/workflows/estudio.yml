@@ -17,7 +17,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: pip install -q requests pillow && python motor/animar/$(sed -n 2p jobs/estudio.txt | grep -q profundo && echo estudio_profundo.py || echo estudio.py)
+        run: pip install -q requests pillow && python motor/animar/$(sed -n 2p jobs/estudio.txt | grep -q profundo && echo estudio_profundo.py || (sed -n 2p jobs/estudio.txt | grep -q canales && echo canales.py) || echo estudio.py)
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           T=estudio-$(head -1 jobs/estudio.txt | tr -d '[:space:]')
