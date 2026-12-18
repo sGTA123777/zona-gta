@@ -1,0 +1,175 @@
+{
+ "id": "73c",
+ "slug": "joey_mecanico_codo",
+ "formato": "humor narrado sobre gameplay real (Joey el mecánico solo te pone 10-20% de gasolina), con CTA (A/B), loop",
+ "texto": "Joey es el mecánico más codo de GTA 6. Te deja el carro como nuevo aunque lo traigas en pedazos… pero la gasolina, no. Diez por ciento por arreglo, y si ya traes medio tanque: nada. ¿Vacío? Veinte por ciento, y gracias. Suscríbete, que Joey ya subió la gasolina.",
+ "brutas": {
+  "v1": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/b609f280-bfba-4b3c-bc4c-cbdc9cc2774d.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1798157108&Signature=a4fNXh9swQOkVSIGqIF1BBilQFd6weCEjN4Sxhlmfw235d4mLO%2FIgwKmXmxS8zUMPRD5vAYaIzAD%2ByTpMJris0dk0xGH4xcB1Mkc9GeF5L0xSQ4z%2FX%2Fa3owsk2NGIxy0W4V5szpA0sbN7q9njNYVUiV%2FNilglPM8zf7SntE9ekPvYtt9qojvw%2BERTkp4Zs1tLcyNXs3RPH2T%2BP0yNI3%2FrDUhWJgqCq6oyHYN70wOc61KQkC6e79gVZzPkKt4IAMk19GQi2K9mI%2B9wxXox39UWYdVtAIiFjqSgVZIUpf%2BJ9GwLnbqXdLVO8%2BoicWrkWDQtXygNgZUsUHkY6yo3Z0fEw%3D%3D"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   5.0,
+   560,
+   400,
+   900,
+   2.6,
+   "",
+   "full"
+  ],
+  "hook_b": [
+   "v1",
+   1.2,
+   680,
+   384,
+   900,
+   2.6,
+   "",
+   "full"
+  ],
+  "auto": [
+   "v1",
+   8.2,
+   470,
+   400,
+   880,
+   3.0,
+   "",
+   "panel"
+  ],
+  "brazos": [
+   "v1",
+   16.2,
+   540,
+   400,
+   880,
+   1.6,
+   "",
+   "panel"
+  ],
+  "diez": [
+   "v1",
+   19.0,
+   540,
+   400,
+   880,
+   2.0,
+   "",
+   "panel"
+  ],
+  "mitad": [
+   "v1",
+   21.5,
+   540,
+   400,
+   880,
+   2.4,
+   "",
+   "panel"
+  ],
+  "veinte": [
+   "v1",
+   26.8,
+   540,
+   400,
+   880,
+   2.6,
+   "",
+   "panel"
+  ],
+  "final": [
+   "v1",
+   5.3,
+   560,
+   400,
+   900,
+   3.0,
+   "",
+   "full"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Joey es el mecánico más codo de GTA 6.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Te deja el carro como nuevo aunque lo traigas en pedazos…",
+   "clip:auto@0",
+   "hold"
+  ],
+  [
+   "pero la gasolina, no.",
+   "clip:brazos@0",
+   "punch"
+  ],
+  [
+   "Diez por ciento por arreglo,",
+   "clip:diez@0",
+   "hold"
+  ],
+  [
+   "y si ya traes medio tanque: nada.",
+   "clip:mitad@0",
+   "hold"
+  ],
+  [
+   "¿Vacío? Veinte por ciento, y gracias.",
+   "clip:veinte@0",
+   "hold"
+  ],
+  [
+   "Suscríbete, que Joey ya subió la gasolina.",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "auto.mp4",
+  "diez.mp4"
+ ],
+ "kw": [
+  [
+   "más codo",
+   "EL MÁS CODO",
+   "yellow"
+  ],
+  [
+   "nada",
+   "NADA",
+   "red"
+  ]
+ ],
+ "hits": [
+  "codo",
+  "nada"
+ ],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": true,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "permitir_baja_calidad": false,
+ "permitir_borroso": true,
+ "cierre": "con CTA (A/B)",
+ "cta": "Suscríbete, que Joey ya subió la gasolina.",
+ "frase_nuestra": "el mecánico más codo",
+ "original": "https://youtube.com/shorts/_r7Va9Pt_lw"
+}

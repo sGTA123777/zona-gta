@@ -80,6 +80,7 @@ Los 12 mejores (10k-83k: Trevor 83k, Lucia 35k, Tortugas 32k, Jason "tu tío" 27
 - 15-18 s (45-55 palabras). Más de 25 s, no. Funcionan: easter eggs/referencias, emocional, secretos de Rockstar, humor mexicano suave.
 - Lecciones de la semana (las notas de Claude del reporte del lunes + las 5 reglas):
   `sed -n '0,/^# Lecciones de la semana/p;/## 5 reglas/,/## Datos usados/p' jobs/lecciones.md`
+- Pulines (17-dic) rechazó 2 Shorts seguidos: animación de fans recortada con zoom (borrosa, caras cortadas, marca ajena) y explicar una mecánica (Joey y la gasolina). Exige gameplay real nítido y un tema que ENTRETENGA (humor, absurdo o historia), de 24-48 h (3+ días ya es viejo). Recorta dentro de la banda útil sin subtítulos ajenos y revisa la hoja de tomas antes de renderizar.
 - Guion como habla la gente: frases cortas, sin "¿Sabías que…?", "nadie habla de esto", "brutal", moraleja. Sin "chavas/morras".
 - Cierre: lo dice el punto 3b de la tarea (prueba A/B del 11 al 17-dic). Anotar "cierre" en historial.json.
 
