@@ -45,7 +45,6 @@ for o in frenos:
     c = centro(o); rail = min(RX, key=lambda x: abs(x - c.x)); FR[o.name] = 1 if c.x > rail else -1
 puerta_cab = [o for o in car if o.name.startswith("puerta_cab")][0]
 PC_L = caja_mundo(puerta_cab)[0].x
-print("INFO hojas", [(o.name, tuple(round(v, 2) for v in centro(o))) for o in hojas_pasillo + hojas_dentro], "frenos", FR, "PC_L", round(PC_L, 3), "cwc", [(tuple(round(v, 2) for v in o.location), tuple(round(v, 2) for v in o.rotation_euler)) for o in cw_cables[:1]], flush=True)
 cab_cables = cables[0:10:2]; cw_cables = cables[1:10:2]
 CWB = {o.name: (caja_mundo(o)[0].z, caja_mundo(o)[1].z) for o in cw_cables}
 
@@ -153,6 +152,7 @@ def plano(i, u, D):
             for j, o in enumerate(grupo): o.location.x = BASE[o.name].x + (-1 if j == 0 else 1) * 0.43 * k
         sx = 1 - 0.94 * k; puerta_cab.scale.x = sx; puerta_cab.location.x = PC_L * (1 - sx)
 
+print("INFO hojas", [(o.name, tuple(round(v, 2) for v in centro(o))) for o in hojas_pasillo + hojas_dentro], "frenos", FR, "PC_L", round(PC_L, 3), "cwc", [(tuple(round(v, 2) for v in o.location), tuple(round(v, 2) for v in o.rotation_euler)) for o in cw_cables[:1]], flush=True)
 N = int(round(TOTAL * FPS)) + 1
 LISTA = [int(x) for x in os.environ.get("FRAMES", "").split(",") if x] or range(A, min(B, N - 1) + 1)
 for f in LISTA:
