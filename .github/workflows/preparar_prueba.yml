@@ -1,0 +1,13 @@
+name: preparar_prueba
+on:
+  push:
+    branches: ['claude/project-thread-gbjr47']
+    paths: ['motor/preparar.py']
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gemini prepara (prueba, sin radar nuevo)
+        env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
+        run: pip install -q requests && timeout 900 python3 motor/preparar.py > /dev/null && cat jobs/preparado.md
