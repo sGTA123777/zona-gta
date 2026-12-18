@@ -278,7 +278,7 @@ if FASE == "corte":
         bpy.context.view_layer.update()
         pts = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]
         lo = Vector([min(q[i] for q in pts) for i in range(3)]); hi = Vector([max(q[i] for q in pts) for i in range(3)]); cen = (lo + hi) / 2
-        esc = 0.016 / max(hi.y - lo.y, hi.z - lo.z)    # diámetro real del cable
+        esc = 1.25 * 0.016 / max(hi.y - lo.y, hi.z - lo.z)    # mismo grosor que el cable trenzado (el modelo trae una banda más ancha)
         for o in ob:
             if o.parent is raiz: o.location -= cen
         raiz.rotation_euler = (0, math.radians(-90), 0)   # el eje largo (x) queda vertical
@@ -307,7 +307,7 @@ def flecha_plana(punta, desde, w, campos):
     v = forma(punta, desde, n, w); v.data.materials.append(fl_m); ob.append(v)
     k = forma(punta - n * w * 0.15, desde - n * w * 0.15, n, w, extra=w * 0.35); k.data.materials.append(ne_m); ob.append(k)
     return ob
-FL = {"polea": (Vector((SX - SR * 0.55, -0.05, SZ + 0.15)), Vector((SX - SR - 1.0, -1.0, SZ + 1.0)), 0.06),
+FL = {"polea": (Vector((SX - SR * 0.35, -0.12, SZ + SR * 0.9)), Vector((SX - SR - 0.5, -0.9, SZ + SR + 0.9)), 0.06),
       "freno": (Vector((RX[0] + 0.07, -0.08, CAR_Z - 0.32)), Vector((RX[0] + 0.55, -0.6, CAR_Z - 0.95)), 0.025),
       "contrapeso": (Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035)}
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.01
