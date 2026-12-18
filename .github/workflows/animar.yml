@@ -22,6 +22,7 @@ jobs:
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p out
