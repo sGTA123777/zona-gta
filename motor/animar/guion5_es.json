@@ -1,0 +1,17 @@
+{
+ "voz": "Orus",
+ "pausa": 0.2,
+ "idioma": "es",
+ "lineas": [
+  "Tu elevador cuelga de cables de acero. ¿Y si se rompen?",
+  "Primero, una caja: la cabina. Se desliza por dos rieles de acero para que no se columpie.",
+  "Arriba, un motor gira una rueda grande llamada polea.",
+  "Los cables pasan por encima... y del otro lado cuelga un contrapeso muy pesado.",
+  "Equilibra la cabina, así el motor casi no hace esfuerzo.",
+  "Y no hay un solo cable. Hay de cuatro a ocho... y cada uno aguanta la cabina completa él solo.",
+  "Ahora, cortémoslos todos.",
+  "La cabina cae... un poquito. Un regulador siente la velocidad... y los frenos de seguridad muerden los rieles.",
+  "Elisha Otis lo demostró en 1853, cortando la cuerda parado encima.",
+  "Así que no, tu elevador no se va a caer hasta abajo."
+ ]
+}

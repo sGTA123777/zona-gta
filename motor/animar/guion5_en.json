@@ -1,0 +1,21 @@
+{
+ "voz": "Orus",
+ "pausa": 0.2,
+ "idioma": "en",
+ "lineas": [
+  "Your elevator hangs from steel cables. But what if they snap?",
+  "First, a box: the car. It slides on two steel rails, so it can't swing.",
+  "Up top, a motor turns a big wheel called the sheave.",
+  "The cables go over it... and on the other side hangs a heavy counterweight.",
+  "It balances the car, so the motor barely works.",
+  "And there isn't one cable. There are four to eight... and each one can hold the whole car by itself.",
+  "Now let's cut them all.",
+  "The car falls... a little. A governor feels the speed... and safety brakes bite into the rails.",
+  "Elisha Otis showed this in 1853, cutting the rope while standing on it.",
+  "So no, your elevator won't drop to the bottom."
+ ],
+ "fuentes": [
+  "https://science.howstuffworks.com/science-vs-myth/everyday-myths/question730.htm",
+  "https://www.otis.com/tools-resources/high-rise-safety-systems"
+ ]
+}
