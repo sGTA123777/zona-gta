@@ -168,9 +168,10 @@ for x in RX:
     s = 1 if x < CX else -1
     for z in (CAR_Z + 2.65, CAR_Z + 0.05):
         car.append(caja("zapata", (0.1, 0.2, 0.12), (x + s * 0.07, 0.0, z), amarillo, 0.01))
-    for dy in (-0.06, 0.06):
-        car.append(caja("freno", (0.06, 0.05, 0.2), (x + s * 0.0 + (0.0), dy * (0.75 if FASE == "corte" else 1.0) + 0.0, CAR_Z - 0.2 + FRENO_DZ), rojo, 0.008))
-    car.append(caja("caja_freno", (0.16, 0.26, 0.16), (x + s * 0.03, 0.0, CAR_Z - 0.32), hierro, 0.01))
+    g = 0.037 if FASE == "corte" else 0.06   # cuñas pegadas al riel cuando frenan
+    for sx2 in (-1, 1):
+        car.append(caja("freno", (0.045, 0.11, 0.24), (x + sx2 * g, -0.02, CAR_Z - 0.3 + FRENO_DZ), rojo, 0.008))
+    car.append(caja("caja_freno", (0.24, 0.16, 0.06), (x, 0.0, CAR_Z - 0.15), hierro, 0.01))
 # contrapeso: marco + bloques apilados
 CW_Z = 3.4 - (CAR_Z - 4.2)
 caja("cw_marco_i", (0.06, 0.2, 2.0), (CW - 0.17, 0.55, CW_Z + 1.0), hierro, 0.008)
@@ -231,8 +232,8 @@ def flecha(punta, desde, r=0.05):
         bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.shade_smooth()
     return [a, b]
 FL = {"polea": flecha(Vector((SX - 0.3, -0.1, SZ + 0.1)), Vector((SX - 1.4, -1.6, SZ + 0.9)), 0.04),
-      "freno": flecha(Vector((RX[0] + 0.04, -0.12, CAR_Z - 0.2)), Vector((RX[0] + 0.45, -0.9, CAR_Z - 0.75)), 0.02),
-      "contrapeso": flecha(Vector((CW - 0.2, 0.42, CW_Z + 1.3)), Vector((CW - 0.9, -0.6, CW_Z + 1.9)), 0.035)}
+      "freno": flecha(Vector((RX[0] + 0.07, -0.1, CAR_Z - 0.32)), Vector((RX[0] + 0.5, -0.8, CAR_Z - 0.85)), 0.018),
+      "contrapeso": flecha(Vector((CW + 0.2, 0.42, CW_Z + 1.1)), Vector((CW + 0.75, -0.7, CW_Z + 1.7)), 0.035)}
 def mostrar(*ks):
     for k, g in FL.items():
         for o in g: o.hide_render = k not in ks
