@@ -99,16 +99,7 @@ except Exception: pass
 sc.view_settings.exposure = 0.3
 FASE = os.environ.get("FASE", "normal")   # normal | corte
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes["Background"]
-bg.inputs[0].default_value = (0.55, 0.78, 0.95, 1); bg.inputs[1].default_value = 0.9
-try:
-    hd = elegir("hdris", ["kloofendal_48d_partly_cloudy_puresky", "kloofendal_43d_clear_puresky", "qwantani_puresky"], ["sky"]); USADOS.append(("hdri", hd))
-    hp = bajar(S.get(f"{API}/files/{hd}", timeout=60).json()["hdri"]["2k"]["hdr"]["url"])
-    env = w.node_tree.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hp); w.node_tree.links.new(env.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
-except Exception as e: print("sin cielo", e)
-bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), math.radians(10), math.radians(-35))); sol = bpy.context.object
-sol.data.energy = 4.0; sol.data.angle = math.radians(5); sol.data.color = (1.0, 0.96, 0.9)
-bpy.ops.object.light_add(type='AREA', location=(4, -9, 7)); rel = bpy.context.object; rel.data.size = 8; rel.data.energy = 6000; rel.data.color = (0.95, 0.97, 1.0)
-rel.rotation_euler = (Vector((0, 0, 5)) - rel.location).to_track_quat('-Z', 'Y').to_euler()
+bg.inputs[0].default_value = (0.75, 0.78, 0.82, 1); bg.inputs[1].default_value = 0.08   # todo es interior: casi sin luz de ambiente
 
 def mat(n, c, met=0.0, r=0.5, em=0.0):
     m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
@@ -129,49 +120,68 @@ def cil(n, r, h, loc, m, rot=(0, 0, 0), v=48):
 
 PISOS = [1.0, 4.2, 7.4]; TECHO = 10.6
 # cubo: muro trasero, muros laterales, foso, losas cortadas
-# edificio en corte: el plano de corte pasa por el frente del cubo (y = -1.05); todo lo de enfrente se quitó
-YC, YF = -1.05, 3.2           # corte y fachada trasera
-caja("muro", (2.5, 0.25, TECHO + 1.2), (0, 1.17, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
-for sx in (-1, 1):
-    caja("lateral", (0.25, 2.35, TECHO + 1.2), (sx * 1.38, 0.0, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
-for z in PISOS + [TECHO]:
-    for sx in (-1, 1):
-        caja("losa", (2.6, YF - YC, 0.25), (sx * 2.8, (YC + YF) / 2, z - 0.125), concreto, 0.02)
-        caja("piso", (2.6, YF - YC, 0.02), (sx * 2.8, (YC + YF) / 2, z + 0.01), piso_m, 0.004)
-        if z < TECHO:   # lámparas del pasillo y botón de llamada junto al cubo
-            caja("lampara_pasillo", (0.8, 0.25, 0.03), (sx * 2.8, 0.4, z + 3.2 - 0.27), mat("luzp", (1, 0.97, 0.9), em=4.0), 0.005)
-            caja("boton_placa", (0.02, 0.1, 0.2), (sx * 1.24 + (0.0), -0.6, z + 1.1), acero, 0.004) if sx < 0 else None
-    caja("losa_atras", (2.5, YF - 1.3, 0.25), (0, (1.3 + YF) / 2, z - 0.125), concreto, 0.02)
-# fachadas laterales con ventanas (columnas, antepechos y vidrio)
-vidrio = mat("vidrio", (0.55, 0.75, 0.9), 0.0, 0.05); vidrio.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.85
-fach = mat("fachada", (0.93, 0.92, 0.88), r=0.8)
-for sx in (-1, 1):
-    X = sx * 4.1
-    for z in PISOS:
-        caja("antepecho", (0.25, YF - YC, 0.9), (X, (YC + YF) / 2, z + 0.45), fach, 0.02)
-        caja("vidrio", (0.04, YF - YC - 0.2, 2.05), (X, (YC + YF) / 2, z + 1.95), vidrio, 0.0)
-        caja("dintel", (0.25, YF - YC, 0.3), (X, (YC + YF) / 2, z + 3.05), fach, 0.02)
-    for y in (YC + 0.1, (YC + YF) / 2, YF - 0.1): caja("columna", (0.3, 0.3, TECHO - 1.0), (X, y, (TECHO + 1.0) / 2), fach, 0.02)
-    caja("pretil", (0.25, YF - YC, 0.6), (X, (YC + YF) / 2, TECHO + 0.3), fach, 0.02)
-caja("fachada_atras", (8.45, 0.25, TECHO - 1.0), (0, YF + 0.12, (TECHO + 1.0) / 2), fach, 0.02)
-# cuarto de máquinas en la azotea (corte igual)
-for x in (-1.38, 1.83): caja("cm_muro", (0.2, 2.35, 2.2), (x, 0.0, TECHO + 1.1), concreto, 0.02)
-caja("cm_fondo", (3.4, 0.2, 2.2), (0.225, 1.17, TECHO + 1.1), concreto, 0.02)
-caja("cm_techo", (3.4, 2.35, 0.2), (0.225, 0.0, TECHO + 2.3), concreto, 0.02)
-caja("cuarto_maquinas", (2.5, 2.35, 0.25), (0, 0, TECHO - 0.125), concreto, 0.02)
-# terreno en corte: tierra con el foso, pasto y banqueta encima
-tierra = mat("tierra", (0.36, 0.25, 0.16), r=0.95)
-try: tierra = textura("tierra", ["brown_mud_leaves_01", "aerial_ground_rock", "rocky_trail"], ["ground"], escala=0.5)
-except Exception as e: print("tierra lisa", e)
-for (x0, x1) in ((-14, -1.25), (1.25, 14)): caja("tierra", (x1 - x0, 16, 32.0), ((x0 + x1) / 2, YC + 8, -15.0), tierra, 0.0)
-caja("tierra_atras", (2.5, 16 - 2.2, 32.0), (0, YC + 2.2 + (16 - 2.2) / 2, -15.0), tierra, 0.0)
-caja("tierra_bajo_foso", (2.5, 2.2, 30.0), (0, 0, -15.9), tierra, 0.0)
-pasto = mat("pasto", (0.2, 0.55, 0.12), r=0.9)
-for sx in (-1, 1): caja("pasto", (9.5, 16, 0.04), (sx * 9.2, YC + 8, 1.0), pasto, 0.0)
-caja("pasto_lejos", (600, 600, 0.04), (0, YC + 16 + 300, 0.98), pasto, 0.0)
-for sx in (-1, 1): caja("pasto_lados", (300, 16, 0.04), (sx * (14 + 150), YC + 8, 0.98), pasto, 0.0)
-caja("pasto_atras", (8.4, 16 - (YF - YC), 0.04), (0, YF + (16 - (YF - YC)) / 2, 1.0), pasto, 0.0)
+# cubo CERRADO de concreto (la cámara siempre va adentro de un espacio real: cubo, pasillo o cuarto de máquinas)
+YC = -1.05
+def pared_con_huecos(y, z0, z1, huecos, m):
+    # muro frontal del cubo (x -1.5..1.5) con huecos de puerta [(x0, x1, za, zb)]
+    xs0, xs1 = -1.5, 1.5
+    for (a, b, za, zb) in huecos:
+        pass
+    cortes = sorted(huecos, key=lambda h: h[2]); zc = z0
+    for (a, b, za, zb) in cortes:
+        if za > zc: caja("frente", (xs1 - xs0, 0.25, za - zc), (0, y, (zc + za) / 2), m, 0.01)
+        caja("frente_i", (a - xs0, 0.25, zb - za), ((xs0 + a) / 2, y, (za + zb) / 2), m, 0.01)
+        caja("frente_d", (xs1 - b, 0.25, zb - za), ((b + xs1) / 2, y, (za + zb) / 2), m, 0.01)
+        zc = zb
+    caja("frente", (xs1 - xs0, 0.25, z1 - zc), (0, y, (zc + z1) / 2), m, 0.01)
+caja("muro", (3.0, 0.25, TECHO + 1.2), (0, 1.17, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
+for sx in (-1, 1): caja("lateral", (0.25, 2.6, TECHO + 1.2), (sx * 1.38, 0.0, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
+DX0, DX1 = -0.75, 0.15     # hueco de las puertas de piso (frente a la cabina)
+pared_con_huecos(-1.17, -0.6, TECHO, [(DX0, DX1, z, z + 2.1) for z in PISOS], concreto)
 caja("foso", (2.5, 2.35, 0.3), (0, 0, -0.75), concreto, 0.02)
+caja("cuarto_maquinas", (3.0, 2.6, 0.25), (0, 0, TECHO - 0.125), concreto, 0.02)
+# puertas de piso vistas desde adentro del cubo: hojas de acero, riel colgador y marco
+for z in PISOS:
+    for k, x in enumerate((DX0 + 0.225, DX1 - 0.225)):
+        caja("hoja", (0.44, 0.04, 2.08), (x, -1.02, z + 1.05), inox, 0.004)
+    caja("riel_puerta", (1.4, 0.08, 0.1), ((DX0 + DX1) / 2, -0.98, z + 2.2), hierro, 0.008)
+    caja("umbral", (1.1, 0.12, 0.03), ((DX0 + DX1) / 2, -1.0, z + 0.015), acero, 0.004)
+    # lámpara del cubo en cada piso
+    caja("lampara_cubo", (0.3, 0.08, 0.06), (1.2, 0.6, z + 2.6), mat("luzc", (1, 0.95, 0.85), em=25.0), 0.005)
+    bpy.ops.object.light_add(type='POINT', location=(1.1, 0.55, z + 2.55)); bpy.context.object.data.energy = 60; bpy.context.object.data.color = (1, 0.93, 0.82)
+# pasillo del piso 2 (afuera del cubo): piso de loseta, muros, techo con luz, botonera y marco de la puerta
+ZP = PISOS[1]; YP0, YP1 = -1.3, -6.0
+try: loseta = textura("loseta", ["marble_01", "floor_tiles_06", "tiles_0059"], ["tiles"], escala=1.0)
+except BaseException as e: loseta = mat("loseta", (0.85, 0.84, 0.8), r=0.3)
+yeso = mat("yeso", (0.9, 0.88, 0.84), r=0.85)
+caja("piso_pasillo", (6.0, YP0 - YP1, 0.1), (0, (YP0 + YP1) / 2, ZP - 0.05), loseta, 0.0)
+caja("techo_pasillo", (6.0, YP0 - YP1, 0.1), (0, (YP0 + YP1) / 2, ZP + 2.9), yeso, 0.0)
+for sx in (-1, 1): caja("muro_pasillo", (0.15, YP0 - YP1, 3.0), (sx * 3.0, (YP0 + YP1) / 2, ZP + 1.45), yeso, 0.0)
+caja("muro_frente", (6.0, 0.12, 3.0), (0, YP1, ZP + 1.45), yeso, 0.0)
+# muro del pasillo junto al cubo con hueco de la puerta (acabado de yeso sobre el concreto)
+caja("acabado_i", ((DX0 - 0.1) + 3.0, 0.08, 3.0), ((-3.0 + DX0 - 0.1) / 2, -1.33, ZP + 1.45), yeso, 0.0)
+caja("acabado_d", (3.0 - (DX1 + 0.1), 0.08, 3.0), ((DX1 + 0.1 + 3.0) / 2, -1.33, ZP + 1.45), yeso, 0.0)
+caja("acabado_s", (DX1 - DX0 + 0.2, 0.08, 0.8), ((DX0 + DX1) / 2, -1.33, ZP + 2.5), yeso, 0.0)
+for x in (DX0 - 0.05, DX1 + 0.05): caja("marco", (0.1, 0.12, 2.2), (x, -1.34, ZP + 1.1), inox, 0.006)
+caja("marco_s", (DX1 - DX0 + 0.2, 0.12, 0.1), ((DX0 + DX1) / 2, -1.34, ZP + 2.15), inox, 0.006)
+for k, x in enumerate((DX0 + 0.225, DX1 - 0.225)):
+    caja("hoja_frente", (0.445, 0.03, 2.08), (x, -1.3, ZP + 1.05), inox, 0.004)
+caja("botonera", (0.12, 0.02, 0.26), (DX1 + 0.35, -1.38, ZP + 1.1), inox, 0.004)
+for dz in (0.05, -0.05): cil("boton", 0.025, 0.015, (DX1 + 0.35, -1.392, ZP + 1.1 + dz), mat("btn", (1, 0.9, 0.6), em=3.0), rot=(math.pi / 2, 0, 0), v=24)
+caja("indicador", (0.3, 0.02, 0.1), ((DX0 + DX1) / 2, -1.38, ZP + 2.42), mat("ind", (1, 0.3, 0.1), em=4.0), 0.004)
+for k in range(2):
+    caja("plafon", (0.9, 0.3, 0.03), (0, -2.2 - k * 2.2, ZP + 2.84), mat("plaf", (1, 0.97, 0.92), em=10.0), 0.004)
+    bpy.ops.object.light_add(type='AREA', location=(0, -2.2 - k * 2.2, ZP + 2.8)); l = bpy.context.object; l.data.size = 0.9; l.data.energy = 220; l.data.color = (1, 0.96, 0.9)
+caja("maceta", (0.35, 0.35, 0.45), (-2.4, -1.75, ZP + 0.22), mat("maceta", (0.25, 0.22, 0.2), r=0.6), 0.03)
+# cuarto de máquinas cerrado (muros, techo, puerta y lámpara)
+for x in (-1.6, 1.95): caja("cm_muro", (0.2, 2.8, 2.6), (x, 0.0, TECHO + 1.3), concreto, 0.02)
+caja("cm_fondo", (3.75, 0.2, 2.6), (0.175, 1.3, TECHO + 1.3), concreto, 0.02)
+caja("cm_frente", (3.75, 0.2, 2.6), (0.175, -1.3, TECHO + 1.3), concreto, 0.02)
+caja("cm_techo", (3.75, 2.8, 0.2), (0.175, 0.0, TECHO + 2.7), concreto, 0.02)
+caja("cm_puerta", (0.9, 0.04, 2.0), (1.3, -1.19, TECHO + 1.0), mat("puerta_cm", (0.35, 0.4, 0.45), 0.6, 0.45), 0.01)
+caja("cm_lampara", (1.2, 0.15, 0.06), (0.2, -0.3, TECHO + 2.55), mat("luzcm", (1, 0.97, 0.92), em=15.0), 0.005)
+bpy.ops.object.light_add(type='AREA', location=(0.2, -0.3, TECHO + 2.5)); l = bpy.context.object; l.data.size = 1.2; l.data.energy = 260
+caja("cm_tablero", (0.6, 0.25, 1.4), (-1.3, 0.6, TECHO + 0.85), mat("tablero", (0.55, 0.58, 0.6), 0.5, 0.5), 0.01)
 # rieles en T (cabina a los lados, contrapeso a la derecha)
 def riel(x, y):
     caja("riel_alma", (0.03, 0.14, TECHO + 0.4), (x, y, TECHO / 2 - 0.4), riel_m, 0.004)
@@ -194,8 +204,12 @@ car.append(caja("piso_cab", (1.5, 1.4, 0.12), (CX, -0.05, CAR_Z + 0.06), hierro,
 car.append(caja("techo_cab", (1.5, 1.4, 0.1), (CX, -0.05, CAR_Z + 2.35), inox, 0.01))
 for sx in (-1, 1): car.append(caja("pared_cab", (0.05, 1.4, 2.2), (CX + sx * 0.725, -0.05, CAR_Z + 1.22), inox, 0.006))
 car.append(caja("fondo_cab", (1.5, 0.05, 2.2), (CX, 0.625, CAR_Z + 1.22), inox, 0.006))
+car.append(caja("frente_cab_i", (0.35, 0.05, 2.2), (CX - 0.575, -0.725, CAR_Z + 1.22), inox, 0.006))
+car.append(caja("frente_cab_d", (0.35, 0.05, 2.2), (CX + 0.575, -0.725, CAR_Z + 1.22), inox, 0.006))
+car.append(caja("puerta_cab", (0.8, 0.03, 2.1), (CX, -0.74, CAR_Z + 1.17), inox, 0.004))
 car.append(caja("franja", (1.42, 0.02, 0.12), (CX, 0.6, CAR_Z + 1.0), azul, 0.003))
 car.append(caja("pasamanos", (1.2, 0.04, 0.04), (CX, 0.56, CAR_Z + 0.95), acero, 0.01))
+bpy.ops.object.light_add(type="POINT", location=(CX, -0.05, CAR_Z + 3.1)); bpy.context.object.data.energy = 80; car.append(bpy.context.object)
 car.append(caja("lampara", (0.9, 0.5, 0.02), (CX, -0.05, CAR_Z + 2.29), mat("luz", (1, 0.97, 0.9), em=6.0), 0.005))
 # marco de acero (yugo) que abraza los rieles + cruceta arriba
 for x in RX:
@@ -265,6 +279,7 @@ def forma(punta, desde, n, w, extra=0.0):
     me = bpy.data.meshes.new("fl"); me.from_pydata(pts, [], [list(range(7))]); o = bpy.data.objects.new("flecha", me); sc.collection.objects.link(o)
     o.visible_shadow = False; return o
 def flecha_plana(punta, desde, w, campos):
+    w = w * 0.55
     n = (campos - (punta + desde) / 2).normalized(); ob = []
     v = forma(punta, desde, n, w); v.data.materials.append(fl_m); ob.append(v)
     k = forma(punta - n * w * 0.15, desde - n * w * 0.15, n, w, extra=w * 0.35); k.data.materials.append(ne_m); ob.append(k)
@@ -273,11 +288,13 @@ FL = {"polea": (Vector((SX - SR * 0.55, -0.05, SZ + 0.15)), Vector((SX - SR - 1.
       "freno": (Vector((RX[0] + 0.07, -0.08, CAR_Z - 0.32)), Vector((RX[0] + 0.55, -0.6, CAR_Z - 0.95)), 0.025),
       "contrapeso": (Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035)}
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.01
-TOMAS = {"normal": [("elev1_cubo", [], Vector((7.0, -20.0, 8.0)), Vector((0.0, 0.5, 5.8)), 32),
-                    ("elev2_polea", ["polea"], Vector((SX - 1.6, -3.4, SZ + 1.6)), Vector((SX + 0.1, 0.4, SZ - 0.2)), 30),
-                    ("elev3_contrapeso", ["contrapeso"], Vector((0.6, -4.6, CW_Z + 1.6)), Vector((CW - 0.1, 0.5, CW_Z + 1.0)), 28)],
-         "corte": [("elev4_freno", ["freno"], Vector((RX[0] + 0.55, -1.7, CAR_Z + 0.25)), Vector((RX[0], 0.0, CAR_Z - 0.2)), 30),
-                   ("elev5_corte", [], Vector((3.5, -9.5, 7.5)), Vector((-0.2, 0.2, 6.2)), 35)]}
+MID = (DX0 + DX1) / 2
+TOMAS = {"normal": [("elev1_pasillo", [], Vector((1.4, -4.8, ZP + 1.55)), Vector((MID, -1.3, ZP + 1.25)), 24),
+                    ("elev2_cubo", [], Vector((CX + 0.55, -0.55, CAR_Z + 3.4)), Vector((SX - 0.1, 0.25, TECHO - 0.2)), 16),
+                    ("elev3_polea", ["polea"], Vector((1.55, -1.05, TECHO + 1.9)), Vector((SX, 0.35, SZ - 0.1)), 18),
+                    ("elev4_contrapeso", ["contrapeso"], Vector((CX + 0.35, -0.75, CAR_Z + 3.0)), Vector((CW, 0.55, CW_Z + 1.0)), 16)],
+         "corte": [("elev5_corte", [], Vector((CX + 0.55, -0.55, CAR_Z + 3.4)), Vector((SX - 0.1, 0.25, CAR_Z + 4.6)), 16),
+                   ("elev6_freno", ["freno"], Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0], 0.0, CAR_Z - 0.3)), 18)]}
 SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
 for nombre, fl, pos, mira, lente in TOMAS[FASE]:
     if SOLO and nombre not in SOLO: continue

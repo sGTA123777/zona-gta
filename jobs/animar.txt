@@ -1,2 +1,2 @@
-ver_modelos
-# 1
+fijas_elevador
+# v7 cubo cerrado, pasillo, cuarto de maquinas
