@@ -110,8 +110,8 @@ def estado_cortado(t_desde_corte, caida):
     baja = e_in(t_desde_corte / 0.9) * (CW_Z - 0.2)
     for o in cw_obj: o.location.z = BASE[o.name].z - baja
     for o in cw_cables:
-        bot, top = CWB[o.name]; sz = (top - bot + baja) / (top - bot)
-        o.scale.z = sz; o.location.z = top * (1 - sz)
+        bot, top = CWB[o.name]; sz = (top - bot + baja) / (top - bot)   # cilindro con su origen al centro: se alarga hacia abajo
+        o.scale.z = sz; o.location.z = BASE[o.name].z - baja / 2
 
 def frenar(k):
     for o in frenos:
