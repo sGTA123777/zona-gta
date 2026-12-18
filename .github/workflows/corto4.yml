@@ -52,14 +52,16 @@ jobs:
         uses: actions/download-artifact@v4
         with: {name: 'f${{ matrix.parte }}', path: frames/, run-id: '${{ steps.reuso.outputs.reusar }}', github-token: '${{ github.token }}'}
       - if: steps.reuso.outputs.reusar == ''
-        run: pip install -q bpy==5.3.1 pillow requests
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null
+          pip install -q bpy==5.3.1 pillow requests
       - name: render
         if: steps.reuso.outputs.reusar == ''
         run: |
           N=$(python3 -c "print(int(round(${{ needs.voz.outputs.total }}*24))+1)")
           A=$(( N * ${{ matrix.parte }} / 20 )); B=$(( N * (${{ matrix.parte }} + 1) / 20 - 1 ))
           echo "cuadros $A-$B"
-          A=$A B=$B W=720 H=1280 SAMPLES=32 TAA=24 OUT=frames python motor/animar/escena_elev.py 2>&1 | grep -E "^Saved [0-9]|Error|Traceback|line" | tail -5
+          A=$A B=$B W=720 H=1280 SAMPLES=32 TAA=24 OUT=frames python motor/animar/escena_elev.py > log.txt 2>&1; grep -E "^Saved [0-9]|Error|Traceback|line" log.txt | tail -8; test -n "$(ls frames 2>/dev/null)"
       - uses: actions/upload-artifact@v4
         with: {name: 'f${{ matrix.parte }}', path: frames/}
   final:
