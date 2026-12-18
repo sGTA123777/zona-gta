@@ -233,7 +233,7 @@ def flecha(punta, desde, r=0.05):
     return [a, b]
 FL = {"polea": flecha(Vector((SX - 0.3, -0.1, SZ + 0.1)), Vector((SX - 1.4, -1.6, SZ + 0.9)), 0.04),
       "freno": flecha(Vector((RX[0] + 0.07, -0.1, CAR_Z - 0.32)), Vector((RX[0] + 0.5, -0.8, CAR_Z - 0.85)), 0.018),
-      "contrapeso": flecha(Vector((CW + 0.2, 0.42, CW_Z + 1.1)), Vector((CW + 0.75, -0.7, CW_Z + 1.7)), 0.035)}
+      "contrapeso": flecha(Vector((CW - 0.02, 0.4, CW_Z + 0.9)), Vector((CW - 0.3, -0.9, CW_Z + 0.25)), 0.03)}
 def mostrar(*ks):
     for k, g in FL.items():
         for o in g: o.hide_render = k not in ks
