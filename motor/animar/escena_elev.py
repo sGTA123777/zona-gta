@@ -35,6 +35,7 @@ bloques = sorted(objs("bloque"), key=lambda o: o.location.z)
 hojas_pasillo = sorted(objs("hoja_frente"), key=lambda o: o.location.x)
 hojas_dentro = sorted([o for o in objs("hoja") if not o.name.startswith("hoja_frente") and abs(o.location.z - (ZP + 1.05)) < 0.1], key=lambda o: o.location.x)
 puerta_cab = [o for o in car if o.name.startswith("puerta_cab")][0]
+print("INFO hojas", [(o.name, tuple(round(v, 2) for v in o.location)) for o in hojas_pasillo + hojas_dentro], "frenos", [(o.name, tuple(round(v, 3) for v in o.location)) for o in frenos], flush=True)
 cab_cables = cables[0:10:2]; cw_cables = cables[1:10:2]
 CWB = {o.name: (o.location.copy(), o.dimensions.z) for o in cw_cables}
 
@@ -53,12 +54,12 @@ for y in YS[:5]:
     cp = Vector((CX + 0.02, y - 0.13, CAR_Z + 2.83)); corte = cp + Vector((0, 0, 0.5)); top = Vector((SX - SR, y, SZ))
     a = cable(cp, corte); b = cable(corte + Vector((0, 0, HUECO)), top); cables.remove(a); cables.remove(b); abajo.append(a); arriba.append(b)
     for punta, sgn, lista in ((corte, 1, abajo), (corte + Vector((0, 0, HUECO)), -1, arriba)):
-        for k in range(7):
-            ang = k / 7 * 2 * math.pi; tilt = math.radians(random.uniform(12, 38)); L = random.uniform(0.02, 0.045)
+        for k in range(12):
+            ang = k / 12 * 2.3 * 2 * math.pi; tilt = math.radians(random.uniform(8, 30)); L = random.uniform(0.015, 0.035)
             d = Vector((math.cos(ang) * math.sin(tilt), math.sin(ang) * math.sin(tilt), sgn * math.cos(tilt)))
-            base = punta + Vector((math.cos(ang), math.sin(ang), 0)) * 0.0045
-            bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.0022, depth=L, location=base + d * L / 2); h = bpy.context.object
-            h.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); h.data.materials.append(acero); h.name = "hilo"; lista.append(h)
+            base = punta + Vector((math.cos(ang), math.sin(ang), 0)) * random.uniform(0.002, 0.006)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.0014, depth=L, location=base + d * L / 2); h = bpy.context.object
+            h.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); h.data.materials.append(cable_m); h.name = "hilo"; lista.append(h)
 BASE.update({o.name: o.location.copy() for o in bpy.data.objects})
 mov_cab = car + abajo
 
@@ -73,10 +74,10 @@ P_POLEA = (Vector((1.75, -1.15, TECHO + 2.0)), Vector((1.5, -0.95, TECHO + 1.8))
 P_CW = (Vector((1.12, -0.95, CW_Z + 1.9)), Vector((1.12, -0.95, CW_Z + 1.5)), Vector((CW, 0.55, CW_Z + 0.9)), 18)
 _c0 = Vector((CX + 0.14, YS[0] - 0.13 - 0.16, CAR_Z + 3.38)); _m0 = Vector((CX + 0.02, YS[0] - 0.13, CAR_Z + 3.34))
 P_CABLE = (_c0 + Vector((0.08, -0.06, 0.02)), _c0, _m0, 50)
-P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.62, -0.62, CAR_Z - 0.55)), Vector((RX[0], 0.0, CAR_Z - 0.35)), 18)
+P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.6)), Vector((RX[0], 0.0, CAR_Z - 0.3 - CAIDA)), 18)
 PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_CABLE, P_CABLE, P_FRENO, P_FOSO, P_PAS]
 FLECHAS = {3: flecha_plana(Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035, P_CW[1]),
-           7: flecha_plana(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.3)), Vector((RX[0] + 0.5, -0.55, CAR_Z - CAIDA - 0.85)), 0.025, P_FRENO[1])}
+           7: flecha_plana(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.27)), Vector((RX[0] + 0.55, -0.6, CAR_Z - CAIDA - 0.9)), 0.025, P_FRENO[1])}
 
 def reset():
     for o in bpy.data.objects:
