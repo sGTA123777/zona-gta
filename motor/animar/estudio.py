@@ -29,7 +29,7 @@ for k in range(0, len(ids), 50):
 vids = [v for v in vids if v["s"] <= 100 and v["v"] >= {"stupy": 300_000, "escenario": 0}.get(MODO, 1_000_000)]
 if MODO != "escenario": vids.sort(key=lambda v: -v["v"])
 if MODO == "temas":
-    open("out/estudio.md", "w").write("\n".join(f'{v["v"]:>11,} | {v["s"]:>3}s | {v["c"]} | {v["t"]}' for v in vids)); raise SystemExit
+    open("out/estudio.md", "w").write("\n".join(f'{v["v"]:>11,} | {v["s"]:>3}s | {v["c"]} | {v["t"]}' for v in vids)); __import__("PIL.Image").Image.new("RGB", (8, 8)).save("out/miniaturas.jpg"); raise SystemExit
 sel, porcanal = [], {}
 for v in vids:
     lim = (10 if MODO == "escenario" else 6) if "stupy" in v["c"].lower() else 2
