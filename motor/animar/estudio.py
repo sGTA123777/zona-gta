@@ -8,15 +8,17 @@ Q = ["zackdfilms", "Stupy Doo", "3d animation how it works shorts", "animación 
 if MODO == "stupy":
     Q = ["para qué sirve de verdad", "no está de adorno animación", "por qué tiene ese hoyito", "cómo funciona por dentro animación", "objetos cotidianos secretos animación 3d"]
 if MODO == "escenario": Q = []
+if MODO == "temas":  # solo títulos y vistas para elegir temas (sin Gemini)
+    Q = ["why does it have a hole shorts", "what is this for shorts 3d", "you've been using it wrong shorts", "zackdfilms", "why do objects have this shorts", "para qué sirve este agujero", "por qué tiene esto animación 3d"]
 ids = []
 for q in Q:  # 100 unidades cada búsqueda (cuota compartida con el radar: solo 6)
     r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "q": q, "type": "video", "videoDuration": "short",
                      "order": "viewCount", "maxResults": 15}, timeout=30).json()
     ids += [i["id"]["videoId"] for i in r.get("items", [])]; print("busqueda", q, len(r.get("items", [])), r.get("error", {}).get("message", ""))
-if MODO in ("stupy", "escenario"):  # videos del propio Stupy Doo
+if MODO in ("stupy", "escenario", "temas"):  # videos del propio Stupy Doo
     ch = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "snippet", "q": "Stupy Doo", "type": "channel", "maxResults": 1}, timeout=30).json()
     cid = ch["items"][0]["id"]["channelId"]; print("canal stupy", cid, ch["items"][0]["snippet"]["title"])
-    r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "channelId": cid, "type": "video", "order": "date" if MODO == "escenario" else "viewCount", "maxResults": 25}, timeout=30).json()
+    r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "id", "channelId": cid, "type": "video", "order": "date" if MODO == "escenario" else "viewCount", "maxResults": 50 if MODO == "temas" else 25}, timeout=30).json()
     stupy = [i["id"]["videoId"] for i in r.get("items", [])]; ids = stupy + ids
 ids = list(dict.fromkeys(ids)); vids = []
 for k in range(0, len(ids), 50):
@@ -26,6 +28,8 @@ for k in range(0, len(ids), 50):
         vids.append({"id": v["id"], "t": v["snippet"]["title"], "c": v["snippet"]["channelTitle"], "v": int(v["statistics"].get("viewCount", 0)), "s": s})
 vids = [v for v in vids if v["s"] <= 100 and v["v"] >= {"stupy": 300_000, "escenario": 0}.get(MODO, 1_000_000)]
 if MODO != "escenario": vids.sort(key=lambda v: -v["v"])
+if MODO == "temas":
+    open("out/estudio.md", "w").write("\n".join(f'{v["v"]:>11,} | {v["s"]:>3}s | {v["c"]} | {v["t"]}' for v in vids)); raise SystemExit
 sel, porcanal = [], {}
 for v in vids:
     lim = (10 if MODO == "escenario" else 6) if "stupy" in v["c"].lower() else 2

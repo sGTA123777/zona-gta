@@ -1,1 +1,1 @@
-stupy_escenario escenario
+temas temas
