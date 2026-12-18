@@ -314,7 +314,7 @@ bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data
 MID = (DX0 + DX1) / 2
 TOMAS = {"normal": [("elev1_pasillo", [], Vector((1.4, -4.8, ZP + 1.55)), Vector((MID, -1.3, ZP + 1.25)), 24),
                     ("elev2_cubo", [], Vector((0.95, -0.95, 1.5)), Vector((-0.25, 0.35, 8.5)), 14),
-                    ("elev3_polea", ["polea"], Vector((1.55, -1.05, TECHO + 1.9)), Vector((SX, 0.35, SZ - 0.1)), 18),
+                    ("elev3_polea", [], Vector((1.55, -1.05, TECHO + 1.9)), Vector((SX, 0.35, SZ - 0.1)), 18),
                     ("elev4_contrapeso", ["contrapeso"], Vector((1.12, -0.95, CW_Z + 1.7)), Vector((CW, 0.55, CW_Z + 0.9)), 18)],
          "corte": [("elev5_corte", [], Vector((CX + 0.14, YS[0] - 0.13 - 0.16, CAR_Z + 3.38)), Vector((CX + 0.02, YS[0] - 0.13, CAR_Z + 3.34)), 50),
                    ("elev6_freno", ["freno"], Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0], 0.0, CAR_Z - 0.3)), 18)]}
