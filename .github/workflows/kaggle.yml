@@ -1,0 +1,22 @@
+name: kaggle
+# Corre un script en Kaggle con GPU gratis. jobs/kaggle.txt: línea 1 = script (en motor/kaggle/), línea 2 = slug del notebook.
+on:
+  push:
+    branches: ['**']
+    paths: ['jobs/kaggle.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  correr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "kaggle>=1.8"
+      - env: {KAGGLE_API_TOKEN: '${{ secrets.KAGGLE_API_TOKEN }}', KAGGLE_USERNAME: donko99}
+        run: python motor/kaggle/correr.py motor/kaggle/$(sed -n 1p jobs/kaggle.txt) $(sed -n 2p jobs/kaggle.txt) salida
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          T=kaggle-$(sed -n 2p jobs/kaggle.txt)
+          ls -la salida; gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create $T salida/* -t "$T" -n "salida de Kaggle" -R ${{ github.repository }} || true
