@@ -1,0 +1,83 @@
+name: corto4
+# Video del elevador en 2 idiomas: voces (inglés y español) -> render en paralelo (20 máquinas) -> armado en cada idioma.
+on:
+  push:
+    branches: ['**']
+    paths: ['jobs/corto4.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    outputs:
+      total: ${{ steps.t.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null
+      - id: prev
+        run: echo "run=$(cat jobs/corto4_reusar.txt 2>/dev/null | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+      - if: steps.prev.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with: {name: voz, path: prev/, run-id: '${{ steps.prev.outputs.run }}', github-token: '${{ github.token }}'}
+      - env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
+        run: |
+          pip install -q requests faster-whisper
+          for L in $(cut -d' ' -f2- jobs/corto4.txt); do
+            if [ -f prev/out_$L/voz.wav ]; then cp -r prev/out_$L out_$L; echo "voz $L reusada"; continue; fi
+            GUION=motor/animar/guion6_$L.json python motor/animar/voz.py && mv out out_$L
+          done
+          mkdir -p out && SFX=elev python motor/animar/mezclar.py
+      - id: t
+        run: echo "total=$(python3 -c "import json;print(json.load(open('out/tiempos.json'))['total'])")" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: {name: voz, path: 'out*/'}
+  render:
+    needs: voz
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        with: {name: voz, path: .}
+      - run: pip install -q bpy==5.3.1 pillow requests
+      - name: render
+        run: |
+          N=$(python3 -c "print(int(round(${{ needs.voz.outputs.total }}*24))+1)")
+          A=$(( N * ${{ matrix.parte }} / 20 )); B=$(( N * (${{ matrix.parte }} + 1) / 20 - 1 ))
+          echo "cuadros $A-$B"
+          A=$A B=$B W=720 H=1280 SAMPLES=32 OUT=frames python motor/animar/escena_elev.py 2>&1 | grep -E "^Saved [0-9]|Error|Traceback|line" | tail -5
+      - uses: actions/upload-artifact@v4
+        with: {name: 'f${{ matrix.parte }}', path: frames/}
+  final:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: voz, path: .}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'f*', path: frames/, merge-multiple: true}
+      - name: música CC0 (FreePD, dominio público, sin atribución)
+        run: python3 motor/animar/musica_cc0.py /tmp/musica.mp3 || echo "sin música"
+      - name: armar en inglés y en español
+        run: |
+          ffmpeg -v error -y -framerate 24 -start_number 0 -i frames/f_%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p limpio.mp4
+          for L in $(cut -d' ' -f2- jobs/corto4.txt); do
+            mkdir -p w_$L/out
+            cp out_$L/voz_fit.wav w_$L/out/voz.wav; cp out_$L/tiempos_fit.json w_$L/out/tiempos.json; cp out/sfx.json w_$L/out/
+            ln -s $PWD/frames w_$L/frames; ln -s $PWD/motor w_$L/motor
+            (cd w_$L && GUION=motor/animar/guion6_$L.json MUSICA=/tmp/musica.mp3 python3 motor/animar/final.py)
+            cp w_$L/out/short_prueba.mp4 elevador_$L.mp4
+          done
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          T=corto3-$(cut -d' ' -f1 jobs/corto4.txt)
+          gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
+          F="limpio.mp4 out/tiempos.json out/sfx.json"
+          for L in $(cut -d' ' -f2- jobs/corto4.txt); do cp out_$L/voz.wav voz_$L.wav; F="$F elevador_$L.mp4 voz_$L.wav"; done
+          gh release create $T $F -t "$T" -n "video elevador" -R ${{ github.repository }} -t "$T" -n "video elevador (inglés y español)" -R ${{ github.repository }}
