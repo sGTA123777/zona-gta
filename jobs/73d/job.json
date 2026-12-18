@@ -1,0 +1,190 @@
+{
+ "id": "73d",
+ "slug": "npc_quiere_escapar",
+ "formato": "misterio narrado sobre gameplay real (NPC sabe que vive en un videojuego), con CTA (A/B), loop",
+ "texto": "Este NPC de GTA 6 ya sabe que vive en un videojuego. Su pared dice: las puertas no son reales… y los carros desaparecen. Manejó todo el estado: no hay salida. Hizo una lancha… y el motor se apagó en altamar. Al final anotó dos letras: J y L. Los únicos libres: Jason y Lucía. Suscríbete… mientras todavía puedes.",
+ "brutas": {
+  "v1": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/a812f39a-e15c-4807-bb4d-89b415879fcf.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1798159745&Signature=e7HHbSJhBVNMT76HpsMpezzLDcT8Mfzdf8DtEEESuuq500T2Km22aPpfpcvs990Yx5%2FrDejXJH8LFklr%2F3tAi9U4nlvP48G00JFKJ%2B%2FR054oLhDtrTlXoRHB04YsO4TNHljvJm%2FhJUIxXCXyhWTgjbom59wxK94d%2FPRMTV1L%2F4IGDSQo3TEMn7ehtI%2BUFkKPN5AwkSnbkURrlmMwKwSuMdCgQ%2FdxotgfhjZt6oZcY6h8ZZmYbRIxr6jOJaI%2BnJxJRAmDVnPkELb%2BhBjvrgsgAaka6m6VOaMEU0PbqMciVxT85IUlrfMz7jhjvaJumca5151NZk3ulViVm9dyPmbJ6A%3D%3D"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   23.3,
+   540,
+   0,
+   1180,
+   2.6,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "v1",
+   35.3,
+   540,
+   0,
+   1180,
+   2.6,
+   "",
+   "panel"
+  ],
+  "puertas": [
+   "v1",
+   29.3,
+   540,
+   0,
+   1180,
+   2.4,
+   "",
+   "panel"
+  ],
+  "carros": [
+   "v1",
+   31.3,
+   540,
+   0,
+   1180,
+   1.8,
+   "",
+   "panel"
+  ],
+  "manejo": [
+   "v1",
+   40.3,
+   540,
+   0,
+   1180,
+   2.6,
+   "",
+   "panel"
+  ],
+  "lancha": [
+   "v1",
+   54.3,
+   540,
+   0,
+   1180,
+   2.6,
+   "",
+   "panel"
+  ],
+  "letras": [
+   "v1",
+   67.3,
+   540,
+   0,
+   1180,
+   2.2,
+   "",
+   "panel"
+  ],
+  "libres": [
+   "v1",
+   72.3,
+   540,
+   0,
+   1180,
+   2.2,
+   "",
+   "panel"
+  ],
+  "final": [
+   "v1",
+   20.3,
+   540,
+   0,
+   1180,
+   2.8,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Este NPC de GTA 6 ya sabe que vive en un videojuego.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Su pared dice: las puertas no son reales…",
+   "clip:puertas@0",
+   "hold"
+  ],
+  [
+   "y los carros desaparecen.",
+   "clip:carros@0",
+   "hold"
+  ],
+  [
+   "Manejó todo el estado: no hay salida.",
+   "clip:manejo@0",
+   "hold"
+  ],
+  [
+   "Hizo una lancha… y el motor se apagó en altamar.",
+   "clip:lancha@0",
+   "hold"
+  ],
+  [
+   "Al final anotó dos letras: J y L.",
+   "clip:letras@0",
+   "hold"
+  ],
+  [
+   "Los únicos libres: Jason y Lucía.",
+   "clip:libres@0",
+   "punch"
+  ],
+  [
+   "Suscríbete… mientras todavía puedes.",
+   "clip:final@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [
+  "manejo.mp4",
+  "lancha.mp4"
+ ],
+ "kw": [
+  [
+   "videojuego",
+   "¿VIVE EN UN JUEGO?",
+   "yellow"
+  ],
+  [
+   "Jason y Lucía",
+   "J + L",
+   "red"
+  ]
+ ],
+ "hits": [
+  "videojuego",
+  "libres"
+ ],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": true,
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "permitir_baja_calidad": false,
+ "permitir_borroso": true,
+ "cierre": "con CTA (A/B)",
+ "cta": "Suscríbete… mientras todavía puedes.",
+ "frase_nuestra": "mientras todavía puedes",
+ "original": "https://youtube.com/shorts/DLUijlVvt2E"
+}
