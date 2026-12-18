@@ -155,19 +155,38 @@ aire = bpy.data.materials.new("aire"); aire.use_nodes = True; na = aire.node_tre
 oa = na.nodes.new("ShaderNodeOutputMaterial"); ea = na.nodes.new("ShaderNodeEmission"); ea.inputs[0].default_value = (0.25, 0.7, 1.0, 1); ea.inputs[1].default_value = 2.2
 tr = na.nodes.new("ShaderNodeBsdfTransparent"); mx = na.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.6
 na.links.new(tr.outputs[0], mx.inputs[1]); na.links.new(ea.outputs[0], mx.inputs[2]); na.links.new(mx.outputs[0], oa.inputs[0])
-def linea_aire(puntos, grosor=0.0005):
-    cu = bpy.data.curves.new("aire", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = grosor; cu.bevel_resolution = 4; cu.use_fill_caps = True
-    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(puntos) - 1)
-    for b, p in zip(sp.bezier_points, puntos): b.co = p; b.handle_left_type = b.handle_right_type = 'AUTO'
-    # adelgaza al final
-    for k, b in enumerate(sp.bezier_points): b.radius = 1.0 - 0.7 * k / max(1, len(puntos) - 1)
-    o = bpy.data.objects.new("aire", cu); sc.collection.objects.link(o); o.data.materials.append(aire); return o
+def _bez(pts, t):
+    # curva suave (Catmull-Rom) por los puntos de control
+    n = len(pts) - 1; f = min(n - 1e-6, t * n); k = int(f); u = f - k
+    p0 = pts[max(0, k - 1)]; p1 = pts[k]; p2 = pts[k + 1]; p3 = pts[min(n, k + 2)]
+    return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+aire_m = bpy.data.materials.new("aire_viento"); aire_m.use_nodes = True; _n = aire_m.node_tree.nodes; _l = aire_m.node_tree.links
+_n.remove(_n["Principled BSDF"]); _e = _n.new("ShaderNodeEmission"); _e.inputs["Color"].default_value = (0.75, 0.92, 1.0, 1); _e.inputs["Strength"].default_value = 2.0
+_t = _n.new("ShaderNodeBsdfTransparent"); _m = _n.new("ShaderNodeMixShader"); _lw = _n.new("ShaderNodeLayerWeight"); _lw.inputs["Blend"].default_value = 0.35
+_l.new(_lw.outputs["Facing"], _m.inputs[0]); _l.new(_e.outputs[0], _m.inputs[1]); _l.new(_t.outputs[0], _m.inputs[2]); _l.new(_m.outputs[0], _n["Material Output"].inputs["Surface"])
+def linea_aire(puntos, grosor=0.0005, giro=0.0015, vueltas=1.5, fase=0.0, punta=True):
+    """Cinta de viento estilizada: remolino suave alrededor del camino, gruesa al centro, fina en las puntas, con cabeza de flecha al final."""
+    N = 60; cam = [_bez(puntos, k / N) for k in range(N + 1)]
+    cu = bpy.data.curves.new("aire", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = grosor; cu.bevel_resolution = 3
+    sp = cu.splines.new('POLY'); sp.points.add(N)
+    for k, c in enumerate(cam):
+        t = k / N; d = (cam[min(N, k + 1)] - cam[max(0, k - 1)]).normalized()
+        a = d.orthogonal().normalized(); b = d.cross(a)
+        ang = fase + vueltas * 2 * math.pi * t; amp = giro * math.sin(math.pi * t)
+        q = c + (a * math.cos(ang) + b * math.sin(ang)) * amp
+        sp.points[k].co = (q.x, q.y, q.z, 1); sp.points[k].radius = (math.sin(math.pi * min(1, t * 1.25)) ** 0.7) * (1 - 0.55 * t) + 0.05
+    o = bpy.data.objects.new("aire", cu); sc.collection.objects.link(o); o.data.materials.append(aire_m); objs = [o]
+    if punta:
+        d = (cam[-1] - cam[-4]).normalized(); h = grosor * 7
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=grosor * 3.2, radius2=0, depth=h, location=cam[-1] + d * h / 2)
+        cn = bpy.context.object; cn.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); cn.data.materials.append(aire_m); objs.append(cn)
+    return objs
 lado = Vector((-eje.y, eje.x, 0)).normalized(); arriba = Vector((0, 0, 1))
 HT, HC = P["hoyo_tapa"], P["hoyo_cuerpo"]
-aire_tapa = [linea_aire([HT + eje * 0.02 + lado * dy, HT + eje * 0.004 + lado * dy * 0.3, HT - eje * 0.006, HT - eje * 0.02 + lado * dy * 0.6 + arriba * dz, HT - eje * 0.035 + lado * dy * 1.3 + arriba * dz * 2])
-             for dy, dz in [(0.0, 0.003), (0.004, 0.0005), (-0.004, 0.0015)]]
-aire_cuerpo = [linea_aire([HC + arriba * 0.022 + lado * dy + eje * dx, HC + arriba * 0.009 + lado * dy * 0.45 + eje * dx * 0.45, HC + arriba * 0.0015, HC - arriba * 0.0012], 0.00045)
-               for dy, dx in ((0.0, -0.006), (0.005, 0.002), (-0.005, 0.003), (0.002, 0.007))]
+aire_tapa = sum([linea_aire([HT + eje * 0.006 + lado * dy * 0.2, HT - eje * 0.002, HT - eje * 0.014 + lado * dy * 0.5 + arriba * dz, HT - eje * 0.03 + lado * dy + arriba * dz * 2, HT - eje * 0.045 + lado * dy * 1.5 + arriba * dz * 2.5], 0.0007, 0.0018, 1.5, f)
+                 for dy, dz, f in [(0.0, 0.003, 0.0), (0.006, 0.001, 2.1), (-0.006, 0.0018, 4.2)]], [])
+aire_cuerpo = sum([linea_aire([HC + arriba * 0.026 + lado * dy + eje * dx, HC + arriba * 0.014 + lado * dy * 0.55 + eje * dx * 0.55, HC + arriba * 0.006 + lado * dy * 0.15, HC + arriba * 0.0022], 0.0006, 0.0014, 1.2, f)
+                   for dy, dx, f in ((0.0, -0.007, 0.0), (0.006, 0.002, 1.6), (-0.006, 0.003, 3.2), (0.002, 0.008, 4.8))], [])
 fl_m = bpy.data.materials.new("flecha"); fl_m.use_nodes = True; bf = fl_m.node_tree.nodes["Principled BSDF"]
 bf.inputs["Base Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Roughness"].default_value = 0.4; bf.inputs["Emission Color"].default_value = (0.25, 0.85, 0.15, 1); bf.inputs["Emission Strength"].default_value = 1.0
 li_m = bpy.data.materials.new("contorno"); li_m.use_nodes = True; _n = li_m.node_tree.nodes; _l = li_m.node_tree.links

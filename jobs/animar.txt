@@ -1,2 +1,2 @@
 fijas_pluma
-# v3 flechas verdes, toma 1 desde arriba
+# v4 aire estilizado
