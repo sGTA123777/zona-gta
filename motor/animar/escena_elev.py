@@ -10,6 +10,47 @@ sc = G["sc"]; cam = G["cam"]; car = G["car"]; cables = G["cables"]; cable = G["c
 CX, CW, RX, SX, SR, SZ, TECHO, CAR_Z, CW_Z, YS, ZP, MID = (G[k] for k in "CX CW RX SX SR SZ TECHO CAR_Z CW_Z YS ZP MID".split())
 acero, hierro, cable_m = G["acero"], G["hierro"], G["cable_m"]; flecha_plana = G["flecha_plana"]
 sc.cycles.max_bounces = 6; sc.cycles.use_adaptive_sampling = True
+# ---- estilo combinado (Stupy limpio + materiales reales): EEVEE sin ruido, colores vivos, contorno suave ----
+ESTILO = os.environ.get("ESTILO", "combo")
+def color(nombre, rgb, met=None, rough=None):
+    m = bpy.data.materials.get(nombre)
+    if not m or not m.use_nodes: return
+    b = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if not b: return
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    if met is not None: b.inputs["Metallic"].default_value = met
+    if rough is not None: b.inputs["Roughness"].default_value = rough
+def nuevo(nombre, rgb, met=0.0, rough=0.45):
+    m = bpy.data.materials.new(nombre); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Metallic"].default_value = met; b.inputs["Roughness"].default_value = rough; return m
+LINEA = nuevo("linea", (0.02, 0.02, 0.03), 0.0, 1.0); LINEA.use_backface_culling = True
+_t = LINEA.node_tree; _e = _t.nodes.new("ShaderNodeEmission"); _e.inputs[0].default_value = (0.02, 0.02, 0.03, 1)
+_t.links.new(_e.outputs[0], _t.nodes["Material Output"].inputs[0])
+def contorno(o, t=0.007):
+    if o.type != 'MESH' or not o.data.materials: return
+    o.data.materials.append(LINEA); md = o.modifiers.new("contorno", "SOLIDIFY"); md.thickness = t; md.use_flip_normals = True
+    md.material_offset = len(o.data.materials) - 1; md.offset = 1; md.use_rim = False
+if ESTILO == "combo":
+    sc.render.engine = 'BLENDER_EEVEE'; sc.eevee.taa_render_samples = 64
+    try: sc.eevee.use_raytracing = True
+    except Exception: pass
+    sc.view_settings.exposure = 0.55
+    w = sc.world.node_tree.nodes.get("Background")
+    if w: w.inputs[1].default_value = 0.6
+    color("inox", (0.98, 0.78, 0.12), 0.2, 0.35)        # cabina amarilla
+    color("acero", (0.82, 0.84, 0.86), 0.5, 0.3)
+    color("riel", (0.32, 0.48, 0.7), 0.3, 0.4)          # rieles azul acero
+    color("hierro", (0.27, 0.3, 0.35), 0.2, 0.5)
+    color("motor", (0.1, 0.38, 0.85), 0.2, 0.4)         # motor azul
+    color("cable", (0.75, 0.76, 0.78), 0.6, 0.35)
+    NAR = nuevo("contrapeso_nar", (0.98, 0.42, 0.08), 0.1, 0.45)   # bloques naranjas
+    for o in bpy.data.objects:
+        if o.name.startswith("bloque"): o.data.materials.clear(); o.data.materials.append(NAR)
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.split(".")[0] in {"piso_cab", "techo_cab", "pared_cab", "fondo_cab", "frente_cab_i", "frente_cab_d", "puerta_cab",
+                "montante", "cruceta", "tabla", "zapata", "freno", "caja_freno", "riel_alma", "riel_patin", "bloque", "cw_marco_i", "cw_marco_d", "cw_tapa",
+                "polea_c", "motor", "soporte", "base_maq", "regulador", "tensora", "reg_base", "hoja", "hoja_frente"}:
+            contorno(o)
 
 T = json.load(open("out/tiempos.json")); INI = T["inicios"]; TOTAL = T["total"]
 A = int(os.environ.get("A", 0)); B = int(os.environ.get("B", 10)); OUTF = os.environ.get("OUT", "frames"); FPS = 24
@@ -85,8 +126,11 @@ _c0 = Vector((CX + 0.14, YS[0] - 0.13 - 0.16, CAR_Z + 3.38)); _m0 = Vector((CX +
 P_CABLE = (_c0 + Vector((0.08, -0.06, 0.02)), _c0, _m0, 50)
 P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.6)), Vector((RX[0], 0.0, CAR_Z - 0.3 - CAIDA)), 18)
 PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_CABLE, P_CABLE, P_FRENO, P_FOSO, P_PAS]
-FLECHAS = {3: flecha_plana(Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035, P_CW[1]),
-           7: flecha_plana(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.27)), Vector((RX[0] + 0.55, -0.6, CAR_Z - CAIDA - 0.9)), 0.025, P_FRENO[1])}
+def flecha(punta, desde, w, campos):
+    a = punta.lerp(campos, 0.12); b = desde.lerp(campos, 0.12)
+    return flecha_plana(a, b, w * 0.6, campos)
+FLECHAS = {3: flecha(Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035, P_CW[1]),
+           7: flecha(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.27)), Vector((RX[0] + 0.55, -0.6, CAR_Z - CAIDA - 0.9)), 0.025, P_FRENO[1])}
 
 def reset():
     for o in bpy.data.objects:
@@ -133,7 +177,7 @@ def plano(i, u, D):
     if i == 3:   # el contrapeso se arma bloque por bloque
         n = len(bloques); paso = max(0.12, (D - 0.7) / n)
         for k, o in enumerate(bloques):
-            t0 = 0.3 + k * paso; o.location.z = BASE[o.name].z + 1.2 * (1 - e_back((u - t0) / 0.22))
+            t0 = 0.3 + k * paso; o.location.z = BASE[o.name].z + 1.2 * (1 - e_out((u - t0) / (paso * 0.9)))
         for o in FLECHAS[3]: o.hide_render = u < 0.3 + n * paso
     if i == 4:   # balanza: sube la cabina, baja el contrapeso
         d = 0.9 * math.sin(math.pi * cl(u / D))

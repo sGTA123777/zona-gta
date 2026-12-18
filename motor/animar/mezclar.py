@@ -12,9 +12,13 @@ json.dump({"inicios": slots, "total": total, "duraciones": [max(a, b) for a, b i
 for L, T in [(l, t) for l, t in (("en", E), ("es", S)) if os.path.exists(f"out_{l}/voz.wav")]:
     ins, fil = "", ""
     for i in range(n):
-        a = T["inicios"][i]; d = T["duraciones"][i] + 0.06
+        # se corta en medio del silencio que sigue a la frase (nunca al ras de la última palabra)
+        a = max(0.0, T["inicios"][i] - 0.08)
+        fin = T["inicios"][i + 1] - 0.08 if i + 1 < n else T["inicios"][i] + T["duraciones"][i] + 0.6
+        d = max(0.2, (T["inicios"][i] + T["duraciones"][i] + fin) / 2 - a) if i + 1 < n else fin - a
+        dl = max(0, int((slots[i] - 0.08) * 1000))
         ins += f" -ss {a} -t {d} -i out_{L}/voz.wav"
-        fil += f"[{i}:a]afade=t=out:st={max(0, d - 0.05)}:d=0.05,adelay={int(slots[i] * 1000)}|{int(slots[i] * 1000)}[a{i}];"
+        fil += f"[{i}:a]afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.04)}:d=0.04,adelay={dl}|{dl}[a{i}];"
     fil += "".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0,apad=whole_dur={total}[o]"
     subprocess.run(f"ffmpeg -v error -y{ins} -filter_complex '{fil}' -map '[o]' -ar 48000 -ac 1 out_{L}/voz_fit.wav", shell=True, check=True)
     json.dump({"inicios": slots, "total": total, "duraciones": T["duraciones"]}, open(f"out_{L}/tiempos_fit.json", "w"))
