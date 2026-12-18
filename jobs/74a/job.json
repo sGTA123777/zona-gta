@@ -179,5 +179,6 @@
  "subs": "grupos",
  "quitar_voces": true,
  "cierre": "Suscríbete para más GTA 6.",
- "credito": "Clips: The GTA Insider"
+ "credito": "Clips: The GTA Insider",
+ "permitir_borroso": true
 }
