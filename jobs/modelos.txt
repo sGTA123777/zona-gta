@@ -1,4 +1,6 @@
-elevator shaft
-elevator
-elevator machine room
-elevator cabin interior
+lift interior
+elevator doors
+elevator traction machine
+elevator car
+lift shaft
+modern elevator

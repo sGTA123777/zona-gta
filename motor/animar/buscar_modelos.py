@@ -10,8 +10,7 @@ paths = json.loads(gzip.decompress(r.content)) if r.ok else {}; print("objaverse
 todo = []
 for q in Q:
     seen = set()
-    for url in [f"https://api.sketchfab.com/v3/search?type=models&q={q}&downloadable=true&count=24&sort_by=-likeCount",
-                f"https://api.sketchfab.com/v3/search?type=models&q={q}&count=24&sort_by=-likeCount"]:
+    for url in [f"https://api.sketchfab.com/v3/search?type=models&q={q}&downloadable=true&count=24&sort_by=-likeCount"]:
         try: res = requests.get(url, timeout=60).json().get("results", [])
         except Exception as e: print("err", q, e); res = []
         for m in res:
