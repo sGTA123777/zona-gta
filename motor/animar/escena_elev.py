@@ -43,8 +43,8 @@ RB = {o.name: caja_mundo(o)[0].z for o in rieles}
 FR = {}
 for o in frenos:
     c = centro(o); rail = min(RX, key=lambda x: abs(x - c.x)); FR[o.name] = 1 if c.x > rail else -1
-PC_L = caja_mundo(puerta_cab)[0].x
 puerta_cab = [o for o in car if o.name.startswith("puerta_cab")][0]
+PC_L = caja_mundo(puerta_cab)[0].x
 print("INFO hojas", [(o.name, tuple(round(v, 2) for v in centro(o))) for o in hojas_pasillo + hojas_dentro], "frenos", FR, "PC_L", round(PC_L, 3), "cwc", [(tuple(round(v, 2) for v in o.location), tuple(round(v, 2) for v in o.rotation_euler)) for o in cw_cables[:1]], flush=True)
 cab_cables = cables[0:10:2]; cw_cables = cables[1:10:2]
 CWB = {o.name: (caja_mundo(o)[0].z, caja_mundo(o)[1].z) for o in cw_cables}
