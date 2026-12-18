@@ -1,8 +1,6 @@
-DrKaboom
-DoctorKaboom
-ProfessorBolts
-ProfeTuercas
-DizzyGizmo
-GadgetGoose
-MisterHowz
-CrunchyBolts
+Desarmapache
+Raccoonstruct
+CasiIngeniero
+SortaEngineer
+TrashPandaLab
+ElMapacheExplica
