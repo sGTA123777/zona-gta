@@ -1,0 +1,54 @@
+{
+ "voz": "Orus",
+ "idioma": "es",
+ "pausa": 0.2,
+ "estilo": "Fun Mexican Spanish narrator for a viral animated YouTube Short, like a friend telling a crazy fact. Energetic, playful, natural, fast but clear, big curiosity on the question, tiny dramatic pause before each reveal. Not an announcer.",
+ "titulo": "¿Y SI SE ROMPEN?",
+ "lineas": [
+  {
+   "voz": "En un edificio alto, tu elevador cuelga de cables de acero. ¿Y si se rompen todos?",
+   "texto": "En un edificio alto, tu elevador cuelga de cables de acero. ¿Y si se ROMPEN todos?"
+  },
+  {
+   "voz": "Primero, la cabina. Va sobre dos rieles de acero, así no se puede columpiar.",
+   "texto": "Primero, la cabina. Va sobre dos RIELES de acero, así no se puede columpiar."
+  },
+  {
+   "voz": "Arriba, un motor gira una rueda con ranuras: la polea.",
+   "texto": "Arriba, un motor gira una rueda con ranuras: la POLEA."
+  },
+  {
+   "voz": "Los cables pasan por encima... y del otro lado cuelga un contrapeso.",
+   "texto": "Los cables pasan por encima... y del otro lado cuelga un CONTRAPESO."
+  },
+  {
+   "voz": "Pesa más o menos lo que la cabina más media carga... así el motor solo levanta la diferencia.",
+   "texto": "Pesa más o menos lo que la cabina más media carga... así el motor solo levanta la DIFERENCIA."
+  },
+  {
+   "voz": "Y no hay un solo cable. Hay de cuatro a ocho... y normalmente uno solo basta para sostener la cabina.",
+   "texto": "Y no hay un solo cable. Hay de cuatro a ocho... y normalmente UNO solo basta para sostener la cabina."
+  },
+  {
+   "voz": "Ahora, cortémoslos todos.",
+   "texto": "Ahora, CORTÉMOSLOS todos."
+  },
+  {
+   "voz": "La cabina baja unos centímetros... un regulador siente que va muy rápido... y los frenos de seguridad aprietan los rieles.",
+   "texto": "La cabina baja unos centímetros... un regulador siente que va muy rápido... y los FRENOS de seguridad aprietan los RIELES."
+  },
+  {
+   "voz": "En 1854, Elisha Otis mandó cortar su cuerda parado sobre la plataforma. \"Todo seguro\", dijo.",
+   "texto": "En 1854, Elisha Otis mandó cortar su cuerda parado sobre la plataforma. \"Todo SEGURO\", dijo."
+  },
+  {
+   "voz": "Así que no, un cable roto no te manda hasta abajo.",
+   "texto": "Así que no, un cable roto no te manda hasta ABAJO."
+  }
+ ],
+ "fuentes": [
+  "https://science.howstuffworks.com/science-vs-myth/everyday-myths/question730.htm",
+  "https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html",
+  "https://www.otis.com/en/our-company/history"
+ ]
+}

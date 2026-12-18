@@ -1,0 +1,155 @@
+# Video del elevador (Professor Bolts / Profe Tuercas): arma la escena de elevador.py y anima 10 planos.
+# Uso: A=0 B=100 OUT=frames python escena_elev.py   (lee out/tiempos.json)
+import os, sys, json, math, random, runpy
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
+os.environ["FASE"] = "normal"; os.environ["SOLO"] = "__ninguna__"; os.environ.setdefault("SAMPLES", "32")
+G = runpy.run_path(os.path.join(AQUI, "elevador.py"), run_name="elev")
+import bpy
+from mathutils import Vector
+sc = G["sc"]; cam = G["cam"]; car = G["car"]; cables = G["cables"]; cable = G["cable"]; cil = G["cil"]; caja = G["caja"]
+CX, CW, RX, SX, SR, SZ, TECHO, CAR_Z, CW_Z, YS, ZP, MID = (G[k] for k in "CX CW RX SX SR SZ TECHO CAR_Z CW_Z YS ZP MID".split())
+acero, hierro, cable_m = G["acero"], G["hierro"], G["cable_m"]; flecha_plana = G["flecha_plana"]
+sc.cycles.max_bounces = 6; sc.cycles.use_adaptive_sampling = True
+
+T = json.load(open("out/tiempos.json")); INI = T["inicios"]; TOTAL = T["total"]
+A = int(os.environ.get("A", 0)); B = int(os.environ.get("B", 10)); OUTF = os.environ.get("OUT", "frames"); FPS = 24
+os.makedirs(OUTF, exist_ok=True)
+def cl(x): return max(0.0, min(1.0, x))
+def e_out(x): x = cl(x); return 1 - (1 - x) ** 3
+def e_in(x): x = cl(x); return x * x
+def e_io(x): x = cl(x); return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+def e_back(x, s=1.7): x = cl(x) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2
+
+# ---- tiempos clave (segundos dentro de cada plano); mezclar.py usa los mismos para los golpes ----
+RIEL_T, CAB_T0, CAB_T1 = 1.0, 1.0, 1.5       # plano 1: rieles crecen, cabina baja y asienta
+CORTE_T = 0.55                                # plano 6: corte de los cables
+CAIDA_T0, CAIDA_T1 = 0.2, 0.75                # plano 7: la cabina baja y los frenos muerden
+CAIDA = 0.12                                  # "a few inches": 12 cm
+
+def objs(pref): return [o for o in bpy.data.objects if o.name.startswith(pref)]
+BASE = {o.name: o.location.copy() for o in bpy.data.objects}
+rieles = objs("riel_alma") + objs("riel_patin"); HALF = (TECHO + 0.4) / 2
+frenos = [o for o in car if o.name.startswith("freno")]
+cw_obj = objs("bloque") + objs("cw_tapa") + objs("cw_marco")
+bloques = sorted(objs("bloque"), key=lambda o: o.location.z)
+hojas_pasillo = sorted(objs("hoja_frente"), key=lambda o: o.location.x)
+hojas_dentro = sorted([o for o in objs("hoja") if not o.name.startswith("hoja_frente") and abs(o.location.z - (ZP + 1.05)) < 0.1], key=lambda o: o.location.x)
+puerta_cab = [o for o in car if o.name.startswith("puerta_cab")][0]
+cab_cables = cables[0:10:2]; cw_cables = cables[1:10:2]
+CWB = {o.name: (o.location.copy(), o.dimensions.z) for o in cw_cables}
+
+# pernos en la cara de la polea para que se note que gira
+pernos = []
+for k in range(6):
+    p = cil("perno", 0.035, 0.03, (0, 0, 0), acero, rot=(math.pi / 2, 0, 0), v=16); pernos.append((p, k / 6 * 2 * math.pi))
+def girar_polea(t):
+    for p, a0 in pernos:
+        a = a0 + t * 1.6; p.location = (SX + SR * 0.55 * math.cos(a), 0.105, SZ + SR * 0.55 * math.sin(a))
+
+# cables cortados: tramo de abajo (sube con la cabina) + tramo de arriba (se va hacia la polea) + puntas deshilachadas hechas aquí
+random.seed(7); HUECO = 0.04
+abajo, arriba, hilos = [], [], []
+for y in YS[:5]:
+    cp = Vector((CX + 0.02, y - 0.13, CAR_Z + 2.83)); corte = cp + Vector((0, 0, 0.5)); top = Vector((SX - SR, y, SZ))
+    a = cable(cp, corte); b = cable(corte + Vector((0, 0, HUECO)), top); cables.remove(a); cables.remove(b); abajo.append(a); arriba.append(b)
+    for punta, sgn, lista in ((corte, 1, abajo), (corte + Vector((0, 0, HUECO)), -1, arriba)):
+        for k in range(7):
+            ang = k / 7 * 2 * math.pi; tilt = math.radians(random.uniform(12, 38)); L = random.uniform(0.02, 0.045)
+            d = Vector((math.cos(ang) * math.sin(tilt), math.sin(ang) * math.sin(tilt), sgn * math.cos(tilt)))
+            base = punta + Vector((math.cos(ang), math.sin(ang), 0)) * 0.0045
+            bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.0022, depth=L, location=base + d * L / 2); h = bpy.context.object
+            h.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); h.data.materials.append(acero); h.name = "hilo"; lista.append(h)
+BASE.update({o.name: o.location.copy() for o in bpy.data.objects})
+mov_cab = car + abajo
+
+# flechas por plano (planas, de frente a la cámara)
+fill = None
+bpy.ops.object.light_add(type='AREA'); fill = bpy.context.object; fill.data.size = 0.5
+
+P_PAS = (Vector((1.4, -4.8, ZP + 1.55)), Vector((0.9, -3.4, ZP + 1.45)), Vector((MID, -1.3, ZP + 1.25)), 24)
+P_FOSO = (Vector((0.95, -0.95, 1.5)), Vector((0.85, -0.9, 1.9)), Vector((-0.25, 0.35, 8.5)), 14)
+P_FOSO2 = (Vector((0.6, -0.95, 0.9)), Vector((0.75, -0.95, 1.3)), Vector((-0.1, 0.4, 7.5)), 14)
+P_POLEA = (Vector((1.75, -1.15, TECHO + 2.0)), Vector((1.5, -0.95, TECHO + 1.8)), Vector((SX, 0.35, SZ - 0.1)), 18)
+P_CW = (Vector((1.12, -0.95, CW_Z + 1.9)), Vector((1.12, -0.95, CW_Z + 1.5)), Vector((CW, 0.55, CW_Z + 0.9)), 18)
+_c0 = Vector((CX + 0.14, YS[0] - 0.13 - 0.16, CAR_Z + 3.38)); _m0 = Vector((CX + 0.02, YS[0] - 0.13, CAR_Z + 3.34))
+P_CABLE = (_c0 + Vector((0.08, -0.06, 0.02)), _c0, _m0, 50)
+P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.62, -0.62, CAR_Z - 0.55)), Vector((RX[0], 0.0, CAR_Z - 0.35)), 18)
+PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_CABLE, P_CABLE, P_FRENO, P_FOSO, P_PAS]
+FLECHAS = {3: flecha_plana(Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035, P_CW[1]),
+           7: flecha_plana(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.3)), Vector((RX[0] + 0.5, -0.55, CAR_Z - CAIDA - 0.85)), 0.025, P_FRENO[1])}
+
+def reset():
+    for o in bpy.data.objects:
+        if o.name in BASE and o.type != 'CAMERA' and o is not fill: o.location = BASE[o.name].copy()
+    for o in rieles: o.scale.z = 1.0
+    puerta_cab.scale.x = 1.0
+    for o in abajo + arriba: o.hide_render = True
+    for o in cab_cables: o.hide_render = False
+    for o in cw_cables: o.scale.z = 1.0
+    for v in FLECHAS.values():
+        for o in v: o.hide_render = True
+
+def estado_cortado(t_desde_corte, caida):
+    # cables de la cabina cortados; el contrapeso, ya sin la cabina, cae a su amortiguador y jala el cable hacia arriba
+    for o in cab_cables: o.hide_render = True
+    for o in abajo + arriba: o.hide_render = False
+    s = e_in(t_desde_corte / 0.9) * 3.4
+    for o in arriba: o.location.z = BASE[o.name].z + s
+    for o in mov_cab: o.location.z = BASE[o.name].z - caida
+    baja = e_in(t_desde_corte / 0.9) * (CW_Z - 0.2)
+    for o in cw_obj: o.location.z = BASE[o.name].z - baja
+    for o in cw_cables:
+        loc, L = CWB[o.name]; top = loc.z + L / 2; bot = loc.z - L / 2 - baja
+        o.scale.z = (top - bot) / L; o.location.z = (top + bot) / 2
+
+def frenar(k):
+    for o in frenos:
+        rail = min(RX, key=lambda x: abs(x - BASE[o.name].x)); s = 1 if BASE[o.name].x > rail else -1
+        o.location.x = rail + s * (0.06 - (0.06 - 0.037) * k); o.location.z = o.location.z + 0.06 * k
+
+def camara(P, u, D, temblor=0.0):
+    p0, p1, mira, lente = P; k = e_io(u / max(D, 0.01)); pos = p0.lerp(p1, k)
+    if temblor: pos = pos + Vector((math.sin(u * 61) * temblor, 0, math.cos(u * 47) * temblor))
+    cam.data.lens = lente; cam.location = pos; cam.rotation_euler = (mira - pos).to_track_quat('-Z', 'Y').to_euler()
+    fill.location = pos + Vector((0, 0, 0.15)); fill.rotation_euler = cam.rotation_euler; fill.data.energy = 25 if lente < 40 else 3
+
+def plano(i, u, D):
+    reset(); camara(PLANOS[i], u, D); girar_polea(INI[i] + u)
+    if i == 1:   # rieles crecen desde el foso y la cabina baja a su lugar
+        k = e_out(u / RIEL_T)
+        for o in rieles: o.scale.z = max(k, 0.001); o.location.z = BASE[o.name].z - HALF + HALF * max(k, 0.001)
+        dz = 3.5 * (1 - e_back((u - CAB_T0) / (CAB_T1 - CAB_T0)))
+        for o in mov_cab: o.location.z = BASE[o.name].z + dz
+    if i == 3:   # el contrapeso se arma bloque por bloque
+        n = len(bloques); paso = max(0.12, (D - 0.7) / n)
+        for k, o in enumerate(bloques):
+            t0 = 0.3 + k * paso; o.location.z = BASE[o.name].z + 1.2 * (1 - e_back((u - t0) / 0.22))
+        for o in FLECHAS[3]: o.hide_render = u < 0.3 + n * paso
+    if i == 4:   # balanza: sube la cabina, baja el contrapeso
+        d = 0.9 * math.sin(math.pi * cl(u / D))
+        for o in mov_cab: o.location.z = BASE[o.name].z + d
+        for o in cw_obj: o.location.z = BASE[o.name].z - d
+    if i == 6 and u >= CORTE_T: estado_cortado(u - CORTE_T, 0.0)
+    if i == 7:
+        k = e_in((u - CAIDA_T0) / (CAIDA_T1 - CAIDA_T0)); estado_cortado(5.0, CAIDA * k)
+        if u >= CAIDA_T1: frenar(1.0)
+        camara(P_FRENO, u, D, temblor=0.006 * max(0.0, 1 - (u - CAIDA_T1) / 0.35) if u >= CAIDA_T1 else 0.0)
+        for o in FLECHAS[7]: o.hide_render = u < CAIDA_T1 + 0.4
+    if i in (8, 9): estado_cortado(5.0, CAIDA); frenar(1.0)
+    if i == 9:   # se abren las puertas del pasillo: la cabina quedó unos centímetros abajo, frenada
+        k = e_io((u - 0.4) / 1.2)
+        for grupo in (hojas_pasillo, hojas_dentro):
+            for j, o in enumerate(grupo): o.location.x = BASE[o.name].x + (-1 if j == 0 else 1) * 0.43 * k
+        puerta_cab.scale.x = 1 - 0.94 * k; puerta_cab.location.x = BASE[puerta_cab.name].x - 0.4 + 0.4 * puerta_cab.scale.x
+
+N = int(round(TOTAL * FPS)) + 1
+LISTA = [int(x) for x in os.environ.get("FRAMES", "").split(",") if x] or range(A, min(B, N - 1) + 1)
+for f in LISTA:
+    t = f / FPS
+    i = max(j for j in range(len(INI)) if INI[j] <= t + 1e-6)
+    D = (INI[i + 1] if i + 1 < len(INI) else TOTAL) - INI[i]
+    plano(i, t - INI[i], D)
+    sc.render.filepath = "/tmp/r.png"; bpy.ops.render.render(write_still=True)
+    from PIL import Image
+    Image.open("/tmp/r.png").convert("RGB").save(os.path.join(OUTF, f"f_{f:04d}.jpg"), quality=92)
+    print("Saved", f, flush=True)
