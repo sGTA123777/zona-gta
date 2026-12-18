@@ -77,7 +77,10 @@ def llamar(parts, modelos, buscar=False, js=True):
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                               headers={"x-goog-api-key": KEY}, json=body, timeout=300)
             if r.ok:
-                return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+                c = r.json()["candidates"][0]
+                if buscar and not (c.get("groundingMetadata") or {}).get("groundingChunks"):
+                    print(m, "respondió sin buscar en Google: se descarta para no inventar", flush=True); time.sleep(8); continue
+                return "".join(p.get("text", "") for p in c["content"]["parts"])
             print(m, r.status_code, r.text[:200], flush=True)
         except Exception as e:
             print(m, "error", e, flush=True)
