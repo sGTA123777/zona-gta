@@ -2,7 +2,7 @@
  "id": "73d",
  "slug": "npc_quiere_escapar",
  "formato": "misterio narrado sobre gameplay real (NPC sabe que vive en un videojuego), con CTA (A/B), loop",
- "texto": "Este NPC de GTA 6 ya sabe que vive en un videojuego. Su pared dice: las puertas no son reales… y los carros desaparecen. Manejó todo el estado: no hay salida. Hizo una lancha… y el motor se apagó en altamar. Al final anotó dos letras: J y L. Los únicos libres: Jason y Lucía. Suscríbete… mientras todavía puedes.",
+ "texto": "Este NPC de GTA 6 ya sabe que vive en un videojuego. Su pared dice: las puertas no son reales… y los carros desaparecen. Manejó todo el estado: no hay salida. Hizo una lancha… y el motor se apagó en altamar. Y anotó dos letras: J y L. Los únicos libres: Jason y Lucía. Suscríbete… mientras todavía puedes.",
  "brutas": {
   "v1": "https://storage.googleapis.com/vidiq-user-videos/f6b88ee4-9958-45c8-a6f9-c20f76d890cb/a812f39a-e15c-4807-bb4d-89b415879fcf.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1798159745&Signature=e7HHbSJhBVNMT76HpsMpezzLDcT8Mfzdf8DtEEESuuq500T2Km22aPpfpcvs990Yx5%2FrDejXJH8LFklr%2F3tAi9U4nlvP48G00JFKJ%2B%2FR054oLhDtrTlXoRHB04YsO4TNHljvJm%2FhJUIxXCXyhWTgjbom59wxK94d%2FPRMTV1L%2F4IGDSQo3TEMn7ehtI%2BUFkKPN5AwkSnbkURrlmMwKwSuMdCgQ%2FdxotgfhjZt6oZcY6h8ZZmYbRIxr6jOJaI%2BnJxJRAmDVnPkELb%2BhBjvrgsgAaka6m6VOaMEU0PbqMciVxT85IUlrfMz7jhjvaJumca5151NZk3ulViVm9dyPmbJ6A%3D%3D"
  },
@@ -19,7 +19,7 @@
   ],
   "hook_b": [
    "v1",
-   35.3,
+   20.5,
    540,
    0,
    1180,
@@ -79,11 +79,11 @@
   ],
   "libres": [
    "v1",
-   72.3,
+   72.2,
    540,
    0,
    1180,
-   2.2,
+   1.6,
    "",
    "panel"
   ],
@@ -93,7 +93,17 @@
    540,
    0,
    1180,
-   2.8,
+   3.0,
+   "",
+   "panel"
+  ],
+  "kayak": [
+   "v1",
+   86.3,
+   540,
+   0,
+   1180,
+   1.8,
    "",
    "panel"
   ]
@@ -130,13 +140,18 @@
    "hold"
   ],
   [
-   "Al final anotó dos letras: J y L.",
+   "Y anotó dos letras: J y L.",
    "clip:letras@0",
    "hold"
   ],
   [
-   "Los únicos libres: Jason y Lucía.",
+   "Los únicos libres:",
    "clip:libres@0",
+   "hold"
+  ],
+  [
+   "Jason y Lucía.",
+   "clip:kayak@0",
    "punch"
   ],
   [
