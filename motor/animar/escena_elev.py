@@ -26,6 +26,10 @@ CORTE_T = 0.55                                # plano 6: corte de los cables
 CAIDA_T0, CAIDA_T1 = 0.2, 0.75                # plano 7: la cabina baja y los frenos muerden
 CAIDA = 0.12                                  # "a few inches": 12 cm
 
+def caja_mundo(o):
+    P = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    return Vector([min(p[i] for p in P) for i in range(3)]), Vector([max(p[i] for p in P) for i in range(3)])
+def centro(o): a, b = caja_mundo(o); return (a + b) / 2
 def objs(pref): return [o for o in bpy.data.objects if o.name.startswith(pref)]
 BASE = {o.name: o.location.copy() for o in bpy.data.objects}
 rieles = objs("riel_alma") + objs("riel_patin"); HALF = (TECHO + 0.4) / 2
@@ -33,11 +37,17 @@ frenos = [o for o in car if o.name.startswith("freno")]
 cw_obj = objs("bloque") + objs("cw_tapa") + objs("cw_marco")
 bloques = sorted(objs("bloque"), key=lambda o: o.location.z)
 hojas_pasillo = sorted(objs("hoja_frente"), key=lambda o: o.location.x)
-hojas_dentro = sorted([o for o in objs("hoja") if not o.name.startswith("hoja_frente") and abs(o.location.z - (ZP + 1.05)) < 0.1], key=lambda o: o.location.x)
+hojas_pasillo = sorted(hojas_pasillo, key=lambda o: centro(o).x)
+hojas_dentro = sorted([o for o in objs("hoja") if not o.name.startswith("hoja_frente") and abs(centro(o).z - (ZP + 1.05)) < 0.1], key=lambda o: centro(o).x)
+RB = {o.name: caja_mundo(o)[0].z for o in rieles}
+FR = {}
+for o in frenos:
+    c = centro(o); rail = min(RX, key=lambda x: abs(x - c.x)); FR[o.name] = 1 if c.x > rail else -1
+PC_L = caja_mundo(puerta_cab)[0].x
 puerta_cab = [o for o in car if o.name.startswith("puerta_cab")][0]
-print("INFO hojas", [(o.name, tuple(round(v, 2) for v in o.location)) for o in hojas_pasillo + hojas_dentro], "frenos", [(o.name, tuple(round(v, 3) for v in o.location)) for o in frenos], flush=True)
+print("INFO hojas", [(o.name, tuple(round(v, 2) for v in centro(o))) for o in hojas_pasillo + hojas_dentro], "frenos", FR, "PC_L", round(PC_L, 3), "cwc", [(tuple(round(v, 2) for v in o.location), tuple(round(v, 2) for v in o.rotation_euler)) for o in cw_cables[:1]], flush=True)
 cab_cables = cables[0:10:2]; cw_cables = cables[1:10:2]
-CWB = {o.name: (o.location.copy(), o.dimensions.z) for o in cw_cables}
+CWB = {o.name: (caja_mundo(o)[0].z, caja_mundo(o)[1].z) for o in cw_cables}
 
 # pernos en la cara de la polea para que se note que gira
 pernos = []
@@ -84,6 +94,7 @@ def reset():
         if o.name in BASE and o.type != 'CAMERA' and o is not fill: o.location = BASE[o.name].copy()
     for o in rieles: o.scale.z = 1.0
     puerta_cab.scale.x = 1.0
+    for o in cw_cables: o.scale.z = 1.0
     for o in abajo + arriba: o.hide_render = True
     for o in cab_cables: o.hide_render = False
     for o in cw_cables: o.scale.z = 1.0
@@ -100,13 +111,12 @@ def estado_cortado(t_desde_corte, caida):
     baja = e_in(t_desde_corte / 0.9) * (CW_Z - 0.2)
     for o in cw_obj: o.location.z = BASE[o.name].z - baja
     for o in cw_cables:
-        loc, L = CWB[o.name]; top = loc.z + L / 2; bot = loc.z - L / 2 - baja
-        o.scale.z = (top - bot) / L; o.location.z = (top + bot) / 2
+        bot, top = CWB[o.name]; sz = (top - bot + baja) / (top - bot)
+        o.scale.z = sz; o.location.z = top * (1 - sz)
 
 def frenar(k):
     for o in frenos:
-        rail = min(RX, key=lambda x: abs(x - BASE[o.name].x)); s = 1 if BASE[o.name].x > rail else -1
-        o.location.x = rail + s * (0.06 - (0.06 - 0.037) * k); o.location.z = o.location.z + 0.06 * k
+        o.location.x = BASE[o.name].x - FR[o.name] * (0.06 - 0.037) * k; o.location.z = o.location.z + 0.06 * k
 
 def camara(P, u, D, temblor=0.0):
     p0, p1, mira, lente = P; k = e_io(u / max(D, 0.01)); pos = p0.lerp(p1, k)
@@ -118,7 +128,7 @@ def plano(i, u, D):
     reset(); camara(PLANOS[i], u, D); girar_polea(INI[i] + u)
     if i == 1:   # rieles crecen desde el foso y la cabina baja a su lugar
         k = e_out(u / RIEL_T)
-        for o in rieles: o.scale.z = max(k, 0.001); o.location.z = BASE[o.name].z - HALF + HALF * max(k, 0.001)
+        for o in rieles: kk = max(k, 0.001); o.scale.z = kk; o.location.z = RB[o.name] * (1 - kk)
         dz = 3.5 * (1 - e_back((u - CAB_T0) / (CAB_T1 - CAB_T0)))
         for o in mov_cab: o.location.z = BASE[o.name].z + dz
     if i == 3:   # el contrapeso se arma bloque por bloque
@@ -141,7 +151,7 @@ def plano(i, u, D):
         k = e_io((u - 0.4) / 1.2)
         for grupo in (hojas_pasillo, hojas_dentro):
             for j, o in enumerate(grupo): o.location.x = BASE[o.name].x + (-1 if j == 0 else 1) * 0.43 * k
-        puerta_cab.scale.x = 1 - 0.94 * k; puerta_cab.location.x = BASE[puerta_cab.name].x - 0.4 + 0.4 * puerta_cab.scale.x
+        sx = 1 - 0.94 * k; puerta_cab.scale.x = sx; puerta_cab.location.x = PC_L * (1 - sx)
 
 N = int(round(TOTAL * FPS)) + 1
 LISTA = [int(x) for x in os.environ.get("FRAMES", "").split(",") if x] or range(A, min(B, N - 1) + 1)
