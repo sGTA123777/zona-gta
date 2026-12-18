@@ -31,7 +31,7 @@ def contorno(o, t=0.007):
     o.data.materials.append(LINEA); md = o.modifiers.new("contorno", "SOLIDIFY"); md.thickness = t; md.use_flip_normals = True
     md.material_offset = len(o.data.materials) - 1; md.offset = 1; md.use_rim = False
 if ESTILO == "combo":
-    sc.render.engine = 'BLENDER_EEVEE'; sc.eevee.taa_render_samples = 64
+    sc.render.engine = 'BLENDER_EEVEE'; sc.eevee.taa_render_samples = int(os.environ.get("TAA", 24))
     try: sc.eevee.use_raytracing = True
     except Exception: pass
     sc.view_settings.exposure = 0.55

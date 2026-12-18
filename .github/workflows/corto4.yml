@@ -59,7 +59,7 @@ jobs:
           N=$(python3 -c "print(int(round(${{ needs.voz.outputs.total }}*24))+1)")
           A=$(( N * ${{ matrix.parte }} / 20 )); B=$(( N * (${{ matrix.parte }} + 1) / 20 - 1 ))
           echo "cuadros $A-$B"
-          A=$A B=$B W=720 H=1280 SAMPLES=32 OUT=frames python motor/animar/escena_elev.py 2>&1 | grep -E "^Saved [0-9]|Error|Traceback|line" | tail -5
+          A=$A B=$B W=720 H=1280 SAMPLES=32 TAA=24 OUT=frames python motor/animar/escena_elev.py 2>&1 | grep -E "^Saved [0-9]|Error|Traceback|line" | tail -5
       - uses: actions/upload-artifact@v4
         with: {name: 'f${{ matrix.parte }}', path: frames/}
   final:
@@ -84,10 +84,13 @@ jobs:
             (cd w_$L && GUION=motor/animar/guion6_$L.json MUSICA=/tmp/musica.wav python3 motor/animar/final.py)
             cp w_$L/out/short_prueba.mp4 elevador_$L.mp4
           done
+      - name: revisión de Gemini (video completo con audio)
+        env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
+        run: pip install -q requests && python3 motor/animar/revisar_video.py elevador_en.mp4 revision_en.md || echo "sin revisión" > revision_en.md
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           T=corto4-$(cut -d' ' -f1 jobs/corto4.txt)
           gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
-          F="limpio.mp4 out/tiempos.json out/sfx.json"
+          F="limpio.mp4 out/tiempos.json out/sfx.json revision_en.md"
           for L in $(cut -d' ' -f2- jobs/corto4.txt); do cp out_$L/voz.wav voz_$L.wav; F="$F elevador_$L.mp4 voz_$L.wav"; done
           gh release create $T $F -t "$T" -n "video elevador" -R ${{ github.repository }} -t "$T" -n "video elevador (inglés y español)" -R ${{ github.repository }}
