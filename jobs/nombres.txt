@@ -1,5 +1,8 @@
-BreakpointTV
-Breakpoint3D
-BreakpointShorts
-TheBreakpoint
-BreakpointES
+Rupture3D
+Ruptura3D
+Snapped3D
+Overload3D
+MaxLoad3D
+StressTest3D
+BreakingPoint3D
+PuntoDeQuiebre
