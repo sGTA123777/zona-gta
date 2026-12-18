@@ -1,5 +1,5 @@
 # Arma el Short: cuadros -> video 1080x1920, voz, subtítulos grandes por bloques, efectos de sonido en cada corte.
-import json, os, subprocess, glob
+import json, os, re, subprocess, glob
 G = json.load(open(os.environ.get("GUION", "motor/animar/guion.json"), encoding="utf-8")); T = json.load(open("out/tiempos.json"))
 FPS = 24
 def ts(s): h = int(s // 3600); m = int(s % 3600 // 60); return f"{h}:{m:02d}:{s % 60:05.2f}"
@@ -17,6 +17,18 @@ for i, l in enumerate(G["lineas"]):
         if len(b) >= 3 or w.endswith((",", ".", "?", "!")): bloques.append(b); b = []
     if b: bloques.append(b)
     pesos = [sum(len(w) + 1 for w in bl) for bl in bloques]; tot = sum(pesos); t = t0
+    PW = T.get("palabras", [None] * len(G["lineas"]))[i]
+    if PW and len(PW) == len(re.findall(r"\w+", l["voz"])) and len(pal) == len(l["voz"].split()):
+        # tiempos reales de cada palabra (alinear.py): cada bloque entra cuando se dice su primera palabra
+        k = 0; ini = []
+        for bl in bloques: ini.append(k); k += len(bl)
+        cuenta = [len(re.findall(r"\w+", x)) for x in l["voz"].split()]
+        pos = [sum(cuenta[:k]) for k in ini]
+        starts = [PW[min(p_, len(PW) - 1)][0] for p_ in pos] + [PW[-1][1] + 0.25]
+        for b_, bl in enumerate(bloques):
+            txt = " ".join("{\\c&H00E6FF&}" + w + "{\\c&HFFFFFF&}" if w.strip("¿?.,!").isupper() and len(w) > 2 else w for w in bl)
+            ass.append(f"Dialogue: 0,{ts(starts[b_])},{ts(starts[b_ + 1])},Sub,,0,0,0,,{{\\fscx80\\fscy80\\t(0,90,\\fscx100\\fscy100)}}{txt}")
+        continue
     for bl, p in zip(bloques, pesos):
         dd = d * p / tot
         txt = " ".join("{\\c&H00E6FF&}" + w + "{\\c&HFFFFFF&}" if w.strip("¿?.,!").isupper() and len(w) > 2 else w for w in bl)

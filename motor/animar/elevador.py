@@ -17,7 +17,9 @@ def bajar(url):
 
 LISTA = {}
 def lista(t):
-    if t not in LISTA: LISTA[t] = S.get(f"{API}/assets?t={t}", timeout=60).json()
+    if t not in LISTA:
+        try: LISTA[t] = S.get(f"{API}/assets?t={t}", timeout=60).json()
+        except Exception: raise SystemExit("sin red: material liso")   # pruebas locales sin Poly Haven
     return LISTA[t]
 
 def elegir(t, preferidos, palabras):

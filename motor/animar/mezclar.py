@@ -4,24 +4,37 @@ import os
 E = json.load(open("out_en/tiempos.json"))
 # sin voz en español todavía: se deja espacio para meterla después (el español es ~15 % más largo)
 S = json.load(open("out_es/tiempos.json")) if os.path.exists("out_es/tiempos.json") else {"inicios": E["inicios"], "duraciones": [d * 1.15 for d in E["duraciones"]]}
-n = len(E["inicios"]); slots = []; t = 0.0
+n = len(E["inicios"])
+AL = {L: json.load(open(f"out_{L}/alineado.json")) for L in ("en", "es") if os.path.exists(f"out_{L}/alineado.json")}
+def habla(L, T, i):   # duración real de la frase: de la primera a la última palabra
+    if L in AL: return AL[L]["palabras"][i][-1][1] - AL[L]["palabras"][i][0][0]
+    return T["duraciones"][i]
+slots = []; t = 0.0
 for i in range(n):
-    slots.append(round(t, 3)); t += max(E["duraciones"][i], S["duraciones"][i]) + 0.3
+    slots.append(round(t, 3)); t += max(habla("en", E, i), habla("es", S, i)) + 0.35
 total = round(t + 0.5, 3)
-json.dump({"inicios": slots, "total": total, "duraciones": [max(a, b) for a, b in zip(E["duraciones"], S["duraciones"])]}, open("out/tiempos.json", "w"))
+json.dump({"inicios": slots, "total": total, "duraciones": [max(habla("en", E, i), habla("es", S, i)) for i in range(n)]}, open("out/tiempos.json", "w"))
 for L, T in [(l, t) for l, t in (("en", E), ("es", S)) if os.path.exists(f"out_{l}/voz.wav")]:
-    ins, fil = "", ""
+    ins, fil, pal = "", "", []
     for i in range(n):
-        # se corta en medio del silencio que sigue a la frase (nunca al ras de la última palabra)
-        a = max(0.0, T["inicios"][i] - 0.08)
-        fin = T["inicios"][i + 1] - 0.08 if i + 1 < n else T["inicios"][i] + T["duraciones"][i] + 0.6
-        d = max(0.2, (T["inicios"][i] + T["duraciones"][i] + fin) / 2 - a) if i + 1 < n else fin - a
-        dl = max(0, int((slots[i] - 0.08) * 1000))
+        if L in AL:   # cortes en el punto más silencioso entre frases (alinear.py): nunca dentro de una palabra
+            c0, c1 = AL[L]["cortes"][i], AL[L]["cortes"][i + 1]; fw = AL[L]["palabras"][i][0][0]
+            a, d = c0, c1 - c0; dl = max(0, int((slots[i] - (fw - c0)) * 1000))
+            if slots[i] - (fw - c0) < 0: a = fw - slots[i]; d = c1 - a
+            pal.append([[round(slots[i] + x - fw, 3), round(slots[i] + y - fw, 3)] for x, y in AL[L]["palabras"][i]])
+            fade = f"afade=t=in:d=0.01,afade=t=out:st={max(0, d - 0.01)}:d=0.01"
+        else:
+            a = max(0.0, T["inicios"][i] - 0.08)
+            fin = T["inicios"][i + 1] - 0.08 if i + 1 < n else T["inicios"][i] + T["duraciones"][i] + 0.6
+            d = max(0.2, (T["inicios"][i] + T["duraciones"][i] + fin) / 2 - a) if i + 1 < n else fin - a
+            dl = max(0, int((slots[i] - 0.08) * 1000)); fade = f"afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.04)}:d=0.04"
         ins += f" -ss {a} -t {d} -i out_{L}/voz.wav"
-        fil += f"[{i}:a]afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.04)}:d=0.04,adelay={dl}|{dl}[a{i}];"
+        fil += f"[{i}:a]{fade},adelay={dl}|{dl}[a{i}];"
     fil += "".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0,apad=whole_dur={total}[o]"
     subprocess.run(f"ffmpeg -v error -y{ins} -filter_complex '{fil}' -map '[o]' -ar 48000 -ac 1 out_{L}/voz_fit.wav", shell=True, check=True)
-    json.dump({"inicios": slots, "total": total, "duraciones": T["duraciones"]}, open(f"out_{L}/tiempos_fit.json", "w"))
+    tf = {"inicios": slots, "total": total, "duraciones": [habla(L, T, i) for i in range(n)]}
+    if pal: tf["palabras"] = pal
+    json.dump(tf, open(f"out_{L}/tiempos_fit.json", "w"))
 print("planos", slots, "total", total)
 # golpes y pops sincronizados con la animación de escena3.py
 I = slots; D = [(I[i + 1] if i + 1 < n else total) - I[i] for i in range(n)]

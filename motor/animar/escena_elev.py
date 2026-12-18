@@ -111,7 +111,10 @@ for y in YS[:5]:
             bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.0014, depth=L, location=base + d * L / 2); h = bpy.context.object
             h.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); h.data.materials.append(cable_m); h.name = "hilo"; lista.append(h)
 BASE.update({o.name: o.location.copy() for o in bpy.data.objects})
-mov_cab = car + abajo
+# placa de amarre sobre la cruceta: ahí terminan los cables (que no queden sueltos en el aire)
+amarre = caja("amarre", (0.16, 0.26, 0.06), (CX + 0.02, -0.04, CAR_Z + 2.86), hierro, 0.008); contorno(amarre)
+BASE[amarre.name] = amarre.location.copy()
+mov_cab = car + abajo + [amarre]
 
 # flechas por plano (planas, de frente a la cámara)
 fill = None
@@ -125,11 +128,15 @@ P_CW = (Vector((1.12, -0.95, CW_Z + 1.9)), Vector((1.12, -0.95, CW_Z + 1.5)), Ve
 _c0 = Vector((CX + 0.14, YS[0] - 0.13 - 0.16, CAR_Z + 3.38)); _m0 = Vector((CX + 0.02, YS[0] - 0.13, CAR_Z + 3.34))
 P_CABLE = (_c0 + Vector((0.08, -0.06, 0.02)), _c0, _m0, 50)
 P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.6)), Vector((RX[0], 0.0, CAR_Z - 0.3 - CAIDA)), 18)
-PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_CABLE, P_CABLE, P_FRENO, P_FOSO, P_PAS]
+_ym = sum(YS[:5]) / 5 - 0.13   # centro del grupo de cables sobre la cabina
+P_TECHO = (Vector((CX + 0.6, _ym - 0.75, CAR_Z + 3.75)), Vector((CX + 0.55, _ym - 0.65, CAR_Z + 3.65)), Vector((CX + 0.02, _ym, CAR_Z + 3.1)), 22)
+PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_TECHO, P_CABLE, P_FRENO, P_FOSO, P_PAS]
 def flecha(punta, desde, w, campos):
     # se acerca a la cámara sobre el mismo rayo: se ve en el mismo lugar, pero queda delante de rieles y muros
     a = punta.lerp(campos, 0.45); b = desde.lerp(campos, 0.45)
     return flecha_plana(a, b, w * 0.6 * 0.55 / 0.88, campos)
+FL2D = {3: (Vector((CW - 0.04, 0.4, CW_Z + 1.0)), (0.75, 0.55)), 7: (Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.27)), (1.0, 0.25))}
+FL_ACT = None
 FLECHAS = {3: flecha(Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035, P_CW[1]),
            7: flecha(Vector((RX[0] + 0.07, -0.08, CAR_Z - CAIDA - 0.27)), Vector((RX[0] + 0.75, -0.35, CAR_Z - CAIDA - 0.32)), 0.025, P_FRENO[1])}
 
@@ -169,6 +176,7 @@ def camara(P, u, D, temblor=0.0):
     fill.location = pos + Vector((0, 0, 0.15)); fill.rotation_euler = cam.rotation_euler; fill.data.energy = 25 if lente < 40 else 3
 
 def plano(i, u, D):
+    global FL_ACT
     reset(); camara(PLANOS[i], u, D); girar_polea(INI[i] + u)
     if i == 1:   # rieles crecen desde el foso y la cabina baja a su lugar
         k = e_out(u / RIEL_T)
@@ -179,7 +187,7 @@ def plano(i, u, D):
         n = len(bloques); paso = max(0.12, (D - 0.7) / n)
         for k, o in enumerate(bloques):
             t0 = 0.3 + k * paso; o.location.z = BASE[o.name].z + 1.2 * (1 - e_out((u - t0) / (paso * 0.9)))
-        for o in FLECHAS[3]: o.hide_render = u < 0.3 + n * paso
+        if u >= 0.3 + n * paso: FL_ACT = (3, u - 0.3 - n * paso)
     if i == 4:   # balanza: sube la cabina, baja el contrapeso
         d = 0.9 * math.sin(math.pi * cl(u / D))
         for o in mov_cab: o.location.z = BASE[o.name].z + d
@@ -189,7 +197,7 @@ def plano(i, u, D):
         CAIDA_T1 = FRENO_F * D; k = e_in((u - CAIDA_T0) / (CAIDA_T1 - CAIDA_T0)); estado_cortado(5.0, CAIDA * k)
         if u >= CAIDA_T1: frenar(1.0)
         camara(P_FRENO, u, D, temblor=0.006 * max(0.0, 1 - (u - CAIDA_T1) / 0.35) if u >= CAIDA_T1 else 0.0)
-        for o in FLECHAS[7]: o.hide_render = u < CAIDA_T1 + 0.4
+        if u >= CAIDA_T1 + 0.4: FL_ACT = (7, u - CAIDA_T1 - 0.4)
     if i in (8, 9): estado_cortado(5.0, CAIDA); frenar(1.0)
     if i == 9:   # se abren las puertas del pasillo: la cabina quedó unos centímetros abajo, frenada
         k = e_io((u - 0.4) / 1.2)
@@ -200,11 +208,17 @@ def plano(i, u, D):
 print("INFO hojas", [(o.name, tuple(round(v, 2) for v in centro(o))) for o in hojas_pasillo + hojas_dentro], "frenos", FR, "PC_L", round(PC_L, 3), "cwc", [(tuple(round(v, 2) for v in o.location), tuple(round(v, 2) for v in o.rotation_euler)) for o in cw_cables[:1]], flush=True)
 N = int(round(TOTAL * FPS)) + 1
 LISTA = [int(x) for x in os.environ.get("FRAMES", "").split(",") if x] or range(A, min(B, N - 1) + 1)
+FLJ = {}
 for f in LISTA:
     t = f / FPS
     i = max(j for j in range(len(INI)) if INI[j] <= t + 1e-6)
     D = (INI[i + 1] if i + 1 < len(INI) else TOTAL) - INI[i]
-    plano(i, t - INI[i], D)
+    FL_ACT = None; plano(i, t - INI[i], D)
+    if FL_ACT:   # la flecha se dibuja plana encima del cuadro (flechas2d.py): aquí solo se guarda adónde apunta
+        from bpy_extras.object_utils import world_to_camera_view
+        bpy.context.view_layer.update(); q = world_to_camera_view(sc, cam, FL2D[FL_ACT[0]][0])
+        FLJ[f] = [round(q.x, 4), round(1 - q.y, 4), *FL2D[FL_ACT[0]][1], round(FL_ACT[1], 3)]
+        json.dump(FLJ, open(os.path.join(OUTF, f"fl_{A}.json"), "w"))
     sc.render.filepath = "/tmp/r.png"; bpy.ops.render.render(write_still=True)
     from PIL import Image
     Image.open("/tmp/r.png").convert("RGB").save(os.path.join(OUTF, f"f_{f:04d}.jpg"), quality=92)
