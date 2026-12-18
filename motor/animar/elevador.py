@@ -231,8 +231,8 @@ def flecha(punta, desde, r=0.05):
         bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.shade_smooth()
     return [a, b]
 FL = {"polea": flecha(Vector((SX - 0.3, -0.1, SZ + 0.1)), Vector((SX - 1.4, -1.6, SZ + 0.9)), 0.04),
-      "freno": flecha(Vector((RX[0] + 0.02, -0.12, CAR_Z - 0.15)), Vector((RX[0] - 0.6, -1.2, CAR_Z + 0.3)), 0.025),
-      "contrapeso": flecha(Vector((CW - 0.12, 0.3, CW_Z + 1.3)), Vector((CW - 1.0, -1.4, CW_Z + 1.9)), 0.05)}
+      "freno": flecha(Vector((RX[0] + 0.04, -0.12, CAR_Z - 0.2)), Vector((RX[0] + 0.45, -0.9, CAR_Z - 0.75)), 0.02),
+      "contrapeso": flecha(Vector((CW - 0.2, 0.42, CW_Z + 1.3)), Vector((CW - 0.9, -0.6, CW_Z + 1.9)), 0.035)}
 def mostrar(*ks):
     for k, g in FL.items():
         for o in g: o.hide_render = k not in ks
@@ -240,8 +240,8 @@ def mostrar(*ks):
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.01
 TOMAS = {"normal": [("elev1_cubo", [], Vector((5.5, -15.5, 7.0)), Vector((0.0, 0.2, 5.4)), 40),
                     ("elev2_polea", ["polea"], Vector((SX - 1.6, -3.4, SZ + 1.6)), Vector((SX + 0.1, 0.4, SZ - 0.2)), 30),
-                    ("elev3_contrapeso", ["contrapeso"], Vector((2.4, -6.5, 5.4)), Vector((0.2, 0.3, 5.0)), 30)],
-         "corte": [("elev4_freno", ["freno"], Vector((RX[0] - 0.9, -2.2, CAR_Z + 0.5)), Vector((RX[0] + 0.25, 0.0, CAR_Z - 0.05)), 26),
+                    ("elev3_contrapeso", ["contrapeso"], Vector((0.6, -4.6, CW_Z + 1.6)), Vector((CW - 0.1, 0.5, CW_Z + 1.0)), 28)],
+         "corte": [("elev4_freno", ["freno"], Vector((RX[0] + 0.55, -1.7, CAR_Z + 0.25)), Vector((RX[0], 0.0, CAR_Z - 0.2)), 30),
                    ("elev5_corte", [], Vector((3.5, -9.5, 7.5)), Vector((-0.2, 0.2, 6.2)), 35)]}
 SOLO = [x for x in os.environ.get("SOLO", "").split(",") if x]
 for nombre, fl, pos, mira, lente in TOMAS[FASE]:
