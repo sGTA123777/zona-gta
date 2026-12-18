@@ -163,11 +163,13 @@ caja("cuarto_maquinas", (2.5, 2.35, 0.25), (0, 0, TECHO - 0.125), concreto, 0.02
 tierra = mat("tierra", (0.36, 0.25, 0.16), r=0.95)
 try: tierra = textura("tierra", ["brown_mud_leaves_01", "aerial_ground_rock", "rocky_trail"], ["ground"], escala=0.5)
 except Exception as e: print("tierra lisa", e)
-for (x0, x1) in ((-14, -1.25), (1.25, 14)): caja("tierra", (x1 - x0, 16, 3.0), ((x0 + x1) / 2, YC + 8, -0.5), tierra, 0.0)
-caja("tierra_atras", (2.5, 16 - 2.2, 3.0), (0, YC + 2.2 + (16 - 2.2) / 2, -0.5), tierra, 0.0)
-caja("tierra_bajo_foso", (2.5, 2.2, 1.2), (0, 0, -1.4), tierra, 0.0)
+for (x0, x1) in ((-14, -1.25), (1.25, 14)): caja("tierra", (x1 - x0, 16, 32.0), ((x0 + x1) / 2, YC + 8, -15.0), tierra, 0.0)
+caja("tierra_atras", (2.5, 16 - 2.2, 32.0), (0, YC + 2.2 + (16 - 2.2) / 2, -15.0), tierra, 0.0)
+caja("tierra_bajo_foso", (2.5, 2.2, 30.0), (0, 0, -15.9), tierra, 0.0)
 pasto = mat("pasto", (0.2, 0.55, 0.12), r=0.9)
 for sx in (-1, 1): caja("pasto", (9.5, 16, 0.04), (sx * 9.2, YC + 8, 1.0), pasto, 0.0)
+caja("pasto_lejos", (600, 600, 0.04), (0, YC + 16 + 300, 0.98), pasto, 0.0)
+for sx in (-1, 1): caja("pasto_lados", (300, 16, 0.04), (sx * (14 + 150), YC + 8, 0.98), pasto, 0.0)
 caja("pasto_atras", (8.4, 16 - (YF - YC), 0.04), (0, YF + (16 - (YF - YC)) / 2, 1.0), pasto, 0.0)
 caja("foso", (2.5, 2.35, 0.3), (0, 0, -0.75), concreto, 0.02)
 # rieles en T (cabina a los lados, contrapeso a la derecha)
@@ -255,7 +257,7 @@ for dx in (-0.17, 0.17):
 cil("tensora", 0.18, 0.06, (GX, GY, -0.3), amarillo, rot=(math.pi / 2, 0, 0), v=64)
 
 # flechas planas estilo Stupy: siempre de frente a la cámara (se leen desde cualquier ángulo), verde con borde negro, sin sombra
-fl_m = mat("flecha", (0.3, 0.9, 0.18), 0.0, 0.5, 1.2); ne_m = mat("borde", (0, 0, 0), 0.0, 1.0)
+fl_m = mat("flecha", (0.12, 0.75, 0.05), 0.0, 0.5, 0.5); ne_m = mat("borde", (0, 0, 0), 0.0, 1.0)
 def forma(punta, desde, n, w, extra=0.0):
     d = punta - desde; d = (d - n * d.dot(n)).normalized(); lado = n.cross(d); L = (punta - desde).length; hl = min(w * 4.5, L * 0.45)
     a = desde - d * extra; b = punta - d * hl; t = punta + d * extra * 1.6
@@ -269,7 +271,7 @@ def flecha_plana(punta, desde, w, campos):
     return ob
 FL = {"polea": (Vector((SX - SR * 0.55, -0.05, SZ + 0.15)), Vector((SX - SR - 1.0, -1.0, SZ + 1.0)), 0.06),
       "freno": (Vector((RX[0] + 0.07, -0.08, CAR_Z - 0.32)), Vector((RX[0] + 0.55, -0.6, CAR_Z - 0.95)), 0.025),
-      "contrapeso": (Vector((CW - 0.2, 0.45, CW_Z + 1.0)), Vector((CW - 0.85, -0.3, CW_Z + 0.4)), 0.04)}
+      "contrapeso": (Vector((CW - 0.04, 0.4, CW_Z + 1.0)), Vector((CW - 0.75, -0.45, CW_Z + 0.3)), 0.035)}
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.clip_start = 0.01
 TOMAS = {"normal": [("elev1_cubo", [], Vector((7.0, -20.0, 8.0)), Vector((0.0, 0.5, 5.8)), 32),
                     ("elev2_polea", ["polea"], Vector((SX - 1.6, -3.4, SZ + 1.6)), Vector((SX + 0.1, 0.4, SZ - 0.2)), 30),

@@ -1,2 +1,2 @@
 fijas_elevador
-# v5 edificio en corte, flechas planas
+# v6 terreno completo
