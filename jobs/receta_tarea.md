@@ -31,7 +31,7 @@ Formatos (anota "formato" en historial.json): a) momento meme sin voz, 8-13 s, G
 Lecciones de la semana: `sed -n '0,/^# Lecciones de la semana/p;/## 5 reglas/,/## Datos usados/p' jobs/lecciones.md`
 
 ## Pasos (cada paso 1 comando; salida corta con `| tail -15`)
-1. `git pull -q`, `cat jobs/preparado.md` y elige tema (arriba).
+1. `git pull -q`, `cat jobs/preparado.md` y elige tema (arriba). Arriba trae el "Veredicto de Gemini": ya vio los videos, calificó con la regla de Pulines y dejó 2 borradores (guion, tomas, título). Úsalo como punto de partida: revísalo con tu criterio, no lo copies si es aburrido. Si trae AVISO (menos de 14/20), busca tú con tus 2 WebSearch.
 2. Fuentes: los temas de preparado.md traen "Video ya bajado". Para ese y 1-2 de apoyo de YouTube: `motor/pc_bajar.sh <url> [url...]` (espera solo hasta 15 min; "OK <mp4>" o "NO <url>"). Solo los "NO": vidiq_video_upload, todos en el mismo mensaje. Para ver segundos antes de cortar: `motor/fuentes.sh <tag> "v1 <url>" "v2 <url>"` (una corrida; mira solo esas hojas).
 3. Job: `cp jobs/plantilla_job.json jobs/<id>/job.json` y cambia id, slug, texto, brutas, tomas, gancho (2-3 candidatas para el 1er segundo), shots, audio_juego y "original" (link mp4 del viral en que te basas: así Gemini compara los dos). Encuadre "full" primer plano, "panel" escena abierta, "punch" solo en el remate.
 4. `motor/hacer_short.sh <id>`: baja fuentes, corta tomas, el juez escoge gancho, voz Orus, video y revisión de Gemini (con PUNTAJE 0-100 contra el original y lo que falta). Mira solo /tmp/hoja_<id>.jpg y ese resumen; no abras otras imágenes.
