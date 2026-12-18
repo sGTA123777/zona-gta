@@ -1,2 +1,2 @@
 fijas_elevador
-# v8 cable real, luz
+# v9 cable trenzado

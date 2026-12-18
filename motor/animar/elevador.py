@@ -110,7 +110,11 @@ try: concreto = textura("concreto", ["concrete_wall_008", "concrete_wall_006", "
 except SystemExit: concreto = mat("concreto", (0.7, 0.7, 0.68), r=0.9)
 acero = mat("acero", (0.78, 0.79, 0.8), 1.0, 0.3); inox = mat("inox", (0.85, 0.86, 0.88), 1.0, 0.22)
 riel_m = mat("riel", (0.35, 0.37, 0.4), 1.0, 0.4); hierro = mat("hierro", (0.18, 0.19, 0.21), 0.6, 0.55)
-cable_m = mat("cable", (0.25, 0.26, 0.28), 1.0, 0.35); rojo = mat("rojo", (0.85, 0.08, 0.05), 0.2, 0.4)
+cable_m = mat("cable", (0.42, 0.42, 0.4), 1.0, 0.4)
+_nt = cable_m.node_tree; _wv = _nt.nodes.new("ShaderNodeTexWave"); _wv.wave_type = 'BANDS'; _wv.bands_direction = 'DIAGONAL'; _wv.inputs["Scale"].default_value = 220
+_tc = _nt.nodes.new("ShaderNodeTexCoord"); _nt.links.new(_tc.outputs["Object"], _wv.inputs["Vector"]); _bp = _nt.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.6
+_nt.links.new(_wv.outputs["Fac"], _bp.inputs["Height"]); _nt.links.new(_bp.outputs["Normal"], _nt.nodes["Principled BSDF"].inputs["Normal"])  # torones trenzados del cable
+rojo = mat("rojo", (0.85, 0.08, 0.05), 0.2, 0.4)
 azul = mat("azul", (0.05, 0.3, 0.85), 0.1, 0.35); amarillo = mat("amarillo", (1.0, 0.72, 0.05), 0.1, 0.4)
 verde_motor = mat("motor", (0.12, 0.17, 0.24), 0.5, 0.45); piso_m = mat("piso", (0.92, 0.9, 0.86), r=0.7)
 
