@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 jobs:
   voz:
     runs-on: ubuntu-latest
@@ -43,8 +44,17 @@ jobs:
         with: {python-version: '3.13'}
       - uses: actions/download-artifact@v4
         with: {name: voz, path: .}
-      - run: pip install -q bpy==5.3.1 pillow requests
+      - id: reuso
+        run: |
+          P=$(cat jobs/corto4_partes.txt 2>/dev/null | tr -d '\n'); R=$(cat jobs/corto4_reusar.txt 2>/dev/null | tr -d '[:space:]')
+          if [ -n "$R" ] && [ -n "$P" ] && ! echo ",$P," | grep -q ",${{ matrix.parte }},"; then echo "reusar=$R" >> $GITHUB_OUTPUT; fi
+      - if: steps.reuso.outputs.reusar != ''
+        uses: actions/download-artifact@v4
+        with: {name: 'f${{ matrix.parte }}', path: frames/, run-id: '${{ steps.reuso.outputs.reusar }}', github-token: '${{ github.token }}'}
+      - if: steps.reuso.outputs.reusar == ''
+        run: pip install -q bpy==5.3.1 pillow requests
       - name: render
+        if: steps.reuso.outputs.reusar == ''
         run: |
           N=$(python3 -c "print(int(round(${{ needs.voz.outputs.total }}*24))+1)")
           A=$(( N * ${{ matrix.parte }} / 20 )); B=$(( N * (${{ matrix.parte }} + 1) / 20 - 1 ))
@@ -62,8 +72,8 @@ jobs:
         with: {name: voz, path: .}
       - uses: actions/download-artifact@v4
         with: {pattern: 'f*', path: frames/, merge-multiple: true}
-      - name: música CC0 (FreePD, dominio público, sin atribución)
-        run: python3 motor/animar/musica_cc0.py /tmp/musica.mp3 || echo "sin música"
+      - name: música propia (hecha por código, sin créditos)
+        run: pip install -q numpy && python3 motor/animar/musica_propia.py /tmp/musica.wav 75
       - name: armar en inglés y en español
         run: |
           ffmpeg -v error -y -framerate 24 -start_number 0 -i frames/f_%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p limpio.mp4
@@ -71,12 +81,12 @@ jobs:
             mkdir -p w_$L/out
             cp out_$L/voz_fit.wav w_$L/out/voz.wav; cp out_$L/tiempos_fit.json w_$L/out/tiempos.json; cp out/sfx.json w_$L/out/
             ln -s $PWD/frames w_$L/frames; ln -s $PWD/motor w_$L/motor
-            (cd w_$L && GUION=motor/animar/guion6_$L.json MUSICA=/tmp/musica.mp3 python3 motor/animar/final.py)
+            (cd w_$L && GUION=motor/animar/guion6_$L.json MUSICA=/tmp/musica.wav python3 motor/animar/final.py)
             cp w_$L/out/short_prueba.mp4 elevador_$L.mp4
           done
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          T=corto3-$(cut -d' ' -f1 jobs/corto4.txt)
+          T=corto4-$(cut -d' ' -f1 jobs/corto4.txt)
           gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
           F="limpio.mp4 out/tiempos.json out/sfx.json"
           for L in $(cut -d' ' -f2- jobs/corto4.txt); do cp out_$L/voz.wav voz_$L.wav; F="$F elevador_$L.mp4 voz_$L.wav"; done

@@ -22,8 +22,8 @@ def e_back(x, s=1.7): x = cl(x) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2
 
 # ---- tiempos clave (segundos dentro de cada plano); mezclar.py usa los mismos para los golpes ----
 RIEL_T, CAB_T0, CAB_T1 = 1.0, 1.0, 1.5       # plano 1: rieles crecen, cabina baja y asienta
-CORTE_T = 0.55                                # plano 6: corte de los cables
-CAIDA_T0, CAIDA_T1 = 0.2, 0.75                # plano 7: la cabina baja y los frenos muerden
+CORTE_F = 0.55                                # plano 6: corte de los cables (fracción del plano, con la palabra "cut")
+CAIDA_T0, FRENO_F = 0.3, 0.72                 # plano 7: la cabina baja y los frenos muerden cuando dice "brakes"
 CAIDA = 0.12                                  # "a few inches": 12 cm
 
 def caja_mundo(o):
@@ -139,9 +139,9 @@ def plano(i, u, D):
         d = 0.9 * math.sin(math.pi * cl(u / D))
         for o in mov_cab: o.location.z = BASE[o.name].z + d
         for o in cw_obj: o.location.z = BASE[o.name].z - d
-    if i == 6 and u >= CORTE_T: estado_cortado(u - CORTE_T, 0.0)
+    if i == 6 and u >= CORTE_F * D: estado_cortado(u - CORTE_F * D, 0.0)
     if i == 7:
-        k = e_in((u - CAIDA_T0) / (CAIDA_T1 - CAIDA_T0)); estado_cortado(5.0, CAIDA * k)
+        CAIDA_T1 = FRENO_F * D; k = e_in((u - CAIDA_T0) / (CAIDA_T1 - CAIDA_T0)); estado_cortado(5.0, CAIDA * k)
         if u >= CAIDA_T1: frenar(1.0)
         camara(P_FRENO, u, D, temblor=0.006 * max(0.0, 1 - (u - CAIDA_T1) / 0.35) if u >= CAIDA_T1 else 0.0)
         for o in FLECHAS[7]: o.hide_render = u < CAIDA_T1 + 0.4
