@@ -1,0 +1,183 @@
+{
+ "id": "74a",
+ "slug": "cal_actor_real",
+ "formato": "juego ↔ vida real (formato d): el actor real de Cal lado a lado con Cal en GTA 6, narrado Orus, CTA, loop",
+ "texto": "Este señor ES Cal de GTA 6. Le llegó un correo que solo decía: oferta para un videojuego. Y dijo: ah, ya sé qué es esto. Seis años con el traje de puntitos, junto al de Jason, sin poder decirle a nadie. Suscríbete para más GTA 6.",
+ "brutas": {
+  "v1": "https://raw.githubusercontent.com/sGTA123777/zona-gta/tmp-audio/cal_clean.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   0.3,
+   540,
+   0,
+   1920,
+   2.2,
+   "",
+   "full"
+  ],
+  "hook_b": [
+   "v1",
+   6.2,
+   540,
+   0,
+   900,
+   2.2,
+   "",
+   "panel"
+  ],
+  "correo": [
+   "v1",
+   4.6,
+   540,
+   0,
+   900,
+   2.2,
+   "",
+   "panel"
+  ],
+  "oferta": [
+   "v1",
+   8.4,
+   540,
+   0,
+   1920,
+   2.2,
+   "",
+   "full"
+  ],
+  "barco": [
+   "v1",
+   13.1,
+   540,
+   0,
+   1920,
+   2.2,
+   "",
+   "full"
+  ],
+  "mocap": [
+   "v1",
+   16.0,
+   540,
+   0,
+   900,
+   2.2,
+   "",
+   "panel"
+  ],
+  "jason": [
+   "v1",
+   18.1,
+   540,
+   0,
+   1920,
+   1.8,
+   "",
+   "full"
+  ],
+  "nadie": [
+   "v1",
+   21.3,
+   540,
+   0,
+   900,
+   2.0,
+   "",
+   "panel"
+  ],
+  "cerveza": [
+   "v1",
+   6.0,
+   540,
+   0,
+   900,
+   2.4,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Este señor ES Cal de GTA 6.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Le llegó un correo que solo decía:",
+   "clip:correo@0",
+   "hold"
+  ],
+  [
+   "oferta para un videojuego.",
+   "clip:oferta@0",
+   "hold"
+  ],
+  [
+   "Y dijo: ah, ya sé qué es esto.",
+   "clip:barco@0",
+   "hold"
+  ],
+  [
+   "Seis años con el traje de puntitos,",
+   "clip:mocap@0",
+   "hold"
+  ],
+  [
+   "junto al de Jason,",
+   "clip:jason@0",
+   "hold"
+  ],
+  [
+   "sin poder decirle a nadie.",
+   "clip:nadie@0",
+   "punch"
+  ],
+  [
+   "Suscríbete para más GTA 6.",
+   "clip:cerveza@0",
+   "hold"
+  ]
+ ],
+ "audio_juego": [],
+ "kw": [
+  [
+   "Cal",
+   "CAL",
+   "yellow"
+  ],
+  [
+   "Seis años",
+   "SEIS AÑOS",
+   "yellow"
+  ]
+ ],
+ "hits": [
+  "oferta",
+  "nadie"
+ ],
+ "senales": [],
+ "juego_vol": 0.0,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "cierre": "Suscríbete para más GTA 6.",
+ "credito": "Clips: The GTA Insider"
+}
