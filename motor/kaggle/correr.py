@@ -8,7 +8,8 @@ json.dump({"id": f"{U}/{slug}", "title": slug, "code_file": "main.py", "language
            "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
           open(os.path.join(d, "kernel-metadata.json"), "w"))
 def k(*a): r = subprocess.run(["kaggle", *a], capture_output=True, text=True); print(" ".join(a[:2]), "->", (r.stdout + r.stderr).strip()[-600:], flush=True); return r.stdout + r.stderr
-k("kernels", "push", "-p", d)
+r = k("kernels", "push", "-p", d)
+if "error" in r.lower(): raise SystemExit("no se pudo subir a Kaggle")
 for i in range(240):
     time.sleep(30); s = k("kernels", "status", f"{U}/{slug}").lower()
     if "complete" in s or "error" in s or "cancel" in s: break
