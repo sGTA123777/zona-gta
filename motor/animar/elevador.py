@@ -140,12 +140,12 @@ def pared_con_huecos(y, z0, z1, huecos, m):
         caja("frente_d", (xs1 - b, 0.25, zb - za), ((b + xs1) / 2, y, (za + zb) / 2), m, 0.01)
         zc = zb
     caja("frente", (xs1 - xs0, 0.25, z1 - zc), (0, y, (zc + z1) / 2), m, 0.01)
-caja("muro", (3.0, 0.25, TECHO + 1.2), (0, 1.17, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
-for sx in (-1, 1): caja("lateral", (0.25, 2.6, TECHO + 1.2), (sx * 1.38, 0.0, (TECHO + 1.2) / 2 - 0.6), concreto, 0.02)
+caja("muro", (3.0, 0.25, TECHO + 0.6), (0, 1.17, (TECHO + 0.6) / 2 - 0.6), concreto, 0.02)
+for sx in (-1, 1): caja("lateral", (0.25, 2.6, TECHO + 0.6), (sx * 1.38, 0.0, (TECHO + 0.6) / 2 - 0.6), concreto, 0.02)
 DX0, DX1 = -0.75, 0.15     # hueco de las puertas de piso (frente a la cabina)
 pared_con_huecos(-1.17, -0.6, TECHO, [(DX0, DX1, z, z + 2.1) for z in PISOS], concreto)
 caja("foso", (2.5, 2.35, 0.3), (0, 0, -0.75), concreto, 0.02)
-caja("cuarto_maquinas", (3.0, 2.6, 0.25), (0, 0, TECHO - 0.125), concreto, 0.02)
+caja("cuarto_maquinas", (3.75, 2.8, 0.25), (0.175, 0, TECHO - 0.125), concreto, 0.02)
 # puertas de piso vistas desde adentro del cubo: hojas de acero, riel colgador y marco
 for z in PISOS:
     for k, x in enumerate((DX0 + 0.225, DX1 - 0.225)):
@@ -241,14 +241,14 @@ for k in range(12): caja("bloque", (0.3, 0.16, 0.13), (CW, 0.55, CW_Z + 0.12 + k
 caja("cw_tapa", (0.42, 0.22, 0.1), (CW, 0.55, CW_Z + 2.05), hierro, 0.01)
 # máquina: motor + polea tractora con ranuras + base
 SZ = TECHO + 0.85; SX = (CX + CW) / 2; SR = (CW - CX) / 2
-caja("base_maq", (2.0, 0.6, 0.15), (SX + 0.3, 0.27, TECHO + 0.08), hierro, 0.01)
+caja("base_maq", (1.3, 1.2, 0.15), (SX, 0.55, TECHO + 0.08), hierro, 0.01)
 for k in range(6): cil("ranura", SR - (0.0 if k % 2 else 0.02), 0.035, (SX, 0.15 + k * 0.035, SZ), acero, rot=(math.pi / 2, 0, 0), v=96)
 cil("polea_c", SR * 0.95, 0.24, (SX, 0.24, SZ), hierro, rot=(math.pi / 2, 0, 0), v=96)
 cil("eje", 0.06, 0.9, (SX, 0.45, SZ), acero, rot=(math.pi / 2, 0, 0))
-cil("motor", 0.32, 0.7, (SX, 0.95, SZ), verde_motor, rot=(math.pi / 2, 0, 0))
+cil("motor", 0.32, 0.6, (SX, 0.85, SZ), verde_motor, rot=(math.pi / 2, 0, 0))
 for k in range(16):
-    a = k / 16 * 2 * math.pi; caja("aleta", (0.04, 0.6, 0.06), (SX + 0.33 * math.cos(a), 0.95, SZ + 0.33 * math.sin(a)), verde_motor, 0.005).rotation_euler = (0, -a, 0)
-caja("soporte", (0.5, 0.9, 0.55), (SX, 0.7, TECHO + 0.42), hierro, 0.02)
+    a = k / 16 * 2 * math.pi; caja("aleta", (0.04, 0.5, 0.06), (SX + 0.33 * math.cos(a), 0.85, SZ + 0.33 * math.sin(a)), verde_motor, 0.005).rotation_euler = (0, -a, 0)
+caja("soporte", (0.5, 0.8, 0.55), (SX, 0.65, TECHO + 0.42), hierro, 0.02)
 # cables: 6 por lado, de la cruceta a la polea y de la polea al contrapeso
 YS = [0.13 + k * 0.035 + 0.0175 for k in range(0, 6, 1)]
 cables = []; PUNTAS = []

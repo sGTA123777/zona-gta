@@ -112,10 +112,10 @@ for y in YS[:5]:
             h.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); h.data.materials.append(cable_m); h.name = "hilo"; lista.append(h)
 BASE.update({o.name: o.location.copy() for o in bpy.data.objects})
 # placa de amarre sobre la cruceta: ahí terminan los cables (que no queden sueltos en el aire)
-amarre = caja("amarre", (0.16, 0.26, 0.06), (CX + 0.02, sum(YS) / len(YS) - 0.13, CAR_Z + 2.86), hierro, 0.008); contorno(amarre)
+amarre = caja("amarre", (0.16, 0.26, 0.06), (CX + 0.02, sum(YS[:5]) / 5 - 0.13, CAR_Z + 2.86), hierro, 0.008); contorno(amarre)
 BASE[amarre.name] = amarre.location.copy()
 resortes = []
-for k, y in enumerate(YS):
+for k, y in enumerate(YS[:5]):   # un resorte por cable (son 5)
     z0 = CAR_Z + 2.89 + (0.05 if k % 2 else 0.0)
     for v in range(6):
         bpy.ops.mesh.primitive_torus_add(major_radius=0.012, minor_radius=0.0028, major_segments=16, minor_segments=6,
