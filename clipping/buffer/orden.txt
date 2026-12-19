@@ -1,1 +1,1 @@
-explorar --cuenta2
+programar clipping/buffer/bolts_elevador.json --cuenta2
