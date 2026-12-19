@@ -21,5 +21,5 @@ curl -sfL "$u/preparacion.md" | grep -vE '^\|---|^$' | cut -c1-200 || true   # f
 curl -sL -o "/tmp/short_$id.mp4" "$u/short.mp4"
 ffmpeg -loglevel error -y -i "/tmp/short_$id.mp4" -vf "fps=1,scale=110:-1,tile=20x1" -frames:v 1 "/tmp/hoja_$id.jpg"
 echo "dur: $(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/short_$id.mp4)s"
-curl -sL "$u/revision.md" | grep -iE "gancho|hook|retenc|coheren|calidad|IA|100k|problema" | head -12 | cut -c1-180
+curl -sL "$u/revision.md" | grep -iE "gancho|hook|retenc|coheren|calidad|IA|100k|problema|veredicto|puntaje|falta" | head -16 | cut -c1-180
 echo "video: /tmp/short_$id.mp4   hoja: /tmp/hoja_$id.jpg"
