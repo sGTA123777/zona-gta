@@ -42,6 +42,8 @@ subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.5*sin(2*PI*(220+380
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.35*(sin(2*PI*1320*t)+0.5*sin(2*PI*1980*t))*exp(-6*t)':d=0.8\" -ar 48000 -ac 1 /tmp/ding.wav", shell=True, check=True)
 for t in T["inicios"][1:]: sfx.append(("/tmp/whoosh.wav", max(0, t - 0.2)))
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.9*sin(2*PI*(70+90*exp(-25*t))*t)*exp(-14*t)':d=0.35\" -ar 48000 -ac 1 /tmp/golpe.wav", shell=True, check=True)
+# bloque de metal que se asienta: golpe seco y corto
+subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.7*sin(2*PI*180*t)*exp(-40*t)+0.25*sin(2*PI*620*t)*exp(-60*t)':d=0.15\" -ar 48000 -ac 1 /tmp/tac.wav", shell=True, check=True)
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.6*sin(2*PI*(500+900*t)*t)*exp(-22*t)':d=0.2\" -ar 48000 -ac 1 /tmp/pop.wav", shell=True, check=True)
 if os.path.exists("out/sfx.json"):
     for tipo, t in json.load(open("out/sfx.json")): sfx.append((f"/tmp/{tipo}.wav", t))
@@ -61,6 +63,16 @@ else:
     mix += "[0:a]" + "".join(f"[s{k}]" for k in range(len(sfx))) + f"amix=inputs={len(sfx) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
 subprocess.run(f"ffmpeg -v error -y -i out/voz.wav {ins} -filter_complex '{mix}' -map '[a]' -ar 48000 /tmp/audio.wav", shell=True, check=True)
 fr = sorted(glob.glob("frames/f_*.jpg")); print("cuadros", len(fr))
+IMG = os.environ.get("IMAGEN", ""); IP = int(os.environ.get("IMG_PLANO", "-1"))
+if IMG and os.path.exists(IMG) and 0 <= IP < len(T["inicios"]):
+    # foto real del ejemplo (dominio público) como tarjeta encima del video, con borde blanco y entrada suave
+    a0 = T["inicios"][IP] + 0.3; a1 = (T["inicios"][IP + 1] if IP + 1 < len(T["inicios"]) else T["total"]) - 0.2
+    fc = (f"[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.4[v];"
+          f"[2:v]scale=860:-2,pad=iw+28:ih+28:14:14:white,format=rgba,fade=t=in:st={a0}:d=0.35:alpha=1,fade=t=out:st={a1 - 0.3}:d=0.3:alpha=1[im];"
+          f"[v][im]overlay=(W-w)/2:(H-h)/2+60:enable='between(t,{a0},{a1})',subtitles=/tmp/subs.ass:fontsdir=motor/fonts,format=yuv420p[o]")
+    subprocess.run(f"ffmpeg -v error -y -framerate {FPS} -start_number 0 -i frames/f_%04d.jpg -i /tmp/audio.wav -loop 1 -framerate {FPS} -i {IMG} "
+                   f"-filter_complex \"{fc}\" -map '[o]' -map 1:a -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -shortest out/short_prueba.mp4", shell=True, check=True)
+    print("listo con imagen", os.path.getsize("out/short_prueba.mp4")); raise SystemExit
 subprocess.run(f"ffmpeg -v error -y -framerate {FPS} -start_number 0 -i frames/f_%04d.jpg -i /tmp/audio.wav "
                f"-vf \"scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,subtitles=/tmp/subs.ass:fontsdir=motor/fonts,format=yuv420p\" "
                f"-c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -shortest out/short_prueba.mp4", shell=True, check=True)

@@ -112,9 +112,16 @@ for y in YS[:5]:
             h.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); h.data.materials.append(cable_m); h.name = "hilo"; lista.append(h)
 BASE.update({o.name: o.location.copy() for o in bpy.data.objects})
 # placa de amarre sobre la cruceta: ahí terminan los cables (que no queden sueltos en el aire)
-amarre = caja("amarre", (0.16, 0.26, 0.06), (CX + 0.02, -0.04, CAR_Z + 2.86), hierro, 0.008); contorno(amarre)
+amarre = caja("amarre", (0.16, 0.26, 0.06), (CX + 0.02, sum(YS) / len(YS) - 0.13, CAR_Z + 2.86), hierro, 0.008); contorno(amarre)
 BASE[amarre.name] = amarre.location.copy()
-mov_cab = car + abajo + [amarre]
+resortes = []
+for k, y in enumerate(YS):
+    z0 = CAR_Z + 2.89 + (0.05 if k % 2 else 0.0)
+    for v in range(6):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.012, minor_radius=0.0028, major_segments=16, minor_segments=6,
+                                         location=(CX + 0.02, y - 0.13, z0 + 0.008 + v * 0.011))
+        r = bpy.context.object; r.name = "resorte"; r.data.materials.append(acero); resortes.append(r); BASE[r.name] = r.location.copy()
+mov_cab = car + abajo + [amarre] + resortes
 
 # flechas por plano (planas, de frente a la cámara)
 fill = None
@@ -129,7 +136,7 @@ _c0 = Vector((CX + 0.14, YS[0] - 0.13 - 0.16, CAR_Z + 3.38)); _m0 = Vector((CX +
 P_CABLE = (_c0 + Vector((0.08, -0.06, 0.02)), _c0, _m0, 50)
 P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.6)), Vector((RX[0], 0.0, CAR_Z - 0.3 - CAIDA)), 18)
 _ym = sum(YS[:5]) / 5 - 0.13   # centro del grupo de cables sobre la cabina
-P_TECHO = (Vector((CX + 0.6, _ym - 0.75, CAR_Z + 3.75)), Vector((CX + 0.55, _ym - 0.65, CAR_Z + 3.65)), Vector((CX + 0.02, _ym, CAR_Z + 3.1)), 22)
+P_TECHO = (Vector((CX - 0.62, _ym - 0.05, CAR_Z + 3.32)), Vector((CX - 0.55, _ym - 0.02, CAR_Z + 3.26)), Vector((CX + 0.02, _ym - 0.02, CAR_Z + 3.02)), 26)
 # Otis: vista desde arriba de la cabina frenada, con los cables cortados colgando (toma nueva, no repite el foso)
 P_OTIS = (Vector((-1.25, -0.9, CAR_Z + 3.75)), Vector((-1.2, -0.85, CAR_Z + 3.5)), Vector((CX + 0.1, 0.0, CAR_Z + 1.6)), 15)
 PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_TECHO, P_CABLE, P_FRENO, P_OTIS, P_PAS]
@@ -182,7 +189,6 @@ def plano(i, u, D):
     reset(); camara(PLANOS[i], u, D); girar_polea(INI[i] + u)
     if i == 1:   # rieles crecen desde el foso y la cabina baja a su lugar
         k = e_out(u / RIEL_T)
-        for o in rieles: kk = max(k, 0.001); o.scale.z = kk; o.location.z = RB[o.name] * (1 - kk)
         dz = 3.5 * (1 - e_back((u - CAB_T0) / (CAB_T1 - CAB_T0)))
         for o in mov_cab: o.location.z = BASE[o.name].z + dz
     if i == 3:   # el contrapeso se arma bloque por bloque
