@@ -80,7 +80,7 @@ jobs:
       - name: música propia (hecha por código, sin créditos)
         run: pip install -q numpy && python3 motor/animar/musica_propia.py /tmp/musica.wav 75
       - name: imagen real del ejemplo (dominio público, Wikimedia Commons)
-        run: pip install -q requests && python3 motor/animar/imagen_pd.py "Otis elevator 1854 Crystal Palace" otis /tmp/ejemplo.jpg || true
+        run: pip install -q requests && python3 motor/animar/imagen_pd.py "Elisha Otis|Otis elevator 1854|Otis safety elevator|Otis Crystal Palace" otis /tmp/ejemplo.jpg || true
       - name: armar en inglés y en español
         run: |
           ffmpeg -v error -y -framerate 24 -start_number 0 -i frames/f_%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p limpio.mp4

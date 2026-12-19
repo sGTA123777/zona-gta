@@ -153,8 +153,8 @@ for z in PISOS:
     caja("riel_puerta", (1.4, 0.08, 0.1), ((DX0 + DX1) / 2, -0.98, z + 2.2), hierro, 0.008)
     caja("umbral", (1.1, 0.12, 0.03), ((DX0 + DX1) / 2, -1.0, z + 0.015), acero, 0.004)
     # lámpara del cubo en cada piso
-    caja("lampara_cubo", (0.25, 0.06, 0.06), (-1.22, 1.0, z + 2.6), mat("luzc", (1, 0.95, 0.85), em=25.0), 0.005)
-    bpy.ops.object.light_add(type='POINT', location=(-1.15, 0.9, z + 2.55)); bpy.context.object.data.energy = 160; bpy.context.object.data.color = (1, 0.93, 0.82)
+    # (sin lámpara visible: solo la luz, para que nada se cruce con los rieles del contrapeso)
+    bpy.ops.object.light_add(type='POINT', location=(1.1, 0.9, z + 2.55)); bpy.context.object.data.energy = 160; bpy.context.object.data.color = (1, 0.93, 0.82)
 # pasillo del piso 2 (afuera del cubo): piso de loseta, muros, techo con luz, botonera y marco de la puerta
 ZP = PISOS[1]; YP0, YP1 = -1.3, -6.0
 try: loseta = textura("loseta", ["marble_01", "floor_tiles_06", "tiles_0059"], ["tiles"], escala=1.0)
