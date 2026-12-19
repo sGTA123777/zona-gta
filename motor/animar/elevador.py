@@ -145,7 +145,13 @@ for sx in (-1, 1): caja("lateral", (0.25, 2.6, TECHO + 0.6), (sx * 1.38, 0.0, (T
 DX0, DX1 = -0.75, 0.15     # hueco de las puertas de piso (frente a la cabina)
 pared_con_huecos(-1.17, -0.6, TECHO, [(DX0, DX1, z, z + 2.1) for z in PISOS], concreto)
 caja("foso", (2.5, 2.35, 0.3), (0, 0, -0.75), concreto, 0.02)
-caja("cuarto_maquinas", (3.75, 2.8, 0.25), (0.175, 0, TECHO - 0.125), concreto, 0.02)
+losa = caja("cuarto_maquinas", (3.75, 2.8, 0.25), (0.175, 0, TECHO - 0.125), concreto, 0.02)
+# hoyos en la losa por donde bajan los cables (cabina, contrapeso y regulador): nada atraviesa el concreto
+for (hx, hy, sx_, sy_) in ((-0.3, 0.22, 0.12, 0.26), (0.86, 0.42, 0.12, 0.7), (-0.75 - 0.17, 0.88, 0.08, 0.08), (-0.75 + 0.17, 0.88, 0.08, 0.08)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(hx, hy, TECHO - 0.125)); hc = bpy.context.object; hc.scale = (sx_, sy_, 0.6)
+    m = losa.modifiers.new("hoyo", "BOOLEAN"); m.object = hc; m.operation = 'DIFFERENCE'; m.solver = 'EXACT'
+    bpy.context.view_layer.objects.active = losa; bpy.ops.object.modifier_move_to_index(modifier="hoyo", index=0)
+    bpy.ops.object.modifier_apply(modifier="hoyo"); bpy.data.objects.remove(hc)
 # puertas de piso vistas desde adentro del cubo: hojas de acero, riel colgador y marco
 for z in PISOS:
     for k, x in enumerate((DX0 + 0.225, DX1 - 0.225)):

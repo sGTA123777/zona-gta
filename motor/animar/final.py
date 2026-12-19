@@ -45,6 +45,7 @@ subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.9*sin(2*PI*(70+90*e
 # bloque de metal que se asienta: golpe seco y corto
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.7*sin(2*PI*180*t)*exp(-40*t)+0.25*sin(2*PI*620*t)*exp(-60*t)':d=0.15\" -ar 48000 -ac 1 /tmp/tac.wav", shell=True, check=True)
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.6*sin(2*PI*(500+900*t)*t)*exp(-22*t)':d=0.2\" -ar 48000 -ac 1 /tmp/pop.wav", shell=True, check=True)
+if os.environ.get("FREESOUND_API_KEY"): subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx_freesound.py")])
 if os.path.exists("out/sfx.json"):
     for tipo, t in json.load(open("out/sfx.json")): sfx.append((f"/tmp/{tipo}.wav", t))
 else:

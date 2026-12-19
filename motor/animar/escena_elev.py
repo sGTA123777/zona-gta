@@ -118,11 +118,29 @@ def girar_polea(t):
 
 # cables cortados: tramo de abajo (sube con la cabina) + tramo de arriba (se va hacia la polea) + puntas deshilachadas hechas aquí
 random.seed(7); HUECO = 0.04
+TECHO_CAB = CAR_Z + 2.40; FLOJO = {}
+def suave(c, n):   # Catmull-Rom por los puntos de control
+    pts = [c[0]] + c + [c[-1]]; out = []
+    for k in range(n):
+        u = k / (n - 1) * (len(c) - 1); i = min(int(u), len(c) - 2); t = u - i
+        p0, p1, p2, p3 = pts[i], pts[i + 1], pts[i + 2], pts[i + 3]
+        out.append(0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    return out
 abajo, arriba, hilos = [], [], []
 for y in YS[:5]:
     cp = Vector((CX + 0.02, y - 0.13, CAR_Z + 2.83)); corte = cp + Vector((0, 0, 0.5)); top = Vector((SX - SR, y, SZ))
-    a = cable(cp, corte); b = cable(corte + Vector((0, 0, HUECO)), top); cables.remove(a); cables.remove(b); abajo.append(a); arriba.append(b)
-    for punta, sgn, lista in ((corte, 1, abajo), (corte + Vector((0, 0, HUECO)), -1, arriba)):
+    b = cable(corte + Vector((0, 0, HUECO)), top); cables.remove(b); arriba.append(b)
+    # tramo de abajo: curva de 20 puntos que pasa de recta (justo al cortar) a floja, doblada sobre el techo de la cabina
+    j = len(abajo); dx = (j - 2) * 0.05; z0 = cp.z + 0.07
+    ctrl = [Vector((cp.x, cp.y, z0)), Vector((cp.x, cp.y, z0 + 0.09)), Vector((cp.x + dx * 0.3, cp.y - 0.1, z0 + 0.12)),
+            Vector((cp.x + dx * 0.6, cp.y - 0.26, z0 + 0.0)), Vector((cp.x + dx, cp.y - 0.34, TECHO_CAB + 0.15)),
+            Vector((cp.x + dx * 1.1, cp.y - 0.38, TECHO_CAB + 0.009)), Vector((cp.x + dx * 1.4, cp.y - 0.5, TECHO_CAB + 0.009))]
+    flojo = suave(ctrl, 20); recto = [Vector((cp.x, cp.y, z0 + 0.5 * k / 19)) for k in range(20)]
+    cu = bpy.data.curves.new("cable_flojo", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.008; cu.bevel_resolution = 3
+    sp = cu.splines.new('POLY'); sp.points.add(19)
+    for k, p in enumerate(recto): sp.points[k].co = (*p, 1)
+    a = bpy.data.objects.new("cable_flojo", cu); sc.collection.objects.link(a); a.data.materials.append(cable_m); abajo.append(a); FLOJO[a.name] = (recto, flojo)
+    for punta, sgn, lista in ((corte + Vector((0, 0, HUECO)), -1, arriba),):
         for k in range(12):
             ang = k / 12 * 2.3 * 2 * math.pi; tilt = math.radians(random.uniform(8, 30)); L = random.uniform(0.015, 0.035)
             d = Vector((math.cos(ang) * math.sin(tilt), math.sin(ang) * math.sin(tilt), sgn * math.cos(tilt)))
@@ -186,6 +204,12 @@ def estado_cortado(t_desde_corte, caida):
     for o in abajo + arriba: o.hide_render = False
     s = e_in(t_desde_corte / 0.9) * 3.4
     for o in arriba: o.location.z = BASE[o.name].z + s
+    for o in abajo:   # cae flojo: la punta de arriba se dobla primero y el cable se acuesta sobre el techo
+        if o.name in FLOJO:
+            recto, flojo = FLOJO[o.name]
+            for k in range(20):
+                q = e_out(cl((t_desde_corte - 0.05 * (19 - k) / 19) / 0.55))
+                o.data.splines[0].points[k].co = (*recto[k].lerp(flojo[k], q), 1)
     for o in mov_cab: o.location.z = BASE[o.name].z - caida
     baja = e_in(t_desde_corte / 0.9) * (CW_Z - 0.2)
     for o in cw_obj: o.location.z = BASE[o.name].z - baja
@@ -243,7 +267,7 @@ for f in LISTA:
     FL_ACT = None; plano(i, t - INI[i], D)
     if FL_ACT:   # la flecha se dibuja plana encima del cuadro (flechas2d.py): aquí solo se guarda adónde apunta
         from bpy_extras.object_utils import world_to_camera_view
-        bpy.context.view_layer.update(); q = world_to_camera_view(sc, cam, FL2D[FL_ACT[0]][0])
+        bpy.context.view_layer.update(); q = world_to_camera_view(sc, cam, centro(bloques[len(bloques) // 2]) if FL_ACT[0] == 3 else FL2D[FL_ACT[0]][0])
         FLJ[f] = [round(q.x, 4), round(1 - q.y, 4), *FL2D[FL_ACT[0]][1], round(FL_ACT[1], 3)]
         json.dump(FLJ, open(os.path.join(OUTF, f"fl_{A}.json"), "w"))
     sc.render.filepath = "/tmp/r.png"; bpy.ops.render.render(write_still=True)

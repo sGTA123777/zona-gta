@@ -88,7 +88,7 @@ jobs:
             mkdir -p w_$L/out
             cp out_$L/voz_fit.wav w_$L/out/voz.wav; cp out_$L/tiempos_fit.json w_$L/out/tiempos.json; cp out/sfx.json w_$L/out/
             ln -s $PWD/frames w_$L/frames; ln -s $PWD/motor w_$L/motor
-            (cd w_$L && GUION=motor/animar/guion6_$L.json MUSICA=/tmp/musica.wav IMAGEN=/tmp/ejemplo.jpg IMG_PLANO=8 python3 motor/animar/final.py)
+            (cd w_$L && FREESOUND_API_KEY='${{ secrets.FREESOUND_API_KEY }}' GUION=motor/animar/guion6_$L.json MUSICA=/tmp/musica.wav IMAGEN=/tmp/ejemplo.jpg IMG_PLANO=8 python3 motor/animar/final.py)
             cp w_$L/out/short_prueba.mp4 elevador_$L.mp4
           done
       - name: revisión del audio por código (Whisper contra el guion)
