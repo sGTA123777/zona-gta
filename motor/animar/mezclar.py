@@ -19,10 +19,17 @@ for L, T in [(l, t) for l, t in (("en", E), ("es", S)) if os.path.exists(f"out_{
     for i in range(n):
         if L in AL:   # cortes en el punto más silencioso entre frases (alinear.py): nunca dentro de una palabra
             c0, c1 = AL[L]["cortes"][i], AL[L]["cortes"][i + 1]; fw = AL[L]["palabras"][i][0][0]
-            a, d = c0, c1 - c0; dl = max(0, int((slots[i] - (fw - c0)) * 1000))
-            if slots[i] - (fw - c0) < 0: a = fw - slots[i]; d = c1 - a
-            pal.append([[round(slots[i] + x - fw, 3), round(slots[i] + y - fw, 3)] for x, y in AL[L]["palabras"][i]])
-            fade = f"afade=t=in:d=0.01,afade=t=out:st={max(0, d - 0.01)}:d=0.01"
+            # si este idioma es más corto que el otro, no dejar un hueco mudo al final: se habla hasta 8% más lento
+            # y se reparte lo que sobra antes y después (máx. 0.3 s antes, para no desfasarse de la imagen)
+            h = habla(L, T, i); dmax = max(habla("en", E, i), habla("es", S, i)); st = min(1.087, dmax / h) if h > 0 else 1.0
+            off = min(0.3, max(0.0, (dmax - h * st) / 2)) if dmax - h > 0.3 else 0.0
+            if st < 1.02: st = 1.0
+            ini = slots[i] + off; pre = (fw - c0) * st
+            a, d = c0, c1 - c0; dl = max(0, int((ini - pre) * 1000))
+            if ini - pre < 0: a = fw - ini / st; d = c1 - a
+            pal.append([[round(ini + (x - fw) * st, 3), round(ini + (y - fw) * st, 3)] for x, y in AL[L]["palabras"][i]])
+            ds = d * st
+            fade = (f"atempo={1 / st:.4f}," if st != 1.0 else "") + f"afade=t=in:d=0.01,afade=t=out:st={max(0, ds - 0.01)}:d=0.01"
         else:
             a = max(0.0, T["inicios"][i] - 0.08)
             fin = T["inicios"][i + 1] - 0.08 if i + 1 < n else T["inicios"][i] + T["duraciones"][i] + 0.6
