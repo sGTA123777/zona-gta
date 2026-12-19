@@ -84,7 +84,7 @@ def e_back(x, s=1.7): x = cl(x) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2
 RIEL_T, CAB_T0, CAB_T1 = 1.0, 1.0, 1.5       # plano 1: rieles crecen, cabina baja y asienta
 CORTE_F = 0.55                                # plano 6: corte de los cables (fracción del plano, con la palabra "cut")
 CAIDA_T0, FRENO_F = 0.3, 0.72                 # plano 7: la cabina baja y los frenos muerden cuando dice "brakes"
-CAIDA = 0.12                                  # "a few inches": 12 cm
+CAIDA = 0.12                                  # "a little": 12 cm (la distancia real depende de la velocidad)
 
 def caja_mundo(o):
     P = [o.matrix_world @ Vector(c) for c in o.bound_box]
