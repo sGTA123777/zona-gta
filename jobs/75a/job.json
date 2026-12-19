@@ -108,11 +108,21 @@
   "final.mp4"
  ],
  "kw": [
-  "Jason",
-  "Michael",
-  "Arthur",
-  "agua",
-  "Trece años"
+  [
+   "Michael",
+   "GTA 5",
+   "yellow"
+  ],
+  [
+   "Arthur",
+   "RDR 2",
+   "yellow"
+  ],
+  [
+   "directo al agua",
+   "¡AL AGUA!",
+   "red"
+  ]
  ],
  "hits": [],
  "senales": [],
