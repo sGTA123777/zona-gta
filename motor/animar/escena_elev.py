@@ -51,6 +51,25 @@ if ESTILO == "combo":
                 "montante", "cruceta", "tabla", "zapata", "freno", "caja_freno", "riel_alma", "riel_patin", "bloque", "cw_marco_i", "cw_marco_d", "cw_tapa",
                 "polea_c", "motor", "soporte", "base_maq", "regulador", "tensora", "reg_base", "hoja", "hoja_frente"}:
             contorno(o)
+MOTOR = os.environ.get("MOTOR", "eevee").lower()
+if MOTOR == "cycles":
+    # En Cycles use_backface_culling no aplica: filtrar la cara trasera por shader para que el contorno no tape la pieza.
+    _geo = _t.nodes.new("ShaderNodeNewGeometry"); _tr = _t.nodes.new("ShaderNodeBsdfTransparent")
+    _mx = _t.nodes.new("ShaderNodeMixShader")
+    _t.links.new(_geo.outputs["Backfacing"], _mx.inputs["Fac"])
+    _t.links.new(_e.outputs[0], _mx.inputs[1]); _t.links.new(_tr.outputs[0], _mx.inputs[2])
+    _t.links.new(_mx.outputs[0], _t.nodes["Material Output"].inputs[0])
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for _tipo in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = _tipo; prefs.get_devices()
+            for _d in prefs.devices: _d.use = _d.type == _tipo
+            if any(_d.use for _d in prefs.devices):
+                print("CYCLES GPU", _tipo, [_d.name for _d in prefs.devices if _d.use], flush=True); break
+        except Exception as _e_gpu: print("sin", _tipo, _e_gpu, flush=True)
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'GPU'
+    sc.cycles.samples = int(os.environ.get("SAMPLES", 64)); sc.cycles.use_denoising = True
+    sc.render.resolution_x = int(os.environ.get("W", 720)); sc.render.resolution_y = int(os.environ.get("H", 1280))
 
 T = json.load(open("out/tiempos.json")); INI = T["inicios"]; TOTAL = T["total"]
 A = int(os.environ.get("A", 0)); B = int(os.environ.get("B", 10)); OUTF = os.environ.get("OUT", "frames"); FPS = 24
