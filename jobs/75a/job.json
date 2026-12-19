@@ -2,7 +2,7 @@
  "id": "75a",
  "slug": "equilibrio_jason_tabla",
  "formato": "física y comparación (formato c): caminar sobre tablas en GTA 5, RDR2 y GTA 6; remate Jason al agua adelantado al inicio; narrado Orus, sin CTA, loop",
- "texto": "Jason de GTA 6 no puede ni con una tabla. Michael, en GTA 5, se cae en el hoyo y sale como si nada. Arthur, en Red Dead, ni se tambalea. Y Jason… directo al agua, con todo y camisa de flores. Trece años esperando para esto.",
+ "texto": "Jason de GTA 6 no puede ni con una tabla. Trevor, en GTA 5, se cae en el hoyo y sale como si nada. Arthur, en Red Dead, ni se tambalea. Y Jason… directo al agua, con todo y camisa de flores. Trece años esperando para esto.",
  "brutas": {
   "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-75a/v1.mp4"
  },
@@ -49,11 +49,11 @@
   ],
   "jason": [
    "v1",
-   15.6,
+   16.4,
    540,
    0,
    1500,
-   4.6,
+   3.8,
    "",
    "full"
   ],
@@ -80,7 +80,7 @@
    "hold"
   ],
   [
-   "Michael, en GTA 5, se cae en el hoyo y sale como si nada.",
+   "Trevor, en GTA 5, se cae en el hoyo y sale como si nada.",
    "clip:mich@0",
    "hold"
   ],
@@ -91,7 +91,7 @@
   ],
   [
    "Y Jason… directo al agua, con todo y camisa de flores.",
-   "clip:jason@0.8",
+   "clip:jason@0",
    "hold"
   ],
   [
@@ -109,7 +109,7 @@
  ],
  "kw": [
   [
-   "Michael",
+   "Trevor",
    "GTA 5",
    "yellow"
   ],
@@ -126,11 +126,11 @@
  ],
  "hits": [],
  "senales": [],
- "juego_vol": 0.25,
+ "juego_vol": 0.4,
  "voz_vel": 1.0,
  "voz_gapless": false,
  "lufs": -10,
- "whoosh_cortes": false,
+ "whoosh_cortes": true,
  "estilo": "viral",
  "musica": "funny",
  "zooms": [],
