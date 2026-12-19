@@ -28,7 +28,7 @@ jobs:
             if [ -f prev/out_$L/voz.wav ]; then cp -r prev/out_$L out_$L; echo "voz $L reusada"; continue; fi
             GUION=motor/animar/guion6_$L.json python motor/animar/voz.py && mv out out_$L
           done
-          for L in $(cut -d' ' -f2- jobs/corto4.txt); do GUION=motor/animar/guion6_$L.json python motor/animar/alinear.py out_$L; done
+          for L in $(cut -d' ' -f2- jobs/corto4.txt); do [ -f out_$L/alineado.json ] && echo "alineado $L reusado" || GUION=motor/animar/guion6_$L.json python motor/animar/alinear.py out_$L; done
           mkdir -p out && SFX=elev python motor/animar/mezclar.py
       - id: t
         run: echo "total=$(python3 -c "import json;print(json.load(open('out/tiempos.json'))['total'])")" >> $GITHUB_OUTPUT

@@ -130,7 +130,9 @@ P_CABLE = (_c0 + Vector((0.08, -0.06, 0.02)), _c0, _m0, 50)
 P_FRENO = (Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.55)), Vector((RX[0] + 0.75, -0.75, CAR_Z - 0.6)), Vector((RX[0], 0.0, CAR_Z - 0.3 - CAIDA)), 18)
 _ym = sum(YS[:5]) / 5 - 0.13   # centro del grupo de cables sobre la cabina
 P_TECHO = (Vector((CX + 0.6, _ym - 0.75, CAR_Z + 3.75)), Vector((CX + 0.55, _ym - 0.65, CAR_Z + 3.65)), Vector((CX + 0.02, _ym, CAR_Z + 3.1)), 22)
-PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_TECHO, P_CABLE, P_FRENO, P_FOSO, P_PAS]
+# Otis: vista desde arriba de la cabina frenada, con los cables cortados colgando (toma nueva, no repite el foso)
+P_OTIS = (Vector((-1.25, -0.9, CAR_Z + 3.75)), Vector((-1.2, -0.85, CAR_Z + 3.5)), Vector((CX + 0.1, 0.0, CAR_Z + 1.6)), 15)
+PLANOS = [P_PAS, P_FOSO, P_POLEA, P_CW, P_FOSO2, P_TECHO, P_CABLE, P_FRENO, P_OTIS, P_PAS]
 def flecha(punta, desde, w, campos):
     # se acerca a la cámara sobre el mismo rayo: se ve en el mismo lugar, pero queda delante de rieles y muros
     a = punta.lerp(campos, 0.45); b = desde.lerp(campos, 0.45)
