@@ -351,15 +351,19 @@ def game_audio(tl, n):
         out[i0:i0 + L] += x; got = True
     if not got: return None
     r = np.sqrt(np.mean(out ** 2)) + 1e-9
-    return out / r * float(M._j.get("juego_vol", 0.06))   # job.json "juego_vol": volumen del audio del juego (0.06 bajito)
+    return out / r * min(float(M._j.get("juego_vol", 0.06)), 0.15)   # 20-dic: tope 0.15 (75a llevaba 0.4 y tapaba la voz)   # job.json "juego_vol": volumen del audio del juego (0.06 bajito)
 
 def build(vid):
     d = f"build4/{vid}"; tl = json.load(open(f"{d}/timeline.json")); dur = tl["duration"]
     v, sr = sf.read(f"{d}/voice.wav", dtype="float64")
     v = signal.resample_poly(v, SR, sr); v = hp(v, 80)
-    v = v + 0.30 * bp(v, 2500, 7000, 1) + 0.15 * bp(v, 120, 260, 1)          # presencia + cuerpo
+    # 20-dic (audio limpio): antes había +30 % de 2.5-7 kHz (sonaba chillón), compresión con tanh (distorsión) y una
+    # "sala" hecha con ruido (siseo). Ahora: presencia suave, de-esser y compresor lento sin saturar.
+    v = v + 0.10 * bp(v, 2500, 5000, 1) + 0.10 * bp(v, 120, 260, 1)
+    s_ = bp(v, 5500, 9500, 2); es = np.sqrt(np.maximum(lp(s_ * s_, 30), 0)); ev = np.sqrt(np.maximum(lp(v * v, 30), 0)) + 1e-6
+    v = v - s_ * np.clip((es / ev - 0.25) * 2.0, 0, 0.6)                                   # de-esser: baja las "s" duras
     v = v / (np.abs(v).max() + 1e-9) * 0.9
-    e = np.sqrt(np.maximum(lp(v * v, 15), 0)); g = np.clip(0.17 / (e + 0.035), 0.6, 2.5); v = np.tanh(v * g * 1.2) * 0.92
+    e = np.sqrt(np.maximum(lp(v * v, 8), 0)); g = np.clip(0.16 / (e + 0.04), 0.7, 1.8); v = v * lp(g, 8) * 0.9
     n = int(dur * SR); v = np.pad(v, (0, max(0, n - len(v))))[:n]
     if tl.get("song"):
         mus = load_song(tl["song"], tl.get("song_start", 0.0), n)
@@ -392,16 +396,21 @@ def build(vid):
         add(fx, x, ev["t"], G.get(k, 0.2) * (0.85 + 0.3 * rng.random()), pan=(rng.random() - 0.5) * 0.5 if x.ndim == 1 else 0)
     am = np.zeros(n) if tl.get("v7") else amb_track(tl, n, np.random.default_rng((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) + 7)) * (10 ** (-31 / 20))     # ambiente de la escena, ~13 dB bajo la voz
     # pequeña sala en la voz para que no suene 'en el vacío'
-    ir = np.random.default_rng(3).standard_normal(int(0.25 * SR)) * np.exp(-np.arange(int(0.25 * SR)) / (0.05 * SR)); ir = lp(ir, 5000)
-    room = signal.fftconvolve(v, ir)[:n]; room = room / (np.sqrt(np.mean(room ** 2)) + 1e-9) * np.sqrt(np.mean(v ** 2)) * 0.12
-    v = v + room
+    # 20-dic: sin la "sala" de ruido (metía siseo y ensuciaba la voz); unos ecos cortos y limpios
+    for dly, gn in ((0.011, 0.06), (0.023, 0.04)):
+        k = int(dly * SR); v = v + gn * np.pad(lp(v, 4000), (k, 0))[:n]
     ga = game_audio(tl, n)   # None si el job no tiene audio_juego
     if ga is not None:
-        gd = 0.35 + 0.65 * (1 - np.clip(act / 0.07, 0, 1))
+        gd = 0.18 + 0.82 * (1 - np.clip(act / 0.05, 0, 1))      # 20-dic: bajo la voz casi se apaga; en los huecos sube
         ga = ga * gd[:, None]
         am = am * 0.3
     mix = mus + fx * 0.75 + v[:, None] + np.stack([am, np.roll(am, 240)], 1) + (ga if ga is not None else 0)
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1) * 0.95
+    # 20-dic: sin tanh (distorsionaba todo). Limitador suave con anticipación: solo baja los picos, no los deforma.
+    pk = np.abs(mix).max(1); need = np.maximum(pk / 0.89, 1.0); la = int(0.005 * SR)
+    from scipy.ndimage import maximum_filter1d
+    need = maximum_filter1d(need, size=2 * la + 1); gr = 1 / need
+    a = np.exp(-1 / (0.08 * SR)); g2 = signal.lfilter([1 - a], [1, -a], gr); g2 = np.minimum(g2, gr)
+    mix = mix * g2[:, None]
     sf.write(f"{d}/audio.wav", mix.astype("float32"), SR)
     db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
     print(f"{vid}: voz {db(v):.1f} dB  beat {db(mus):.1f} dB  efectos {db(fx):.1f} dB  pico {np.abs(mix).max():.2f}")

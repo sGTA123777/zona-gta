@@ -55,7 +55,7 @@ ok = False
 if job.get("voz_url"):
     try:
         sh(f'curl -sSfL --retry 3 -o /tmp/voz_el.mp3 "{job["voz_url"]}"')
-        sh(f"ffmpeg -v error -y -i /tmp/voz_el.mp3 -ac 1 -ar 24000 voces_ext/{vid}.wav")
+        sh(f"ffmpeg -v error -y -i /tmp/voz_el.mp3 -ac 1 -ar 48000 voces_ext/{vid}.wav")
         ok = True; print("voz: ElevenLabs OK", flush=True)
     except Exception as e: print("voz: ElevenLabs falló, uso Gemini:", e, flush=True)
 if not ok:

@@ -1,0 +1,148 @@
+{
+ "id": "75r",
+ "slug": "equilibrio_jason_tabla",
+ "formato": "física y comparación (formato c): caminar sobre tablas en GTA 5, RDR2 y GTA 6; remate Jason al agua adelantado al inicio; narrado Orus, sin CTA, loop",
+ "texto": "Jason de GTA 6 no puede ni con una tabla. Trevor, en GTA 5, se cae en el hoyo y sale como si nada. Arthur, en Red Dead, ni se tambalea. Y Jason… directo al agua, con todo y camisa de flores. Trece años esperando para esto.",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-75a/v1.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v1",
+   17.2,
+   540,
+   0,
+   1500,
+   2.2,
+   "",
+   "full"
+  ],
+  "hook_b": [
+   "v1",
+   19.8,
+   540,
+   0,
+   1500,
+   2.2,
+   "",
+   "full"
+  ],
+  "mich": [
+   "v1",
+   4.8,
+   540,
+   0,
+   1500,
+   4.0,
+   "",
+   "full"
+  ],
+  "arth": [
+   "v1",
+   10.0,
+   540,
+   0,
+   1500,
+   2.6,
+   "",
+   "full"
+  ],
+  "jason": [
+   "v1",
+   16.4,
+   540,
+   0,
+   1500,
+   3.8,
+   "",
+   "full"
+  ],
+  "final": [
+   "v1",
+   20.0,
+   540,
+   0,
+   1500,
+   2.0,
+   "",
+   "punch"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "Jason de GTA 6 no puede ni con una tabla.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Trevor, en GTA 5, se cae en el hoyo y sale como si nada.",
+   "clip:mich@0",
+   "hold"
+  ],
+  [
+   "Arthur, en Red Dead, ni se tambalea.",
+   "clip:arth@0",
+   "hold"
+  ],
+  [
+   "Y Jason… directo al agua, con todo y camisa de flores.",
+   "clip:jason@0",
+   "hold"
+  ],
+  [
+   "Trece años esperando para esto.",
+   "clip:final@0",
+   "punch"
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "mich.mp4",
+  "arth.mp4",
+  "jason.mp4",
+  "final.mp4"
+ ],
+ "kw": [
+  [
+   "Trevor",
+   "GTA 5",
+   "yellow"
+  ],
+  [
+   "Arthur",
+   "RDR 2",
+   "yellow"
+  ],
+  [
+   "directo al agua",
+   "¡AL AGUA!",
+   "red"
+  ]
+ ],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -14,
+ "whoosh_cortes": true,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "original": "https://github.com/sGTA123777/zona-gta/releases/download/fu-75a/v1.mp4",
+ "cierre": "sin CTA, loop",
+ "frase_nuestra": "Trece años esperando para esto.",
+ "voz_url": "https://github.com/sGTA123777/zona-gta/releases/download/short-75a/voz.mp3"
+}
