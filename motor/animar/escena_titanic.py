@@ -171,7 +171,12 @@ CINCO = texto("5", (COMP[11][1], -0.45, 1.4), 0.9, ALERTA, BAR); CINCO.hide_rend
 mar2 = caja("mar_corte", (0, 0.6, -0.5), (20, 0.05, 3.0), mat("marfondo", (0.03, 0.12, 0.3), 0, 0.3), CORTE, linea=0)
 bpy.ops.object.light_add(type="AREA", location=(4, 54, 3)); lc = ob(); lc.parent = CORTE; lc.location = (4, -6, 3); lc.data.energy = 1500; lc.data.size = 10; mirar(lc, (4, 60, 0))
 
-ocultables = [barco, *barco.children, ice, espolon, *GRIETAS, proa]
+random.seed(9); TROZOS, TROZOS_DIR = [], []
+for k in range(14):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(0.12, 0.3)); c = ob(); c.data.materials.append(HIELO); TROZOS.append(c)
+    TROZOS_DIR.append(Vector((random.uniform(-1, 0.3), random.uniform(-1, 1), random.uniform(0.3, 1.2))).normalized())
+bpy.ops.mesh.primitive_uv_sphere_add(radius=1.2, location=(11.3, 0, 1.0)); FLASH = ob(); FLASH.data.materials.append(mat('flash', (1, 0.9, 0.7), 0, 0.5, (1, 0.85, 0.6), 25, alpha=0.6))
+ocultables = [barco, *barco.children, ice, espolon, *GRIETAS, proa, *TROZOS, FLASH]
 def ver(o, si):
     o.hide_render = not si
     for c in o.children_recursive: c.hide_render = not si if c not in (proa, MAX4, CINCO) else c.hide_render
@@ -191,6 +196,7 @@ def exterior(f, t, mov, girar, choque=0.0):
     for s in ESTRELLAS: s.hide_render = False
     barco.location = (-6 + 12 * mov, -1.2 * girar * mov, 0); barco.rotation_euler = (0, 0, math.radians(24 * girar * e_io(mov)))
     ice.location = (9.5, -3.2, 0.6)
+    for g in GRIETAS: g.hide_render = True
 
 def cuadro(f):
     t = f / FPS; i, u = plano(t); d = DUR[i]; k = u / d
@@ -206,7 +212,7 @@ def cuadro(f):
     elif i == 1:                                        # el oficial gira el timón a fondo
         ver(PUENTE, True); ice2.hide_render = False
         TIMON.rotation_euler = (math.pi / 2, 0, -math.radians(540) * e_io(k / 0.8))
-        for s, b in zip((-1, 1), OF["brazos"]): b.rotation_euler = (math.radians(-75 + 15 * math.sin(t * 9)), 0, s * math.radians(12))
+        for s, b in zip((-1, 1), OF["brazos"]): b.rotation_euler = (math.radians(-60 + 10 * s * math.sin(t * 9)), 0, s * math.radians(20))
         OF["boca"].scale = (0.07, 0.01, 0.05); OF["raiz"].rotation_euler.z = math.radians(8 * math.sin(t * 9))
         cam.location = (1.2, -64.2, 2.4); cam.data.lens = 32; mirar(cam, (0, -59.6, 1.3))
     elif i == 2:                                        # roce: el espolón bajo el agua raja el costado
@@ -233,18 +239,25 @@ def cuadro(f):
         cam.location = (4.0, 60 - 9.5, 0.4); cam.data.lens = 20; mirar(cam, (4.0, 60, 0.1))
         if i == 5: cam.location = (1.5, 60 - 14, 0.2); cam.data.lens = 18; mirar(cam, (1.5, 60, -0.2))
     elif i == 7:                                        # choque de frente: la proa se arruga y el barco sigue a flote
-        exterior(f, t, 0.62 + 0.05 * e_out(k / 0.3), 0.0)
+        exterior(f, t, 0.55 + 0.23 * e_in(k / 0.35) if k < 0.35 else 0.78, 0.0)
         ice.location = (13.6, 0, 0.6)
-        golpe = cl(k / 0.25); casco.scale.x = 1 - 0.06 * e_out(golpe)
-        cam.location = (10.5, -10.5, 2.6); cam.data.lens = 28; mirar(cam, (10.5, 0, 1.2))
-        if k < 0.3: cam.location.z += 0.15 * math.sin(t * 50) * (1 - k / 0.3)
+        golpe = cl((k - 0.35) / 0.15); sx = 1 - 0.12 * e_out(golpe); casco.scale.x = sx; casco.location.x = 8 * sx - 8
+        for n_, c in enumerate(TROZOS):
+            c.hide_render = golpe <= 0; q = cl((k - 0.35) / 0.5); dv = TROZOS_DIR[n_]
+            c.location = Vector((11.3, 0, 1.0)) + dv * (3.0 * e_out(q)) + Vector((0, 0, -3.0 * q * q))
+        FLASH.hide_render = not (0.35 <= k < 0.45)
+        cam.location = (9.0, -11.5, 2.8); cam.data.lens = 28; mirar(cam, (9.5, 0, 1.2))
+        if 0.35 <= k < 0.6: cam.location.z += 0.2 * math.sin(t * 60) * (1 - (k - 0.35) / 0.25)
     elif i == 9:                                        # cierre en loop: el oficial va otra vez por el timón
         ver(PUENTE, True); ice2.hide_render = False
         TIMON.rotation_euler = (math.pi / 2, 0, 0)
         for s, b in zip((-1, 1), OF["brazos"]): b.rotation_euler = (math.radians(-40 - 35 * e_io(k)), 0, s * math.radians(12))
         OF["boca"].scale = (0.07, 0.01, 0.012); OF["raiz"].rotation_euler.z = 0
         cam.location = (1.2 - 0.4 * k, -64.0 + 0.6 * k, 2.4); cam.data.lens = 32 + 8 * k; mirar(cam, (0, -59.6, 1.3))
-    if i != 7: casco.scale.x = 1
+    if i != 7: casco.scale.x = 1; casco.location.x = 0
+    if i != 7:
+        for c in TROZOS: c.hide_render = True
+        FLASH.hide_render = True
     sc.render.filepath = os.path.join(OUTF, f"f_{f:04d}.jpg"); bpy.ops.render.render(write_still=True)
 
 NF = int(round(TOTAL * FPS)) + 1
