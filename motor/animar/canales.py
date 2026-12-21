@@ -24,7 +24,7 @@ P = """Eres un analista experto en YouTube Shorts virales. Mira y ESCUCHA este S
 5. TEMA Y ÁNGULO: de qué trata y qué curiosidad o emoción explota. Fórmula del título.
 6. POR QUÉ SE VOLVIÓ VIRAL: las 3 razones principales.
 7. QUÉ COPIARÍA un canal nuevo de animación 3D hecha por computadora (Blender por código) para lograr lo mismo."""
-def gem(parts, tries=4):
+def gem(parts, tries=2):
     for m in ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]:
         for k in range(tries):
             try:
@@ -32,7 +32,7 @@ def gem(parts, tries=4):
                                   json={"contents": [{"parts": parts}]}, timeout=600).json()
                 if "candidates" in x: return x["candidates"][0]["content"]["parts"][0]["text"]
                 log.append(f"{m}: {str(x)[:200]}")
-                if x.get("error", {}).get("code") == 429: time.sleep(30)
+                if x.get("error", {}).get("code") == 429: time.sleep(20)
                 else: break
             except Exception as e: log.append(str(e)[:200]); time.sleep(10)
     return "(sin respuesta)"
@@ -40,7 +40,8 @@ an = []
 for v in V + [NUESTRO]:
     extra = "" if v != NUESTRO else "\nESTE ES NUESTRO VIDEO (canal nuevo, 9 vistas). Sé duro: di exactamente por qué NO funcionó comparado con los Shorts virales de animación 3D."
     t = gem([{"file_data": {"file_uri": f"https://www.youtube.com/watch?v={v}"}}, {"text": P + extra}])
-    an.append(f"## {meta.get(v, v)}\nhttps://youtube.com/shorts/{v}\n\n{t}\n"); time.sleep(6)
+    an.append(f"## {meta.get(v, v)}\nhttps://youtube.com/shorts/{v}\n\n{t}\n"); print("listo", v, flush=True)
+    open("out/estudio.md", "w").write("# Análisis parcial\n\n" + "\n".join(an)); time.sleep(4)
 todo = "\n".join(an)
 S = """Abajo están los análisis de Shorts de animación 3D con decenas de millones de vistas, y al final el de NUESTRO canal (Professor Bolts: tornillo de acero con lentes que explica cómo funcionan las cosas, Blender por código, voz IA, 49 s; 9 vistas).
 Actúa como el mejor estratega de YouTube Shorts del mundo cuyo único objetivo es llegar a millones de vistas y monetizar lo más rápido posible. Responde en español, directo, sin relleno:
