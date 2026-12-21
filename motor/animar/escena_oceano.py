@@ -170,13 +170,13 @@ for k in range(36):
 # flechas de presión (plano 6)
 FM = mat("flecha", (1.0, 0.8, 0.05), emi=(1.0, 0.75, 0.05), fuerza=3)
 FLECHAS = []
-for k in range(12):
-    bpy.ops.object.empty_add(); fe = ob(); fe.scale = (1.3, 1.3, 1.3)
+for k in range(8):
+    bpy.ops.object.empty_add(); fe = ob(); fe.scale = (1.4, 1.4, 1.4)
     bpy.ops.mesh.primitive_cylinder_add(radius=0.07, depth=0.8, location=(0, 0, 0.4)); c1 = ob(); c1.data.materials.append(FM); c1.parent = fe
     bpy.ops.mesh.primitive_cone_add(radius1=0.2, depth=0.35, location=(0, 0, -0.15)); c2 = ob(); c2.rotation_euler.x = math.pi; c2.data.materials.append(FM); c2.parent = fe
     contorno(c1, 0.02); contorno(c2, 0.02)
-    th = k / 12 * 2 * math.pi
-    FLECHAS.append((fe, Vector((math.cos(th) * 0.8, -0.25, math.sin(th)))))
+    th = k / 8 * 2 * math.pi + math.pi / 8   # 8 flechas en anillo de frente, sin encimarse
+    FLECHAS.append((fe, Vector((math.cos(th) * 0.85, 0.0, math.sin(th) * 0.9))))
 
 # pelota hueca que se aplasta (plano 7)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, segments=32, ring_count=16); pelota = ob(); bpy.ops.object.shade_smooth()
