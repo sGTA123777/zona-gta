@@ -1,22 +1,18 @@
-# 21-dic: demanda de "historias reales animadas" (formato tipo Visión Sports) en español e inglés
-import os, requests, datetime
-from PIL import Image
-H = {"Authorization": "Bearer " + requests.post("https://oauth2.googleapis.com/token", data={"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
-     "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30).json()["access_token"]}
-os.makedirs("out", exist_ok=True); desde = (datetime.datetime.utcnow() - datetime.timedelta(days=365)).strftime("%Y-%m-%dT00:00:00Z")
-T = ["sobrevivió titanic historia animada", "mujer cayó de un avión y sobrevivió", "sobrevivió a dos bombas atómicas", "mineros atrapados historia animada",
-     "historia real animada 3d", "la historia de canelo animada", "historia de messi animada 3d", "historia de un boxeador animada",
-     "survived titanic story animation", "survived plane crash story animation", "true story animation shorts", "heist story animation",
-     "vision sports", "historia del futbol animada", "el robo más grande de la historia animado", "náufrago sobrevivió historia",
-     "apollo 13 animation", "chernobyl animation story", "la historia de pablo escobar animada", "historia de un piloto animada"]
-rows = []
-for q in T:
-    r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "snippet", "q": q, "type": "video", "videoDuration": "short",
-        "maxResults": 15, "order": "viewCount", "publishedAfter": desde}, timeout=30).json()
-    ids = [i["id"]["videoId"] for i in r.get("items", [])]
-    if not ids: rows.append((0, 0, q, "")); continue
-    v = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=H, params={"part": "snippet,statistics", "id": ",".join(ids)}, timeout=30).json().get("items", [])
-    vs = sorted([(int(x["statistics"].get("viewCount", 0)), x["snippet"]["channelTitle"], x["snippet"]["title"][:65], x["id"]) for x in v], reverse=True)
-    rows.append((sum(a for a, *_ in vs[:5]), sum(1 for a, *_ in vs if a >= 1e6), q, " ; ".join(f"{a:,} {c}: {t}" for a, c, t, i in vs[:3])))
-rows.sort(reverse=True)
-open("out/estudio.md", "w").write("\n".join(f"{a:,} | {b} | {q} | {s}" for a, b, q, s in rows)); Image.new("RGB", (10, 10)).save("out/miniaturas.jpg")
+# 21-dic: referencias reales (Wikimedia Commons) para el video del panadero del Titanic
+import os, requests, io, time
+from PIL import Image, ImageDraw
+os.makedirs("out", exist_ok=True); H = {"User-Agent": "ZonaHistoriaRef/1.0 (https://github.com/sGTA123777/zona-gta)"}
+Q = ["Charles Joughin", "RMS Titanic Southampton 1912", "RMS Olympic stern propellers", "Olympic poop deck stern", "Titanic boat deck lifeboats", "Olympic promenade deck deck chairs",
+     "Titanic lifejacket cork", "RMS Olympic starboard side", "Edwardian baker chef uniform 1910", "Titanic survivors collapsible lifeboat Carpathia"]
+out, th = [], []
+for q in Q:
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=H, params={"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 6, "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 640, "format": "json"}, timeout=60).json()
+    out.append("## " + q)
+    for p in sorted(r.get("query", {}).get("pages", {}).values(), key=lambda x: x.get("index", 9)):
+        ii = p["imageinfo"][0]; n = len(th); out.append(f"[{n}] {p['title']} | {ii.get('extmetadata', {}).get('LicenseShortName', {}).get('value')} | {ii['descriptionurl']}")
+        try: im = Image.open(io.BytesIO(requests.get(ii["thumburl"], headers=H, timeout=60).content)).convert("RGB"); im.thumbnail((380, 285))
+        except Exception as e: im = Image.new("RGB", (380, 285)); out.append(repr(e)[:80])
+        c = Image.new("RGB", (380, 285), (30, 30, 30)); c.paste(im, ((380 - im.width) // 2, (285 - im.height) // 2)); d = ImageDraw.Draw(c); d.rectangle((0, 0, 34, 16), fill=(0, 0, 0)); d.text((4, 2), str(n), fill=(255, 255, 0)); th.append(c); time.sleep(.6)
+open("out/estudio.md", "w").write("\n".join(out)); R = (len(th) + 5) // 6; S = Image.new("RGB", (6 * 380, R * 285))
+for i, t in enumerate(th): S.paste(t, (i % 6 * 380, i // 6 * 285))
+S.save("out/miniaturas.jpg", quality=88)
