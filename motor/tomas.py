@@ -52,8 +52,9 @@ for n, v in cfg["tomas"].items():
               f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
               f"[bg][fg]overlay=0:285,setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
     if modo == "ancho":   # 20-dic: cuadro 16:9 completo al centro (reducido, nítido aunque la fuente sea 720p) + fondo desenfocado
-        fh = int(1080 * h / W) // 2 * 2
-        vf = (f"split[a][b];[a]crop={W}:{h}:0:{y0},scale=1080:{fh}:flags=lanczos,{Q}[fg];"
+        aw = min(W, int(h * 16 / 9)) // 2 * 2; ax = max(0, min(W - aw, int(cx - aw / 2)))   # alto < fuente = recorta (p. ej. quitar una marca de agua)
+        fh = int(1080 * h / aw) // 2 * 2
+        vf = (f"split[a][b];[a]crop={aw}:{h}:{ax}:{y0},scale=1080:{fh}:flags=lanczos,{Q}[fg];"
               f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
               f"[bg][fg]overlay=0:{(1920 - fh) // 2},setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-filter_complex" if modo in ("panel", "ancho") else "-vf", vf,
