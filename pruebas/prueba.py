@@ -1,6 +1,4 @@
 import subprocess
-Q=["GTA Vice City Tommy can't swim drowning","GTA 5 underwater UFO submarine","GTA 6 kraken shipwreck underwater","GTA 6 scuba diving ocean floor","GTA San Andreas CJ swimming underwater"]
-for q in Q:
-    print("##",q)
-    r=subprocess.run(["yt-dlp","--flat-playlist","--print","%(id)s | %(view_count)s | %(duration)s | %(title)s",f"ytsearch10:{q}"],capture_output=True,text=True,timeout=120)
-    print(r.stdout or r.stderr[-500:])
+for v in ["D2nOcgWsG1k","QETiKEP7VVM","6wc8R7-Vo2s"]:
+    r=subprocess.run(["yt-dlp","--skip-download","--print","%(id)s | %(channel)s | %(uploader_id)s",f"https://www.youtube.com/watch?v={v}"],capture_output=True,text=True,timeout=120)
+    print(r.stdout.strip() or r.stderr[-300:])
