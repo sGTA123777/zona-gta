@@ -1,0 +1,154 @@
+{
+ "id": "76a",
+ "slug": "mar_cada_gta_kraken",
+ "formato": "lo mismo en cada GTA (formato c): el mar en Vice City, GTA 5 y GTA 6; remate kraken adelantado al inicio; narrado Orus, sin CTA, loop",
+ "texto": "En el fondo del mar de GTA 6 hay un kraken gigante enredado en un barco. En Vice City, Tommy ni sabía nadar: metía los pies al agua… y se moría. En GTA 5, lo más raro allá abajo era un ovni estrellado. Y ahora buceas junto a un pulpo más grande que un barco.",
+ "brutas": {
+  "kr": "https://github.com/sGTA123777/zona-gta/releases/download/fu-76a/kr.mp4",
+  "tv": "https://github.com/sGTA123777/zona-gta/releases/download/fu-76a/tv.mp4",
+  "uf": "https://github.com/sGTA123777/zona-gta/releases/download/fu-76a/uf.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "kr",
+   96.0,
+   960,
+   0,
+   1080,
+   3.6,
+   "",
+   "panel"
+  ],
+  "hook_b": [
+   "kr",
+   0.5,
+   960,
+   0,
+   1080,
+   3.6,
+   "",
+   "panel"
+  ],
+  "tommy": [
+   "tv",
+   19.5,
+   960,
+   0,
+   1080,
+   3.0,
+   "seguir",
+   "full"
+  ],
+  "muere": [
+   "tv",
+   32.6,
+   960,
+   0,
+   1080,
+   4.2,
+   "",
+   "full"
+  ],
+  "ufo": [
+   "uf",
+   24.0,
+   640,
+   0,
+   720,
+   4.0,
+   "",
+   "panel"
+  ],
+  "final": [
+   "kr",
+   132.0,
+   1000,
+   0,
+   1080,
+   4.5,
+   "",
+   "panel"
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "En el fondo del mar de GTA 6 hay un kraken gigante enredado en un barco.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "En Vice City, Tommy ni sabía nadar:",
+   "clip:tommy@0",
+   "hold"
+  ],
+  [
+   "metía los pies al agua… y se moría.",
+   "clip:muere@0",
+   "hold"
+  ],
+  [
+   "En GTA 5, lo más raro allá abajo era un ovni estrellado.",
+   "clip:ufo@0",
+   "hold"
+  ],
+  [
+   "Y ahora buceas junto a un pulpo más grande que un barco.",
+   "clip:final@0",
+   "punch"
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "tommy.mp4",
+  "muere.mp4",
+  "ufo.mp4",
+  "final.mp4"
+ ],
+ "kw": [
+  [
+   "Vice City",
+   "GTA VC",
+   "yellow"
+  ],
+  [
+   "GTA 5",
+   "GTA 5",
+   "yellow"
+  ],
+  [
+   "se moría",
+   "WASTED",
+   "red"
+  ],
+  [
+   "kraken",
+   "¡KRAKEN!",
+   "red"
+  ]
+ ],
+ "hits": [],
+ "senales": [],
+ "juego_vol": 0.12,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -14,
+ "whoosh_cortes": true,
+ "estilo": "viral",
+ "musica": "misterio",
+ "zooms": [],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "original": "https://github.com/sGTA123777/zona-gta/releases/download/fu-76a/kr.mp4",
+ "cierre": "sin CTA, loop",
+ "frase_nuestra": "Tommy metía los pies al agua y se moría."
+}
