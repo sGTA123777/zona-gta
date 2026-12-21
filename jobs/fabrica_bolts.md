@@ -29,11 +29,14 @@ Claude revisa y Pulines aprueba; la publicación (1 al día, entre semana) la ha
 
 ## Para ahorrar
 - Render pesado en Actions (20 máquinas) o Kaggle (`kaggle.yml`), nunca en la PC si tarda más de 5 min.
-- Reusa escenas y el personaje (`bolts_personaje.py`); modelos de Poly Haven / Sketchfab CC / Hunyuan3D, no modelar a mano.
+- Reusa escenas y el personaje (`bolts_personaje.py`); modelos de Poly Haven / Sketchfab CC0 / Hunyuan3D, no modelar a mano.
 
 ## Blender MCP (PC de Pulines)
 Si Antigravity tiene Blender MCP conectado, úsalo para DISEÑAR cada escena nueva viéndola: arma, toma captura del viewport,
 corrige y repite hasta que se vea bien (Bolts en peligro, colores vivos, nada flotando raro). Trae modelos de Poly Haven,
-Sketchfab (solo licencias CC) o Hunyuan3D desde el mismo Blender MCP.
+Sketchfab o Hunyuan3D desde el mismo Blender MCP.
+**Licencias: SOLO CC0 (dominio público), que no piden nada.** En Sketchfab filtra por licencia "CC0 Public Domain"; nada de CC-BY
+(pide dar crédito), CC-BY-NC (prohíbe uso con dinero), ND/SA ni "Standard/Editorial". Poly Haven siempre es CC0.
+Anota en el guion (`modelos`) el link y la licencia de cada modelo usado.
 Cuando la escena esté bien, pásala a `motor/animar/escena_<tema>.py` (misma estructura que `escena_oceano.py`) para que
 el render final lo hagan Actions/Kaggle. No renderices el video completo en la PC.
