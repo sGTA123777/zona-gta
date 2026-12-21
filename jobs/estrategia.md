@@ -1,3 +1,5 @@
+> **21-dic: leer primero jobs/CONTINUAR_AQUI.md (rama main). Ahí está lo más nuevo; esto quedó en parte viejo.**
+
 # Estrategia para ganar dinero con los dos canales (20-dic-2026)
 Leer al empezar cualquier trabajo de ZONA GTA o de Professor Bolts. Escrito en la cuenta temporal; vale también para la cuenta de San.
 

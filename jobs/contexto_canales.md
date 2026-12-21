@@ -1,3 +1,5 @@
+> **21-dic: leer primero jobs/CONTINUAR_AQUI.md (rama main). Ahí está lo más nuevo; esto quedó en parte viejo.**
+
 # Contexto de los canales (copiado de la cuenta de San, 20-dic-2026)
 
 Pulines pasó todo a la cuenta nueva de Claude. La cuenta de San llegó al límite semanal (se restablece el 23-dic) y ya no debe hacer nada.

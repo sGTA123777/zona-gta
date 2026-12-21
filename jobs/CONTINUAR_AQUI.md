@@ -1,0 +1,42 @@
+# CONTINUAR AQUÍ: lo que se hizo en la cuenta temporal (20 al 23-dic-2026)
+**Claude de la otra cuenta (San): lee esto primero.** Manda sobre lo que digan contexto_canales.md, estrategia.md y fabrica_bolts.md si se contradicen. Al terminar cada sesión, agrega una línea en la bitácora del final.
+Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
+
+## Lo que manda Pulines
+- Nada se publica sin su "sí". No cambiar la programación diaria sin aprobación.
+- Meta: ganar dinero con Shorts lo antes posible. Quiere que Claude haga todo y gaste POCOS tokens (Actions, Kaggle, Gemini, Freesound).
+- No usar voces de personas reales. Modelos 3D: propios o CC0/dominio público, hechos con referencias reales. Hunyuan3D se ve "raro": no usarlo.
+- No le gustan nombres, comentarios ni textos que suenen a "IA". Content Rewards: no lo quiere.
+- No hacer esperas largas sin avisar ni pedirle muchas decisiones: UNA propuesta, no tres.
+
+## 1. Zona Historia (canal nuevo; PRIORIDAD)
+- Decisión 21-dic: historias reales animadas en 3D, en español, 1:30-2:00, suspenso cada ~3 s, datos en pantalla, subtítulo palabra por palabra. Referencia: Visión Sports (TikTok). Nombre elegido: **Zona Historia** (inglés: History Zone).
+- Regla suya: "todo en este tipo de videos tiene que ser real". Primero fotos y testimonios, después modelar.
+- Rama **agente/bolts**. Leer `jobs/zona_historia.md` (datos verificados, fuentes, qué es dudoso). Imágenes: `jobs/zona_historia/`.
+- Código en motor/animar: comic3d.py (motor), estilo_zh.py (2D), joughin.py, barco_real.py, muestra2.py + muestra2_comp.py.
+- Video 1: Charles Joughin, panadero del Titanic. **Estado: 4 escenas enviadas el 21-dic, esperando que apruebe el estilo.** El guion, la animación y la voz NO están hechos.
+- Después: Violet Jessop, Tsutomu Yamaguchi. Demanda medida (Shorts, último año): Titanic animado 114M entre los 5 mejores; Yamaguchi en español 13M; Titanic animado en español solo ~85 mil (hueco).
+- Falta que Pulines cree el canal y lo conecte a vidIQ o Buffer. Se le prometió un logo (no hecho).
+
+## 2. Professor Bolts (canal 3D en inglés)
+- Conectado en Buffer como "cuenta2". Un video publicado (elevador, U7sDWcHj1Pk), con muy pocas vistas.
+- Océano (oceano): terminado, CANCELADO por él y borrado de Buffer. No subirlo.
+- Titanic viejo (corto5-titanic3, escena_titanic.py, guion8): rechazado por la calidad de los modelos. No subirlo.
+- La fábrica de `jobs/fabrica_bolts.md` queda en pausa; ahora la idea es Zona Historia. El español "Profe Tuercas" no se creó.
+
+## 3. ZONA GTA
+- Shorts 2 pm y 5 pm. Receta: jobs/receta_tarea.md y jobs/receta_short.md; el estado real está en jobs/historial.json y los commits.
+- Arreglado aquí: audio limpio (mix4/make4/hacer), encuadre "ancho" y 9º valor para aclarar tomas, revisar.py ya no compara contra videos de más de 75 s.
+- 76a (kraken) publicado el 21-dic 9:00: o6GmsvfukIo. Lo posterior lo registran sus propias tareas en historial.json.
+- Las tareas de la cuenta temporal se apagan el 23-dic. **En San hay que comprobar que las de 2 pm (11:31) y 5 pm (3:31) estén encendidas, y que no corran las dos cuentas a la vez.**
+
+## 4. Cómo se usa
+- Investigar (el sandbox no abre YouTube ni Wikimedia): en agente/bolts, editar motor/animar/canales.py y poner "<etiqueta>\ncanales\n# nota" en jobs/estudio.txt -> release estudio-<etiqueta>.
+- Video 3D: jobs/corto5.txt ("<etiqueta> <guion> es") -> release corto5-<etiqueta>. Rehacer partes: jobs/corto5_reusar.txt + jobs/corto5_partes.txt. Si el archivo no cambia, no arranca.
+- Buffer: clipping/buffer/orden.txt ("programar <json> --cuenta2" o "borrar <archivo> --cuenta2"); resultado en clipping/buffer/resultado2.md.
+- Releases: bajar con gh api .../releases/assets/<id> y "Accept: application/octet-stream"; gh release download falla.
+- Límites: vidIQ gratis 3 subidas de YouTube al día y casi sin créditos; la llave gratis de Gemini no hace imagen ni video; ElevenLabs gratis 10,000 caracteres.
+- PC: Blender 5.3 + Blender MCP (localhost:9876), Python en F:. Antigravity sin cuota hasta ~25-dic. Jules se sugirió, no está confirmado.
+
+## Bitácora
+- 21-dic 14:48: estilo de Zona Historia rehecho con fotos reales; esperando respuesta.

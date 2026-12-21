@@ -1,3 +1,5 @@
+> Contexto general de los canales: jobs/CONTINUAR_AQUI.md (rama main).
+
 # Receta corta de las tareas de 2 pm y 5 pm. Leer SOLO esto.
 Versión compacta del 17-dic-2026 (misma regla que antes, sin historia). Si dudas de un detalle: grep en jobs/receta_short.md, no la leas completa.
 
