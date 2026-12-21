@@ -36,7 +36,12 @@ def hunyuan(img, nombre):
                 shutil.copy(g, f"out/{nombre}.glb"); return f"out/{nombre}.glb"
         except Exception as e: print("falló", sp, repr(e)[:300])
 if "--render" not in sys.argv:
-    t = foto("RMS Titanic 1912 ship photograph", "foto_titanic"); i = foto("iceberg Antarctica", "foto_iceberg")
+    def directa(archivo, nombre):
+        r = requests.get(f"https://commons.wikimedia.org/wiki/Special:FilePath/{archivo}?width=1024", headers=H, timeout=60)
+        print("FOTO", nombre, r.status_code, len(r.content), r.headers.get("content-type"))
+        if r.ok and "image" in r.headers.get("content-type", ""): open(f"out/{nombre}.jpg", "wb").write(r.content); return f"out/{nombre}.jpg"
+    t = directa("RMS_Titanic_3.jpg", "foto_titanic") or foto("RMS Titanic 1912", "foto_titanic")
+    i = directa("Iceberg_in_the_Arctic_with_its_underside_exposed.jpg", "foto_iceberg") or foto("iceberg", "foto_iceberg")
     if t: hunyuan(t, "titanic")
     if i: hunyuan(i, "iceberg")
     hdr = requests.get("https://api.polyhaven.com/files/moonless_golf", timeout=60).json()["hdri"]["2k"]["hdr"]["url"]
