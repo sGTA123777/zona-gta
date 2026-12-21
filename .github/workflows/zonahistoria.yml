@@ -1,0 +1,84 @@
+name: zonahistoria
+# Video completo de Zona Historia. jobs/zh.txt: "<etiqueta> <guion.json> <escena.py>"  -> release zh-<etiqueta>
+# Para rehacer solo unas partes: jobs/zh_reusar.txt = id de la corrida anterior; jobs/zh_partes.txt = "3,4,7" (vacío = solo rehace el montaje).
+on:
+  push: {branches: ['**'], paths: ['jobs/zh.txt']}
+  workflow_dispatch:
+permissions: {contents: write, actions: read}
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    outputs: {total: '${{ steps.t.outputs.total }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null
+      - id: prev
+        run: echo "run=$(cat jobs/zh_reusar.txt 2>/dev/null | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+      - if: steps.prev.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with: {name: voz, path: out/, run-id: '${{ steps.prev.outputs.run }}', github-token: '${{ github.token }}'}
+      - if: steps.prev.outputs.run == ''
+        env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
+        run: |
+          pip install -q requests faster-whisper numpy
+          export GUION=motor/animar/$(cut -d' ' -f2 jobs/zh.txt)
+          python motor/animar/voz.py && python motor/animar/alinear.py out
+          python3 - <<'P'
+          import json, subprocess
+          a = json.load(open("out/alineado.json")); d = a["cortes"][-1]; I = a["cortes"][:-1]; I[0] = 0.0
+          json.dump({"inicios": I, "total": round(d + .12, 3), "palabras": a["palabras"]}, open("out/tiempos.json", "w")); print("duración", d, I)
+          P
+      - id: t
+        run: echo "total=$(python3 -c "import json;print(json.load(open('out/tiempos.json'))['total'])")" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: {name: voz, path: out/}
+  render:
+    needs: voz
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        with: {name: voz, path: out/}
+      - id: reuso
+        run: |
+          P=$(cat jobs/zh_partes.txt 2>/dev/null | tr -d '[:space:]'); R=$(cat jobs/zh_reusar.txt 2>/dev/null | tr -d '[:space:]')
+          if [ -n "$R" ] && ! echo ",$P," | grep -q ",${{ matrix.parte }},"; then echo "reusar=$R" >> $GITHUB_OUTPUT; fi
+      - if: steps.reuso.outputs.reusar != ''
+        uses: actions/download-artifact@v4
+        with: {name: 'f${{ matrix.parte }}', path: frames/, run-id: '${{ steps.reuso.outputs.reusar }}', github-token: '${{ github.token }}'}
+      - if: steps.reuso.outputs.reusar == ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null
+          pip install -q bpy==5.3.1 pillow numpy opencv-python-headless
+          N=$(python3 -c "print(int(${{ needs.voz.outputs.total }}*24)+1)"); A=$(( N * ${{ matrix.parte }} / 20 )); B=$(( N * (${{ matrix.parte }} + 1) / 20 - 1 )); echo "cuadros $A-$B"
+          for intento in 1 2 3 4 5; do
+            H=$(ls frames/f_*.jpg 2>/dev/null | sed 's/.*f_0*//;s/.jpg//' | sort -n | tail -1); [ -n "$H" ] && A2=$((H + 1)) || A2=$A
+            [ $A2 -gt $B ] && break
+            A=$A2 B=$B OUT=frames python motor/animar/$(cut -d' ' -f3 jobs/zh.txt) > log.txt 2>&1 || echo "intento $intento cayó en $A2"
+            grep -E "^[A-Za-z]*Error|line " log.txt | tail -4
+          done
+          test $(ls frames | wc -l) -ge $((B - A + 1))
+      - uses: actions/upload-artifact@v4
+        with: {name: 'f${{ matrix.parte }}', path: frames/}
+  final:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null && pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: voz, path: out/}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'f*', path: frames/, merge-multiple: true}
+      - env: {FREESOUND_API_KEY: '${{ secrets.FREESOUND_API_KEY }}'}
+        run: G=motor/animar/$(cut -d' ' -f2 jobs/zh.txt); python3 motor/animar/musica_zh.py /tmp/musica.wav && python3 motor/animar/final_zh.py $G video.mp4
+      - env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
+        run: TEMA="$(python3 -c "import json;print(json.load(open('motor/animar/$(cut -d' ' -f2 jobs/zh.txt)'))['titulo'])") (historia real animada, estilo cómic)" timeout 900 python3 motor/animar/revisar_video.py video.mp4 revision.md || true
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          T=zh-$(cut -d' ' -f1 jobs/zh.txt); [ -f revision.md ] || echo "Gemini no respondió" > revision.md
+          gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create $T video.mp4 out/voz.wav out/tiempos.json sonidos.json revision.md -t "$T" -n "Zona Historia" -R ${{ github.repository }}

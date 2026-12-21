@@ -1,11 +1,11 @@
 # Charles Joughin (33 años en 1912), según su foto: delgado, pelo oscuro corto, bigote fino, orejas visibles. Filipina blanca y chaleco de corcho (foto del chaleco real).
 from comic3d import *
-PIEL = ("efb48e", "d18d68", "8f5548"); BLA = ("f1eee6", "c6cad8", "7a819f"); PEL = ("3a2a26", "261a1a", "150e11"); LONA = ("e9d9b4", "c9b081", "866f58"); PAN = ("39405a", "272c42", "161928")
+PIEL = ("efb48e", "d18d68", "8f5548"); BLA = ("f1eee6", "c6cad8", "7a819f"); PEL = ("3a2a26", "261a1a", "150e11"); LONA = ("e9d9b4", "c9b081", "866f58"); PIEL_ACT = PIEL; PAN = ("39405a", "272c42", "161928")
 def bloque(c, r, m, padre, g=.005, rot=(0, 0, 0), bis=.012):
     bpy.ops.mesh.primitive_cube_add(location=c, rotation=rot); o = bpy.context.object; o.scale = r; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     b = o.modifiers.new("b", 'BEVEL'); b.width = bis; b.segments = 3; o.data.materials.append(m); bpy.ops.object.shade_smooth(); linea(o, g); o.parent = padre; return o
 def cabeza(z, k, gesto="serio", mira=0.0, pelo=PEL, bigote=True, y0=0.0):
-    piel, pel, p = tono(*PIEL), tono(*pelo), k["padre"]; Y = lambda y: y + y0
+    piel, pel, p = tono(*PIEL_ACT), tono(*pelo), k["padre"]; Y = lambda y: y + y0
     fundir([eli((0, Y(.012), z + .045), (.088, .108, .098)), eli((0, Y(-.03), z - .03), (.074, .078, .08)), eli((0, Y(-.052), z - .092), (.04, .04, .032)), eli((-.045, Y(-.02), z - .062), (.032, .05, .036)), eli((.045, Y(-.02), z - .062), (.032, .05, .036)),
             eli((-.047, Y(-.074), z - .012), (.026, .026, .022)), eli((.047, Y(-.074), z - .012), (.026, .026, .022)), eli((0, Y(-.082), z + .042), (.062, .024, .014)),
             cap((0, Y(-.1), z + .03), (0, Y(-.124), z - .016), .0095, .0145), eli((-.0125, Y(-.113), z - .02), .0095), eli((.0125, Y(-.113), z - .02), .0095),
@@ -24,7 +24,7 @@ def mano(c, d, pul, k, abre=False):
     c, d, p = V(c), V(d).normalized(), V(pul).normalized(); n = d.cross(p).normalized(); q = [eli(c, (.032, .032, .032)), eli(c + d * .012, .031)]
     for i in range(4):
         b = c + d * .026 + p * (.0235 - .0158 * i); m = b + d * .03 + n * (.004 if abre else .01); f = m + (d * .024 + n * .004 if abre else -d * .004 + n * .027); q.append(tubo([tuple(b), tuple(m), tuple(f)], [.0112, .0105, .0092]))
-    q.append(tubo([tuple(c + p * .022), tuple(c + p * .044 + n * .014 + d * .008), tuple(c + p * .042 + d * .024 + n * .026)], [.0132, .0118, .0095])); fundir(q, tono(*PIEL), vox=.0045, suave=2, g=.0038, **k)
+    q.append(tubo([tuple(c + p * .022), tuple(c + p * .044 + n * .014 + d * .008), tuple(c + p * .042 + d * .024 + n * .026)], [.0132, .0118, .0095])); fundir(q, tono(*PIEL_ACT), vox=.0045, suave=2, g=.0038, **k)
 def joughin(m1, m2, c1, c2, padre=None, gesto="serio", mira=0., dedos=((0, -1, 0), (0, -1, 0)), pulg=((0, 0, 1), (0, 0, 1)), abre=False, piernas=((.09, .02, .44), (.1, .04, .07), (-.09, -.02, .44), (-.1, .0, .07)), cab=(0, 0)):
     """m = muñecas, c = codos (izq = x negativa primero). Mide 1.72."""
     k = dict(padre=padre); bla, pan, lona = tono(*BLA), tono(*PAN), tono(*LONA)

@@ -2,8 +2,9 @@
 # El borde blanco tipo calcomanía y el fondo 2D se ponen después, en 2D (ver estilo_zh.py).
 import bpy, math
 from mathutils import Vector as V
+_m = {}
 def escena(w, h, muestras=16):
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; _m.clear()
     s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = muestras
     s.render.resolution_x, s.render.resolution_y = w, h; s.render.film_transparent = True
     s.view_settings.view_transform = 'Standard'; s.render.image_settings.file_format = 'PNG'; s.render.image_settings.color_mode = 'RGBA'
@@ -11,7 +12,6 @@ def escena(w, h, muestras=16):
     return s
 def lin(c): return tuple((x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4) for x in c)
 def hx(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
-_m = {}
 def tono(luz, medio=None, sombra=None, c1=0.10, c2=0.42):
     k = (luz, medio, sombra)
     if k in _m: return _m[k]
@@ -39,12 +39,13 @@ def tubo(pts, rs):
     r = []
     for i in range(len(pts) - 1): r += cap(pts[i], pts[i + 1], rs[i], rs[i + 1])
     return r
+FINO = 1.0
 def fundir(piezas, mat, vox=0.012, suave=6, g=0.006, padre=None):
     """Une las piezas en UNA malla orgánica."""
     P = [o for p in piezas for o in p]; bpy.ops.object.select_all(action='DESELECT')
     for o in P: o.select_set(True)
     bpy.context.view_layer.objects.active = P[0]; bpy.ops.object.join(); o = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    a = o.modifiers.new("r", 'REMESH'); a.mode = 'VOXEL'; a.voxel_size = vox; a.use_smooth_shade = True
+    a = o.modifiers.new("r", 'REMESH'); a.mode = 'VOXEL'; a.voxel_size = vox * FINO; a.use_smooth_shade = True
     if suave: b = o.modifiers.new("s", 'SMOOTH'); b.iterations = suave; b.factor = 0.5
     o.data.materials.clear(); o.data.materials.append(mat); linea(o, g); o.parent = padre; return o
 def solo(pieza, mat, g=0.0, padre=None):
