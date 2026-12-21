@@ -40,3 +40,9 @@ Sketchfab o Hunyuan3D desde el mismo Blender MCP.
 Anota en el guion (`modelos`) el link y la licencia de cada modelo usado.
 Cuando la escena esté bien, pásala a `motor/animar/escena_<tema>.py` (misma estructura que `escena_oceano.py`) para que
 el render final lo hagan Actions/Kaggle. No renderices el video completo en la PC.
+
+## Para que la cuota de Antigravity alcance (Pulines tiene Google AI Plus)
+- Usa modelos Medium o Flash; "High" solo si algo no sale con Medium.
+- Blender MCP: máximo 3-4 capturas por escena (una al armar, una al corregir, una final). Nada de revisar cuadro por cuadro.
+- Una conversación nueva por video. No pegues logs largos: lee solo el final de los errores.
+- Render, voz y revisión van en Actions/Kaggle (no gastan cuota).
