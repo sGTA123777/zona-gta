@@ -73,7 +73,8 @@ for n, v in cfg["tomas"].items():
         nit = float(np.abs(a - u).mean() / (a.std() + 1e-6) * 100)
     except Exception:
         nit = -1
-    malo = (H < 1080 and not (modo == "ancho" and H >= 720)) or h < 700 or (0 <= nit < 2.4 and modo != "ancho")
+    if modo == "ancho": malo = W < 1000 or h < 540   # se ve reducido (ancho ≤ fuente): nítido aunque la fuente sea 720p
+    else: malo = H < 1080 or h < 700 or (0 <= nit < 2.4)
     print(f"{'BORROSO' if malo else 'ok'} {n}: fuente {W}x{H}, recorte alto {h}, nitidez {nit:.1f} (min 2.4)")
     if malo: BORR.append(n)
 if BORR: print("REEMPLAZAR estas tomas (buscar clip 1080p+ o recortar menos):", " ".join(BORR))
