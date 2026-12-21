@@ -171,10 +171,13 @@ def popa(modo):
             a = math.sin(t * 9) * .5 + .5; kw.update(md=(.09 - .03 * a, -.24, 1.12 + .05 * a), cd=(.8, .1, -.8), dd=((-.8, -.2, .3), (0, -.3, 1)))
             kw["mi"] = K(u, (.0, (-.2, .3, 1.25)), (.3, (-.42, .04, zb + .42 * sl)))
             p.pose(pos=(K(u, (0, -.5), (.3, 0.)), K(u, (0, .3), (.28, -.09)), K(u, (0, .35), (.18, .4), (.34, 0))), cab=(12 * ss(u, .35, .5), 4 * r, 0), cejas=.8, ojos=(0, -1), parp=pr, **kw)
-        else: p.pose(pos=(0, -.09, 0), tr=(-3 + 2 * r, 4, 0), cab=(K(u, (0, 0), (.45, 14)) if modo != "loop" else 0, -3 * r, K(u, (0, -22), (.4, 14), (1, 4)) if modo != "loop" else -22), cejas=1.1, ojos=(K(u, (0, -1), (.4, 1), (1, 0)), 0), boca=1.6 + r * .5, parp=pr, **kw)
+        else:
+            sl_ = K(u, (.2, 0.), (.29, 1.), (.42, 1.), (.56, 0.)) if modo == "gancho" else 0.; pat = math.sin(t * 24) * sl_
+            if sl_: kw.update(pi=(-.02 + .1 * pat, -.12 - .16 * pat, .02), pd=(.26 - .1 * pat, -.12 + .16 * pat, -.1), pie=(20 * pat, -20 * pat))
+            p.pose(pos=(.1 * sl_, -.09 - .03 * sl_, -.2 * sl_), tr=(-3 + 2 * r, 4 + 10 * sl_, 0), cab=(K(u, (0, 0), (.45, 14)) if modo != "loop" else 0, -3 * r, K(u, (0, -22), (.4, 14), (1, 4)) if modo != "loop" else -22), cejas=1.1, ojos=(K(u, (0, -1), (.4, 1), (1, 0)), 0), boca=1.6 + r * .5, parp=pr, **kw)
         q = ren(p.n); pegar(f, fijo, 0); pegar(f, q, 5)
         z, dx, dy = 1.02, 0, 0
-        if modo == "gancho": sube = K(u, (0, 1790), (1, 1560)); z = K(u, (0, 1.42), (.18, 1.03), (1, 1.13)); dx, dy = temblor(t, 5)
+        if modo == "gancho": sube = K(u, (0, 1790), (.18, 1640), (1, 1190)); z = K(u, (0, 1.42), (.11, 1.0), (.2, 1.02), (.3, 1.2), (.5, 1.2), (1, 1.08)); dx, dy = temblor(t, 6 + 12 * ss(u, .19, .26) * (1 - ss(u, .3, .45)))
         elif modo == "hunde": sube = K(u, (0, 1500), (.5, 1000), (.8, 860), (1, 850)); dx, dy = temblor(t, 7 * (1 - ss(u, .5, .8))); z = 1.06
         elif modo == "loop": sube = 1790; z = K(u, (0, 1.0), (1, 1.42)); dx, dy = temblor(t, 5)
         else: sube = 1860; z = K(u, (0, 1.02), (1, 1.12)); dx, dy = temblor(t, 3)
@@ -236,11 +239,11 @@ def botes(modo):
     if modo != "vacio":
         for i, (x, y) in enumerate(((-.3, 1.9), (.28, 1.5), (-.28, .95), (.3, .45), (-.1, -.15))):
             e = extra(i * 2 if i != 3 else 5, falda=False, abrigo=False, chaleco=True); e.pose(pos=(1.28 + x, 1.05 + y - .9, -.62), yaw=random.Random(i).uniform(-70, 20), cejas=1, mi=(-.12, -.22, 1.05), md=(.12, -.22, 1.05)); sin_piernas(e); e.y0 = e.n.location.z; G.append(e)
-    m = extra(0, chaleco=False) if modo == "avienta" else None; ofi = [extra(k, chaleco=False, gorro="gorra", saco=("2f3a5e", "20284a", "111630")) for k in ((1, 3) if modo == "avienta" else ())]
+    DM = [extra(k, chaleco=False) for k in ((0, 6) if modo == "avienta" else ())]; m = DM[0] if DM else None; ofi = [extra(k, chaleco=False, gorro="gorra", saco=("2f3a5e", "20284a", "111630")) for k in ((1, 3) if modo == "avienta" else ())]
     cu = nodo(); [solo([cap((1.28, y, .25 if modo != "vacio" else -1.5), (1.43, y, 2.4), .014)[0]], tono("d8c49a", "a8946e", "6a5c48"), .004, cu) for y in (-.9, 3.0)]
     cl = (-.15, -5.1, 1.65) if modo != "vacio" else (-1.0, -5.0, 1.6); camara(s, cl, (.25, 0, 1.0) if modo != "vacio" else (.1, 0, 1.05), 38, -2); hz = horizonte(); fijo = ren(n); base = mar(noche(hz, 4), hz, MA, MB); ma = p.n
     def cuadro(u, t, D):
-        f = base.copy(); brillos(f, hz, 50, 3, t=t); pr = 1. if (t % 2.4) < .1 else 0; baja = 0
+        f = base.copy(); brillos(f, hz, 50, 3, t=t); pr = 1. if (t % 2.4) < .1 else 0; baja = 0; m = DM[int(t / 1.9) % 2] if DM else None
         if modo == "avienta":
             c = (t % 1.9) / 1.9 if D > 3.2 else u; k = ss(c, .34, .5); v = max(0, (c - .46) / .36); X0 = p_x = -.62
             p.pose(pos=(X0, .1, 0), yaw=70, tr=(-8 + 30 * k, 0, 0), mi=K(k, (0, (-.16, -.38, 1.05)), (1, (-.2, -.5, 1.5))), md=K(k, (0, (.16, -.38, 1.05)), (1, (.2, -.5, 1.5))), pi=(-.1, -.28 * k, .08), pd=(.1, .2, .08), cejas=.2, boca=1.5, cab=(-8, 0, 0))
@@ -281,7 +284,7 @@ def sillas():
         T = 1.15; i = int(t / T); c_ = (t % T) / T; f = base.copy(); brillos(f, hz, 50, 1, t=t); pegar(f, fijo, 0, tinte=(.9, .93, 1.0)); k = ss(c_, .30, .5); up = ss(c_, .0, .28); z = K(c_, (0, 1.0), (.28, 1.62), (.36, 1.62), (.5, 1.35), (1, 1.0)); fy = K(c_, (0, -.35), (.28, -.18), (.5, -.62), (1, -.35))
         p.pose(pos=(.35, 0, 0), yaw=72, tr=(K(c_, (0, 22), (.28, -10), (.5, 24), (1, 22)), 0, 0), mi=(-.24, fy, z), md=(.24, fy, z), ci=(-.8, .2, -.5), cd=(.8, .2, -.5), pi=(-.1, -.26, .08), pd=(.1, .2, .1), cejas=.4, boca=1.6, cab=(-6, 0, 0)); M = p.n.matrix_basis
         bpy.context.view_layer.update(); M = p.n.matrix_world.copy(); v = max(0., (c_ - .44) / .56)
-        if v <= 0: c.matrix_world = M @ Mx.Translation((0, fy - .16, z + .06)) @ Mx.Rotation(math.radians(K(c_, (0, 50), (.28, -8), (.44, 25))), 4, 'X')
+        if v <= 0: c.matrix_world = M @ Mx.Translation((0, fy - .3, z + .13)) @ Mx.Rotation(math.radians(K(c_, (0, 50), (.28, -8), (.44, 25))), 4, 'X')
         else: c.matrix_world = M @ Mx.Translation((0, -.8 - 3.4 * v, 1.55 + .9 * v - 3.6 * v * v)) @ Mx.Rotation(math.radians(25 + 250 * v), 4, 'X')
         q = ren(p.n, c) if v < .28 else ren(p.n); sombra(f, px((.35, 0, 0)), 200); pegar(f, q, 5); f = cam2d(f, 1.03 + .06 * u, *temblor(t, 3 * (v > 0) * (1 - min(1, v * 3)))); vineta(f, .4)
         return letra(f, f"{min(50, int(50 * min(1, max(0, (u - .3) / .55)) ** 1.3)) if u > .3 else 1} SILLAS", 130, 130, AM, (u - .28) * 8)
@@ -336,6 +339,7 @@ def gente():
         pegar(f, ren(*[p.n for p in P], j.n), 4); q_ = temblor(t, 5 + 8 * k * (1 - ss(u, .8, 1))); f = cam2d(f, 1.12 + .22 * k, q_[0] - 230 * k, q_[1], g=-3 - 13 * k); vineta(f, .45); return f
     return cuadro
 def agua(modo):
+    q0 = np.random.default_rng(3); HIELO = sum(cv2.resize(q0.random((a * 2, a)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR) * b for a, b in ((14, .16), (40, .1), (120, .06)))
     p = J1(gesto="serio"); limpia(); cel((58, 0, 45)); camara(bpy.context.scene, (0, -2.75, 1.62) if modo == "frio" else (0, -4.6, 1.7), (0, 0, 1.36) if modo == "frio" else (0, 0, 1.3), 50, 0); wl = 860 if modo == "frio" else 900; N = noche(wl, 5); est = estrellas(np.zeros((H, W, 3), np.float32), 420, .5, 8)
     def cuadro(u, t, D):
         s = math.sin(t * 5.2); tr = math.sin(t * 46) * .5; bob = .03 * math.sin(t * 2.1); al = K(u, (.15, 0), (1, 1)) if modo == "horas" else 0
@@ -348,8 +352,10 @@ def agua(modo):
         if modo == "frio":
             X, Y = px((0, -.12, 1.49 + bob)); e = (t % 1.5) / 1.5
             for k in range(5): c_ = np.zeros((H, W, 3), np.float32); cv2.circle(c_, (int(X + 90 * e + 26 * k * e), int(Y - 60 * e - 13 * k)), int(16 + 38 * e), (90, 84, 76), -1); f += cv2.GaussianBlur(c_, (0, 0), 14) * (1 - e) * .55
-        f = cam2d(f, K(u, (0, 1.0), (1, 1.14)) if modo == "frio" else 1.02 + .1 * u, c=(540, 780)); vineta(f, .45)
-        if modo == "frio": f = letra(f, "-2 °C", 130, 170, AZ, (u - .1) * 8)
+        cer = modo == "frio" and u > .5
+        f = cam2d(f, (1.0 + .16 * u if not cer else 1.75 + .25 * (u - .5)) if modo == "frio" else 1.02 + .1 * u, 0, 40 if cer else 0, c=(540, 780)); vineta(f, .45)
+        if cer: e = ss(u, .5, 1.); y_, x_ = np.mgrid[0:H, 0:W].astype(np.float32); d_ = np.maximum(np.abs(x_ / W - .5) * 2, np.abs(y_ / H - .5) * 2) + HIELO; m_ = (np.clip((d_ - 1.12 + .3 * e) / .16, 0, 1) * .85)[..., None]; f = f * (1 - m_) + np.float32((255, 240, 222)) * m_
+        if modo == "frio": f = letra(f, "-2 °C", 130, 170, AZ, (u - .1) * 8) if u < .5 else letra(f, "30 MINUTOS", 130, 136, RO, (u - .62) * 8)
         else: mi = int(130 * ss(u, .08, .92)); f = letra(f, f"{mi // 60}:{mi % 60:02d} h", 130, 170, AZ, 1); f = letra(f, "SEGÚN ÉL", 330, 70, BL, (u - .35) * 7)
         return f
     return cuadro
@@ -367,13 +373,13 @@ def bote_lejos():
         p.pose(pos=(.1, -9.6 + .5 * u, -1.05 + .02 * math.sin(t * 2)), yaw=176, mi=(-.42, -.35, 1.25 + .06 * math.sin(t * 5)), md=(.42, -.35, 1.25 - .06 * math.sin(t * 5))); q = ren(p.n); Aq = px((.1, -9.6 + .5 * u, .06))[1]; f = flota(f, q, Aq, t, hz); f = cam2d(f, K(u, (0, 1.0), (1, 1.12)), c=(540, 760)); vineta(f, .4); return letra(f, "AMANECE", 130, 120, AM, (u - .05) * 8)
     return cuadro
 def bote_cerca(modo):
-    n = nodo((3.7, .3, .18)); volteado(n); loc = lambda o, y, P: tuple(Mx.Rotation(math.radians(-y), 3, 'Z') @ (V(P) - V(o))); P = hombres(n, 4, 1.3) if modo == "empuja" else hombres(n, 3, 1.3); co = Persona(saco=("f1eee6", "c6cad8", "7a819f"), chaleco=True, pelo=("6a4a30", "4a3222", "2a1c16"), piel=("f6c6a4", "d99f7e", "966050"), bigote=False, gorro=None); p = J1(); limpia(); cel((58, 0, 40)); camara(bpy.context.scene, (-.1, -5.4, 1.5), (.2, 0, .95), 40 if modo == "empuja" else 50); hz = horizonte(); base = degradado(W, H, [(a if a < .5 else hz / H if a < 1 else 1, c) for a, c in ALBA]); mar(base, hz, MC, MD)
+    n = nodo((3.7, .3, .18)); volteado(n); loc = lambda o, y, P: tuple(Mx.Rotation(math.radians(-y), 3, 'Z') @ (V(P) - V(o))); P = hombres(n, 4, 1.3) if modo == "empuja" else hombres(n, 3, 1.3); co = Persona(saco=("f1eee6", "c6cad8", "7a819f"), chaleco=True, pelo=("6a4a30", "4a3222", "2a1c16"), piel=("f6c6a4", "d99f7e", "966050"), bigote=False, gorro=None); p = J1(); limpia(); cel((58, 0, 40)); camara(bpy.context.scene, (-.4 if modo == "empuja" else -.1, -5.4, 1.5), (-.12 if modo == "empuja" else .2, 0, .95), 42 if modo == "empuja" else 50); hz = horizonte(); base = degradado(W, H, [(a if a < .5 else hz / H if a < 1 else 1, c) for a, c in ALBA]); mar(base, hz, MC, MD)
     def cuadro(u, t, D):
         f = base.copy(); brillos(f, hz, 100, 9, BR, t); b = .015 * math.sin(t * 1.6)
         for i, q in enumerate(P[1:] if modo == "empuja" else P): q.pose(pos=(1.25 + .62 * i, .55 + .15 * (i % 2), .5 + b), yaw=-30 + 20 * i, cejas=.9, mi=(-.12, -.2, 1.1), md=(.12, -.2, 1.12), tr=(4 * math.sin(t + i), 0, 0))
         if modo == "empuja":
-            k = K(u, (.42, 0.), (.52, 1.), (.7, 1.), (.9, 0.)); g = K(u, (0, 0.), (.35, 1.), (.5, 1.), (.62, -.9)); a = P[0]; o = (.68, .22, .4 + b); a.pose(pos=o, yaw=-62, cad=(0, 0, -.42), tr=(34 + 12 * k, 0, 0), mi=K(k, (0, (-.2, -.4, .85)), (1, loc(o, -62, (.24, .06, .84)))), md=K(k, (0, (.2, -.4, .85)), (1, loc(o, -62, (.27, -.16, .84)))), pi=(-.16, -.05, .1), pd=(.16, .1, .1), cejas=-1.2, boca=2.5, cab=(-10, 0, 0))
-            x = -.2 + .2 * max(0, g) - .3 * ss(u, .5, .72) + 0 * g - .25 * ss(u, .5, .7); z = -1.02 + .24 * max(0, g) - .2 * ss(u, .5, .62) + .16 * ss(u, .72, .95); p.pose(pos=(x, -.12, z), rot=(0, 10 * g - 16 * ss(u, .48, .62) * (1 - ss(u, .75, .95)), 62), mi=K(g, (0, (-.3, -.35, 1.2)), (1, (-.18, -.52, 1.42))), md=K(g, (0, (.3, -.35, 1.2)), (1, (.18, -.52, 1.42))), cejas=1.3, boca=2.4)
+            k = K(u, (.36, 0.), (.47, 1.), (.72, 1.), (.92, 0.)); g = K(u, (0, 0.), (.35, 1.), (.5, 1.), (.62, -.9)); a = P[0]; o = (.68, .22, .4 + b); a.pose(pos=o, yaw=-62, cad=(0, 0, -.42), tr=(34 + 12 * k, 0, 0), mi=K(k, (0, (-.2, -.4, .85)), (1, loc(o, -62, (.24, .06, .84)))), md=K(k, (0, (.2, -.4, .85)), (1, loc(o, -62, (.27, -.16, .84)))), pi=(-.16, -.05, .1), pd=(.16, .1, .1), cejas=-1.2, boca=2.5, cab=(-10, 0, 0))
+            x = -.2 + .2 * max(0, g) - .26 * ss(u, .47, .75) - .25 * ss(u, .5, .7); z = -1.02 + .24 * max(0, g) - .2 * ss(u, .5, .62) + .16 * ss(u, .72, .95); p.pose(pos=(x, -.12, z), rot=(0, 10 * g - 16 * ss(u, .48, .62) * (1 - ss(u, .75, .95)), 62), mi=K(g, (0, (-.3, -.35, 1.2)), (1, (-.18, -.52, 1.42))), md=K(g, (0, (.3, -.35, 1.2)), (1, (.18, -.52, 1.42))), cejas=1.3, boca=2.4)
             co.n.location = (0, 60, 0); dl = [a.n]
         else:
             k = ss(u, .28, .52); s = math.sin(t * 5) * .02; o = (.68, .22, .42 + b); j_ = (-.3, -.12, -.9 + s); M_ = V((.17, -.05, .86 + s)); co.pose(pos=o, yaw=-66, cad=(0, -.02, -.44), tr=(46, 0, 0), pi=(-.16, -.2, .1), pd=(.16, .2, .1), ri=(-.4, -1, .3), rd=(.4, -1, .3), md=(.24, -.4, .7), mi=K(k, (0, (-.18, -.35, 1.0)), (1, loc(o, -66, M_ + V((.055, .02, .03))))), di=(loc((0, 0, 0), -66, (-1, -.35, -.3)), (0, 0, 1)), cejas=.7, boca=2, cab=(-34, 0, 0))
