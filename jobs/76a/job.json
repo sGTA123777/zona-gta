@@ -17,7 +17,8 @@
    1080,
    3.6,
    "",
-   "panel"
+   "panel",
+   0.3
   ],
   "hook_b": [
    "kr",
@@ -27,7 +28,8 @@
    1080,
    3.6,
    "",
-   "panel"
+   "panel",
+   0.3
   ],
   "tommy": [
    "tv",
@@ -57,7 +59,8 @@
    600,
    4.0,
    "",
-   "ancho"
+   "ancho",
+   0.15
   ],
   "final": [
    "kr",
@@ -67,7 +70,8 @@
    1080,
    4.5,
    "",
-   "panel"
+   "panel",
+   0.3
   ]
  },
  "gancho": [
@@ -126,7 +130,11 @@
    "red"
   ]
  ],
- "hits": [],
+ "hits": [
+  "kraken",
+  "moría",
+  "pulpo"
+ ],
  "senales": [],
  "juego_vol": 0.12,
  "voz_vel": 1.0,

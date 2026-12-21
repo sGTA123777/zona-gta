@@ -44,17 +44,19 @@ for n, v in cfg["tomas"].items():
             for (k, _), xa, xb in reversed(list(zip(pts[:-1], xs_[:-1], xs_[1:]))):
                 ex = f"if(lt(t,{k + 0.5:.2f}),{xa}+({xb}-{xa})*(t-{k:.2f})/0.5,{ex})"
             xs = f"'{ex}'"
-    vf = f"crop={w}:{h}:{xs}:{y0},scale=1080:1920:flags=lanczos,{Q},setsar=1,fps=30,format=yuv420p"
+    Q2 = Q
+    if len(v) > 8 and v[8]: b = float(v[8]); Q2 = f"eq=brightness={b * 0.35:.3f}:contrast={1 + b * 0.5:.3f}:saturation={1 + b * 0.6:.3f}:gamma={1 + b:.3f}," + Q   # 20-dic: 9º valor = aclarar escenas oscuras
+    vf = f"crop={w}:{h}:{xs}:{y0},scale=1080:1920:flags=lanczos,{Q2},setsar=1,fps=30,format=yuv420p"
     modo = v[7] if len(v) > 7 else ("panel" if cfg.get("panel") else "full")
     if modo == "panel":   # menos zoom: panel 4:5 nítido al centro + fondo del mismo clip desenfocado
         pw = int(h * 4 / 5) // 2 * 2; px = max(0, min(W - pw, int(cx - pw / 2)))
-        vf = (f"split[a][b];[a]crop={pw}:{h}:{px}:{y0},scale=1080:1350:flags=lanczos,{Q}[fg];"
+        vf = (f"split[a][b];[a]crop={pw}:{h}:{px}:{y0},scale=1080:1350:flags=lanczos,{Q2}[fg];"
               f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
               f"[bg][fg]overlay=0:285,setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
     if modo == "ancho":   # 20-dic: cuadro 16:9 completo al centro (reducido, nítido aunque la fuente sea 720p) + fondo desenfocado
         aw = min(W, int(h * 16 / 9)) // 2 * 2; ax = max(0, min(W - aw, int(cx - aw / 2)))   # alto < fuente = recorta (p. ej. quitar una marca de agua)
         fh = int(1080 * h / aw) // 2 * 2
-        vf = (f"split[a][b];[a]crop={aw}:{h}:{ax}:{y0},scale=1080:{fh}:flags=lanczos,{Q}[fg];"
+        vf = (f"split[a][b];[a]crop={aw}:{h}:{ax}:{y0},scale=1080:{fh}:flags=lanczos,{Q2}[fg];"
               f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
               f"[bg][fg]overlay=0:{(1920 - fh) // 2},setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-filter_complex" if modo in ("panel", "ancho") else "-vf", vf,

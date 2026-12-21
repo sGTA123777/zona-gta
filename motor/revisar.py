@@ -16,6 +16,15 @@ Responde en español, corto y concreto:
 partes = [{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open("/tmp/rev.mp4", "rb").read()).decode()}}]
 # 17-dic (ahorro): si el job trae "original" (link mp4 del viral), Gemini compara los dos en vez de que Claude mire hojas de cuadros
 orig = job.get("original")
+# 20-dic: si el "original" es un video largo (fuente cruda, no un Short), no se compara: Gemini se confundía y daba puntajes falsos
+def _dur(u):
+    try: return float(subprocess.run(f'ffprobe -v error -show_entries format=duration -of csv=p=0 "{u}"', shell=True, capture_output=True, text=True).stdout.strip())
+    except Exception: return 0.0
+if orig and _dur(orig) > 75:
+    orig = None
+    P += """
+5. PUNTAJE 0-100 de potencial viral de NUESTRO Short tal como está (gancho, ritmo, imagen, sonido, remate, loop). Da el número como "PUNTAJE: NN"
+6. LO QUE FALTA para llegar a 85+: lista corta de cambios concretos con segundo exacto. No inventes partes que no existen en el video."""
 if orig and subprocess.run(f'curl -sfL -o /tmp/orig_raw.mp4 "{orig}" && ffmpeg -v error -y -i /tmp/orig_raw.mp4 -t 90 -vf scale=-2:640 -c:v libx264 -crf 32 -preset veryfast -c:a aac -b:a 64k /tmp/orig.mp4', shell=True).returncode == 0:
     partes.append({"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(open("/tmp/orig.mp4", "rb").read()).decode()}})
     P += """
