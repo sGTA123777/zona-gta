@@ -41,7 +41,7 @@ if G.get("contador"):
     n_ = len(T["inicios"]); D_ = [(T["inicios"][i + 1] if i + 1 < n_ else T["total"]) - T["inicios"][i] for i in range(n_)]
     paso = 1 / 12; t = 0.0; prev = None
     while t < T["total"]:
-        i = max(k for k in range(n_) if T["inicios"][k] <= t + 1e-6); a, b = G["contador"][min(i, len(G["contador"]) - 1)]
+        i = max([k for k in range(n_) if T["inicios"][k] <= t + 1e-6], default=0); a, b = G["contador"][min(i, len(G["contador"]) - 1)]
         v = int(round(a + (b - a) * eio((t - T["inicios"][i]) / max(0.3, D_[i] * 0.92))))
         txt = f"{v:,} m"
         if prev and prev[0] == txt: prev[2] = t + paso
