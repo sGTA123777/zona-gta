@@ -1,0 +1,109 @@
+{
+ "voz": "Orus",
+ "idioma": "en",
+ "pausa": 0.15,
+ "escena": "escena_titanic.py",
+ "musica": "oceano",
+ "estilo": "Fun, energetic American narrator for a viral animated YouTube Short, like a friend revealing a shocking fact. Fast, punchy, a bit sarcastic, tiny dramatic pause before each reveal. Not an announcer.",
+ "titulo": "WHY TURNING SANK THE TITANIC",
+ "sfx": [
+  [
+   "tac",
+   1,
+   0.25
+  ],
+  [
+   "tac",
+   1,
+   0.5
+  ],
+  [
+   "crujido",
+   2,
+   0.2
+  ],
+  [
+   "crujido",
+   2,
+   0.6
+  ],
+  [
+   "splash",
+   3,
+   0.3
+  ],
+  [
+   "burbujas",
+   5,
+   0.2
+  ],
+  [
+   "whoosh",
+   6,
+   0.02
+  ],
+  [
+   "golpe",
+   7,
+   0.1
+  ],
+  [
+   "crujido",
+   7,
+   0.2
+  ],
+  [
+   "pop",
+   8,
+   0.6
+  ]
+ ],
+ "lineas": [
+  {
+   "voz": "The Titanic sank because they tried to dodge the iceberg.",
+   "texto": "The TITANIC sank because they tried to DODGE the iceberg."
+  },
+  {
+   "voz": "Seconds before impact, the officer spun the wheel hard.",
+   "texto": "Seconds before impact, the officer spun the wheel HARD."
+  },
+  {
+   "voz": "So instead of a crash, the ice scraped along its side...",
+   "texto": "So instead of a crash, the ice SCRAPED along its side..."
+  },
+  {
+   "voz": "ripping open five of its sixteen watertight compartments.",
+   "texto": "ripping open FIVE of its sixteen watertight compartments."
+  },
+  {
+   "voz": "The ship could survive four. Not five.",
+   "texto": "The ship could survive FOUR. Not five."
+  },
+  {
+   "voz": "Water spilled over the walls, one compartment after another.",
+   "texto": "Water SPILLED over the walls, one compartment after another."
+  },
+  {
+   "voz": "But what if they had hit it head on?",
+   "texto": "But what if they had hit it HEAD ON?"
+  },
+  {
+   "voz": "The bow would crumple and flood only the front compartments.",
+   "texto": "The bow would CRUMPLE and flood only the front compartments."
+  },
+  {
+   "voz": "Most experts believe the Titanic would have stayed afloat.",
+   "texto": "Most experts believe the Titanic would have STAYED AFLOAT."
+  },
+  {
+   "voz": "So why did they turn? Because who steers into an iceberg?",
+   "texto": "So why did they turn? Because who steers INTO an iceberg?"
+  }
+ ],
+ "fuentes": [
+  "https://www.britannica.com/topic/Titanic",
+  "https://www.iflscience.com/would-the-titanic-have-sunk-if-it-hit-the-iceberg-head-on-75327",
+  "https://physicsworld.com/a/the-perfect-storm/",
+  "https://www.encyclopedia-titanica.org/could-titanic-have-survived-a-head-on-impact.html"
+ ]
+}
