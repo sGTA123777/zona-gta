@@ -34,6 +34,22 @@ for i, l in enumerate(G["lineas"]):
         txt = " ".join("{\\c&H00E6FF&}" + w + "{\\c&HFFFFFF&}" if w.strip("¿?.,!").isupper() and len(w) > 2 else w for w in bl)
         ass.append(f"Dialogue: 0,{ts(t)},{ts(t + dd)},Sub,,0,0,0,,{{\\fscx80\\fscy80\\t(0,90,\\fscx100\\fscy100)}}{txt}")
         t += dd
+# contador de profundidad (guion "contador": [[desde, hasta] por plano]) arriba, bajo el título
+if G.get("contador"):
+    ass.insert(ass.index("[Events]") - 1, "Style: Cnt,Anton,92,&H0000E6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,7,3,8,60,60,255,1")
+    def eio(x): x = max(0.0, min(1.0, x)); return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+    n_ = len(T["inicios"]); D_ = [(T["inicios"][i + 1] if i + 1 < n_ else T["total"]) - T["inicios"][i] for i in range(n_)]
+    paso = 1 / 12; t = 0.0; prev = None
+    while t < T["total"]:
+        i = max(k for k in range(n_) if T["inicios"][k] <= t + 1e-6); a, b = G["contador"][min(i, len(G["contador"]) - 1)]
+        v = int(round(a + (b - a) * eio((t - T["inicios"][i]) / max(0.3, D_[i] * 0.92))))
+        txt = f"{v:,} m"
+        if prev and prev[0] == txt: prev[2] = t + paso
+        else:
+            if prev: ass.append(f"Dialogue: 2,{ts(prev[1])},{ts(prev[2])},Cnt,,0,0,0,,{prev[0]}")
+            prev = [txt, t, t + paso]
+        t += paso
+    ass.append(f"Dialogue: 2,{ts(prev[1])},{ts(T['total'] + 1)},Cnt,,0,0,0,,{prev[0]}")
 open("/tmp/subs.ass", "w", encoding="utf-8").write("\n".join(ass))
 # efectos: whoosh en cada corte, "boing" cuando entra Tito, "ding" al final
 sfx = []
@@ -45,6 +61,10 @@ subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.9*sin(2*PI*(70+90*e
 # bloque de metal que se asienta: golpe seco y corto
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.7*sin(2*PI*180*t)*exp(-40*t)+0.25*sin(2*PI*620*t)*exp(-60*t)':d=0.15\" -ar 48000 -ac 1 /tmp/tac.wav", shell=True, check=True)
 subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.6*sin(2*PI*(500+900*t)*t)*exp(-22*t)':d=0.2\" -ar 48000 -ac 1 /tmp/pop.wav", shell=True, check=True)
+# respaldos sintéticos de los sonidos del océano (Freesound los cambia por reales si hay clave)
+subprocess.run("ffmpeg -v error -y -f lavfi -i 'anoisesrc=d=1.2:c=brown:a=0.9' -af 'lowpass=f=1800,afade=t=in:d=0.02,afade=t=out:st=0.2:d=1.0,volume=2' -ar 48000 -ac 1 /tmp/splash.wav", shell=True, check=True)
+subprocess.run("ffmpeg -v error -y -f lavfi -i \"aevalsrc='0.4*sin(2*PI*(300+600*mod(t*7,1))*t)*exp(-3*mod(t*7,1))':d=1.5\" -af 'afade=t=out:st=1:d=0.5' -ar 48000 -ac 1 /tmp/burbujas.wav", shell=True, check=True)
+subprocess.run("ffmpeg -v error -y -f lavfi -i 'anoisesrc=d=0.5:c=white:a=0.8' -af 'highpass=f=900,afade=t=out:st=0.05:d=0.45,volume=1.4' -ar 48000 -ac 1 /tmp/crujido.wav", shell=True, check=True)
 if os.environ.get("FREESOUND_API_KEY"): subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx_freesound.py")])
 if os.path.exists("out/sfx.json"):
     for tipo, t in json.load(open("out/sfx.json")): sfx.append((f"/tmp/{tipo}.wav", t))

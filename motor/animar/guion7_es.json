@@ -1,0 +1,135 @@
+{
+ "voz": "Orus",
+ "idioma": "es",
+ "pausa": 0.2,
+ "escena": "escena_oceano.py",
+ "musica": "oceano",
+ "contador": [
+  [
+   0,
+   40
+  ],
+  [
+   40,
+   200
+  ],
+  [
+   200,
+   1000
+  ],
+  [
+   1000,
+   3800
+  ],
+  [
+   3800,
+   6500
+  ],
+  [
+   6500,
+   10935
+  ],
+  [
+   10935,
+   10935
+  ],
+  [
+   10935,
+   10935
+  ],
+  [
+   10935,
+   10935
+  ]
+ ],
+ "sfx": [
+  [
+   "splash",
+   0,
+   0.02
+  ],
+  [
+   "burbujas",
+   0,
+   0.35
+  ],
+  [
+   "golpe",
+   2,
+   0.55
+  ],
+  [
+   "golpe",
+   3,
+   0.4
+  ],
+  [
+   "crujido",
+   4,
+   0.55
+  ],
+  [
+   "golpe",
+   5,
+   0.82
+  ],
+  [
+   "crujido",
+   7,
+   0.35
+  ],
+  [
+   "golpe",
+   7,
+   0.4
+  ]
+ ],
+ "estilo": "Fun Mexican Spanish narrator for a viral animated YouTube Short, like a friend telling a crazy fact. Energetic, playful, natural, fast but clear, suspense building as he sinks deeper, tiny dramatic pause before each reveal. Not an announcer.",
+ "titulo": "¿HASTA DÓNDE SE HUNDE?",
+ "lineas": [
+  {
+   "voz": "El Profe Tuercas se cayó del barco... ¿hasta dónde se va a hundir?",
+   "texto": "El Profe Tuercas se cayó del barco... ¿hasta DÓNDE se va a hundir?"
+  },
+  {
+   "voz": "A doscientos metros, ya casi no llega la luz del sol.",
+   "texto": "A 200 metros, ya casi no llega la LUZ del sol."
+  },
+  {
+   "voz": "A mil, todo está oscuro... menos este amigo.",
+   "texto": "A 1,000, todo está OSCURO... menos ESTE amigo."
+  },
+  {
+   "voz": "A tres mil ochocientos, pasa la profundidad donde descansa el Titanic.",
+   "texto": "A 3,800, pasa la profundidad donde descansa el TITANIC."
+  },
+  {
+   "voz": "Aquí la presión aplasta un vaso de unicel hasta dejarlo chiquito.",
+   "texto": "Aquí la presión APLASTA un vaso de unicel hasta dejarlo chiquito."
+  },
+  {
+   "voz": "Casi once mil metros abajo: el fondo del océano.",
+   "texto": "Casi 11,000 metros abajo: el FONDO del océano."
+  },
+  {
+   "voz": "Aquí el agua empuja más de mil veces más fuerte que en la superficie.",
+   "texto": "Aquí el agua empuja más de MIL VECES más fuerte que en la superficie."
+  },
+  {
+   "voz": "Todo lo hueco se aplasta.",
+   "texto": "Todo lo HUECO se APLASTA."
+  },
+  {
+   "voz": "Pero el Profe es de acero macizo, así que está bien. Ahora solo necesita que alguien lo suba.",
+   "texto": "Pero el Profe es de ACERO MACIZO, así que está bien. Ahora solo necesita que alguien lo SUBA."
+  }
+ ],
+ "fuentes": [
+  "https://oceanservice.noaa.gov/facts/light_travel.html",
+  "https://ocean.si.edu/ocean-life/fish/deep-sea-anglerfish",
+  "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+  "https://oceanexplorer.noaa.gov/explorations/deepeast01/logs/sep14/media/cups.html",
+  "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean",
+  "https://oceanservice.noaa.gov/facts/oceandepth.html"
+ ]
+}

@@ -4,7 +4,8 @@
 import json, os, subprocess, urllib.parse, urllib.request
 KEY = os.environ.get("FREESOUND_API_KEY", "")
 # nombre: (búsqueda, duración máx. del recorte en s, duración máx. del sonido original)
-QUIERO = {"tac": ("heavy metal clank", 0.35, 2), "golpe": ("metal impact thud", 0.9, 4), "whoosh": ("whoosh swoosh", 0.6, 2)}
+QUIERO = {"tac": ("heavy metal clank", 0.35, 2), "golpe": ("metal impact thud", 0.9, 4), "whoosh": ("whoosh swoosh", 0.6, 2),
+          "splash": ("big water splash", 1.3, 4), "burbujas": ("underwater bubbles", 1.6, 6), "crujido": ("plastic crunch crush", 0.6, 3)}
 usados = {}
 def api(path, **q):
     q["token"] = KEY

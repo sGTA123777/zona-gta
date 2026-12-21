@@ -45,6 +45,9 @@ for L, T in [(l, t) for l, t in (("en", E), ("es", S)) if os.path.exists(f"out_{
 print("planos", slots, "total", total)
 # golpes y pops sincronizados con la animación de escena3.py
 I = slots; D = [(I[i + 1] if i + 1 < n else total) - I[i] for i in range(n)]
+GS = os.environ.get("GUION_SFX")   # genérico: el guion trae "sfx": [[tipo, plano, fracción del plano], ...]
+if GS and json.load(open(GS)).get("sfx"):
+    json.dump([[tp, round(I[p] + fr * D[p], 3)] for tp, p, fr in json.load(open(GS))["sfx"]], open("out/sfx.json", "w")); raise SystemExit
 if os.environ.get("SFX") == "elev":   # mismos tiempos que escena_elev.py
     paso = max(0.12, (D[3] - 0.7) / 12)
     sfx = [["golpe", I[1] + 1.5]] + [["tac", I[3] + 0.3 + k * paso + 0.55 * paso] for k in range(12)] + [["golpe", I[6] + 0.55 * D[6]], ["golpe", I[7] + 0.72 * D[7]]]
