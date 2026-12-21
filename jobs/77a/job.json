@@ -55,7 +55,7 @@
    11.4,
    540,
    280,
-   1150,
+   620,
    2.5,
    "",
    "ancho"
@@ -130,12 +130,16 @@
    "red"
   ],
   [
-   "sin grabarlo",
-   "¡GRÁBENLO!",
+   "no le peguen",
+   "«NO LE PEGUEN SIN GRABARLO»",
    "yellow"
   ]
  ],
- "hits": [],
+ "hits": [
+  "cacheteando",
+  "cachetada",
+  "cacheteada"
+ ],
  "senales": [],
  "juego_vol": 0.4,
  "voz_vel": 1.0,
