@@ -1,1 +1,2 @@
-programar clipping/buffer/bolts_elevador_publico.json --cuenta2
+# 21-dic: océano en Professor Bolts, hoy 3:10 pm Hermosillo
+programar clipping/buffer/bolts_oceano.json --cuenta2
