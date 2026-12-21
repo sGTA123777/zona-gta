@@ -3,7 +3,13 @@
 Tú (Antigravity) produces los videos; Claude solo elige temas y hace la revisión final. Lee primero `AGENTS.md`,
 `motor/animar/LEEME_bolts.md` y `jobs/estrategia.md` (en main). Trabaja SIEMPRE en la rama `agente/bolts`. Nunca publiques.
 
-## Lote de la semana (uno por video, en este orden)
+## ACTUALIZADO 21-dic: leer primero jobs/aprendizaje_virales.md
+Formato nuevo: historia de ingeniero con monigotes y "If you…". Tema SOLO si los Shorts existentes del tema suman 50M+ (medir con jobs/estudio.txt → canales.py).
+Ejemplo hecho: escena_titanic.py + guion8 (release corto5-titanic3, Gemini 78/100).
+Temas medidos con más demanda: Titanic, puerta de avión, hoyo negro, tragarse cosas, lava, paracaídas, cristal antibalas, Burj Khalifa, rascacielos/péndulo.
+Temas medidos FLOJOS (no hacer): ruedas de tren, contrapeso de elevador, cables de luz, latas, tapas de alcantarilla.
+
+## Lote viejo (antes del estudio; usar solo los que pasen la medición)
 Serie "contador": un número que avanza en pantalla (profundidad, altura, temperatura). Es el formato que mejor retiene.
 | # | etiqueta | tema (EN) | por qué (demanda probada) | escena |
 |---|---|---|---|---|
@@ -46,3 +52,9 @@ el render final lo hagan Actions/Kaggle. No renderices el video completo en la P
 - Blender MCP: máximo 3-4 capturas por escena (una al armar, una al corregir, una final). Nada de revisar cuadro por cuadro.
 - Una conversación nueva por video. No pegues logs largos: lee solo el final de los errores.
 - Render, voz y revisión van en Actions/Kaggle (no gastan cuota).
+
+## Automatización total (meta)
+1. Gemini (Actions, llave GEMINI_KEY) propone 5 temas por semana midiendo demanda con canales.py y escribe guionN_en/es.json con fuentes.
+2. Antigravity/Jules (o Claude si no hay cuota) crea la escena solo cuando el tema necesita un set nuevo; si reusa set (mar, barco, corte transversal, monigote), no hace falta.
+3. corto5 renderiza, revisa (Whisper + Gemini) y deja el release.
+4. Claude solo revisa la nota y, con el "sí" de Pulines, programa en Buffer (clipping/buffer/orden.txt, --cuenta2), uno por día a las 3:10 pm.
