@@ -44,6 +44,7 @@ jobs:
     needs: voz
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix: {parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +70,14 @@ jobs:
           A=$(( N * ${{ matrix.parte }} / 20 )); B=$(( N * (${{ matrix.parte }} + 1) / 20 - 1 ))
           echo "cuadros $A-$B"
           GU=$(cut -d' ' -f2 jobs/corto5.txt)
-          GUION=motor/animar/${GU}_en.json A=$A B=$B W=720 H=1280 TAA=12 OUT=frames python motor/animar/${{ needs.voz.outputs.escena }} > log.txt 2>&1; grep -E "^Saved [0-9]|Error|Traceback|line" log.txt | tail -8; test -n "$(ls frames 2>/dev/null)"
+          # si Blender se cae (pasa a veces con EEVEE sin GPU), sigue desde el último cuadro guardado; hasta 4 intentos
+          for intento in 1 2 3 4; do
+            HECHOS=$(ls frames/f_*.jpg 2>/dev/null | sed 's/.*f_0*//;s/.jpg//' | sort -n | tail -1); [ -n "$HECHOS" ] && A2=$((HECHOS + 1)) || A2=$A
+            [ $A2 -gt $B ] && break
+            GUION=motor/animar/${GU}_en.json A=$A2 B=$B W=720 H=1280 TAA=12 OUT=frames python motor/animar/${{ needs.voz.outputs.escena }} > log.txt 2>&1 || echo "intento $intento falló en $A2"
+            grep -E "Error|Traceback" log.txt | tail -3
+          done
+          ls frames | wc -l; test -n "$(ls frames 2>/dev/null)"
       - uses: actions/upload-artifact@v4
         with: {name: 'f${{ matrix.parte }}', path: frames/}
   final:
