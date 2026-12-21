@@ -120,6 +120,7 @@ jobs:
         run: |
           TAG=$(cut -d' ' -f1 jobs/corto5.txt); T=corto5-$TAG
           gh release delete $T -y --cleanup-tag -R ${{ github.repository }} || true
+          [ -f revision_en.md ] || echo "sin revisión (Gemini no respondió)" > revision_en.md; [ -f audio_en.md ] || echo "sin revisión" > audio_en.md
           F="limpio.mp4 out/tiempos.json out/sfx.json revision_en.md audio_en.md"
           for L in $(cut -d' ' -f3- jobs/corto5.txt); do cp out_$L/voz.wav voz_$L.wav; F="$F ${TAG}_$L.mp4 voz_$L.wav"; [ -f audio_$L.md ] && F="$F audio_$L.md"; done
           gh release create $T $(echo $F | tr ' ' '\n' | sort -u | tr '\n' ' ') -t "$T" -n "Professor Bolts: $TAG (inglés y español)" -R ${{ github.repository }}
