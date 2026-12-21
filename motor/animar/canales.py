@@ -1,28 +1,19 @@
-# 21-dic: ¿qué modelos de imagen/video puede usar la llave GEMINI_KEY gratis?
-import os, requests, base64, json, time
-from PIL import Image
-K = os.environ["GEMINI_KEY"]; os.makedirs("out", exist_ok=True); L = []
-ms = requests.get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": K}, timeout=60).json().get("models", [])
-for m in ms:
-    n = m["name"]
-    if any(x in n for x in ("image", "imagen", "veo", "flash", "pro")): L.append(f"{n} | {','.join(m.get('supportedGenerationMethods', []))}")
-P = "Cinematic 3D render, Pixar-style but realistic lighting: the RMS Titanic at night sailing toward a huge glowing iceberg, dramatic moonlight, vertical 9:16 composition, highly detailed, no text"
-res = []
-for m in [x["name"] for x in ms if "image" in x["name"] and "generateContent" in x.get("supportedGenerationMethods", [])][:4]:
-    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/{m}:generateContent", headers={"x-goog-api-key": K},
-                      json={"contents": [{"parts": [{"text": P}]}], "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}}, timeout=300).json()
-    ok = False
-    for c in r.get("candidates", []):
-        for p in c.get("content", {}).get("parts", []):
-            if "inlineData" in p:
-                open(f"out/{m.split('/')[-1]}.png", "wb").write(base64.b64decode(p["inlineData"]["data"])); ok = True
-    res.append(f"{m}: {'IMAGEN OK' if ok else str(r)[:300]}"); time.sleep(3)
-for m in [x["name"] for x in ms if "imagen" in x["name"]][:2]:
-    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/{m}:predict", headers={"x-goog-api-key": K}, json={"instances": [{"prompt": P}], "parameters": {"sampleCount": 1}}, timeout=300).json()
-    res.append(f"{m}: {str(r)[:200]}")
-for m in [x["name"] for x in ms if "veo" in x["name"]][:2]:
-    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/{m}:predictLongRunning", headers={"x-goog-api-key": K}, json={"instances": [{"prompt": P}]}, timeout=300).json()
-    res.append(f"{m}: {str(r)[:300]}")
-open("out/estudio.md", "w").write("## modelos\n" + "\n".join(L) + "\n\n## pruebas\n" + "\n".join(res))
-im = [f for f in os.listdir("out") if f.endswith(".png")]
-(Image.open("out/" + im[0]).convert("RGB") if im else Image.new("RGB", (10, 10))).save("out/miniaturas.jpg")
+# 21-dic: buscar modelos CC0 descargables de buena calidad en Sketchfab para el Titanic (y personajes) + hoja de miniaturas
+import os, requests, io
+from PIL import Image, ImageDraw
+os.makedirs("out", exist_ok=True)
+Q = ["titanic", "rms titanic", "ocean liner", "iceberg", "ship wheel", "ship bridge interior", "sailor character", "captain character", "low poly character rigged", "cartoon man rigged"]
+out, thumbs = [], []
+for q in Q:
+    r = requests.get("https://api.sketchfab.com/v3/search", params={"type": "models", "q": q, "license": "cc0", "downloadable": "true", "count": 8, "sort_by": "-likeCount"}, timeout=60).json()
+    out.append(f"## {q}")
+    for m in r.get("results", [])[:6]:
+        n = len(thumbs); tb = sorted(m.get("thumbnails", {}).get("images", []), key=lambda x: abs(x.get("width", 0) - 256))
+        out.append(f"[{n}] {m['name'][:60]} | uid {m['uid']} | caras {m.get('faceCount')} | likes {m.get('likeCount')} | anim {m.get('animationCount')} | {m.get('viewerUrl')}")
+        try:
+            im = Image.open(io.BytesIO(requests.get(tb[0]["url"], timeout=60).content)).convert("RGB").resize((256, 144)); d = ImageDraw.Draw(im); d.rectangle((0, 0, 60, 22), fill=(0, 0, 0)); d.text((4, 4), f"{n} {q[:6]}", fill=(255, 255, 0)); thumbs.append(im)
+        except Exception: thumbs.append(Image.new("RGB", (256, 144)))
+open("out/estudio.md", "w").write("\n".join(out))
+cols = 8; rows = (len(thumbs) + cols - 1) // cols; S = Image.new("RGB", (cols * 256, rows * 144))
+for i, t in enumerate(thumbs): S.paste(t, ((i % cols) * 256, (i // cols) * 144))
+S.save("out/miniaturas.jpg", quality=85)
