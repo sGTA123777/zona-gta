@@ -33,7 +33,7 @@ jobs:
             GUION=motor/animar/${GU}_$L.json python motor/animar/voz.py && mv out out_$L
           done
           for L in $(cut -d' ' -f3- jobs/corto5.txt); do [ -f out_$L/alineado.json ] && echo "alineado $L reusado" || GUION=motor/animar/${GU}_$L.json python motor/animar/alinear.py out_$L; done
-          mkdir -p out && GUION_SFX=motor/animar/${GU}_en.json python motor/animar/mezclar.py
+          mkdir -p out && INICIO=0.3 GUION_SFX=motor/animar/${GU}_en.json python motor/animar/mezclar.py
       - id: t
         run: |
           echo "total=$(python3 -c "import json;print(json.load(open('out/tiempos.json'))['total'])")" >> $GITHUB_OUTPUT

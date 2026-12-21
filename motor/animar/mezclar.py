@@ -9,7 +9,7 @@ AL = {L: json.load(open(f"out_{L}/alineado.json")) for L in ("en", "es") if os.p
 def habla(L, T, i):   # duración real de la frase: de la primera a la última palabra
     if L in AL: return AL[L]["palabras"][i][-1][1] - AL[L]["palabras"][i][0][0]
     return T["duraciones"][i]
-slots = []; t = 0.0
+slots = []; t = float(os.environ.get("INICIO", 0))   # INICIO: respiro antes de la primera palabra
 for i in range(n):
     slots.append(round(t, 3)); t += max(habla("en", E, i), habla("es", S, i)) + 0.35
 total = round(t + 0.5, 3)

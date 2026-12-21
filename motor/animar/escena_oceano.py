@@ -70,6 +70,7 @@ bpy.ops.object.camera_add(); cam = ob(); sc.camera = cam; cam.data.clip_end = 20
 bpy.ops.object.light_add(type='AREA', location=(0, 0, 0)); key = ob(); key.data.size = 4; key.parent = cam; key.location = (2.0, 1.5, 0.5)
 bpy.ops.object.light_add(type='AREA', location=(-2.5, 4, 3)); rim = ob(); rim.data.size = 3; rim.data.color = (0.4, 0.9, 1.0); mirar(rim, (0, 0, 0.8))
 bpy.ops.object.light_add(type='SUN', location=(0, 0, 20)); sol = ob(); sol.rotation_euler = (math.radians(12), math.radians(-8), 0); sol.data.color = (0.75, 0.95, 1.0)
+for l in (key, rim, sol): l.data.volume_factor = 0.0   # la niebla no se ilumina (si no, se ve un muro blanco)
 
 # niebla del agua (volumen) que cambia de color con la profundidad
 bpy.ops.mesh.primitive_cube_add(size=70, location=(0, 10, 0)); niebla = ob()
@@ -86,10 +87,10 @@ for k in range(260):
 
 # superficie vista desde abajo + casco del barco + rayos de luz (plano 0-1)
 bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 10, 11)); sup = ob(); sup.rotation_euler.x = math.pi
-SM = mat("superficie", (0.5, 0.9, 1.0), rou=0.1, emi=(0.45, 0.85, 1.0), fuerza=0.9); sup.data.materials.append(SM)
+SM = mat("superficie", (0.3, 0.75, 0.9), rou=0.1, emi=(0.3, 0.75, 0.92), fuerza=0.7); sup.data.materials.append(SM)
 bpy.ops.object.modifier_add(type='SUBSURF'); sup.modifiers[-1].levels = 4; sup.modifiers[-1].subdivision_type = 'SIMPLE'
 olas = sup.modifiers.new("olas", "WAVE"); olas.height = 0.35; olas.width = 3.0; olas.speed = 0.08
-bpy.ops.mesh.primitive_cube_add(location=(-1.5, 6, 11.3)); barco = ob(); barco.scale = (4.5, 1.6, 0.6)
+bpy.ops.mesh.primitive_cube_add(location=(-1.5, 6, 11.3)); barco = ob(); barco.location = (-1.4, 0.6, 11.3); barco.scale = (4.5, 1.6, 0.6)
 bm = barco.modifiers.new("b", "BEVEL"); bm.width = 0.4; bm.segments = 3
 barco.data.materials.append(mat("casco", (0.03, 0.05, 0.07), rou=0.8))
 RAYOS = []; RM = mat("rayo", (0.7, 0.95, 1.0), emi=(0.7, 0.95, 1.0), fuerza=1.6, alpha=0.07)
@@ -125,19 +126,23 @@ for o in (cu, ma, co): contorno(o, 0.03)
 
 # barco hundido genérico (plano 3): casco largo, chimeneas, una rota, sobre un lomo del fondo
 bpy.ops.object.empty_add(); restos = ob()
-RU = mat("oxido", (0.16, 0.09, 0.06), rou=0.9)
+RU = mat("oxido", (0.11, 0.06, 0.04), rou=0.95)
 bpy.ops.mesh.primitive_cube_add(); hu = ob(); hu.scale = (8, 1.3, 1.5); hu.data.materials.append(RU); hu.parent = restos
 for v in hu.data.vertices:
     if v.co.x > 0.5: v.co.y *= 0.25
     if v.co.z < 0: v.co.y *= 0.7
 bv = hu.modifiers.new("b", "BEVEL"); bv.width = 0.15
+OJO = mat("ojo_buey", (0.01, 0.01, 0.01), rou=1)
+for k in range(16):
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.11, depth=0.1, location=(-6.5 + k * 0.75, -1.25, 0.55)); pb = ob(); pb.rotation_euler.x = math.pi / 2; pb.data.materials.append(OJO); pb.parent = restos
+bpy.ops.mesh.primitive_cylinder_add(radius=0.08, depth=4.0, location=(4.0, 0, 3.4)); mst = ob(); mst.rotation_euler.y = math.radians(-20); mst.data.materials.append(RU); mst.parent = restos
 bpy.ops.mesh.primitive_cube_add(location=(-1.5, 0, 1.9)); dk = ob(); dk.scale = (4.5, 1.0, 0.4); dk.data.materials.append(RU); dk.parent = restos
 for k, (x, hh, inc) in enumerate(((-4.0, 2.4, 6), (-1.2, 2.4, 9), (1.6, 0.9, 25))):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.5, depth=hh, location=(x, 0, 2.3 + hh / 2)); fu = ob(); fu.rotation_euler.y = math.radians(inc); fu.scale.x = 1.25; fu.data.materials.append(RU); fu.parent = restos
 bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, -1.4)); lomo = ob(); lomo.data.materials.append(mat("lodo", (0.08, 0.07, 0.06), rou=1)); lomo.parent = restos
-restos.rotation_euler = (0, math.radians(-6), math.radians(-25))
+restos.rotation_euler = (math.radians(4), math.radians(-7), math.radians(-12))
 for o in (hu, dk): contorno(o, 0.05)
-bpy.ops.object.light_add(type='SPOT', location=(0, 0, 0)); foco = ob(); foco.data.energy = 12000; foco.data.spot_size = math.radians(55); foco.data.color = (0.5, 0.85, 1.0)
+bpy.ops.object.light_add(type='SPOT', location=(0, 0, 0)); foco = ob(); foco.data.energy = 7000; foco.data.spot_size = math.radians(55); foco.data.color = (0.5, 0.85, 1.0)
 
 # vaso de unicel (plano 4)
 bpy.ops.mesh.primitive_cone_add(radius1=0.24, radius2=0.34, depth=0.85, vertices=40, end_fill_type='NOTHING'); vaso = ob()
@@ -214,13 +219,13 @@ def cuadro(f):
     t = f / FPS; i, u = plano(t); d = DUR[i]; k = u / d
     prof = profundidad(t); col = agua(prof)
     BG.inputs[0].default_value = (*col, 1); BG.inputs[1].default_value = 1.0
-    PV.inputs["Color"].default_value = (*mix(col, (1, 1, 1), 0.15), 1); PV.inputs["Density"].default_value = 0.0 if prof < 150 else (0.012 if prof < 1000 else 0.02)
+    PV.inputs["Color"].default_value = (*mix(col, (1, 1, 1), 0.15), 1); PV.inputs["Density"].default_value = 0.03 if prof < 150 else (0.014 if prof < 1000 else 0.02)
     luz = cl(1 - prof / 400)                                    # luz del sol: se va antes de los 400 m
     sol.data.energy = 3.0 * luz; key.data.energy = 650; rim.data.energy = 350 + 350 * (1 - luz)
     NM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.6 + 1.2 * luz
     for o in ocultables: o.hide_render = True
     # Bolts: cae girando un poco; posición base en el origen
-    bolts.location = (0, 0, 0); bolts.rotation_euler = (math.radians(8 * math.sin(t * 1.3)), math.radians(14 * math.sin(t * 0.9)), math.radians(18 * math.sin(t * 0.6)))
+    bolts.location = (0.25 * math.sin(t * 0.7), 0, 0.12 * math.sin(t * 1.7)); bolts.rotation_euler = (math.radians(12 * math.sin(t * 1.3)), math.radians(22 * math.sin(t * 0.9)), math.radians(25 * math.sin(t * 0.6)))
     BO["mirar"](0, -0.3); BO["boca"].scale = (1, 0.5, 1.4)    # cara de susto mientras cae
     # nieve marina: sube según la velocidad de caída (se detiene al llegar al fondo)
     caida = 1.0
@@ -241,8 +246,7 @@ def cuadro(f):
         cam.location = (0.3, -5.2, -1.2); cam.data.lens = 24; mirar(cam, (0, 0, max(0.9, z * 0.55 + 0.6)))
         olas.time_offset = -f
     elif i == 1:
-        for r in RAYOS: r.hide_render = False
-        RM.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.07 * (1 - k)
+        for r in RAYOS: r.hide_render = k > 0.6
         cam.location = (2.6 - 0.6 * k, -7.5 + 1.2 * k, 0.6); cam.data.lens = 34; mirar(cam, (0, 0, 0.75))
     elif i == 2:
         ver(pez, True); x = -7.5 + 5.7 * e_out((k - 0.3) / 0.6)
@@ -254,12 +258,12 @@ def cuadro(f):
         cam.location = (0.9, -6.6, 0.9); cam.data.lens = 30; mirar(cam, (-1.2, 0.4, 0.85))
     elif i == 3:
         ver(restos, True); foco.hide_render = False
-        restos.location = (2.5, 9, -7.5 + 5.5 * k)
+        restos.location = (1.0, 10, -6.5 + 4.5 * k)
         foco.location = (-3, -2, 4); mirar(foco, restos.location)
         BO["mirar"](1, -0.6)
         cam.location = (-2.0, -6.4, 0.6); cam.data.lens = 22; mirar(cam, (1.2, 3, -1.2))
     elif i == 4:
-        ver(vaso, True); s = 1 - 0.62 * e_io((k - 0.3) / 0.45)
+        ver(vaso, True); s = 1 - 0.62 * e_io((k - 0.2) / 0.65)
         arr = 1 + 0.06 * math.sin(k * 40) * cl((k - 0.3) / 0.2) * cl((0.8 - k) / 0.1)
         vaso.location = (1.25, -0.9, 0.8 + 0.1 * math.sin(t * 2)); s *= 1.7; vaso.scale = (s * arr, s / arr, s)
         vaso.rotation_euler = (math.radians(10), math.radians(-12), t * 0.4)
