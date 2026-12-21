@@ -1,0 +1,169 @@
+{
+ "id": "77a",
+ "slug": "lentes_estilista",
+ "formato": "humor narrado, historia corta de Lucia despiadada, 3 fuentes, loop",
+ "texto": "En GTA 6 todos andan cacheteando a esta estilista. Por sus lentes: ninguna tienda los vende. Cachetada, se caen al piso y Lucia se los lleva. Y su actriz real ya pidió: no le peguen… sin grabarlo. Lucia quedó bien guapa… y la estilista, bien cacheteada.",
+ "brutas": {
+  "v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-77a/v1.mp4",
+  "v2": "https://github.com/sGTA123777/zona-gta/releases/download/fu-77a/v2.mp4",
+  "v3": "https://github.com/sGTA123777/zona-gta/releases/download/fu-77a/v3.mp4"
+ },
+ "tomas": {
+  "hook": [
+   "v2",
+   9.8,
+   540,
+   790,
+   1130,
+   2.4,
+   "",
+   "ancho"
+  ],
+  "hook_b": [
+   "v2",
+   10.6,
+   540,
+   790,
+   1130,
+   2.2,
+   "",
+   "ancho"
+  ],
+  "lentes": [
+   "v3",
+   10.3,
+   540,
+   430,
+   1080,
+   2.0,
+   "",
+   "ancho"
+  ],
+  "piso": [
+   "v1",
+   19.3,
+   540,
+   280,
+   1150,
+   2.9,
+   "",
+   "ancho"
+  ],
+  "tuit": [
+   "v1",
+   11.4,
+   540,
+   280,
+   1150,
+   2.5,
+   "",
+   "ancho"
+  ],
+  "guapa": [
+   "v2",
+   26.5,
+   540,
+   790,
+   1130,
+   2.5,
+   "",
+   "ancho"
+  ],
+  "final": [
+   "v3",
+   33.9,
+   540,
+   690,
+   960,
+   1.8,
+   "",
+   "ancho",
+   0.12
+  ]
+ },
+ "gancho": [
+  "hook",
+  "hook_b"
+ ],
+ "voz": "orus",
+ "shots": [
+  [
+   "En GTA 6 todos andan cacheteando a esta estilista.",
+   "clip:hook@0",
+   "hold"
+  ],
+  [
+   "Por sus lentes: ninguna tienda los vende.",
+   "clip:lentes@0",
+   "hold"
+  ],
+  [
+   "Cachetada, se caen al piso y Lucia se los lleva.",
+   "clip:piso@0",
+   "hold"
+  ],
+  [
+   "Y su actriz real ya pidió: no le peguen… sin grabarlo.",
+   "clip:tuit@0",
+   "hold"
+  ],
+  [
+   "Lucia quedó bien guapa…",
+   "clip:guapa@0",
+   "hold"
+  ],
+  [
+   "y la estilista, bien cacheteada.",
+   "clip:final@0",
+   "punch"
+  ]
+ ],
+ "audio_juego": [
+  "hook.mp4",
+  "piso.mp4",
+  "final.mp4"
+ ],
+ "kw": [
+  [
+   "ninguna tienda",
+   "NO SE VENDEN",
+   "red"
+  ],
+  [
+   "sin grabarlo",
+   "¡GRÁBENLO!",
+   "yellow"
+  ]
+ ],
+ "hits": [],
+ "senales": [
+  [
+   "lentes",
+   "circulo",
+   0.47,
+   0.38,
+   1.5
+  ]
+ ],
+ "juego_vol": 0.4,
+ "voz_vel": 1.0,
+ "voz_gapless": false,
+ "lufs": -10,
+ "whoosh_cortes": false,
+ "estilo": "viral",
+ "musica": "funny",
+ "zooms": [
+  [
+   "guapa",
+   1.25
+  ]
+ ],
+ "destello": [],
+ "jcut": 0.2,
+ "loop": true,
+ "cancion_url": "",
+ "musica_credito": "",
+ "subs": "grupos",
+ "quitar_voces": true,
+ "original": "https://github.com/sGTA123777/zona-gta/releases/download/fu-77a/v1.mp4"
+}
