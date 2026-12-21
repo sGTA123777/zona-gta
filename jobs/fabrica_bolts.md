@@ -1,3 +1,5 @@
+> **21-dic: leer primero jobs/CONTINUAR_AQUI.md (rama main). Ahí está lo más nuevo; esto quedó en parte viejo.**
+
 # Fábrica de Professor Bolts — instrucciones para Antigravity (PC de Pulines)
 
 Tú (Antigravity) produces los videos; Claude solo elige temas y hace la revisión final. Lee primero `AGENTS.md`,

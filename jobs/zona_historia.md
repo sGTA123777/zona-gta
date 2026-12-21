@@ -1,3 +1,5 @@
+> Contexto general de los canales: jobs/CONTINUAR_AQUI.md (rama main).
+
 # Zona Historia (decisión 21-dic)
 Canal nuevo de Shorts 3D en español: historias reales animadas, 1:30-2:00, suspenso cada ~3 s, datos en pantalla, subtítulo palabra por palabra. Nombre elegido por el usuario: "Zona Historia" (inglés: History Zone).
 **Regla del usuario: TODO real.** Antes de modelar, juntar fotos reales y testimonios; modelos claros y algo realistas. Nada se publica sin su "sí".
