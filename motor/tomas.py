@@ -51,7 +51,12 @@ for n, v in cfg["tomas"].items():
         vf = (f"split[a][b];[a]crop={pw}:{h}:{px}:{y0},scale=1080:1350:flags=lanczos,{Q}[fg];"
               f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
               f"[bg][fg]overlay=0:285,setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-filter_complex" if modo == "panel" else "-vf", vf,
+    if modo == "ancho":   # 20-dic: cuadro 16:9 completo al centro (reducido, nítido aunque la fuente sea 720p) + fondo desenfocado
+        fh = int(1080 * h / W) // 2 * 2
+        vf = (f"split[a][b];[a]crop={W}:{h}:0:{y0},scale=1080:{fh}:flags=lanczos,{Q}[fg];"
+              f"[b]crop={w}:{h}:{x}:{y0},scale=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
+              f"[bg][fg]overlay=0:{(1920 - fh) // 2},setsar=1,fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=2")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", src, "-filter_complex" if modo in ("panel", "ancho") else "-vf", vf,
                     "-c:a", "aac", "-b:a", "160k", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
                     f"{out}/{n}.mp4"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1", "-i", f"{out}/{n}.mp4", "-frames:v", "1",
@@ -67,7 +72,7 @@ for n, v in cfg["tomas"].items():
         nit = float(np.abs(a - u).mean() / (a.std() + 1e-6) * 100)
     except Exception:
         nit = -1
-    malo = H < 1080 or h < 700 or (0 <= nit < 2.4)
+    malo = (H < 1080 and not (modo == "ancho" and H >= 720)) or h < 700 or (0 <= nit < 2.4 and modo != "ancho")
     print(f"{'BORROSO' if malo else 'ok'} {n}: fuente {W}x{H}, recorte alto {h}, nitidez {nit:.1f} (min 2.4)")
     if malo: BORR.append(n)
 if BORR: print("REEMPLAZAR estas tomas (buscar clip 1080p+ o recortar menos):", " ".join(BORR))
