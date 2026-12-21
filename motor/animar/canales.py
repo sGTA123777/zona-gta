@@ -1,29 +1,28 @@
-# 21-dic: demanda real por tema (Shorts de los últimos 2 años): vistas del top 5 y cuántos pasan de 1M
-import os, requests, datetime
+# 21-dic: ¿qué modelos de imagen/video puede usar la llave GEMINI_KEY gratis?
+import os, requests, base64, json, time
 from PIL import Image
-H = {"Authorization": "Bearer " + requests.post("https://oauth2.googleapis.com/token", data={"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
-     "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30).json()["access_token"]}
-os.makedirs("out", exist_ok=True); desde = (datetime.datetime.utcnow() - datetime.timedelta(days=730)).strftime("%Y-%m-%dT00:00:00Z")
-T = ["why train wheels are cone shaped", "why bridges have gaps expansion joints", "why airplane windows are round", "why manhole covers are round",
-     "skyscraper tuned mass damper", "why power lines sag", "why pipelines have loops", "why railroad tracks have gaps", "why soda cans have concave bottom",
-     "why roads have grooves", "why planes don't fly over the pacific", "why ships have bulbous bow", "why tires are black", "why the titanic sank animation",
-     "why concrete has rebar", "why dams are curved", "why chimneys are tall", "why cars crumple crash zone", "why train tracks have rocks ballast",
-     "why skyscrapers don't fall", "why elevators have counterweight", "why planes dump fuel", "why oil rigs float", "why tunnels are round",
-     "what if you fell into a black hole", "what if a plane door opened mid flight", "what if you swallowed gum", "what happens to your body in space",
-     "what if you fell into lava", "what if the moon disappeared", "what happens inside a nuclear reactor", "how a submarine dives", "how bulletproof glass works",
-     "how a parachute works", "how a toilet works animation", "how a lock works animation", "how a zipper works", "how a seatbelt works",
-     "why he built a road that hums", "engineer genius solution animation", "why he dug a hole animation story", "why this bridge collapsed animation"]
-rows = []
-for q in T:
-    r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, params={"part": "snippet", "q": q, "type": "video", "videoDuration": "short",
-        "maxResults": 15, "order": "viewCount", "publishedAfter": desde}, timeout=30).json()
-    ids = [i["id"]["videoId"] for i in r.get("items", [])]
-    if not ids: rows.append((0, 0, 0, q, "")); continue
-    v = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=H, params={"part": "snippet,statistics", "id": ",".join(ids)}, timeout=30).json().get("items", [])
-    vs = sorted([(int(x["statistics"].get("viewCount", 0)), x["snippet"]["channelTitle"], x["snippet"]["title"][:70], x["id"]) for x in v], reverse=True)
-    top5 = sum(a for a, *_ in vs[:5]); m1 = sum(1 for a, *_ in vs if a >= 1_000_000)
-    best = " ; ".join(f"{a:,} {c}: {t} (youtube.com/shorts/{i})" for a, c, t, i in vs[:3])
-    rows.append((top5, m1, vs[0][0] if vs else 0, q, best))
-rows.sort(reverse=True)
-out = ["vistas top5 | videos 1M+ (de 15) | mejor | tema | los 3 mejores"] + [f"{a:,} | {b} | {c:,} | {q} | {s}" for a, b, c, q, s in rows]
-open("out/estudio.md", "w").write("\n".join(out)); Image.new("RGB", (10, 10)).save("out/miniaturas.jpg")
+K = os.environ["GEMINI_KEY"]; os.makedirs("out", exist_ok=True); L = []
+ms = requests.get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": K}, timeout=60).json().get("models", [])
+for m in ms:
+    n = m["name"]
+    if any(x in n for x in ("image", "imagen", "veo", "flash", "pro")): L.append(f"{n} | {','.join(m.get('supportedGenerationMethods', []))}")
+P = "Cinematic 3D render, Pixar-style but realistic lighting: the RMS Titanic at night sailing toward a huge glowing iceberg, dramatic moonlight, vertical 9:16 composition, highly detailed, no text"
+res = []
+for m in [x["name"] for x in ms if "image" in x["name"] and "generateContent" in x.get("supportedGenerationMethods", [])][:4]:
+    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/{m}:generateContent", headers={"x-goog-api-key": K},
+                      json={"contents": [{"parts": [{"text": P}]}], "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}}, timeout=300).json()
+    ok = False
+    for c in r.get("candidates", []):
+        for p in c.get("content", {}).get("parts", []):
+            if "inlineData" in p:
+                open(f"out/{m.split('/')[-1]}.png", "wb").write(base64.b64decode(p["inlineData"]["data"])); ok = True
+    res.append(f"{m}: {'IMAGEN OK' if ok else str(r)[:300]}"); time.sleep(3)
+for m in [x["name"] for x in ms if "imagen" in x["name"]][:2]:
+    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/{m}:predict", headers={"x-goog-api-key": K}, json={"instances": [{"prompt": P}], "parameters": {"sampleCount": 1}}, timeout=300).json()
+    res.append(f"{m}: {str(r)[:200]}")
+for m in [x["name"] for x in ms if "veo" in x["name"]][:2]:
+    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/{m}:predictLongRunning", headers={"x-goog-api-key": K}, json={"instances": [{"prompt": P}]}, timeout=300).json()
+    res.append(f"{m}: {str(r)[:300]}")
+open("out/estudio.md", "w").write("## modelos\n" + "\n".join(L) + "\n\n## pruebas\n" + "\n".join(res))
+im = [f for f in os.listdir("out") if f.endswith(".png")]
+(Image.open("out/" + im[0]).convert("RGB") if im else Image.new("RGB", (10, 10))).save("out/miniaturas.jpg")

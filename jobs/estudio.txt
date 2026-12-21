@@ -1,3 +1,3 @@
-temas_demanda
+genia
 canales
-# 21-dic
+# 21-dic prueba generación IA
