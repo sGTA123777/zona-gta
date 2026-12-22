@@ -14,7 +14,7 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - Regla suya: "todo en este tipo de videos tiene que ser real". Primero fotos y testimonios, después modelar.
 - Rama **agente/bolts**. Leer `jobs/zona_historia.md` (datos verificados, fuentes, qué es dudoso). Imágenes: `jobs/zona_historia/`.
 - Código en motor/animar: comic3d.py (motor), estilo_zh.py (2D), joughin.py, barco_real.py, muestra2.py + muestra2_comp.py.
-- Video 1: Charles Joughin, panadero del Titanic. **Estado: 4 escenas enviadas el 21-dic, esperando que apruebe el estilo.** El guion, la animación y la voz NO están hechos.
+- Video 1: Charles Joughin, panadero del Titanic. **Estado: VIDEO TERMINADO (release zh-joughin1, 1:20, Gemini 82/100), enviado al chat el 21-dic; espera su "sí" para publicar.** Fábrica: workflow zonahistoria.yml, instrucciones en jobs/zona_historia.md.
 - Después: Violet Jessop, Tsutomu Yamaguchi. Demanda medida (Shorts, último año): Titanic animado 114M entre los 5 mejores; Yamaguchi en español 13M; Titanic animado en español solo ~85 mil (hueco).
 - Falta que Pulines cree el canal y lo conecte a vidIQ o Buffer. Se le prometió un logo (no hecho).
 
@@ -40,3 +40,4 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 
 ## Bitácora
 - 21-dic 14:48: estilo de Zona Historia rehecho con fotos reales; esperando respuesta.
+- 21-dic 18:00: video 1 de Zona Historia terminado y enviado. Falta: su "sí", el canal creado/conectado y el logo.
