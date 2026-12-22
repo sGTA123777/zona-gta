@@ -183,15 +183,17 @@ def ld(yaw, d): return tuple(Mx.Rotation(math.radians(-yaw), 3, 'Z') @ V(d))
 def parpadea(t, c=2.6, f=0.): return 1. if ((t + f) % c) < .11 else 0.
 def liga(o, a, b): a, b = V(a), V(b); d = b - a; o.matrix_world = Mx.Translation(a) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4() @ Mx.Diagonal((1, 1, d.length, 1))
 def cuerda(r=.012, pal=("d8c49a", "a8946e", "6a5c48")): n = nodo(); solo([cap((0, 0, 0), (0, 0, 1), r)[0]], tono(*pal), .0, n); limpia(); return n
+GD = eval(os.environ.get('GD', '(.6, .8, .026)'))   # agarre del barandal: hacia dónde van los nudillos y separación
+CZ = eval(os.environ.get('CZ', '(1.75, 1.7)'))   # altura de la cámara
 def popa(modo):
     tilt = 20; n = set_popa(tilt); p = J1(); cel((52, 0, -62)); cer = modo == "chaleco"; sl = math.tan(math.radians(tilt)); co_ = math.cos(math.radians(tilt)); cin = cuerda(.0062, ("f3ead2", "d8c8a0", "94805f")) if cer else None
-    camara(bpy.context.scene, (-2.35, -1.75, 1.35) if cer else (-3.25, -2.35, .95), (.02, -.2, 1.12) if cer else (.12, -.12, .78), 40 if cer else 37, 0); hz = horizonte(); fijo = ren(n); base = noche(min(1500, max(700, hz)), 2); vigila(dict(joughin=p), dict(barandal=n), {("joughin", "barandal"): .017})
+    camara(bpy.context.scene, (-2.35, -1.75, CZ[1]) if cer else (-3.0, -2.55, CZ[0]), (.02, -.2, 1.12) if cer else (.12, -.12, .78), 40 if cer else 37, 0); hz = horizonte(); fijo = ren(n); base = noche(min(1500, max(700, hz)), 2); vigila(dict(joughin=p), dict(barandal=n), {("joughin", "barandal"): .017})
     rail = lambda x: V((x, .08, 1.07 / co_ - x * sl)); yw = 180
     def cuadro(u, t, D):
         f = base.copy(); r = math.sin(t * 2.2); sr = K(u, (.03, 0.), (.11, 1.), (.34, 1.), (.52, 0.)) if modo == "gancho" else 0.; pat = math.sin(t * 15) * sr; ro = (.02 * sr, -.50 - .02 * sr, -.02); z0 = p.J["foot_l.head"].z
         kw = {}
         for L, x, th in (("i", .23, (-1, 0, 0)), ("d", -.23, (1, 0, 0))):
-            q = rail(x); w, d_ = agarre(L, lo(ro, yw, q), ld(yw, (0, 1, -.12)), ld(yw, (th[0], 0, -th[0] * sl)), .026); kw["m" + L], kw["d" + L] = w, d_
+            q = rail(x); w, d_ = agarre(L, lo(ro, yw, q), ld(yw, (0, GD[0], GD[1])), ld(yw, (th[0], 0, -th[0] * sl)), GD[2]); kw["m" + L], kw["d" + L] = w, d_
         pies = {}
         for L, x in (("i", .13), ("d", -.13)):
             s_ = 1 if L == "i" else -1; a = V((x, -.155, -x * sl + z0 + .004)); b = V((x * .9, -.40 + .12 * pat * s_, -x * sl * .5 + z0 - .27 + .04 * pat * s_)); pies["p" + L] = lo(ro, yw, a + (b - a) * sr)
