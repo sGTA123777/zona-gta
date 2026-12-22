@@ -1,0 +1,27 @@
+name: refs
+on: {push: {branches: [agente/bolts], paths: [jobs/refs.txt]}}
+permissions: {contents: write}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir r; python3 - <<'P'
+          import urllib.request as u, urllib.parse as q, json, time
+          H={'User-Agent':'ZonaHistoriaRefs/1.0 (github.com/sGTA123777/zona-gta)'}; g=lambda x:u.urlopen(u.Request(x,headers=H),timeout=40).read(); L=[]
+          for i,l in enumerate(open('jobs/refs.txt').read().splitlines()):
+              if not l.strip(): continue
+              try: d=json.loads(g('https://commons.wikimedia.org/w/api.php?'+q.urlencode(dict(action='query',generator='search',gsrsearch=l,gsrnamespace=6,gsrlimit=6,prop='imageinfo',iiprop='url|extmetadata|mime',iiurlwidth=500,format='json'))))
+              except Exception as e: L.append(f'{l} ERROR {e}'); continue
+              for k,p in enumerate(sorted(d.get('query',{}).get('pages',{}).values(),key=lambda p:p['index'])):
+                  f=p['imageinfo'][0]
+                  if 'image' not in f['mime']: continue
+                  n=f'{i}_{k}.jpg'
+                  try: open('r/'+n,'wb').write(g(f['thumburl'])); L.append(f"{n} | {l} | {p['title']} | {f['extmetadata'].get('LicenseShortName',{}).get('value')}")
+                  except Exception as e: L.append(f'{n} {e}')
+                  time.sleep(.5)
+          open('r/lista.txt','w').write('\n'.join(L))
+          P
+          tar czf refs.tgz r; gh release delete refs -y --cleanup-tag || true; gh release create refs refs.tgz --notes refs --prerelease
