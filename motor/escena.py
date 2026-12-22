@@ -98,7 +98,7 @@ def main(vid, falsa=False):
             info.append(f"- línea {i} ({l['q']}): {d0:.2f} s, cabe {l['max']} s, velocidad x{vel:.2f}" + ("  <- MUY LARGA, acorta el texto" if vel > 1.3 else ""))
             vel = min(vel, 1.3); fin = l["t"] + d0 / vel
             sh(f"ffmpeg -v error -y -i {T}/r{i}.wav -af atempo={vel},loudnorm=I=-15:TP=-2,aresample=48000 {T}/k{i}.wav"); voces.append((T / f"k{i}.wav", l["t"], 1.0))
-        letrero(l.get("sub") or l["texto"], T / f"s{i}.png", 66, VOCES[l["q"]][1]); poner(T / f"s{i}.png", y0 + alto + 28, l["t"], min(fin + 0.12, tot))
+        letrero(l.get("sub") or l["texto"], T / f"s{i}.png", 66, VOCES[l["q"]][1]); poner(T / f"s{i}.png", y0 + alto + 28, l["t"], tot if i == len(job["lineas"]) - 1 else min(max(fin + 0.12, l["t"] + 0.8), tot))   # el remate se queda hasta el final
     voces += [(AQUI / f"sfx/{s}.mp3", t, v) for s, t, v in job.get("golpes", [])]
     mez = f"[amb]volume={job.get('vol_ambiente', 0.8 if doblaje else 1)}[m0];"
     for i, (f, t, v) in enumerate(voces):
