@@ -36,9 +36,9 @@ def choques():
 def px(p):
     from bpy_extras.object_utils import world_to_camera_view as f; bpy.context.view_layer.update(); q = f(bpy.context.scene, bpy.context.scene.camera, V(p)); return q.x * W, (1 - q.y) * H
 # Cortes dentro de una toma: {toma: [(desde qué fracción, acercamiento, centro x, centro y)]}. La acción sigue corriendo; solo cambia el encuadre (se redibuja en 3D, no se amplía la imagen).
-CORTES = {0: [(0, 1, .5, .5), (.40, 1.75, .50, .36), (.72, 1, .5, .5)], 1: [(0, 1, .5, .5), (.5, 1.5, .5, .35)], 3: [(0, 1, .5, .5), (.5, 1.45, .37, .48)], 4: [(0, 1, .5, .5), (.5, 1.3, .60, .48)], 5: [(0, 1, .5, .5), (.5, 1.7, .32, .42)],
-          6: [(0, 1, .5, .5), (.58, 1.7, .5, .36)], 7: [(0, 1, .5, .5), (.55, 1.7, .42, .42)], 8: [(0, 1, .5, .5), (.52, 1.35, .45, .42)], 10: [(0, 1, .5, .5), (.60, 1.3, .42, .5)], 12: [(0, 1, .5, .5), (.42, 1.8, .52, .45)],
-          13: [(0, 1, .5, .5), (.60, 1.6, .5, .40)], 14: [(0, 1, .5, .5), (.36, 1.5, .5, .40), (.70, 1, .5, .5)], 16: [(0, 1, .5, .5), (.5, 2.0, .5, .45)], 17: [(0, 1.15, .47, .5), (.40, 1.75, .47, .52)], 18: [(0, 1, .5, .5), (.42, 1.6, .42, .46)], 20: [(0, 1.75, .5, .34), (.48, 1, .5, .5)]}
+CORTES = {0: [(0, 1, .5, .5), (.40, 1.75, .50, .36), (.72, 1, .5, .5)], 1: [(0, 1, .5, .5), (.5, 1.5, .5, .50)], 3: [(0, 1, .5, .5), (.5, 1.45, .37, .48)], 4: [(0, 1, .58, .5), (.5, 1.25, .64, .48)], 5: [(0, 1, .55, .5), (.5, 1.7, .32, .42)],
+          6: [(0, 1, .5, .5), (.58, 1.7, .5, .36)], 7: [(0, 1, .5, .5), (.55, 1.7, .42, .42)], 8: [(0, 1, .5, .5), (.52, 1.35, .45, .42)], 10: [(0, .84, .58, .5), (.60, 1.1, .52, .5)], 12: [(0, 1, .5, .5), (.42, 1.8, .52, .45)],
+          13: [(0, 1, .5, .5), (.60, 1.6, .5, .40)], 14: [(0, 1, .5, .5), (.36, 1.45, .5, .50), (.70, 1, .5, .5)], 16: [(0, 1, .5, .5), (.5, 2.0, .5, .45)], 17: [(0, 1.15, .47, .5), (.40, 1.75, .47, .52)], 18: [(0, 1, .5, .5), (.42, 1.6, .42, .46)], 20: [(0, 1.75, .5, .34), (.48, 1, .5, .5)]}
 ENC = (1., .5, .5); from comic3d import camara as camara_
 def camara(s, pos, mira, lente=50, giro=0):
     c = camara_(s, pos, mira, lente * ENC[0], giro); c.data.shift_x = (ENC[1] - .5) * ENC[0] * W / H; c.data.shift_y = (.5 - ENC[2]) * ENC[0]; return c
@@ -212,7 +212,7 @@ def popa(modo):
             s_ = 1 if L == "i" else -1; a = V((x, -.155, -x * sl + z0 + .004)); b = V((x * .9, -.40 + .12 * pat * s_, -x * sl * .5 + z0 - .27 + .04 * pat * s_)); pies["p" + L] = lo(ro, yw, a + (b - a) * sr)
         cab = (-6 + 10 * sr, 0, K(u, (0, 54), (.1, 66), (1, 60)) + 3 * r) if not cer else (12, 0, 38 + 3 * r); puno = [.86, .86]; ex = {}
         if cer:   # se aprieta la cinta del chaleco con la mano que da a la cámara
-            k = .5 + .5 * math.sin(t * 7); h = V((.235 + .05 * k, .03 + .10 * k, 1.13)); g, d_ = agarre("d", h, (.25, -1, -.1), (0, .1, 1), 0.); q = K(u, (.1, 0.), (.3, 1.)); kw["md"] = tuple(V(kw["md"]) * (1 - q) + V(g) * q + V((.16, 0, .05)) * (4 * q * (1 - q))); kw["dd"] = d_ if q > .5 else kw["dd"]; kw["cd"] = (.8, .6, -.4) if q > .4 else (.6, .5, -.6); puno[1] = .9 if q > .9 or q < .1 else .4
+            k = .5 + .5 * math.sin(t * 7); h = V((.255 + .02 * k, -.13 + .12 * k, 1.12)); g, d_ = agarre("d", h, (-.35, -1, .1), (0, .1, 1), 0.); q = K(u, (.1, 0.), (.3, 1.)); kw["md"] = tuple(V(kw["md"]) * (1 - q) + V(g) * q + V((.16, 0, .05)) * (4 * q * (1 - q))); kw["dd"] = d_ if q > .5 else kw["dd"]; kw["cd"] = (.6 - .25 * q, .5 + .5 * q, -.6 + .55 * q); puno[1] = .9 if q > .9 or q < .1 else .4
         p.pose(pos=ro, yaw=yw, cad=(0, .0, -.10 - .19 * sr + .008 * r), tr=(16 + 4 * sr, -5 * sr, 14), cab=cab, cejas=.75 + .35 * sr, boca=.15 + .75 * sr, ojos=(K(u, (0, .5), (.5, .2), (.8, .7)), -.35), parp=parpadea(t, 2.6, 1.2), puno=puno, pie=(12 * sr + 12 * pat, 12 * sr - 12 * pat), **{**dict(ci=(-.6, .5, -.6), cd=(.6, .5, -.6)), **kw, **pies})
         if cer:
             if u > .3: bpy.context.view_layer.update(); liga(cin, p.n.matrix_world @ V((.172, .0, 1.165)), p.n.matrix_world @ p.mano("d").translation)
@@ -290,7 +290,7 @@ def botes(modo):
     n = set_botes(); s = bpy.context.scene; LX, LY, LZ = 1.52, 1.15, .28; L = nodo((LX, LY, LZ)); lancha(L); limpia(); p = J1(); cel((50, 0, -35)); G = []; va = modo == "vacio"
     if not va:
         for i, (x, y, k) in enumerate(((-.33, .98, 0), (.33, 1.12, 3), (-.31, 1.95, 4), (.31, 2.1, 6), (0, 2.75, 5))): e = extra(k, chaleco=True); e.off = (x, y); G.append(e)
-    DM = [extra(k, chaleco=False) for k in ((2, 6) if modo == "avienta" else (6,) if modo == "sin_el" else ())]; of = extra(1, chaleco=False, gorro="gorra", saco=("2f3a5e", "20284a", "111630"), bigote=True, estilo="traje") if modo == "avienta" else None; C2 = [cuerda(.016), cuerda(.016)]
+    AS = .09; DM = [extra(k, chaleco=False) for k in ((2, 6) if modo in ("avienta", "sin_el") else ())]; of = extra(1, chaleco=False, gorro="gorra", saco=("2f3a5e", "20284a", "111630"), bigote=True, estilo="traje") if modo == "avienta" else None; C2 = [cuerda(.016), cuerda(.016)]
     cl = (.15, -4.8, 1.75) if not va else (-1.0, -4.7, 1.7); camara(s, cl, (.50, 0, 1.14) if not va else (.0, 0, 1.12), 33 if not va else 36, -2); hz = horizonte(); fijo = ren(n); base = mar(noche(hz, 4), hz, MA, MB)
     vigila({"joughin": p, **{f"pasajero{i}": e for i, e in enumerate(G)}, **{f"dama{i}": e for i, e in enumerate(DM)}, **({"oficial": of} if of else {})}, {"cubierta": n, **({} if va else {"bote": L})}, {("joughin", "dama0"): .02, ("joughin", "dama1"): .02, ("oficial", "dama0"): .02, ("oficial", "dama1"): .02})
     zt = p.J["foot_l.head"].z
@@ -299,13 +299,13 @@ def botes(modo):
         f = base.copy(); brillos(f, hz, 50, 3, t=t); pr = parpadea(t, 2.4); baja = 0; vis = [p.n]
         if modo == "avienta":
             T = D / 2; j = min(1, int(t / T)); c = (t - j * T) / T; m, o_ = DM[j], DM[1 - j]; k = ss(c, .16, .36); v = max(0., min(1., (c - .36) / .30)); X0 = -.60; zl = .47 * k; mx = .02 + .20 * k
-            mz = .008 + zl + 2.0 * v * (1 - v) * .55 - .60 * v ** 3; mx = mx + (LX - .22) * v; rl = 10 * k + 10 * math.sin(v * math.pi); su = math.sin(t * 13)
-            if v < 1: w_ = t * 15; hv = math.sin(v * math.pi); m.pose(pos=(mx, .10, mz), rot=(0, rl + 8 * hv, 8 + 10 * hv), tr=(6 * k + 12 * hv, 5 * math.sin(w_ * .5) * k, 8 * math.sin(w_ * .5) * k), mi=(-.36 - .08 * math.cos(w_) * k, -.32 - .06 * math.sin(w_), 1.49 + .13 * math.sin(w_) * k), md=(.38 + .08 * math.sin(w_ + 1) * k, -.30 - .06 * math.cos(w_), 1.50 - .13 * math.sin(w_ + .6) * k), ci=(-.7, .3, -.6), cd=(.7, .3, -.6), puno=(.12, .12), pi=(-.09, -.05 * k + .16 * math.sin(w_) * k, zt + (.05 + .08 * max(0, math.cos(w_))) * k), pd=(.09, .05 * k - .16 * math.sin(w_) * k, zt + (.05 + .08 * max(0, -math.cos(w_))) * k), pie=(25 * k, 25 * k), cejas=1.1, boca=.55 + .5 * k, cab=(-8 - 6 * hv, 0, -14))
-            else: q = ss(c, .66, .80); m.pose(pos=(LX, .10, -.13 - .02 * math.exp(-9 * (c - .66)) * math.sin(50 * (c - .66))), cad=(0, .05 * q, -.50 * q), pi=(-.07, -.34 * q, zt), pd=(.07, -.34 * q, zt), ri=(-.2, -1, .5), rd=(.2, -1, .5), mi=(-.34 + .19 * q, -.36, 1.5 - .77 * q), md=(.34 - .19 * q, -.36, 1.5 - .77 * q), cejas=1, boca=.3)
+            mz = .008 + zl + 2.0 * v * (1 - v) * .55 - .60 * v ** 3; mx = mx + (LX + (-.27 if j else .28) - .22) * v; rl = 10 * k + 10 * math.sin(v * math.pi); su = math.sin(t * 13)
+            XL = LX + (-.27 if j else .28); yl = .10 + AS * ss(v, .1, .9)
+            if v < 1: w_ = t * 15; hv = math.sin(v * math.pi); m.pose(pos=(mx, yl, mz), rot=(0, rl + 8 * hv, 8 + 10 * hv), tr=(6 * k + 12 * hv, 5 * math.sin(w_ * .5) * k, 8 * math.sin(w_ * .5) * k), mi=(-.36 - .08 * math.cos(w_) * k, -.32 - .06 * math.sin(w_), 1.49 + .13 * math.sin(w_) * k), md=(.38 + .08 * math.sin(w_ + 1) * k, -.30 - .06 * math.cos(w_), 1.50 - .13 * math.sin(w_ + .6) * k), ci=(-.7, .3, -.6), cd=(.7, .3, -.6), puno=(.12, .12), pi=(-.09, -.05 * k + .16 * math.sin(w_) * k, zt + (.05 + .08 * max(0, math.cos(w_))) * k), pd=(.09, .05 * k - .16 * math.sin(w_) * k, zt + (.05 + .08 * max(0, -math.cos(w_))) * k), pie=(25 * k, 25 * k), cejas=1.1, boca=.55 + .5 * k, cab=(-8 - 6 * hv, 0, -14))
+            else: q = ss(c, .66, .80); m.pose(pos=(XL, yl, -.13 - .02 * math.exp(-9 * (c - .66)) * math.sin(50 * (c - .66))), cad=(0, .05 * q, -.50 * q), pi=(-.07, -.34 * q, zt), pd=(.07, -.34 * q, zt), ri=(-.2, -1, .5), rd=(.2, -1, .5), mi=(-.34 + .19 * q, -.36, 1.5 - .77 * q), md=(.34 - .19 * q, -.36, 1.5 - .77 * q), cejas=1, boca=.3)
             baja = -.05 * math.exp(-7 * max(0, c - .66)) * (c > .66)
-            if j == 1: sienta(o_, LX, .10 - .0, baja, t); o_.n.location.x = LX; o_.n.location.y = .10
+            if j == 1: sienta(o_, LX + .28, .10 + AS, baja, t)
             else: o_.n.location = (0, 90, 0)
-            if j == 1 and v > .55: o_.n.location = (0, 90, 0)
             # manos en la cintura de ella hasta que la suelta
             hx, hz_ = (mx - .135, 1.10 + zl) if v <= 0 else (.10 + .05 * ss(c, .36, .5), 1.57); yw = 90; o = (X0 + .06 * k, .10, 0); kw = {}
             for S, s_ in (("i", -1), ("d", 1)):
@@ -313,7 +313,7 @@ def botes(modo):
             p.pose(pos=o, yaw=yw, cad=(0, 0, -.05 * (1 - k)), tr=(9 + 5 * v, 0, 0), pi=(-.11, -.12, zt), pd=(.11, .22, zt), cejas=.15, boca=.35 * k, cab=(-6 - 8 * k, 0, -14), puno=(.12, .12), parp=pr, ci=(-.7, .4, -.6), cd=(.7, .4, -.6), **kw)
             of.pose(pos=(-.62, 1.35, 0), yaw=55, mi=(-.30, -.42, 1.50 + .04 * math.sin(t * 8)), di=((.1, -1, .4), (.6, 0, .6)), md=(.27, -.1, .93), cejas=.6, boca=.3 + .3 * abs(su), puno=(.15, .5), parp=pr); vis += [m.n, of.n] + ([o_.n] if o_.n.location.y < 50 else [])
         elif modo == "sin_el":
-            baja = -2.6 * ss(u, .3, 1.15); sienta(DM[0], LX, .10, baja, t); vis += [DM[0].n]; h = K(u, (.45, 0.), (.6, 1.), (.82, 1.), (.95, 0.)); p.pose(pos=(-.28, .0, 0), yaw=55, cab=(K(u, (.2, 2), (.8, 22)), 0, 6), ojos=(0, -.7), cejas=K(u, (.3, .2), (.6, .9)), mi=tuple(V((-.28, -.05, .90)) * (1 - h) + V((-.50, -.22, 1.62 + .03 * math.sin(t * 9))) * h), di=((-.1, -.35, 1), (1, .2, 0)) if h > .5 else None, puno=(.12, .35), parp=pr)
+            baja = -2.6 * ss(u, .3, 1.15); sienta(DM[0], LX + .28, .10 + AS, baja, t); sienta(DM[1], LX - .27, .10 + AS, baja, t, 2); vis += [DM[0].n, DM[1].n]; h = K(u, (.45, 0.), (.6, 1.), (.82, 1.), (.95, 0.)); p.pose(pos=(-.28, .0, 0), yaw=55, cab=(K(u, (.2, 2), (.8, 22)), 0, 6), ojos=(0, -.7), cejas=K(u, (.3, .2), (.6, .9)), mi=tuple(V((-.28, -.05, .90)) * (1 - h) + V((-.50, -.22, 1.62 + .03 * math.sin(t * 9))) * h), di=((-.1, -.35, 1), (1, .2, 0)) if h > .5 else None, puno=(.12, .35), parp=pr)
         else:
             x = K(u, (0, -1.55), (.45, -.62))
             if u < .45: MR.aplica(p, 'correr2', t, .0, (.93 / (.45 * D)) / MR.vel('correr2', p) * 1.0, pos=(x, 0, 0), yaw=88, cejas=.7, boca=.3)
@@ -476,7 +476,7 @@ def bote_cerca(modo):
         q = ren(n, co.n, *[x.n for x in P]); A = px((0, -.2, .1))[1]; f = flota(f, q, A, t, hz, borde=4, ondas=False); Aq = px((-.2, -.2, .1))[1]; f = flota(f, ren(p.n), Aq, t, hz)
         if emp and .5 < u < .85:
             e = (u - .5) * D; X, Y = px((p.n.location.x, -.14, .1))
-            for kk in range(22): a = kk / 22 * math.pi; r = 640 * e ** .5 * (.45 + .55 * ((kk * 37) % 10) / 10); cv2.circle(f, (int(X + math.cos(a) * r), int(Y - math.sin(a) * r + 900 * e * e)), max(1, int((13 + (kk * 7) % 12) * (1 - e))), (255, 240, 225), -1, cv2.LINE_AA)
+            for kk in range(22): a = kk / 22 * math.pi; r = 70 + 620 * e ** .5 * (.45 + .55 * ((kk * 37) % 10) / 10); cv2.circle(f, (int(X + math.cos(a) * r), int(Y - math.sin(a) * r + 900 * e * e)), max(1, int((13 + (kk * 7) % 12) * (1 - e))), (255, 240, 225), -1, cv2.LINE_AA)
         f = cam2d(f, 1.04 + (.1 * u if emp else .22 * ss(u, .3, 1)), *temblor(t, 9 * emp * ss(u, .46, .50) * (1 - ss(u, .6, .8))), c=(540, 850)); vineta(f, .4); return letra(f, "¡LO EMPUJARON!", 130, 112, RO, (u - .5) * 8) if emp else letra(f, "ISAAC MAYNARD", 130, 104, AM, (u - .3) * 8)
     return cuadro
 def ciencia():
