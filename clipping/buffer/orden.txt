@@ -1,2 +1,2 @@
-# 22-dic: canal real de la cuenta 2
-canal --cuenta2
+# 22-dic: Zona Historia video 1, aprobado por Pulines
+programar clipping/buffer/zh_joughin.json --cuenta2
