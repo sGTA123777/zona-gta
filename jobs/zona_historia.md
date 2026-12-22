@@ -48,3 +48,9 @@ Pendiente conocido: en la toma 17 el revisor marca que a las manos les faltan 12
 - `litera()`: operador dormido acostado, en vez de sobre la mesa.
 - El de camisa naranja y lentes puede ser el personaje fijo del canal.
 - El revisor marca piernas x bote en tomas 10 y 11: van dentro del casco y no se ven en cámara.
+
+## ESTILO 3 (22-dic, por defecto): pintado a mano, pedido por Pulines con un TikTok de boxeo como ejemplo
+- `material3`: 5 tonos planos con borde duro; pelo con normales suaves; cejas gruesas; línea negra en la orilla del párpado (`_pestana`); orilla blanca de calcomanía.
+- `_lisa` quita costillas y músculos de la ropa. NUNCA volver a tallar arrugas: parecían huesos y él lo notó.
+- `barba=True` = barba completa sobre la cara (capitán). ESTILO=2 regresa al look anterior.
+- Revisar el CUERPO a tamaño completo, no sólo la cara ni las hojas de miniaturas.

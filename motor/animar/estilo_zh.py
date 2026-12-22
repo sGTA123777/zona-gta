@@ -1,6 +1,6 @@
 # Composición 2D de Zona Historia: borde blanco tipo calcomanía, fondos pintados, brillo y subtítulos.
 import cv2, os, numpy as np
-BLANCO = int(os.environ.get('BLANCO', 1 if int(os.environ.get('ESTILO', 2)) == 1 else 0))   # 1 = orilla blanca de calcomanía (video 1), 0 = halo suave
+BLANCO = int(os.environ.get('BLANCO', 0 if int(os.environ.get('ESTILO', 3)) == 2 else 1))   # 1 = orilla blanca de calcomanía (video 1), 0 = halo suave
 from PIL import Image, ImageDraw, ImageFont
 F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def pegar(f, p, borde=4, dx=0, dy=0, tinte=None, blanco=(255, 255, 255)):

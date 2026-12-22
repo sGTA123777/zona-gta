@@ -2,13 +2,14 @@
 import escena_zh as Z
 from escena_zh import *
 from objetos3d import Telegrafo, metal
+import humano
 from humano import tubito, bola, IB, material
-NAR, AZP = ("e98a34", "bd5f26", "6d3022"), ("3a4a72", "28345a", "141b36"); MAR = ("323c5c", "222a45", "121728"); CAB = ("c08a4a", "8f6232", "4e3320"); VE, DO = (120, 230, 150), (255, 200, 80); CI = (120, 225, 255)
+NAR, AZP = ("e98a34", "bd5f26", "6d3022"), ("3a4a72", "28345a", "141b36"); MAR = ("323c5c", "222a45", "121728"); CAB = ("7a4c28", "553319", "2a180d") if humano.ESTILO == 3 else ("c08a4a", "8f6232", "4e3320"); VE, DO = (120, 230, 150), (255, 200, 80); CI = (120, 225, 255)
 
 # ---------- personajes
 LX_, LZ_ = .0270, .0215
 def lentes(p):
-    m = material(("7a3f22", "542816", "2a130c")); y0 = 0; c = {}
+    m = material(("33262a", "20171c", "0f0a0d") if humano.ESTILO == 3 else ("7a3f22", "542816", "2a130c")); y0 = 0; c = {}
     for L in "lr": q, r = p.ojo[L]; c[L] = V(q); y0 = min(y0, q[1] - r); r0 = r
     for L, s_ in (("l", 1), ("r", -1)):
         o = V((c[L].x * 1.06, y0 - .014, c[L].z - .003)); cu = lambda v: math.copysign(abs(v) ** .45, v); P = [(o.x + cu(math.cos(a)) * LX_, o.y + abs(math.cos(a)) * .004, o.z + cu(math.sin(a)) * LZ_ - .001) for a in np.linspace(0, 2 * math.pi, 40)]; p._pieza("lentes", *tubito(np.array(P), np.full(40, .0026), 6), "head", m, .0006)
@@ -17,8 +18,9 @@ def lentes(p):
 def genio(**k): p = Persona(**{**dict(estilo="camisa", bigote=False, peso=-.3, edad=.10, pelo=CAB, saco=NAR, pan=AZP, rasgos={"d-head-oval": .5, "d-nose-scale-vert-incr": .3, "d-chin-width-decr": .3}), **{a: b for a, b in k.items() if a != "chaleco"}}); lentes(p); return p
 Z.J1 = genio
 def capitan():
-    p = Persona(estilo="traje", bigote="b", gorro="gorra", saco=MAR, pan=MAR, rasgos=RAS[4], edad=.75, peso=.35, pelo=("ece9e2", "c3c2cc", "868699"), corbata=("1c1a22", "141218", "0a090c")); m = material(("ece9e2", "c3c2cc", "868699")); h = p.bvc.ray_cast(V((0, -1, p.zb - .035)), V((0, 1, 0)))[0]
-    p._pieza("barba", *bola((0, h.y + .024, p.zb - .046), (.056, .040, .046), 16), "head", m, .0014); return p
+    p = Persona(estilo="traje", bigote="b", gorro="gorra", saco=MAR, pan=MAR, rasgos=RAS[4], edad=.75, peso=.35, pelo=("ece9e2", "c3c2cc", "868699"), corbata=("1c1a22", "141218", "0a090c"), barba=humano.ESTILO == 3); m = material(("ece9e2", "c3c2cc", "868699")); h = p.bvc.ray_cast(V((0, -1, p.zb - .035)), V((0, 1, 0)))[0]
+    if humano.ESTILO != 3: p._pieza("barba", *bola((0, h.y + .024, p.zb - .046), (.056, .040, .046), 16), "head", m, .0014)
+    return p
 def marinero(i=0, **k): return Persona(**{**dict(estilo="traje", bigote=i % 2 == 0, gorro="gorra", saco=MAR, pan=MAR, rasgos=RAS[i % 6], edad=.3, pelo=[PELO, ("8a6a3c", "684c2c", "3a2a1c")][i % 2], corbata=("1c1a22", "141218", "0a090c")), **k})
 def radista(i): 
     p = Persona(estilo="camisa", bigote=False, saco=(("eef0f2", "c4c9d8", "7a82a2"), ("6f8fbf", "4a6592", "263655"))[i], pan=MAR, edad=.05, rasgos=RAS[(1, 3)[i]], pelo=[PELO, ("8f3d22", "662a19", "371610")][i]); m = material(("3a3440", "221e28", "100d14")); e = V(p.ojo["l"][0]); x = .083; P = [(math.sin(a) * (x + .004), e.y + .085, e.z - .01 + math.cos(a) * .118) for a in np.linspace(-1.5, 1.5, 22)]; p.aur = [p._pieza("audif", *tubito(np.array(P), np.full(22, .006), 6), "head", m, .001)]

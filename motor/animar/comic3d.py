@@ -2,11 +2,11 @@
 # El borde blanco tipo calcomanía y el fondo 2D se ponen después, en 2D (ver estilo_zh.py).
 import bpy, math
 from mathutils import Vector as V
-GANCHO = None; _m = {}; import os; LINEA = .55 if int(os.environ.get('ESTILO', 2)) == 2 else 1.
+GANCHO = None; _m = {}; import os; LINEA = .55 if int(os.environ.get('ESTILO', 3)) >= 2 else 1.
 def escena(w, h, muestras=16):
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; _m.clear()
     s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = muestras
-    if int(os.environ.get('ESTILO', 2)) == 2: s.eevee.shadow_ray_count = int(os.environ.get('RAYOS', 2)); s.eevee.shadow_step_count = 4
+    if int(os.environ.get('ESTILO', 3)) >= 2: s.eevee.shadow_ray_count = int(os.environ.get('RAYOS', 2)); s.eevee.shadow_step_count = 4
     s.render.resolution_x, s.render.resolution_y = w, h; s.render.film_transparent = True
     s.view_settings.view_transform = 'Standard'; s.render.image_settings.file_format = 'PNG'; s.render.image_settings.color_mode = 'RGBA'
     s.world = bpy.data.worlds.new("w"); s.world.use_nodes = True; s.world.node_tree.nodes["Background"].inputs[1].default_value = 0.0
@@ -61,4 +61,4 @@ def camara(s, pos, mira, lente=50, giro=0):
     c = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); s.collection.objects.link(c); c.location = pos; c.data.lens = lente; q = (V(mira) - V(pos)).to_track_quat('-Z', 'Y')
     c.rotation_euler = q.to_euler(); c.rotation_euler.rotate_axis('Z', math.radians(giro)); s.camera = c; return c
 def sol(rot, e=3.0):
-    bpy.ops.object.light_add(type='SUN', rotation=[math.radians(x) for x in rot]); bpy.context.object.data.energy = e if int(os.environ.get('ESTILO', 2)) == 1 else e * .92; bpy.context.object.data.angle = 0.02 if int(os.environ.get('ESTILO', 2)) == 1 else float(os.environ.get('SOL', .05))
+    bpy.ops.object.light_add(type='SUN', rotation=[math.radians(x) for x in rot]); bpy.context.object.data.energy = e if int(os.environ.get('ESTILO', 3)) == 1 else e * .92; bpy.context.object.data.angle = 0.02 if int(os.environ.get('ESTILO', 3)) == 1 else float(os.environ.get('SOL', .05))
