@@ -33,3 +33,6 @@ Gemini vio con las mismas preguntas 57 Shorts con 1M+ vistas (búsquedas de GTA 
 ## Probabilidad por formato (22-dic, 34 radares desde el 28-nov, 836 Shorts de canales con menos de 100 mil subs)
 Rehacer: motor/formatos_prob.py. "Llega a 1M": nostalgia GTA 5 80 % (15 videos), caricatura 62 % (8), risa/actores 48 % (33), ranking 43 % (14), **elige/adivina 38 % (45, 16 canales, máximo 67.9M)**, baile 37 %, física 18 % (102), NPC 13 % (61), **secreto/easter egg/dato 4 % (48)**: lo que más hacíamos.
 Ojo: el radar solo guarda los más vistos, así que los porcentajes reales son mucho más bajos; sirven para comparar formatos, no como promesa. Casi todos los "elige" usan a Jason y Lucia; el nuestro usa personajes propios y puede jalar menos.
+
+## Corrección (22-dic, 3 pm): qué era lo flojo
+En nuestro canal (jobs/lecciones.md): nostalgia/emoción 24,499 de mediana y 24 subs por cada 10 mil vistas; easter egg 9,740; noticias/precio/plataforma 1,349. El grupo "dato" del primer estudio mezclaba easter eggs con noticias: lo que hundía la mediana eran las noticias.

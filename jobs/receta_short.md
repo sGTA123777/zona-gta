@@ -1,3 +1,5 @@
+> **ALTO (22-dic-2026): RECETA VIEJA.** Con ella el canal quedó en 3,143 vistas de mediana. Úsala solo para dudas técnicas del motor narrado (voz Orus, tomas, zooms). El tema, el formato y el respaldo salen de jobs/receta_tarea.md.
+
 # Receta corta: Short ZONA GTA (leer ESTO, no todo metodo_viral.md)
 
 > 11-dic: las TAREAS programadas leen jobs/receta_tarea.md (versión corta, mismo contenido esencial). Flujo nuevo y más rápido:

@@ -22,13 +22,13 @@ Datos en jobs/estudio.md. Los nuestros eran el mismo video siempre: narrador + k
 3. Revisa que no esté hecho: `grep -i "<palabra>" jobs/canal_videos.tsv jobs/historial.json`.
 
 ## Formatos (nunca el mismo que el Short anterior de historial.json, salvo la serie de Beto mientras dure la prueba)
+- **N. NOSTALGIA / EMOCIÓN DE GTA 5** (la mejor prueba: 80 % de los del radar llegó a 1M, 8 canales; y es el mejor nuestro: Trevor, 84 mil vistas y 275 subs). Un personaje que el jugador abandonó, hechos REALES verificados, "tú" como culpable, 40-55 palabras, 16-20 s, motor narrado de siempre. Ejemplos: jobs/63b y jobs/82a. Cada uno con otro personaje; máximo 3 por semana.
 - **PRIMERO: "ELIGE EL CORRECTO" con dibujo propio** (el de mejor probabilidad). 5-6 s, sin voz, bucle perfecto, dos dibujos que cambian en UN color o detalle, y una lupa que solo roza la respuesta 3-6 cuadros. La respuesta NUNCA se da. Cambia solo jobs/81a/job.json y la función `escena` de motor/caricatura/ep_elige.js; que cada uno tenga otra escena y otro detalle. Cuida que la lupa no enseñe la respuesta en otro momento.
 - **A. CARICATURA PROPIA "La vida de un NPC"** (segunda apuesta, 22-dic). Beto, un NPC con mala suerte, sufre lo que los jugadores hacen en GTA. Sin clips de nadie, sin marcas de agua. `"motor": "caricatura"`, ejemplo jobs/80a/job.json + motor/caricatura/ep1.js (personajes y fondos en rig.js). Pasos: 1) job con "solo_voces": true para tener las voces; 2) escribir epN.js; 3) `python3 motor/caricatura/hacer.py <id> --cuadros 0.5,1.2,... hoja.jpg` y corregir; 4) `motor/hacer_short.sh <id>`.
   Reglas del chiste: algo que TODO jugador ha hecho, visto por la víctima; escala 3-4 veces; pantalla "−1 ..."; el último golpe le cae a quien no esperabas; Beto cierra con 1-3 palabras. Personajes propios: nunca dibujar a Jason, Lucia ni a otros de Rockstar.
 - **A2. Doblaje mexicano:** solo con escenas SIN marca de agua de otro canal (cinemática limpia o partida propia). `"motor": "escena"`, ejemplo jobs/78a/job.json. **Nunca se borra ni se tapa la marca de otro: se cambia de fuente.**
 - **B. Escena real:** el audio del juego y subtítulo en español, sin narrador. `"motor": "escena", "audio": "original"`.
 - **C. Comparación sin voz:** lo mismo en cada GTA o contra la vida real; se ve todo en el segundo 0.
-- **D. Nostalgia narrada** (Trevor, 84 mil vistas): voz Orus con el motor de siempre, máximo 1 por semana.
 Prueba: 4 de "elige el correcto" y 2 de Beto. A las 48 h de cada uno, mira jobs/analytics.md. Sigue si la mediana supera 6,500 vistas o si "% se quedó" pasa de 55; si no, se cambia de idea. No juzgar con uno solo.
 
 ## Guion y edición
@@ -39,6 +39,11 @@ Prueba: 4 de "elige el correcto" y 2 de Beto. A las 48 h de cada uno, mira jobs/
 5. Voces de personajes inventadas por nosotros; nunca imitar a los actores ni a personas reales. Sin "chavas/morras", "brutal" ni moralejas.
 6. Título de YouTube: la situación, 3-6 palabras + 1 emoji. Di en la descripción "Doblaje de parodia" y "Clips: <canal>".
 7. Anota "formato" y "cierre" en historial.json. Sin "suscríbete" en el video.
+
+## Si algo falla (respaldo; manda sobre lo que diga la tarea)
+- preparado.md viejo o vacío: no importa, los formatos propios no lo necesitan. Haz el siguiente "elige el correcto" (jobs/81a) con otra escena.
+- Tomas borrosas: cambia la fuente o usa "panel"; no pongas permitir_borroso.
+- Antes de decidir: `head -40 jobs/lecciones.md` (números del canal, se calculan solos cada día).
 
 ## Pasos (cada paso 1 comando; salida corta con `| tail -15`)
 1. `git pull -q`, `cat jobs/preparado.md` y elige tema (arriba). Arriba trae el "Veredicto de Gemini": ya vio los videos, calificó con la regla de Pulines y dejó 2 borradores (guion, tomas, título). Úsalo como punto de partida, con tu criterio. Si trae AVISO, busca tú con tus 2 WebSearch.

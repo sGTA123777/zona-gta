@@ -1,1 +1,5 @@
 motor/__pycache__/
+__pycache__/
+*.pyc
+out/
+motor/src_in/

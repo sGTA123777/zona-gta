@@ -6,13 +6,13 @@
 R=sGTA123777/zona-gta; cd "$(dirname "$0")/.."
 D=https://github.com/$R/releases/download/descargas
 id() { echo "$1" | sed -E 's#.*(youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11}).*#\2#'; }
-git pull -q --rebase || true
+source motor/comun.sh; sincronizar
 falta=0
 for u in "$@"; do
   curl -sfL -r 0-0 -o /dev/null "$D/$(id "$u").mp4" && continue
   grep -qxF "$u" jobs/descargas.txt 2>/dev/null || { echo "$u" >> jobs/descargas.txt; falta=1; }
 done
-[ $falta = 1 ] && git add jobs/descargas.txt && git commit -qm "descargas: pedir a la PC" && { git push -q || { git pull -q --rebase && git push -q; }; }
+[ $falta = 1 ] && subir "descargas: pedir a la PC" jobs/descargas.txt
 for i in $(seq 1 30); do
   listo=1; for u in "$@"; do curl -sfL -r 0-0 -o /dev/null "$D/$(id "$u").mp4" || listo=0; done
   [ $listo = 1 ] && break; sleep 30

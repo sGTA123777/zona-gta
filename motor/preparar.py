@@ -64,11 +64,11 @@ def gemini(v):
             print(m, r.status_code, r.text[:200], flush=True)
         except Exception as e:
             print(m, "error", e, flush=True)
-        time.sleep(8)
+        time.sleep(20)
     return {}
 
 
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(2) as ex:
     A = list(zip(cands, ex.map(gemini, cands)))
 print("analizados", sum(1 for _, g in A if g), "de", len(A), flush=True)
 
@@ -85,7 +85,7 @@ A.sort(key=puntos, reverse=True)
 
 # ---- 18-dic (ahorro de uso de Claude): Gemini hace también la investigación web y el primer juicio ----
 n = lambda x: f"{int(float(x or 0)):,}"
-def llamar(parts, modelos, buscar=False, js=True):
+def llamar(parts, modelos, buscar=False, js=True, espera=8):
     if not KEY: return ""
     cfg = {"temperature": 0.5, **({"responseMimeType": "application/json"} if js else {})}
     body = {"contents": [{"parts": parts}], "generationConfig": cfg, **({"tools": [{"google_search": {}}]} if buscar else {})}
@@ -101,7 +101,7 @@ def llamar(parts, modelos, buscar=False, js=True):
             print(m, r.status_code, r.text[:200], flush=True)
         except Exception as e:
             print(m, "error", e, flush=True)
-        time.sleep(8)
+        time.sleep(espera)
     return ""
 
 
@@ -146,7 +146,7 @@ Responde SOLO JSON:
    "guion": "el diálogo, LUCIA: ... / JASON: ..., o vacío si va sin voz", "texto_pantalla": "si va sin voz", "tomas": ["m:ss-m:ss qué se ve y para qué (gancho/remate)"],
    "original": "link del viral en que se basa"}}] (para los 2 primeros),
  "aviso": "si el mejor saca menos de 14/20, dilo claro; si no, vacío"}}"""}],
-             ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"])
+             ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite"], espera=45)
 try:
     J = json.loads(JUR); J = J[0] if isinstance(J, list) else J
 except Exception:

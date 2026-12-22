@@ -22,7 +22,7 @@ tag=gancho$d$(date +%H%M)
 { echo "$tag"
   echo "Primeros 2 segundos (sin voz) de un Short de GTA en español. El espectador va deslizando el feed de Shorts: ¿cuál opción hace que MÁS gente deje de deslizar y se quede? Califica solo el poder de detener el dedo: movimiento, cara con emoción, conflicto, algo raro o impactante, nitidez. Lo lento, oscuro, lejano o de contexto pierde."
   for t in "$@"; do echo "https://github.com/$R/raw/$SHA/$d/g_$t.mp4"; done; } > jobs/juez.txt
-git pull -q --rebase || true
+source motor/comun.sh; sincronizar
 antes=$(gh api "repos/$R/actions/workflows/juez.yml/runs?per_page=1" -q '.workflow_runs[0].id' 2>/dev/null)
 git add jobs/juez.txt && git commit -qm "juez: $tag" && git push -q
 sleep 40
