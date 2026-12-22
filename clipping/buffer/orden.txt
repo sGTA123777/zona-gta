@@ -1,2 +1,2 @@
-# 22-dic: ver que canal tiene la cuenta 2
-explorar --cuenta2
+# 22-dic: canal real de la cuenta 2
+canal --cuenta2

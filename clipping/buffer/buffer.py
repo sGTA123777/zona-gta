@@ -284,6 +284,14 @@ if __name__ == "__main__":
                 log(f"- {pid}: {json.dumps(d['deletePost'])}")
         elif sys.argv[1] == "rellenar":
             rellenar(sys.argv[2], sys.argv[3])
+        elif sys.argv[1] == "canal":
+            # canal -> a qué canal real apunta la conexión (Buffer guarda el nombre viejo) y sus últimos posts
+            c = [f["name"] for f in tipo("Channel")["fields"]]; log("campos: " + ", ".join(c))
+            ok = [x for x in ("id", "name", "displayName", "service", "serviceId", "externalLink", "avatar", "isDisconnected", "isLocked", "isQueuePaused", "timezone") if x in c]
+            for o in organizaciones():
+                log(json.dumps(gql("query($o:OrganizationId!){ channels(input:{organizationId:$o}){ " + " ".join(ok) + " } }", {"o": o["id"]}), ensure_ascii=False))
+                pf = [f["name"] for f in tipo("Post")["fields"]]; pk = [x for x in ("id", "status", "dueAt", "sentAt", "externalLink", "text") if x in pf]
+                log(json.dumps(gql("query($o:OrganizationId!){ posts(input:{organizationId:$o}, first:8){ edges{ node{ " + " ".join(pk) + " } } } }", {"o": o["id"]}), ensure_ascii=False))
         elif sys.argv[1] == "explorar":
             explorar()
         else:
