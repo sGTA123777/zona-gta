@@ -54,3 +54,6 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - Después: logo de Zona Historia y video 2 (Violet Jessop) con las mismas reglas de ritmo.
 - **22-dic: Zona Historia usará el MISMO canal de Professor Bolts** (Pulines lo va a reemplazar; ya está en Buffer como `cuenta2`, no hay que crear ni conectar otro). Foto, banner, marca de agua y textos: agente/bolts `motor/animar/marca/` (se rehacen con `marca_zh.py logo banner marca`). Professor Bolts queda cerrado.
 - **Tema de Zona Historia (aclarado por Pulines el 22-dic):** historia en general, y también quiere hacer videos de deportes y otros temas. La imagen del canal NO debe ser del primer video (Titanic): reloj de arena con pirámides, casco, copa y balón.
+- **22-dic 3:30 am: Pulines aprobó el panadero (v3) y quedó PROGRAMADO en Buffer** para hoy 6:00 pm Hermosillo (post 6b2a5074824a0d9d5279fca3, plan `clipping/buffer/zh_joughin.json` en agente/bolts). NO volver a programarlo.
+- Canal real: UCR6saDKyQyG1uK2DaESsBkA, @ZonaHistoria99. En Buffer sale con el nombre viejo "GTA 6 Moments" (cuenta2); es el correcto. `canal --cuenta2` en orden.txt muestra la conexión y la cola. vidIQ NO tiene conectado este canal.
+- Sigue: video 2, Violet Jessop.
