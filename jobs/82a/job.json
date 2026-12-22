@@ -2,7 +2,6 @@
  "id": "82a",
  "slug": "chop_te_espera",
  "motor": "escena",
- "solo_voces": true,
  "formato": "nostalgia / emoción: personaje abandonado (Chop)",
  "titulo": "chop no sabe que te fuiste",
  "audio": "doblaje",
@@ -36,38 +35,127 @@
   [
    "c",
    1.0,
-   3.3
+   3.35
+  ],
+  [
+   "c",
+   43.6,
+   45.9
+  ],
+  [
+   "b",
+   4.45,
+   6.75
+  ],
+  [
+   "b",
+   25.8,
+   28.1
+  ],
+  [
+   "c",
+   47.4,
+   48.7
+  ],
+  [
+   "v",
+   0,
+   1.6
+  ],
+  [
+   "c",
+   49.0,
+   51.3
+  ],
+  [
+   "c",
+   58.0,
+   59.3
+  ],
+  [
+   "c",
+   59.9,
+   61.0
   ]
  ],
  "lineas": [
   {
    "q": "narrador",
    "t": 0.1,
-   "max": 3,
+   "max": 2.4,
    "texto": "Este perro no sabe que salió GTA 6.",
-   "tono": "Soft, matter-of-fact, like opening a sad story."
+   "tono": "Soft, matter-of-fact, like opening a sad story.",
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-82a/linea0.wav"
   },
   {
    "q": "narrador",
-   "t": 3,
-   "max": 6,
+   "t": 2.75,
+   "max": 5.86,
    "texto": "Se llama Chop. Lo atropellaban por tu culpa… y siempre regresaba contigo.",
-   "tono": "Tender, a small guilty smile, pause in the middle."
+   "tono": "Tender, a small guilty smile, pause in the middle.",
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-82a/linea1.wav"
   },
   {
    "q": "narrador",
-   "t": 9,
-   "max": 3,
+   "t": 9.0,
+   "max": 3.25,
    "texto": "Hasta que un día te fuiste a Vice City.",
-   "tono": "Quieter, regretful."
+   "tono": "Quieter, regretful.",
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-82a/linea2.wav"
   },
   {
    "q": "narrador",
-   "t": 12,
-   "max": 4,
+   "t": 12.3,
+   "max": 4.4,
    "texto": "Él no entendió. Y todavía te está esperando.",
-   "tono": "Almost whispering, holding back emotion, long pause between the two sentences."
+   "tono": "Almost whispering, holding back emotion, long pause between the two sentences.",
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-82a/linea3.wav"
   }
  ],
- "clips": "TBD"
+ "clips": "TBD",
+ "subs": [
+  [
+   0.1,
+   2.5,
+   "Este perro no sabe que salió GTA 6."
+  ],
+  [
+   2.7,
+   4.0,
+   "Se llama Chop."
+  ],
+  [
+   4.65,
+   6.3,
+   "Lo atropellaban por tu culpa…"
+  ],
+  [
+   7.1,
+   8.9,
+   "y siempre regresaba contigo."
+  ],
+  [
+   9.0,
+   10.6,
+   "Hasta que un día te fuiste"
+  ],
+  [
+   10.65,
+   12.15,
+   "a Vice City."
+  ],
+  [
+   12.3,
+   14.0,
+   "Él no entendió."
+  ],
+  [
+   15.0,
+   99,
+   "Y todavía te está esperando."
+  ]
+ ],
+ "musica": "triste",
+ "vol_musica": 0.55,
+ "vol_ambiente": 0.3
 }
