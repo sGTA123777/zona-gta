@@ -1,2 +1,2 @@
-# 22-dic: Zona Historia video 1, aprobado por Pulines
-programar clipping/buffer/zh_joughin.json --cuenta2
+# 22-dic: verificar cola
+canal --cuenta2
