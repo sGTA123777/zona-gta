@@ -188,22 +188,22 @@ def popa(modo):
     camara(bpy.context.scene, (-2.35, -1.75, 1.35) if cer else (-3.25, -2.35, .95), (.02, -.2, 1.12) if cer else (.12, -.12, .78), 40 if cer else 37, 0); hz = horizonte(); fijo = ren(n); base = noche(min(1500, max(700, hz)), 2); vigila(dict(joughin=p), dict(barandal=n), {("joughin", "barandal"): .017})
     rail = lambda x: V((x, .08, 1.07 / co_ - x * sl)); yw = 180
     def cuadro(u, t, D):
-        f = base.copy(); r = math.sin(t * 2.2); sr = K(u, (.2, 0.), (.29, 1.), (.46, 1.), (.62, 0.)) if modo == "gancho" else 0.; pat = math.sin(t * 15) * sr; ro = (.02 * sr, -.50 - .02 * sr, -.02); z0 = p.J["foot_l.head"].z
+        f = base.copy(); r = math.sin(t * 2.2); sr = K(u, (.03, 0.), (.11, 1.), (.34, 1.), (.52, 0.)) if modo == "gancho" else 0.; pat = math.sin(t * 15) * sr; ro = (.02 * sr, -.50 - .02 * sr, -.02); z0 = p.J["foot_l.head"].z
         kw = {}
         for L, x, th in (("i", .23, (-1, 0, 0)), ("d", -.23, (1, 0, 0))):
             q = rail(x); w, d_ = agarre(L, lo(ro, yw, q), ld(yw, (0, 1, -.12)), ld(yw, (th[0], 0, -th[0] * sl)), .026); kw["m" + L], kw["d" + L] = w, d_
         pies = {}
         for L, x in (("i", .13), ("d", -.13)):
             s_ = 1 if L == "i" else -1; a = V((x, -.155, -x * sl + z0 + .004)); b = V((x * .9, -.40 + .12 * pat * s_, -x * sl * .5 + z0 - .27 + .04 * pat * s_)); pies["p" + L] = lo(ro, yw, a + (b - a) * sr)
-        cab = (-6 + 10 * sr, 0, K(u, (0, 58), (.2, 50), (.3, 66), (1, 60)) + 3 * r) if not cer else (12, 0, 38 + 3 * r); puno = [.86, .86]; ex = {}
+        cab = (-6 + 10 * sr, 0, K(u, (0, 54), (.1, 66), (1, 60)) + 3 * r) if not cer else (12, 0, 38 + 3 * r); puno = [.86, .86]; ex = {}
         if cer:   # se aprieta la cinta del chaleco con la mano que da a la cámara
             k = .5 + .5 * math.sin(t * 7); h = V((.235 + .05 * k, .03 + .10 * k, 1.13)); g, d_ = agarre("d", h, (.25, -1, -.1), (0, .1, 1), 0.); q = K(u, (.1, 0.), (.3, 1.)); kw["md"] = tuple(V(kw["md"]) * (1 - q) + V(g) * q + V((.16, 0, .05)) * (4 * q * (1 - q))); kw["dd"] = d_ if q > .5 else kw["dd"]; kw["cd"] = (.8, .6, -.4) if q > .4 else (.6, .5, -.6); puno[1] = .9 if q > .9 or q < .1 else .4
-        p.pose(pos=ro, yaw=yw, cad=(0, .0, -.10 - .19 * sr + .008 * r), tr=(16 + 4 * sr, -5 * sr, 14), cab=cab, cejas=.75 + .35 * sr, boca=.15 + .75 * sr, ojos=(K(u, (0, .5), (.5, .2), (.8, .7)), -.35), parp=parpadea(t), puno=puno, pie=(12 * sr + 12 * pat, 12 * sr - 12 * pat), **{**dict(ci=(-.6, .5, -.6), cd=(.6, .5, -.6)), **kw, **pies})
+        p.pose(pos=ro, yaw=yw, cad=(0, .0, -.10 - .19 * sr + .008 * r), tr=(16 + 4 * sr, -5 * sr, 14), cab=cab, cejas=.75 + .35 * sr, boca=.15 + .75 * sr, ojos=(K(u, (0, .5), (.5, .2), (.8, .7)), -.35), parp=parpadea(t, 2.6, 1.2), puno=puno, pie=(12 * sr + 12 * pat, 12 * sr - 12 * pat), **{**dict(ci=(-.6, .5, -.6), cd=(.6, .5, -.6)), **kw, **pies})
         if cer:
             if u > .3: bpy.context.view_layer.update(); liga(cin, p.n.matrix_world @ V((.172, .0, 1.165)), p.n.matrix_world @ p.mano("d").translation)
             else: cin.location = (0, 90, 0)
         q = ren(p.n, *([cin] if cer else [])); pegar(f, fijo, 0); pegar(f, q, 5); z, dx, dy = 1.02, 0, 0
-        if modo == "gancho": sube = K(u, (0, 1790), (.18, 1690), (1, 1330)); z = K(u, (0, 1.30), (.12, 1.0), (.2, 1.02), (.3, 1.16), (.5, 1.16), (1, 1.06)); dx, dy = temblor(t, 5 + 10 * ss(u, .19, .26) * (1 - ss(u, .3, .45)))
+        if modo == "gancho": sube = K(u, (0, 1790), (.12, 1640), (1, 1330)); z = K(u, (0, 1.30), (.10, 1.06), (.2, 1.20), (.36, 1.20), (.55, 1.02), (1, 1.10)); dx, dy = temblor(t, 6 + 14 * ss(u, .02, .08) * (1 - ss(u, .14, .34)))
         elif modo == "hunde": sube = K(u, (0, 1560), (.5, 1110), (.82, 860), (1, 815)); dx, dy = temblor(t, 7 * (1 - ss(u, .5, .8))); z = 1.06
         elif modo == "loop": sube = 1790; z = K(u, (0, 1.0), (1, 1.30)); dx, dy = temblor(t, 5)
         else: sube = 1860; z = K(u, (0, 1.02), (1, 1.12)); dx, dy = temblor(t, 3)
@@ -307,7 +307,7 @@ def botes(modo):
                 p.pose(puno=(.14, .14), ci=(-1, -.1, -.1), cd=(1, -.1, -.1), **kw, **c_)
         for i, e in enumerate(G): sienta(e, LX + e.off[0], e.off[1], baja, t, i * 1.7, **(dict(cab=(-14, 0, -24)) if modo == "sin_el" else {}))
         L.location.z = LZ + baja - (0 if not va else 90); vis += [e.n for e in G] + ([] if va else [L]); zr = LZ + baja + .12
-        for q_, (y, z2) in zip(C2, ((LY - 2.35, 6.5), (3.4, 2.37))): liga(q_, (LX if not va else 1.42, y, zr if not va else .6 + .05 * math.sin(t * 2)), (1.42, y, z2)); vis.append(q_)
+        for q_, (y, z2) in zip(C2, ((LY - 2.35, 6.5), (3.4, 2.37))): liga(q_, (LX if not va else 1.42, y, zr if not va else .6 + .05 * math.sin(t * 2)), (1.42, y, z2)); vis += [q_] if y > 0 else []   # la cuerda de adelante queda fuera de cuadro
         pegar(f, fijo, 0); pegar(f, ren(*vis), 4)
         if modo == "avienta": f = cam2d(f, 1.04 + .05 * u, *temblor(t, 3)); vineta(f, .4); f = letra(f, "¡LAS AVENTARON!", 130, 110, AM, (u - .45) * 8)
         elif modo == "sin_el": f = cam2d(f, K(u, (0, 1.02), (1, 1.2)), c=(400, 760)); vineta(f, .4); f = letra(f, "BOTE 10", 130, 116, AM, (u - .05) * 8); f = letra(f, "SIN ÉL", 265, 92, RO, (u - .62) * 8)

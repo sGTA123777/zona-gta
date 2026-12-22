@@ -13,7 +13,7 @@ json.dump(usados, open("sonidos.json", "w"), ensure_ascii=False, indent=1)
 D = lambda i: I[i + 1] - I[i]; S = []
 def x(k, i, u=0., v=.6, s=0.): S.append((f"/tmp/z_{k}.wav", max(0, I[i] + u * D(i) + s), v))
 for i in range(1, 21): x("whoosh", i, v=.22, s=-.15)
-x("viento", 0, v=.35); x("metal", 0, v=.7); x("agua", 0, .2, .35); x("trago", 1, .3, .7); x("camara", 2, .08, .8); x("pasos", 3, 0, .5); x("pasos", 3, .5, .4)
+x("viento", 0, v=.35); x("metal", 0, v=.7); x("madera", 0, 0, .9, .35); x("agua", 0, .2, .35); x("trago", 1, .3, .7); x("camara", 2, .08, .8); x("pasos", 3, 0, .5); x("pasos", 3, .5, .4)
 c = 1.9 if D(4) > 3.2 else D(4)
 for j in range(int(D(4) / c)): x("susto", 4, 0, .5, j * c + .36 * c); x("whoosh", 4, 0, .6, j * c + .45 * c); x("madera", 4, 0, .7, j * c + .82 * c)
 x("polea", 5, .3, .6); x("servir", 6, .2, .8); x("trago", 6, .75, .7); x("corazon", 7, 0, .7); x("viento", 7, 0, .4)

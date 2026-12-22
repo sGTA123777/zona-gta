@@ -13,7 +13,7 @@ while s < D:
     for f in a: acc[f] = np.maximum(acc[f], e)
     s += 4
 for f in notas: m += cuerda(f) * acc[f] * (.16 if f < 100 else .06)
-m = fft(m, 30, 1500) * env([(0, .5), (I[4], .7), (I[8], 1), (q, 1.35), (q + .1, .5), (I[13], 1.3), (I[14], .55), (alba, .9), (fin, .8), (D, 1.1)])
+m = fft(m, 30, 1500) * env([(0, .5), (I[4], .7), (I[8], 1), (q, 1.35), (q + .1, .5), (I[13], .95), (I[14], .55), (alba, .9), (fin, .8), (D, 1.1)])
 # pulso: tictac + bombo; acelera hasta que se parte, se apaga en el agua
 bpm = np.interp(t, [0, I[8], q, q + .01, I[13], I[14], D], [96, 108, 132, 132, 140, 60, 96]); fa = np.cumsum(bpm / 60 / SR) * 2; ks = np.arange(int(fa[-1])); ps = np.searchsorted(fa, ks)
 for k, i in zip(ks, ps):
@@ -22,7 +22,7 @@ for k, i in zip(ks, ps):
     if not agua: m[i:i + L] += (.085 if k % 2 else .055) * np.sin(2 * np.pi * (2600 if k % 2 else 2100) * tt) * np.exp(-90 * tt)
     if I[8] <= s < q or I[11] <= s < I[13]: m[i:i + L] += .22 * fft(R.normal(size=L), 80, 420) * np.exp(-16 * tt)
 # golpes graves en los giros + subidas antes
-for j, v in ((0, 1.), (5, .8), (7, .9), (10, 1.3), (13, 1.1), (15, .8), (17, 1.), (19, .9)):
+for j, v in ((0, 1.), (5, .8), (7, .9), (10, 1.3), (13, .8), (15, .8), (17, 1.), (19, .9)):
     i = int((I[j] + (.36 * (I[11] - I[10]) if j == 10 else 0)) * SR); L = min(int(2.2 * SR), n - i); tt = np.arange(L) / SR; m[i:i + L] += v * (.9 * np.sin(2 * np.pi * (34 + 60 * np.exp(-9 * tt)) * tt) + .25 * fft(R.normal(size=L), 40, 300)) * np.exp(-2.3 * tt)
     a = max(0, i - int(1.2 * SR))
     if i > a: r = np.linspace(0, 1, i - a); m[a:i] += .16 * v * fft(R.normal(size=i - a), 700, 5000) * r ** 3
