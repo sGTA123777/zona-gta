@@ -80,3 +80,8 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - Voz sola: `jobs/voz.txt` -> release `voz-<etiqueta>`; luego se recorta en `voz_<etiqueta>/`.
 - Crítico: Gemini dio 88 y un agente aparte 58; el agente encontró errores reales de continuidad que Gemini no vio. Usar siempre los dos.
 - Sigue: huérfanos del Titanic, la montaña por su esposa, dos bombas atómicas, el mexicano del Titanic.
+
+## 22-dic tarde: video 2 de Zona Historia, versión 4 (run 51137453203, release zh-genio)
+- Es la que se publica; reemplaza a la v3. Personajes con más carácter, bote real con 28 personas, operador acostado en su litera, segunda frase de la voz más lenta. 61.5 s, -14.7 LUFS.
+- FALTA el "sí" de Pulines para programarlo. Propuesta: 23-dic 6:00 pm Hermosillo (2026-12-24T01:00Z), "¿El hombre más listo del mundo sobreviviría al Titanic? 🧠🚢".
+- El render tardó ~75 min por las tomas con mucha gente. Ya son varias rondas de mejora: lo siguiente es el video 3 (huérfanos del Titanic).
