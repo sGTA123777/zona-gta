@@ -36,7 +36,7 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - Buffer: clipping/buffer/orden.txt ("programar <json> --cuenta2" o "borrar <archivo> --cuenta2"); resultado en clipping/buffer/resultado2.md.
 - Releases: bajar con gh api .../releases/assets/<id> y "Accept: application/octet-stream"; gh release download falla.
 - Límites: vidIQ gratis 3 subidas de YouTube al día y casi sin créditos; la llave gratis de Gemini no hace imagen ni video; ElevenLabs gratis 10,000 caracteres.
-- PC: Blender 5.3 + Blender MCP (localhost:9876), Python en F:. Antigravity sin cuota hasta ~25-dic. Jules se sugirió, no está confirmado.
+- PC: Blender 5.3 + Blender MCP (localhost:9876), Python en F:. Antigravity sin cuota hasta ~25-dic. Jules NO sirve: Google lo cierra el 31-dic-2026 y ya está en solo lectura. Tarjeta gráfica de la PC: AMD RX 6600 (buena para pruebas rápidas en Blender).
 
 ## Bitácora
 - 21-dic 14:48: estilo de Zona Historia rehecho con fotos reales; esperando respuesta.
