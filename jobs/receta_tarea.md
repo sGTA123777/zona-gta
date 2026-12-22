@@ -31,6 +31,10 @@ Datos en jobs/estudio.md. Los nuestros eran el mismo video siempre: narrador + k
 - **C. Comparación sin voz:** lo mismo en cada GTA o contra la vida real; se ve todo en el segundo 0.
 Prueba: 4 de "elige el correcto" y 2 de Beto. A las 48 h de cada uno, mira jobs/analytics.md. Sigue si la mediana supera 6,500 vistas o si "% se quedó" pasa de 55; si no, se cambia de idea. No juzgar con uno solo.
 
+## Regla de Pulines (22-dic): "de ahora en adelante, más elaborados"
+Todo Short sale con calidad de cine como el 82b (publicado). Los básicos (clips con texto en fondo negro) ya no se entregan. Mejor uno bueno que dos flojos.
+Siguientes historias, un personaje cada una y con hechos verificados: 82c "Volviste por Chop" (tomas con IA, en curso), Lamar, Michael en su sillón, Niko Bellic, CJ en Grove Street.
+
 ## Calidad de cine (22-dic; a Pulines los videos con "clips + texto en fondo negro" le parecen básicos)
 `"motor": "cine"` + jobs/<id>/edicion.py; copia jobs/82b y cambia planos. Medido en un edit de 17M contra el nuestro viejo: plano 1.3 s (2.3), movimiento 15 (3), cortes en la música 57 % (29 %).
 1. Pantalla completa, sin franjas. La cámara SIEMPRE se mueve hacia lo que importa (claves de encuadre por toma).
