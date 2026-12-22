@@ -1,0 +1,83 @@
+{
+ "voz": "Charon",
+ "idioma": "es",
+ "titulo": "¿El hombre más listo del mundo sobreviviría al Titanic?",
+ "estilo": "Mexican Spanish storyteller for a viral animated history Short. Fast, gripping, conversational, never a movie-trailer voice. Curious and quick at the start; urgent in the middle; on line 14 onwards the tone turns quiet and serious; the last three lines are slow, warm and moving. Short pauses only.",
+ "fuentes": [
+  "titanicinquiry.org BOTInq06Joughin01 (preguntas 5907-6069)",
+  "titanicinquiry.org BOTInq06Joughin02 (6070-6225)",
+  "encyclopedia-titanica.org charles-john-joughin"
+ ],
+ "escena": "escena_genio.py",
+ "lineas": [
+  {
+   "voz": "¿El hombre más listo del mundo sobreviviría al Titanic?"
+  },
+  {
+   "voz": "Despierta a bordo. Son las once y media de la noche, y chocan en diez minutos."
+  },
+  {
+   "voz": "Plan uno: avisarle al capitán."
+  },
+  {
+   "voz": "No sirve. Ese día ya llegaron seis avisos de hielo, y el barco va casi a toda velocidad."
+  },
+  {
+   "voz": "Plan dos: pedir ayuda por radio."
+  },
+  {
+   "voz": "Hay un barco a unos treinta kilómetros. Pero cuando avisó del hielo, el Titanic le contestó: ¡cállate, estoy ocupado!"
+  },
+  {
+   "voz": "Su operador ya apagó el radio, y se fue a dormir."
+  },
+  {
+   "voz": "Once cuarenta. ¡Demasiado tarde!"
+  },
+  {
+   "voz": "Le quedan dos horas con cuarenta minutos, y hace cuentas."
+  },
+  {
+   "voz": "Dos mil doscientas personas. Lugares en los botes: mil ciento setenta y ocho."
+  },
+  {
+   "voz": "Plan tres: correr a la izquierda. Ahí solo suben mujeres y niños."
+  },
+  {
+   "voz": "Corre a la derecha. Ahí, si sobra lugar, también suben hombres."
+  },
+  {
+   "voz": "Primer bote. Caben sesenta y cinco, y solo van veintiocho."
+  },
+  {
+   "voz": "Se sube. ¡Se salvó!"
+  },
+  {
+   "voz": "Pero es el más listo del mundo, y hace una última cuenta."
+  },
+  {
+   "voz": "Ese bote se va con casi cuarenta lugares vacíos."
+  },
+  {
+   "voz": "Y hace algo que nadie espera: se baja."
+  },
+  {
+   "voz": "Y empieza a llenar los botes. ¡Tú! ¡Tú! ¡Y tú, arriba!"
+  },
+  {
+   "voz": "Con todos los botes llenos, se habrían salvado más de cuatrocientas personas más."
+  },
+  {
+   "voz": "Dos veinte de la mañana. El barco se hunde. El agua está a dos grados bajo cero."
+  },
+  {
+   "voz": "Y para él, ya no hay lugar."
+  },
+  {
+   "voz": "Sí podía sobrevivir. Eligió salvar a los demás."
+  },
+  {
+   "voz": "¿Tú te habrías bajado del bote?"
+  }
+ ]
+}
