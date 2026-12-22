@@ -1,0 +1,9 @@
+{"id": "80a", "slug": "vida_npc_1", "motor": "caricatura", "episodio": "ep1.js", "solo_voces": true, "duracion": 18, "formato": "caricatura propia: la vida de un NPC",
+ "texto": "¡Por fin terminé de pagar mi carro! / Ok. En bici. / En patineta. / A pie. A pie nadie te roba nada. / ¿¡Otra vez tarde, Beto!? / ¿Ya vio?",
+ "lineas": [
+ {"q": "beto", "t": 0.1, "texto": "¡Por fin terminé de pagar mi carro!", "tono": "Overjoyed, proud, almost crying of happiness."},
+ {"q": "beto", "t": 4.4, "texto": "Ok… en bici.", "tono": "Forced optimism, slightly shaken."},
+ {"q": "beto", "t": 6.8, "texto": "En patineta.", "tono": "Less optimistic, tense, short."},
+ {"q": "beto", "t": 9.0, "texto": "A pie. A pie nadie te roba nada.", "tono": "Smug, convinced he has finally outsmarted everyone."},
+ {"q": "jefe", "t": 13.0, "texto": "¿¡Otra vez tarde, Beto!?", "tono": "Yelling, furious."},
+ {"q": "beto", "t": 16.0, "texto": "¿Ya vio?", "tono": "Deadpan, exhausted, vindicated."}]}

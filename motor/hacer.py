@@ -4,6 +4,9 @@ vid = sys.argv[1]; os.environ["ZG_JOB"] = vid
 AQUI = pathlib.Path(__file__).resolve().parent; os.chdir(AQUI)
 job = json.load(open(AQUI.parent / "jobs" / vid / "job.json", encoding="utf-8"))
 OUT = AQUI.parent / "out"; OUT.mkdir(exist_ok=True)
+if job.get("motor") == "caricatura":   # 22-dic: animación propia (motor/caricatura)
+    if not job.get("solo_voces"): subprocess.run("python -m playwright install --with-deps chromium", shell=True, check=True)
+    sys.exit(subprocess.run([sys.executable, "caricatura/hacer.py", vid]).returncode)
 if job.get("motor") == "escena":   # 22-dic: escenas con diálogo, sin narrador (motor/escena.py)
     if job.get("audio") == "doblaje":
         subprocess.run("pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs", shell=True, check=True)
