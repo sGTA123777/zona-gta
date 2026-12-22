@@ -2,7 +2,7 @@
 #   PRUEBA="0:.5,3:.2" saca solo esos momentos (toma:fracción) en OUT.
 import os, sys, json, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from humano import *; import bmesh; import revisor; from barco_real import titanic, malla, palo; from estilo_zh import *; import joughin as J
+from humano import *; import bmesh; import revisor; from barco_real import titanic, malla, palo; from estilo_zh import *; import joughin as J; import movreal as MR
 AQUI = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 24; MU = int(os.environ.get("TAA", 6)); OUT = os.environ.get("OUT", "frames"); os.makedirs(OUT, exist_ok=True)
 AM, AZ, BL, RO = (255, 205, 70), (120, 215, 255), (255, 255, 255), (255, 92, 80)
 FA = os.path.join(AQUI, "../fonts/Anton-Regular.ttf"); FA = FA if os.path.exists(FA) else F
@@ -267,9 +267,9 @@ def panaderos():
         for i in range(5):
             y = 1.9 + i * 1.75 - t * 1.75
             if y <= -2.3: B[i].location = P[i].n.location = (9, 90, 0); continue
-            x = .5 * (-1) ** i; a = t * 1.55 * 2 * math.pi + i * 1.3; bo = .012 * abs(math.cos(a)); C = V((0, -.50, 1.10 + bo)); kw = {}
+            x = .5 * (-1) ** i; cl = ('caminar1', 'caminar2', 'caminar3')[i % 3]; Q_ = MR.cuerpo(P[i], cl, t, i * .23, 1.75 / MR.vel(cl, P[i])); a = t * 4 + i; C = V((0, -.525, 1.10 + .5 * Q_['cad'][2])); kw = {}
             for L, s_ in (("i", -1), ("d", 1)): w, d_ = agarre(L, C + V((s_ * .20, .03, -.012)), (0, -1, 0), (s_, 0, 0), -.004); kw["m" + L], kw["d" + L] = w, d_
-            corre(P[i], t, 1.55, .20, i * 1.3, pos=(x, y, 0), tr=(-3, 0, 0), cejas=.5, cab=(3, 0, 5 * math.sin(a / 2)), parp=parpadea(t, 2.7, i), ci=(-.5, .7, -.7), cd=(.5, .7, -.7), puno=(.18, .18), **kw); B[i].location = V((x, y, 0)) + C; v += [P[i].n, B[i]]
+            P[i].pose(**{**Q_, **dict(pos=(x, y, 0), cad=(Q_['cad'][0], .035, Q_['cad'][2]), tr=(Q_['tr'][0] * .3 - 5, Q_['tr'][1] * .6, Q_['tr'][2] * .35), cejas=.5, cab=(3, 0, 5 * math.sin(a / 2)), parp=parpadea(t, 2.7, i), ci=(-.5, .7, -.7), cd=(.5, .7, -.7), puno=(.18, .18)), **kw}); B[i].location = V((x, y, 0)) + C; v += [P[i].n, B[i]]
         pegar(f, ren(*v), 4); f = cam2d(f, 1.05 + .05 * u, 0, 6 * math.sin(t * 9), g=1.5); vineta(f, .4); return letra(f, "13 PANADEROS", 130, 116, AM, (u - .3) * 7)
     return cuadro
 def botes(modo):
@@ -286,7 +286,7 @@ def botes(modo):
         if modo == "avienta":
             T = D / 2; j = min(1, int(t / T)); c = (t - j * T) / T; m, o_ = DM[j], DM[1 - j]; k = ss(c, .16, .36); v = max(0., min(1., (c - .36) / .30)); X0 = -.60; zl = .47 * k; mx = .02 + .20 * k
             mz = .008 + zl + 2.0 * v * (1 - v) * .55 - .60 * v ** 3; mx = mx + (LX - .22) * v; rl = 10 * k + 10 * math.sin(v * math.pi); su = math.sin(t * 13)
-            if v < 1: m.pose(pos=(mx, .10, mz), rot=(0, rl, 8), mi=(-.34, -.30, 1.62 + .05 * su), md=(.36, -.28, 1.62 - .05 * su), di=((-.2, -.3, 1), (1, 0, 0)), dd=((.2, -.3, 1), (-1, 0, 0)), puno=(.1, .1), pi=(-.09, -.05 * k + .06 * su * k, zt + .03 * k), pd=(.09, .05 * k - .06 * su * k, zt + .03 * k), pie=(-25 * k, -25 * k), cejas=1.1, boca=.55 + .5 * k, cab=(-8, 0, -14))
+            if v < 1: w_ = t * 15; hv = math.sin(v * math.pi); m.pose(pos=(mx, .10, mz), rot=(0, rl + 8 * hv, 8 + 10 * hv), tr=(6 * k + 12 * hv, 5 * math.sin(w_ * .5) * k, 8 * math.sin(w_ * .5) * k), mi=(-.36 - .08 * math.cos(w_) * k, -.32 - .06 * math.sin(w_), 1.49 + .13 * math.sin(w_) * k), md=(.38 + .08 * math.sin(w_ + 1) * k, -.30 - .06 * math.cos(w_), 1.50 - .13 * math.sin(w_ + .6) * k), ci=(-.7, .3, -.6), cd=(.7, .3, -.6), puno=(.12, .12), pi=(-.09, -.05 * k + .16 * math.sin(w_) * k, zt + (.05 + .08 * max(0, math.cos(w_))) * k), pd=(.09, .05 * k - .16 * math.sin(w_) * k, zt + (.05 + .08 * max(0, -math.cos(w_))) * k), pie=(25 * k, 25 * k), cejas=1.1, boca=.55 + .5 * k, cab=(-8 - 6 * hv, 0, -14))
             else: q = ss(c, .66, .80); m.pose(pos=(LX, .10, -.13 - .02 * math.exp(-9 * (c - .66)) * math.sin(50 * (c - .66))), cad=(0, .05 * q, -.50 * q), pi=(-.07, -.34 * q, zt), pd=(.07, -.34 * q, zt), ri=(-.2, -1, .5), rd=(.2, -1, .5), mi=(-.34 + .19 * q, -.36, 1.5 - .77 * q), md=(.34 - .19 * q, -.36, 1.5 - .77 * q), cejas=1, boca=.3)
             baja = -.05 * math.exp(-7 * max(0, c - .66)) * (c > .66)
             if j == 1: sienta(o_, LX, .10 - .0, baja, t); o_.n.location.x = LX; o_.n.location.y = .10
@@ -301,8 +301,8 @@ def botes(modo):
         elif modo == "sin_el":
             baja = -2.6 * ss(u, .3, 1.15); sienta(DM[0], LX, .10, baja, t); vis += [DM[0].n]; h = K(u, (.45, 0.), (.6, 1.), (.82, 1.), (.95, 0.)); p.pose(pos=(-.28, .0, 0), yaw=55, cab=(K(u, (.2, 2), (.8, 22)), 0, 6), ojos=(0, -.7), cejas=K(u, (.3, .2), (.6, .9)), mi=tuple(V((-.28, -.05, .90)) * (1 - h) + V((-.50, -.22, 1.62 + .03 * math.sin(t * 9))) * h), di=((-.1, -.35, 1), (1, .2, 0)) if h > .5 else None, puno=(.12, .35), parp=pr)
         else:
-            x = K(u, (0, -1.8), (.45, -.62))
-            if u < .45: corre(p, t, 2.0, .28, pos=(x, 0, 0), yaw=88, cejas=.7, boca=.3)
+            x = K(u, (0, -1.55), (.45, -.62))
+            if u < .45: MR.aplica(p, 'correr2', t, .0, (.93 / (.45 * D)) / MR.vel('correr2', p) * 1.0, pos=(x, 0, 0), yaw=88, cejas=.7, boca=.3)
             else:
                 yw = K(u, (.45, 88), (.6, 42), (.8, 12)); h = K(u, (.55, 0.), (.72, 1.)); c_ = dict(pos=(x, 0, 0), yaw=yw, cab=(4 * h, 0, K(u, (.5, 0), (.62, 26), (.8, -8))), cejas=1, boca=.35 + .15 * math.sin(t * 5), parp=pr); p.pose(**c_); kw = {}
                 for S, s_ in (("i", -1), ("d", 1)): Hc = p.M["head"] @ V((s_ * .098, .005, 1.665)); w, d_ = agarre(S, Hc, (-.25 * s_, .12, 1), (0, 1, -.1), .004); r0 = V((s_ * .28, -.05, .90)); kw["m" + S] = tuple(r0 * (1 - h) + V(w) * h + V((s_ * .10, -.22, 0)) * (4 * h * (1 - h))); kw["d" + S] = d_ if h > .55 else None
@@ -382,13 +382,15 @@ def gente():
     for z in (.4, .75, 1.07): solo([cap((2.7, -4, z), (2.7, 15, z), .02 + .015 * (z > 1))[0]], bl, .004, n)
     for i in range(12): J.bloque((2.7, -3 + i * 1.5, .53), (.022, .022, .54), bl, n, .005)
     solo([cap((-1.2, 13, 0), (-1.2, 14, 8), 1.1)[0]], tono("d99a4e", "ad6d33", "643a2c"), .02, n); P = [extra(i, chaleco=i % 3 != 0) for i in (2, 1, 4, 3, 6, 5, 8, 7)]; limpia(); cel((48, 0, -30)); camara(bpy.context.scene, (0, -4.4, 1.6), (0, 0, 1.2), 30); fijo = ren(n); hz = horizonte(); base = mar(noche(hz, 12), hz, MA, MB); vigila({f"pasajero{i}": p for i, p in enumerate(P)}, dict(cubierta=n)); X = [-.15, -1.2, .85]; Q = [(X[i % 3], 1.0 + (i // 3) * 1.75 + (0, .85, .45)[i % 3], i * 1.9) for i in range(8)]
+    CL = ["correr1", "correr4", "correr6", "correr2", "correr3", "correr5", "correr4", "correr1"]; V0 = 3.0
     def cuadro(u, t, D):
-        k = ss(u, .55, .72); f = base.copy(); pegar(f, fijo, 0)
-        for i, p in enumerate(P):
-            x, y, fa = Q[i]; y2 = y - min(t, .62 * D) * 1.30; b = t * 12 + fa; zt = p.J["foot_l.head"].z; e = dict(cejas=1.1, boca=.55 + .3 * k, parp=parpadea(t, 2.7, i))
-            if k < .02: corre(p, t, 2.2, .30, fa, pos=(x, y2, 0), **e)
-            else: s_ = math.sin(b); lz = 17 * k; p.pose(pos=(x + .72 * k, y2, 0), rot=(0, lz, 0), tr=(8, 6 * k, 0), cad=(0, 0, -.10 * k), mi=(-.33, -.34, 1.42 + .05 * s_), md=(.34, -.30, 1.30 - .05 * s_), puno=(.1, .1), pi=(-.16, .02, zt - .16 * .305 * k + .012), pd=(.20, -.08, zt + .20 * .305 * k + .012), cab=(0, -8 * k, 8 * s_), **e)
-        pegar(f, ren(*[p.n for p in P]), 4); q_ = temblor(t, 5 + 8 * k * (1 - ss(u, .8, 1))); f = cam2d(f, 1.08 + .10 * k, q_[0] - 40 * k, q_[1], g=-2 - 6 * k); vineta(f, .45); return f
+        t1 = .56 * D; k = ss(t, t1, t1 + .55); f = base.copy(); pegar(f, fijo, 0)
+        for i, p in enumerate(P):   # corren con movimiento real (3 m/s); el barco se inclina y salen disparados de lado, cada quien a su tiempo
+            x, y, fa = Q[i]; ti = t1 + (.0, .07, .13)[i % 3]; q = min(max(0., t - ti), .45); y2 = y + V0 * (t1 - 0) - 2.55 - V0 * (min(t, ti) + q - q * q / .9); d = max(0., t - ti); kk = ss(d, 0, .30); c = CL[i]; rt = V0 / MR.vel(c, p); zt = p.J["foot_l.head"].z; e = dict(cejas=1.1, boca=.45 + .25 * abs(math.sin(t * 5 + i)) + .3 * kk, parp=parpadea(t, 2.7, i))
+            A = MR.cuerpo(p, c, min(t, ti + .12) , fa / 6.28 % 1, rt); W_ = 11 * d + fa; am = math.exp(-1.1 * d); lz = 17 * k; s_ = 1 if i % 2 else -1
+            B = dict(cad=(-.05 * am * math.sin(W_ * .5), 0, -.13 - .03 * math.sin(W_)), tr=(14 + 5 * math.sin(W_ * .6), -13 * am + 4, 10 * s_ * am), cab=(-4, -8, 14 * s_ * am), mi=(-.43 - .05 * math.sin(W_), -.24 + .08 * math.cos(W_), 1.26 + .16 * math.sin(W_)), md=(.44 + .05 * math.cos(W_), -.28 - .08 * math.sin(W_), 1.18 + .18 * math.cos(W_ + 1)), ci=(-.4, .5, -.7), cd=(.4, .5, -.7), pi=(-.20, .06 - .05 * am * math.sin(W_), zt - .20 * .305 + .02), pd=(.24, -.13, zt + .24 * .305 + .012 + .10 * am * max(0, math.sin(W_ * .7))), ri=(-.15, -1, 0), rd=(.2, -1, 0), pie=(0, 0), puno=(.1, .1))
+            p.pose(pos=(x + .72 * ss(d, 0, .55), y2, 0), rot=(0, lz * min(1, kk * 1.5), 0), **{**MR.mezcla(A, B, kk), **e})
+        pegar(f, ren(*[p.n for p in P]), 4); q_ = temblor(t, 5 + 8 * k * (1 - ss(u, .8, 1))); f = cam2d(f, K(u, (0, 1.42), (.42, 1.08)) + .10 * k, q_[0] - 40 * k, q_[1], g=-2 - 6 * k, c=(540, 800)); vineta(f, .45); return f
     return cuadro
 def agua(modo):
     q0 = np.random.default_rng(3); HIELO = sum(cv2.resize(q0.random((a * 2, a)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR) * b for a, b in ((14, .16), (40, .1), (120, .06)))
