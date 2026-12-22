@@ -78,7 +78,7 @@ def tablas(n, x0, x1, y0, y1, z=0., cols=(("a8794e", "8f6442", "4e3630"), ("9c6e
     i = 0; x = x0
     while x < x1: J.bloque((x, (y0 + y1) / 2, z - .03), (a * .47, (y1 - y0) / 2, .03), tono(*cols[i % 3 == 0]), n, 0, bis=.004); x += a; i += 1
 BLC, MAD, NEG, CAL = ("dcd8d0", "b5b5c2", "6d7290"), ("a8794e", "8a6040", "4e3630"), ("2f364e", "1d2136", "0f111d"), "ffcf7d"
-JR = {"d-head-oval": .5, "d-nose-scale-vert-incr": .35, "d-chin-width-decr": .3, "d-l-cheek-volume-decr": .5, "d-r-cheek-volume-decr": .5}
+JR = {"d-head-round": .25, "d-nose-scale-vert-incr": .35, "d-chin-width-decr": .3, "d-l-cheek-volume-decr": .5, "d-r-cheek-volume-decr": .5}
 def J1(**k): return Persona(**{**dict(estilo="chef", chaleco=True, peso=-.35, rasgos=JR, edad=.12), **k})
 RAS = [{"d-head-square": .8, "d-nose-scale-vert-incr": .6}, {"d-head-round": .7, "d-nose-width3-incr": .6}, {"d-head-rectangular": .7, "d-chin-height-incr": .5}, {"d-head-oval": .8, "d-nose-scale-horiz-incr": .5}, {"d-head-fat-incr": .5, "d-chin-width-incr": .5}, {"d-nose-hump-incr": .8, "d-l-cheek-bones-incr": .7, "d-r-cheek-bones-incr": .7}]
 def extra(i, **k):
@@ -108,10 +108,9 @@ def set_popa(tilt):
     for i in range(-8, 9): J.bloque((i * 1.05 + .5, .08, .52), (.022, .022, .53), bl, n, .005, bis=.006)
     for z, r in ((.28, .014), (.54, .014), (.8, .014)): solo([cap((-9, .08, z), (9, .08, z), r)[0]], bl, .004, n)
     solo([cap((-9, .08, 1.07), (9, .08, 1.07), .034)[0]], tono(*MAD), .005, n)
-    for x in (-3.4, 3.3): fundir([cap((x, 1.6, 0), (x, 1.6, .75), .14), cap((x, 1.6, .75), (x - .1, 1.35, 1.0), .17, .26)], bl, vox=.02, g=.008, padre=n)
     for i in range(-7, 8):
         if i % 2: solo(eli((i * 1.2 + .3, -.155, -1.9), (.13, .02, .13)), plano("ffd58a"), .01, n)
-    bpy.ops.object.text_add(location=(-.02, -.165, -1.05), rotation=(math.radians(90), 0, 0)); o = bpy.context.object; o.data.body = "TITANIC"; o.data.size = .62; o.data.align_x = 'CENTER'; o.data.extrude = .01; o.data.space_character = 1.25; o.data.materials.append(plano("e8bd62")); o.parent = n
+    bpy.ops.object.text_add(location=(.62, -.165, -.98), rotation=(math.radians(90), 0, 0)); o = bpy.context.object; o.data.body = "TITANIC"; o.data.size = .62; o.data.align_x = 'CENTER'; o.data.extrude = .01; o.data.space_character = 1.25; o.data.materials.append(plano("e8bd62")); o.parent = n
     limpia(); return n
 def tablas_x(n):
     for i in range(16): J.bloque((0, -.08 + i * .13, -.02), (9, .061, .02), tono("a8794e", "8f6442", "4e3630"), n, 0, bis=.004)
@@ -154,6 +153,7 @@ def partir(n):
     """Parte el barco entre la 3a y la 4a chimenea: devuelve (popa, proa) con el corte tapado."""
     bpy.context.view_layer.update(); A, B = nodo(), nodo(); dg = bpy.context.evaluated_depsgraph_get()
     for o in [o for o in bpy.data.objects if o.parent == n]:
+        if max(o.dimensions) > 12 and sorted(o.dimensions)[1] < .1: bpy.data.objects.remove(o); continue   # la antena se revienta
         g = next((m.thickness for m in o.modifiers if m.type == 'SOLIDIFY'), 0)
         for h, sgn in ((A, 1), (B, -1)):
             me = o.data.copy(); me.transform(o.matrix_basis); b = bmesh.new(); b.from_mesh(me); r = bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(-.35, 0, 0), plane_no=(1, 0, .22), clear_outer=sgn > 0, clear_inner=sgn < 0)
@@ -204,7 +204,7 @@ def popa(modo):
             else: cin.location = (0, 90, 0)
         q = ren(p.n, *([cin] if cer else [])); pegar(f, fijo, 0); pegar(f, q, 5); z, dx, dy = 1.02, 0, 0
         if modo == "gancho": sube = K(u, (0, 1790), (.18, 1690), (1, 1330)); z = K(u, (0, 1.30), (.12, 1.0), (.2, 1.02), (.3, 1.16), (.5, 1.16), (1, 1.06)); dx, dy = temblor(t, 5 + 10 * ss(u, .19, .26) * (1 - ss(u, .3, .45)))
-        elif modo == "hunde": sube = K(u, (0, 1560), (.5, 1110), (.82, 900), (1, 880)); dx, dy = temblor(t, 7 * (1 - ss(u, .5, .8))); z = 1.06
+        elif modo == "hunde": sube = K(u, (0, 1560), (.5, 1110), (.82, 860), (1, 815)); dx, dy = temblor(t, 7 * (1 - ss(u, .5, .8))); z = 1.06
         elif modo == "loop": sube = 1790; z = K(u, (0, 1.0), (1, 1.30)); dx, dy = temblor(t, 5)
         else: sube = 1860; z = K(u, (0, 1.02), (1, 1.12)); dx, dy = temblor(t, 3)
         if sube < 1850:
@@ -275,7 +275,7 @@ def botes(modo):
     if not va:
         for i, (x, y, k) in enumerate(((-.33, .98, 0), (.33, 1.12, 3), (-.31, 1.95, 4), (.31, 2.1, 6), (0, 2.75, 5))): e = extra(k, chaleco=True); e.off = (x, y); G.append(e)
     DM = [extra(k, chaleco=False) for k in ((2, 6) if modo == "avienta" else (6,) if modo == "sin_el" else ())]; of = extra(1, chaleco=False, gorro="gorra", saco=("2f3a5e", "20284a", "111630"), bigote=True, estilo="traje") if modo == "avienta" else None; C2 = [cuerda(.016), cuerda(.016)]
-    cl = (-.2, -4.7, 1.75) if not va else (-1.0, -4.7, 1.7); camara(s, cl, (.32, 0, 1.12) if not va else (.05, 0, 1.12), 37, -2); hz = horizonte(); fijo = ren(n); base = mar(noche(hz, 4), hz, MA, MB)
+    cl = (.15, -4.8, 1.75) if not va else (-1.0, -4.7, 1.7); camara(s, cl, (.50, 0, 1.14) if not va else (.0, 0, 1.12), 33 if not va else 36, -2); hz = horizonte(); fijo = ren(n); base = mar(noche(hz, 4), hz, MA, MB)
     vigila({"joughin": p, **{f"pasajero{i}": e for i, e in enumerate(G)}, **{f"dama{i}": e for i, e in enumerate(DM)}, **({"oficial": of} if of else {})}, {"cubierta": n, **({} if va else {"bote": L})}, {("joughin", "dama0"): .02, ("joughin", "dama1"): .02, ("oficial", "dama0"): .02, ("oficial", "dama1"): .02})
     zt = p.J["foot_l.head"].z
     def sienta(e, x, y, dz, t, f=0., **k): e.pose(**{**dict(pos=(x, y, -.13 + dz), cad=(0, .05, -.50), pi=(-.07, -.34, zt), pd=(.07, -.34, zt), ri=(-.2, -1, .5), rd=(.2, -1, .5), mi=(-.15, -.36, .73), md=(.15, -.36, .73), cab=(0, 0, 10 * math.sin(t * .8 + f)), cejas=.9, parp=parpadea(t, 2.9, f)), **k})
@@ -299,7 +299,7 @@ def botes(modo):
         elif modo == "sin_el":
             baja = -2.6 * ss(u, .3, 1.15); sienta(DM[0], LX, .10, baja, t); vis += [DM[0].n]; h = K(u, (.45, 0.), (.6, 1.), (.82, 1.), (.95, 0.)); p.pose(pos=(-.28, .0, 0), yaw=55, cab=(K(u, (.2, 2), (.8, 22)), 0, 6), ojos=(0, -.7), cejas=K(u, (.3, .2), (.6, .9)), mi=tuple(V((-.28, -.05, .90)) * (1 - h) + V((-.50, -.22, 1.62 + .03 * math.sin(t * 9))) * h), di=((-.1, -.35, 1), (1, .2, 0)) if h > .5 else None, puno=(.12, .35), parp=pr)
         else:
-            x = K(u, (0, -2.1), (.45, -.62))
+            x = K(u, (0, -1.8), (.45, -.62))
             if u < .45: corre(p, t, 2.0, .28, pos=(x, 0, 0), yaw=88, cejas=.7, boca=.3)
             else:
                 yw = K(u, (.45, 88), (.6, 42), (.8, 12)); h = K(u, (.55, 0.), (.72, 1.)); c_ = dict(pos=(x, 0, 0), yaw=yw, cab=(4 * h, 0, K(u, (.5, 0), (.62, 26), (.8, -8))), cejas=1, boca=.35 + .15 * math.sin(t * 5), parp=pr); p.pose(**c_); kw = {}
@@ -321,7 +321,7 @@ def sillas():
     for i in range(10): J.bloque((1.75, -2.6 + i * 1.9, 1.6), (.07, .12, .8), bl, n, .008); solo(eli((-.2, .1 + i * 1.9, 2.66), (.1, .1, .06)), plano("fff0c0"), .008, n)
     for i in range(8): y = -.8 + i * 1.9; J.bloque((-2.1, y, 1.55), (.03, .42, .48), ma, n, .008); J.bloque((-2.075, y, 1.55), (.02, .36, .42), plano(CAL), n, .006)
     for y in (2.4, 3.8, 5.2): c = nodo((-1.5, y, .3), (0, 0, 90), n); J.silla(c)
-    p = J1(); c = nodo(); J.silla(c); limpia(); cel((50, 0, -40), 3.2); camara(bpy.context.scene, (-.9, -4.4, 1.5), (.42, 0, 1.3), 42, 3); so = next(o for o in bpy.data.objects if o.type == 'LIGHT'); so.data.use_shadow = False; fijo = ren(n); so.data.use_shadow = True; hz = horizonte(); base = mar(noche(hz, 1), hz, MA, MB); vigila(dict(joughin=p), dict(silla=c, cubierta=n), {("joughin", "silla"): .045}); zt = p.J["foot_l.head"].z; Y = .25
+    p = J1(); c = nodo(); J.silla(c); limpia(); cel((50, 0, -40), 3.2); camara(bpy.context.scene, (-.9, -4.4, 1.5), (.30, 0, 1.3), 41, 3); so = next(o for o in bpy.data.objects if o.type == 'LIGHT'); so.data.use_shadow = False; fijo = ren(n); so.data.use_shadow = True; hz = horizonte(); base = mar(noche(hz, 1), hz, MA, MB); vigila(dict(joughin=p), dict(silla=c, cubierta=n), {("joughin", "silla"): .045}); zt = p.J["foot_l.head"].z; Y = .25
     def cuadro(u, t, D):
         T = 1.35; i = int(t / T); c_ = (t % T) / T; f = base.copy(); brillos(f, hz, 50, 1, t=t); pegar(f, fijo, 0, tinte=(.9, .93, 1.0)); o = (-.30 + .10 * ss(c_, .3, .5) * (1 - ss(c_, .75, 1)), Y, 0); yw = 90
         z = K(c_, (0, 1.05), (.28, 1.52), (.36, 1.52), (.48, 1.50)); fy = K(c_, (0, -.96), (.28, -.95), (.36, -.95), (.48, -1.03)); an = K(c_, (0, -10), (.28, 6), (.48, 2)); v = max(0., (c_ - .48) / .52)
@@ -336,7 +336,7 @@ def sillas():
         if v >= .24:   # ya pasó la ventana: va detrás de las columnas
             fd = f.copy(); a_ = base.copy(); brillos(a_, hz, 50, 1, t=t); pegar(a_, ren(c), 3); al = fijo[..., 3:] / 255. * 1.; f = f if REV else a_ * (1 - al) + fd * al
         pegar(f, q, 5); f = cam2d(f, 1.03 + .06 * u, *temblor(t, 3 * (v > 0) * (1 - min(1, v * 3)))); vineta(f, .4)
-        return letra(f, f"{min(50, int(50 * min(1, max(0, (u - .3) / .55)) ** 1.3)) if u > .3 else 1} SILLAS", 130, 130, AM, (u - .28) * 8)
+        nu = max(1, min(50, int(50 * min(1, max(0, (u - .28) / .55)) ** 1.3))); return letra(f, f"{nu} SILLA" + "S" * (nu > 1), 130, 130, AM, (u - .28) * 8)
     return cuadro
 def caen():
     n = nodo(); neg, bl = tono(*NEG), tono(*BLC); J.bloque((-3.3, 40, 1.0), (1.6, 48, 3.1), neg, n, .014); J.bloque((-3.25, 40, 5.4), (1.6, 48, 1.4), bl, n, .014); J.bloque((-1.68, 40, 4.08), (.03, 48, .05), plano("dcae5a"), n, 0)
@@ -400,10 +400,11 @@ def agua(modo):
         if modo == "frio": f = N.copy()
         else:
             f = degradado(W, H, [(0, tuple(a + (b - a) * al for a, b in zip((5, 7, 24), (40, 52, 108)))), (.25, tuple(a + (b - a) * al for a, b in zip((15, 21, 58), (92, 92, 142)))), (wl / H, tuple(a + (b - a) * al for a, b in zip((44, 58, 108), (228, 164, 134)))), (1, (0, 0, 0))]); f += cam2d(est, 1.5, g=-46 * u, c=(540, 860)) * (1 - al)
-        mar(f, wl, ca, cb); brillos(f, wl, 110, 6, tuple(a + (b - a) * al for a, b in zip((120, 160, 215), (250, 200, 180))), t); q = ren(p.n); A = px((0, 0, 1.21))[1]; ti = (1.0 + .06 * (1 - al), .94, .86 + .1 * al); f = flota(f, q, A, t, wl, tinte=ti)
+        mar(f, wl, ca, cb); brillos(f, wl, 110, 6, tuple(a + (b - a) * al for a, b in zip((120, 160, 215), (250, 200, 180))), t); 
         if modo == "frio":
             X, Y = px((0, -.14, p.zb + bob)); e = (t % 1.5) / 1.5
-            for k in range(5): c_ = np.zeros((H, W, 3), np.float32); cv2.circle(c_, (int(X + 90 * e + 26 * k * e), int(Y - 60 * e - 13 * k)), int(16 + 38 * e), (90, 84, 76), -1); f += cv2.GaussianBlur(c_, (0, 0), 14) * (1 - e) * .55
+            for k in range(5): c_ = np.zeros((H, W, 3), np.float32); cv2.circle(c_, (int(X + 75 + 120 * e + 26 * k * e), int(Y - 60 * e - 13 * k)), int(16 + 38 * e), (90, 84, 76), -1); f += cv2.GaussianBlur(c_, (0, 0), 14) * (1 - e) * .8
+        q = ren(p.n); A = px((0, 0, 1.21))[1]; ti = (1.0 + .06 * (1 - al), .94, .86 + .1 * al); f = flota(f, q, A, t, wl, tinte=ti)
         cer = modo == "frio" and u > .5
         f = cam2d(f, (1.0 + .16 * u if not cer else 1.75 + .25 * (u - .5)) if modo == "frio" else 1.02 + .1 * u, 0, 40 if cer else 0, c=(540, 780)); vineta(f, .45)
         if cer: e = ss(u, .5, 1.); y_, x_ = np.mgrid[0:H, 0:W].astype(np.float32); d_ = np.maximum(np.abs(x_ / W - .5) * 2, np.abs(y_ / H - .5) * 2) + HIELO; m_ = (np.clip((d_ - 1.12 + .3 * e) / .16, 0, 1) * .85)[..., None]; f = f * (1 - m_) + np.float32((255, 240, 222)) * m_
@@ -453,7 +454,7 @@ def bote_cerca(modo):
         else:
             k = ss(u, .26, .50); o = V((-.36, -.15, -1.10 + s)); oc = (cx, cy, zc_); M_ = V((.115, -.125, .64 + s)); U = V((.80, .22, .55)).normalized(); w, dj = agarre("i", lo(o, yj, M_), ld(yj, U), ld(yj, (-.5, 0, .8)), -.002); w2, dc = agarre("i", lo(oc, yc, M_), ld(yc, -U), ld(yc, (-.5, 0, .8)), -.002)
             p.pose(pos=tuple(o), yaw=yj, tr=(4, 0, 0), mi=tuple(V((-.40, -.30, 1.32)) * (1 - k) + V(w) * k), di=dj if k > .4 else None, md=(.44, -.28, 1.26 + s), dd=((.5, -.85, 0), (-.85, -.5, 0)), ci=(-.7, .5, -.5), cd=(.8, .5, -.4), puno=(.42 * k + .12, .12), cejas=.8 - .3 * k, boca=.25, cab=(-16, 0, 0), parp=parpadea(t, 2.8))
-            co.pose(pos=oc, yaw=yc, tr=(57, 0, 0), mi=tuple(V((-.22, -.42, .98)) * (1 - k) + V(w2) * k), di=dc if k > .4 else None, md=(.22, -.34, .60), dd=((0, -.8, -.6), (-1, 0, 0)), ci=(-.6, .4, -.5), cd=(.7, .3, -.3), puno=(.42 * k + .12, .35), cejas=.5, boca=.3, cab=(-36, 0, 0), parp=parpadea(t, 2.5, 1), **ag)
+            co.pose(pos=oc, yaw=yc, tr=(57, 0, 0), mi=tuple(V((-.25, -.50, .52)) * (1 - k) + V(w2) * k), di=dc if k > .4 else None, md=(.22, -.34, .60), dd=((0, -.8, -.6), (-1, 0, 0)), ci=(-.6, .4, -.5), cd=(.7, .3, -.3), puno=(.42 * k + .12, .35), cejas=.5, boca=.3, cab=(-36, 0, 0), parp=parpadea(t, 2.5, 1), **ag)
         q = ren(n, co.n, *[x.n for x in P]); A = px((0, -.2, .1))[1]; f = flota(f, q, A, t, hz, borde=4, ondas=False); Aq = px((-.2, -.2, .1))[1]; f = flota(f, ren(p.n), Aq, t, hz)
         if emp and .5 < u < .85:
             e = (u - .5) * D; X, Y = px((p.n.location.x, -.14, .1))
@@ -468,7 +469,9 @@ def ciencia():
         y = np.arange(H)[:, None]; fr = np.clip((y - (1500 - 1300 * k)) / 260, 0, 1); lu = cv2.cvtColor(q[..., :3], cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.; ca = np.stack([40 + 60 * lu, 70 + 140 * lu, 190 + 65 * lu], -1); hi = np.stack([150 + 105 * lu, 70 + 165 * lu, 25 + 150 * lu], -1); c = ca * (1 - fr[..., None]) + hi * fr[..., None]; w = ss(u, .12, .3); q[..., :3] = np.clip(q[..., :3] * (1 - w * .8) + c * w * .8, 0, 255)
         R = random.Random(3)
         for i in range(26):
-            e = (t * .55 + R.random()) % 1; s = R.choice((-1, 1)); X = 540 + s * (150 + 330 * e); Y = R.uniform(600, 1300) - 170 * e; b_ = (1 - e) * w; cv2.circle(f, (int(X), int(Y)), int(6 + 15 * (1 - e)), (60 * b_ + 60 * (1 - b_), 150 * b_ + 40 * (1 - b_), 255 * b_ + 30 * (1 - b_)), -1, cv2.LINE_AA)
+            e = (t * .55 + R.random()) % 1; s = R.choice((-1, 1)); X = 540 + s * (150 + 330 * e); Y = R.uniform(600, 1300) - 170 * e; b_ = (1 - e) * w
+            if b_ < .1: continue
+            cv2.circle(f, (int(X), int(Y)), int(6 + 15 * (1 - e)), (60 * b_ + 60 * (1 - b_), 150 * b_ + 40 * (1 - b_), 255 * b_ + 30 * (1 - b_)), -1, cv2.LINE_AA)
         pegar(f, q, 5); f = cam2d(f, 1.0 + .1 * u); vineta(f, .4); f = letra(f, "EL ALCOHOL", 120, 96, BL, (u - .02) * 8); return letra(f, "ENFRÍA MÁS RÁPIDO", 235, 96, AZ, (u - .45) * 8) if u > .45 else letra(f, "¿LO SALVÓ?", 235, 96, AM, (u - .06) * 8)
     return cuadro
 TOMAS = [lambda: popa("gancho"), lambda: cabina("cerca"), presenta, panaderos, lambda: botes("avienta"), lambda: botes("sin_el"), lambda: cabina("lejos"), lambda: botes("vacio"), sillas, caen, rompe, gente, lambda: popa("chaleco"), lambda: popa("hunde"), lambda: agua("frio"), lambda: agua("horas"), bote_lejos, lambda: bote_cerca("empuja"), lambda: bote_cerca("mano"), ciencia, lambda: popa("loop")]

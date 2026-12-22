@@ -82,7 +82,7 @@ def une(*L):
     return np.concatenate(P), np.concatenate(F)
 class Persona:
     def __init__(s, sexo="male", edad=.15, peso=0., piel=PIEL, pelo=PELO, saco=("f1eee6", "c6cad8", "7a819f"), pan=("39405a", "272c42", "161928"), estilo="camisa", bigote=True, chaleco=False, falda=False, abrigo=False, gorro=None, sombrero=("7a4a6a", "573450", "2f1d33"), rasgos=None, det=1, alto=None, mandil=False, corbata=("7c2f36", "5a2029", "33121b")):
-        s.n = bpy.data.objects.new("persona", None); bpy.context.scene.collection.objects.link(s.n); s.p = []; s.sexo = sexo; det = det if sexo else 1
+        s.n = bpy.data.objects.new("persona", None); bpy.context.scene.collection.objects.link(s.n); s.p = []; s.sexo = sexo; s.larga = falda or abrigo; det = det if sexo else 1
         Vb = D_["V"].copy(); a = edad; pw = "averageweight" if peso == 0 else "maxweight" if peso > 0 else "minweight"
         for e, k in (("young", 1 - a), ("old", a)):
             Vb += k * (target(f"cau-{sexo}-{e}") + (1 - abs(peso)) * target(f"uni-{sexo}-{e}-averageweight") + (abs(peso) * target(f"uni-{sexo}-{e}-{pw}") if peso else 0))
@@ -102,8 +102,8 @@ class Persona:
         s.ojo = {}; oj = []
         for L in "lr": r = OJ[f"helper-{L}-eye"][0]; q = P[r[0]:r[1] + 1]; s.ojo[L] = ((q.max(0) + q.min(0)) / 2, float((q.max(0) - q.min(0)).max() / 2))
         eo = s.ojo["l"][0]; ze, xe, yo = eo[2], abs(eo[0]), eo[1]; yc = J["head.head"].y + .012 * esc * 10 / 10; top = Pc[:, 2].max(); H = top - ze
-        ang = np.degrees(np.arctan2(np.abs(Pc[:, 0]), -(Pc[:, 1] - (yo + .085)))); hb = [(0, .50 * H), (25, .50 * H), (48, .44 * H), (62, .30 * H), (70, .10 * H), (76, -.14 * H), (83, -.12 * H), (88, .17 * H), (104, .20 * H), (116, .06 * H), (128, -.34 * H), (180, -.62 * H)] if sexo == "male" else [(0, .44 * H), (30, .40 * H), (55, .18 * H), (75, -.10 * H), (100, -.16 * H), (130, -.42 * H), (180, -.70 * H)]
-        sp = Pc[:, 2] - ze - np.interp(ang, *zip(*hb)); lado = Pc[:, 0]; ray = suave(-ang, -52, -20) * (sexo == "male"); sp = sp - ray * (.016 * np.exp(-((lado - .034) / .010) ** 2) - .010 * np.exp(-((lado + .012) / .030) ** 2)) - .0025 * np.sin(lado * 260) * ray; N = normales(Pc, Fc); vol = suave(sp, -.001, .022) * (.0125 if sexo == "male" else .02) * (1 + .45 * suave(Pc[:, 2] - ze, .3 * H, .9 * H)); vol += .013 * suave(sp, .001, .02) * np.exp(-(((Pc[:, 0] + .015) / .038) ** 2 + ((ang) / 50) ** 2)) * (sexo == "male"); lisa = alisar(N, Fc, 4); lisa /= np.linalg.norm(lisa, axis=1, keepdims=True); 
+        ang = np.degrees(np.arctan2(np.abs(Pc[:, 0]), -(Pc[:, 1] - (yo + .085)))); hb = [(0, .50 * H), (25, .50 * H), (48, .44 * H), (62, .30 * H), (70, .10 * H), (76, -.14 * H), (83, -.12 * H), (88, .17 * H), (104, .20 * H), (116, .06 * H), (128, -.32 * H), (150, -.44 * H), (180, -.46 * H)] if sexo == "male" else [(0, .44 * H), (30, .40 * H), (55, .18 * H), (75, -.10 * H), (100, -.16 * H), (130, -.42 * H), (180, -.70 * H)]
+        sp = Pc[:, 2] - ze - np.interp(ang, *zip(*hb)); lado = Pc[:, 0]; ray = suave(-ang, -52, -20) * (sexo == "male"); sp = sp - ray * (.016 * np.exp(-((lado - .034) / .010) ** 2) - .010 * np.exp(-((lado + .012) / .030) ** 2)) - .0025 * np.sin(lado * 260) * ray; N = normales(Pc, Fc); vol = suave(sp, -.001, .022) * (.0125 if sexo == "male" else .02) * (1 + .35 * suave(Pc[:, 2] - ze, .3 * H, .7 * H) - .75 * suave(Pc[:, 2] - ze, .84 * H, 1.0 * H)); vol += .013 * suave(sp, .001, .02) * np.exp(-(((Pc[:, 0] + .015) / .038) ** 2 + ((ang) / 50) ** 2)) * (sexo == "male"); lisa = alisar(N, Fc, 4); lisa /= np.linalg.norm(lisa, axis=1, keepdims=True); 
         if gorro in ("chef", "gorra", "bombin", "dama"): vol *= 1 - .75 * suave(Pc[:, 2] - ze, .32 * H, .5 * H)
         Pp = Pc + lisa * vol[:, None]; pe_ = sp > .012; Pp = np.where(pe_[:, None], alisar(Pp, Fc, 5, .6), Pp)
         mo = conv(target("d-mouth-scale-horiz-incr")); mx = mo[:13380, 0]; b = [P[np.argmax(mx)], P[np.argmin(mx)]]; zb, hw = (b[0][2] + b[1][2]) / 2, abs(b[0][0] - b[1][0]) / 2; hw = min(max(hw, .02), .03); fr = Pc[:, 1] < yo + .02
@@ -172,7 +172,7 @@ class Persona:
               for z_ in np.linspace(zt, hem, 15):
                   t_ = (zt - z_) / (zt - hem)
                   for i in range(nz):
-                      a_ = 2 * math.pi * i / nz; dd = V((math.sin(a_), -math.cos(a_), 0)); o = V((0, .012, max(z_, zc - .12))); r_ = max([(h_[0] - o).length for b_ in (bvt, bva) for h_ in [b_.ray_cast(o, dd)] if h_[0] and abs(h_[0].x) < .21] + [.118 + .035 * abs(math.sin(a_))]); r_ += (.007 if not mandil_ else .013) + ((.115 + .02 * math.cos(3 * a_)) * t_ ** 1.05 if falda else (.055 if abrigo else .022) * t_); lar.append((math.sin(a_) * r_, .012 - math.cos(a_) * r_, z_))
+                      a_ = 2 * math.pi * i / nz; dd = V((math.sin(a_), -math.cos(a_), 0)); o = V((0, .012, max(z_, zc - .12))); r_ = max([(h_[0] - o).length for b_ in (bvt, bva) for h_ in [b_.ray_cast(o, dd)] if h_[0] and abs(h_[0].x) < .21] + [.118 + .035 * abs(math.sin(a_))]); r_ += (.007 if not mandil_ else .013) + ((.115 + .02 * math.cos(3 * a_)) * t_ ** 1.05 if falda else (.055 if abrigo else .010) * t_); lar.append((math.sin(a_) * r_, .012 - math.cos(a_) * r_, z_))
               Q = np.array(lar, np.float32).reshape(15, nz, 3); Q = (np.roll(Q, 1, 1) + 2 * Q + np.roll(Q, -1, 1)) / 4; Q = Q.reshape(-1, 3); Fq = np.array([[i * nz + j, i * nz + (j + 1) % nz, (i + 1) * nz + (j + 1) % nz, (i + 1) * nz + j] for i in range(14) for j in range(nz)]); zp = J["thigh_l.head"].z
               if mandil_:
                   Q0 = Q.reshape(15, nz, 3); j_ = [i % nz for i in range(-11, 12)]; Q = Q0[:, j_].reshape(-1, 3).copy(); hz = .52; Q[:, 2] = zt + (Q[:, 2] - zt) / (zt - hem) * (zt - hz); nz2 = len(j_); Q[:, 1] -= .008 + .012 * suave(-Q[:, 2], -zt, -hz); Fq = np.array([[i * nz2 + j, i * nz2 + j + 1, (i + 1) * nz2 + j + 1, (i + 1) * nz2 + j] for i in range(14) for j in range(nz2 - 1)])
@@ -245,7 +245,7 @@ class Persona:
             pa = M["hand_" + L]
             for i, an in ((1, 26), (2, 30), (3, 40)): b = f"thumb_0{i}_{L}"; h, t = J[b + ".head"], J[b + ".tail"]; e = (t - h).normalized(); ax = d0 - e * d0.dot(e); ax = ax.normalized(); pa = en(pa, h, Mx.Rotation(math.radians(-q * an * gr * s._sg(L) * -1), 4, ax)); M[b] = pa
             hip, kn, an_ = J[f"thigh_{L}.head"], J[f"calf_{L}.head"], J[f"foot_{L}.head"]; p = p or tuple(an_ + V((0, 0, 0))); A, B, k, c = ik(M["pelvis"], hip, kn, an_, p, ro, (q * .12, -1, 0)); M["thigh_" + L] = A; M["calf_" + L] = B; giro_ = Mx.Rotation(math.radians(pp), 4, 'X'); M["foot_" + L] = Mx.Translation(c) @ giro_ @ Mx.Translation(-an_); M["ball_" + L] = en(M["foot_" + L], J[f"ball_{L}.head"], Mx.Rotation(math.radians(max(0, -pp) * -.8), 4, 'X')); s.fin["p" + L] = (c, (c - V(p)).length)
-        s.M = M; T = np.stack([np.array(M[b] if M[b] is not None else I4)[:3] for b in s.B]).astype(np.float32); e = dict(expr or {}); c = cejas; caps = [(np.array((M[b + L] @ J[b + L + '.head'])), np.array((M[b + L] @ J[b + L + '.tail'])), r0, r1) for L in 'lr' for b, r0, r1 in (('thigh_', .112, .076), ('calf_', .073, .062))]
+        s.M = M; T = np.stack([np.array(M[b] if M[b] is not None else I4)[:3] for b in s.B]).astype(np.float32); e = dict(expr or {}); c = cejas; caps = [(np.array((M[b + L] @ J[b + L + '.head'])), np.array((M[b + L] @ J[b + L + '.tail'])), r0, r1) for L in 'lr' for b, r0, r1 in (('thigh_', .112 if s.larga else .100, .076), ('calf_', .073, .062))]
         for k, x in (("eye-left-closure", parp), ("eye-right-closure", parp), ("mouth-open", boca * .55), ("eye-left-opened-up", max(0, min(1.2, c)) * .8 * (1 - parp)), ("eye-right-opened-up", max(0, min(1.2, c)) * .8 * (1 - parp)), ("eyebrows-left-inner-up", max(0, c)), ("eyebrows-right-inner-up", max(0, c)), ("eyebrows-left-up", max(0, c) * .35), ("eyebrows-right-up", max(0, c) * .35), ("eyebrows-left-down", max(0, -c)), ("eyebrows-right-down", max(0, -c)), ("mouth-depression", max(0, c) * .35)): e[k] = e.get(k, 0) + x
         for k in ("eye-left-opened-up", "eye-right-opened-up"): e[k] = e.get(k, 0) + .45 * (1 - parp)
         ex = np.zeros(len(EXP), np.float32)
@@ -258,7 +258,7 @@ class Persona:
             if q["ojo"]: c0, rr = q["ojo"]; ro_ = np.array((Mx.Rotation(math.radians(ojos[0] * 20), 3, 'Z') @ Mx.Rotation(math.radians(-ojos[1] * 16), 3, 'X')), np.float32); r = (r - c0) @ ro_.T + c0
             Tb = np.tensordot(q["W"], T[q["u"]], (1, 0)); o = np.einsum("nij,nj->ni", Tb[:, :, :3], r) + Tb[:, :, 3]; 
             if q["t"] in ("falda", "mandil"):   # la tela nunca se mete en las piernas
-                ex_ = .020 if q["t"] == "falda" else .048
+                ex_ = (.020 if s.larga else .006) if q["t"] == "falda" else .048
                 for _ in range(2):
                     for a, b, r0, r1 in caps:
                         e_ = b - a; u_ = np.clip((o - a) @ e_ / (e_ @ e_), 0, 1); c_ = a + u_[:, None] * e_; d_ = o - c_; l_ = np.linalg.norm(d_, axis=1); R_ = r0 + (r1 - r0) * u_ + ex_; m_ = l_ < R_; d_[:, 1] = np.where(m_ & (q["r"][:, 1] < .012), -np.abs(d_[:, 1]) - .01, d_[:, 1]); l_ = np.maximum(np.linalg.norm(d_, axis=1), 1e-5); o = np.where(m_[:, None], c_ + d_ / l_[:, None] * R_[:, None], o)
