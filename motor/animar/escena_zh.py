@@ -35,6 +35,19 @@ def choques():
     return revisor.revisa({k: p for k, p in ACT.items() if abs(p.n.location.y) < 40}, {k: L(n) for k, n in OTR.items() if abs(n.location.y) < 40}, PERM)
 def px(p):
     from bpy_extras.object_utils import world_to_camera_view as f; bpy.context.view_layer.update(); q = f(bpy.context.scene, bpy.context.scene.camera, V(p)); return q.x * W, (1 - q.y) * H
+# Cortes dentro de una toma: {toma: [(desde qué fracción, acercamiento, centro x, centro y)]}. La acción sigue corriendo; solo cambia el encuadre (se redibuja en 3D, no se amplía la imagen).
+CORTES = {0: [(0, 1, .5, .5), (.40, 1.75, .50, .36), (.72, 1, .5, .5)], 1: [(0, 1, .5, .5), (.5, 1.5, .5, .35)], 3: [(0, 1, .5, .5), (.5, 1.45, .37, .48)], 4: [(0, 1, .5, .5), (.5, 1.3, .60, .48)], 5: [(0, 1, .5, .5), (.5, 1.7, .32, .42)],
+          6: [(0, 1, .5, .5), (.58, 1.7, .5, .36)], 7: [(0, 1, .5, .5), (.55, 1.7, .42, .42)], 8: [(0, 1, .5, .5), (.52, 1.35, .45, .42)], 10: [(0, 1, .5, .5), (.60, 1.3, .42, .5)], 12: [(0, 1, .5, .5), (.42, 1.8, .52, .45)],
+          13: [(0, 1, .5, .5), (.60, 1.6, .5, .40)], 14: [(0, 1, .5, .5), (.36, 1.5, .5, .40), (.70, 1, .5, .5)], 16: [(0, 1, .5, .5), (.5, 2.0, .5, .45)], 17: [(0, 1.15, .47, .5), (.40, 1.75, .47, .52)], 18: [(0, 1, .5, .5), (.42, 1.6, .42, .46)], 20: [(0, 1.75, .5, .34), (.48, 1, .5, .5)]}
+ENC = (1., .5, .5); from comic3d import camara as camara_
+def camara(s, pos, mira, lente=50, giro=0):
+    c = camara_(s, pos, mira, lente * ENC[0], giro); c.data.shift_x = (ENC[1] - .5) * ENC[0] * W / H; c.data.shift_y = (.5 - ENC[2]) * ENC[0]; return c
+def yz(y): return (y / H - ENC[2]) * ENC[0] * H + H / 2   # altura en píxeles del encuadre completo -> encuadre actual
+def arma_toma(i, u, esc):
+    """Construye la toma i con el encuadre que toca en u. Devuelve (función, clave del encuadre)."""
+    global ENC
+    k = max(j for j, q in enumerate(CORTES.get(i, [(0, 1, .5, .5)])) if q[0] <= u + 1e-6); ENC = tuple(CORTES[i][k][1:]) if i in CORTES else (1., .5, .5); escena(W, H, esc); return TOMAS[i]()
+def corte(i, u): return max(j for j, q in enumerate(CORTES.get(i, [(0, 1, .5, .5)])) if q[0] <= u + 1e-6)
 def horizonte(): c = bpy.context.scene.camera; bpy.context.view_layer.update(); d = c.matrix_world.to_quaternion() @ V((0, 0, -1)); return int(px((c.location.x + d.x * 900, c.location.y + d.y * 900, 0))[1])
 def cam2d(f, z=1., dx=0., dy=0., g=0., c=(540, 860)):
     if abs(z - 1) < 1e-4 and not dx and not dy and not g: return f
@@ -209,6 +222,7 @@ def popa(modo):
         elif modo == "hunde": sube = K(u, (0, 1560), (.5, 1110), (.82, 860), (1, 815)); dx, dy = temblor(t, 7 * (1 - ss(u, .5, .8))); z = 1.06
         elif modo == "loop": sube = 1790; z = K(u, (0, 1.0), (1, 1.30)); dx, dy = temblor(t, 5)
         else: sube = 1860; z = K(u, (0, 1.02), (1, 1.12)); dx, dy = temblor(t, 3)
+        sube = yz(sube)
         if sube < 1850:
             g = f.copy(); mar(g, sube - 10, (38, 58, 116), MB); m = np.clip((np.arange(H)[:, None] - sube - 13 * np.sin(np.arange(W)[None] / 60 + t * 4) - 7 * np.sin(np.arange(W)[None] / 23 - t * 5)) / 4, 0, 1)[..., None].astype(np.float32); f = f * (1 - m * .9) + g * m * .9; brillos(f, sube + 30, 40, 5, (170, 205, 245), t)
             xs = np.arange(0, W + 10, 10); ys = sube + 13 * np.sin(xs / 60 + t * 4) + 7 * np.sin(xs / 23 - t * 5); cv2.polylines(f, [np.int32(np.c_[xs, ys])], False, (245, 225, 195), 7, cv2.LINE_AA)
@@ -267,9 +281,9 @@ def panaderos():
         for i in range(5):
             y = 1.9 + i * 1.75 - t * 1.75
             if y <= -2.3: B[i].location = P[i].n.location = (9, 90, 0); continue
-            x = .5 * (-1) ** i; cl = ('caminar1', 'caminar2', 'caminar3')[i % 3]; Q_ = MR.cuerpo(P[i], cl, t, i * .23, 1.75 / MR.vel(cl, P[i])); a = t * 4 + i; C = V((0, -.525, 1.10 + .5 * Q_['cad'][2])); kw = {}
+            x = .5 * (-1) ** i; cl = ('caminar1', 'caminar2', 'caminar3')[i % 3]; Q_ = MR.cuerpo(P[i], cl, t, i * .23, 1.75 / MR.vel(cl, P[i])); a = t * 4 + i; C = V((Q_['cad'][0], -.515, 1.10 + .5 * Q_['cad'][2])); kw = {}
             for L, s_ in (("i", -1), ("d", 1)): w, d_ = agarre(L, C + V((s_ * .20, .03, -.012)), (0, -1, 0), (s_, 0, 0), -.004); kw["m" + L], kw["d" + L] = w, d_
-            P[i].pose(**{**Q_, **dict(pos=(x, y, 0), cad=(Q_['cad'][0], .035, Q_['cad'][2]), tr=(Q_['tr'][0] * .3 - 5, Q_['tr'][1] * .6, Q_['tr'][2] * .35), cejas=.5, cab=(3, 0, 5 * math.sin(a / 2)), parp=parpadea(t, 2.7, i), ci=(-.5, .7, -.7), cd=(.5, .7, -.7), puno=(.18, .18)), **kw}); B[i].location = V((x, y, 0)) + C; v += [P[i].n, B[i]]
+            P[i].pose(**{**Q_, **dict(pos=(x, y, 0), cad=(Q_['cad'][0], .0, Q_['cad'][2]), tr=(Q_['tr'][0] * .15 - 3, Q_['tr'][1] * .4, 0), cejas=.5, cab=(3, 0, 5 * math.sin(a / 2)), parp=parpadea(t, 2.7, i), ci=(-.5, .7, -.7), cd=(.5, .7, -.7), puno=(.18, .18)), **kw}); B[i].location = V((x, y, 0)) + C; v += [P[i].n, B[i]]
         pegar(f, ren(*v), 4); f = cam2d(f, 1.05 + .05 * u, 0, 6 * math.sin(t * 9), g=1.5); vineta(f, .4); return letra(f, "13 PANADEROS", 130, 116, AM, (u - .3) * 7)
     return cuadro
 def botes(modo):
@@ -394,7 +408,7 @@ def gente():
     return cuadro
 def agua(modo):
     q0 = np.random.default_rng(3); HIELO = sum(cv2.resize(q0.random((a * 2, a)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR) * b for a, b in ((14, .16), (40, .1), (120, .06)))
-    p = J1(); limpia(); cel((58, 0, 45)); camara(bpy.context.scene, (0, -2.75, 1.62) if modo == "frio" else (0, -4.6, 1.7), (0, 0, 1.45) if modo == "frio" else (0, 0, 1.38), 48, 0); vigila(dict(joughin=p)); wl = 860 if modo == "frio" else 900; N = noche(wl, 5); est = estrellas(np.zeros((H, W, 3), np.float32), 420, .5, 8)
+    p = J1(); limpia(); cel((58, 0, 45)); camara(bpy.context.scene, (0, -2.75, 1.62) if modo == "frio" else (0, -4.6, 1.7), (0, 0, 1.45) if modo == "frio" else (0, 0, 1.38), 48, 0); vigila(dict(joughin=p)); wl = int(yz(860 if modo == "frio" else 900)); N = noche(wl, 5); est = estrellas(np.zeros((H, W, 3), np.float32), 420, .5, 8)
     def cuadro(u, t, D):
         s = math.sin(t * 5.2); tr = math.sin(t * 46) * .5; bob = .03 * math.sin(t * 2.1); al = K(u, (.15, 0), (1, 1)) if modo == "horas" else 0
         kw = {}
@@ -427,7 +441,7 @@ def lomo(n):
     for o in [o for o in bpy.data.objects if o.parent == n and o.type == 'MESH']: a, b = revisor._sol(o, dg); P += a.tolist(); F += [[v + k for v in f] for f in b]; k += len(a)
     B = revisor.BVHTree.FromPolygons(P, F); return lambda x, y: (B.ray_cast(V((x, y, 5)), V((0, 0, -1)))[0] or V((0, 0, 0))).z
 def bote_lejos():
-    n = nodo(); volteado(n); P = hombres(n, 9); limpia(); cel((60, 0, 55)); camara(bpy.context.scene, (0, -13, 1.45), (0, 0, 1.3), 44); p = J1(); hz = horizonte(); base = degradado(W, H, [(a if a < .5 else hz / H if a < 1 else 1, c) for a, c in ALBA]); estrellas(base, 60, .2, 8); R = random.Random(5); Q = [(-2.9 + i * .74, R.uniform(-.12, .15), R.uniform(-22, 22), R.uniform(0, 6)) for i in range(9)]; hh = lomo(n); vigila({"joughin": p, **{f"hombre{i}": q for i, q in enumerate(P)}}, dict(bote=n)); zt = p.J["foot_l.head"].z
+    n = nodo(); volteado(n); P = hombres(n, 9); limpia(); cel((60, 0, 55)); camara(bpy.context.scene, (0, -13, 1.45), (0, 0, 1.3), 44); p = J1(); hz = horizonte(); base = degradado(W, H, [(yz(a * H) / H if a < .5 else hz / H if a < 1 else 1, c) for a, c in ALBA]); estrellas(base, 60, .2, 8); R = random.Random(5); Q = [(-2.9 + i * .74, R.uniform(-.12, .15), R.uniform(-22, 22), R.uniform(0, 6)) for i in range(9)]; hh = lomo(n); vigila({"joughin": p, **{f"hombre{i}": q for i, q in enumerate(P)}}, dict(bote=n)); zt = p.J["foot_l.head"].z
     def cuadro(u, t, D):
         f = base.copy(); mar(f, hz, MC, MD); brillos(f, hz, 100, 9, BR, t); m = math.radians(1.3 * math.sin(t * 1.4)); n.rotation_euler = (0, m, 0)
         for q, (x, y, g, a) in zip(P, Q):
@@ -438,7 +452,7 @@ def bote_lejos():
         p.pose(pos=o, yaw=176, mi=(-.45, -.32, 1.30 + .05 * s), md=(.45, -.32, 1.30 - .05 * s), di=((-.5, -.85, 0), (.85, -.5, 0)), dd=((.5, -.85, 0), (-.85, -.5, 0)), puno=(.12, .12), ci=(-.8, .5, -.4), cd=(.8, .5, -.4)); q = ren(p.n); Aq = px((.1, o[1], .08))[1]; f = flota(f, q, Aq, t, hz); f = cam2d(f, K(u, (0, 1.0), (1, 1.12)), c=(540, 760)); vineta(f, .4); return letra(f, "AMANECE", 130, 120, AM, (u - .05) * 8)
     return cuadro
 def bote_cerca(modo):
-    n = nodo((4.12, .30, .18)); volteado(n); emp = modo == "empuja"; P = hombres(n, 3); co = Persona(estilo="camisa", chaleco=True, pelo=("6a4a30", "4a3222", "2a1c16"), piel=("f6c6a4", "d99f7e", "9a6250"), bigote=False, rasgos=RAS[1], edad=.2) if not emp else extra(9, chaleco=False, estilo="traje", gorro=None, bigote=True); p = J1(); limpia(); cel((58, 0, 40)); camara(bpy.context.scene, (-.35, -5.2, 1.55), (.02, 0, .98) if emp else (.10, 0, .98), 44 if emp else 47); hz = horizonte(); base = degradado(W, H, [(a if a < .5 else hz / H if a < 1 else 1, c) for a, c in ALBA]); mar(base, hz, MC, MD); hh = lomo(n); vigila({"joughin": p, "otro": co, **{f"hombre{i}": q for i, q in enumerate(P)}}, dict(bote=n), {("joughin", "otro"): .022, ("joughin", "bote"): .02}); zt = p.J["foot_l.head"].z
+    n = nodo((4.12, .30, .18)); volteado(n); emp = modo == "empuja"; P = hombres(n, 3); co = Persona(estilo="camisa", chaleco=True, pelo=("6a4a30", "4a3222", "2a1c16"), piel=("f6c6a4", "d99f7e", "9a6250"), bigote=False, rasgos=RAS[1], edad=.2) if not emp else extra(9, chaleco=False, estilo="traje", gorro=None, bigote=True); p = J1(); limpia(); cel((58, 0, 40)); camara(bpy.context.scene, (-.35, -5.2, 1.55), (.02, 0, .98) if emp else (.10, 0, .98), 44 if emp else 47); hz = horizonte(); base = degradado(W, H, [(yz(a * H) / H if a < .5 else hz / H if a < 1 else 1, c) for a, c in ALBA]); mar(base, hz, MC, MD); hh = lomo(n); vigila({"joughin": p, "otro": co, **{f"hombre{i}": q for i, q in enumerate(P)}}, dict(bote=n), {("joughin", "otro"): .022, ("joughin", "bote"): .02}); zt = p.J["foot_l.head"].z
     def para(q, x, y, g, **k):
         z = min(hh(x + dx, y + dy) for dx in (-.14, .14) for dy in (-.15, .12)); pp = {}
         for L, s_ in (("i", -1), ("d", 1)): w = Mx.Rotation(math.radians(g), 3, 'Z') @ V((s_ * .12, 0, 0)); pp["p" + L] = (s_ * .12, 0, zt + max(hh(x + w.x + ex, y + w.y + e2) for ex in (-.05, .05) for e2 in (-.12, .05)) - z + .004)
@@ -449,7 +463,7 @@ def bote_cerca(modo):
         yj, yc = 66, -64; cx, cy = (.74 if emp else .63), .24; zc_ = min(hh(cx + a, cy + b) for a in (-.14, .14) for b in (-.15, .12)); ag = dict(cad=(0, .10, -.50), pi=(-.15, -.10, zt + .03), pd=(.15, .10, zt + .05), pie=(0, -22), ri=(-.5, -1, .1), rd=(.5, -1, .1))
         if emp:
             sube = K(u, (0, 0.), (.33, 1.), (.46, 1.)); cae = ss(u, .47, .70); k = K(u, (.32, 0.), (.45, 1.), (.52, 1.), (.68, 0.)); o = V((-.18 + .13 * sube - .27 * cae, -.14 - .05 * cae, -1.14 + .42 * sube - .56 * ss(u, .47, .60) + .16 * ss(u, .70, .95))); kw = {}
-            for L, wx, wy in (("i", .30, -.36), ("d", .36, -.02)): zz = hh(wx, wy); w, d_ = agarre(L, lo(o, yj, (wx, wy, zz + .004)), ld(yj, (.95, -.15, -.12)), ld(yj, (0, 1 if L == "i" else -1, 0)), -.004); q = ss(u, .10, .30) * (1 - ss(u, .47, .56)); fl = V(((-.42, .42)[L == "d"], -.34, 1.30 + .06 * math.sin(t * 9 + (L == "d") * 3))); kw["m" + L] = tuple(fl * (1 - q) + V(w) * q); kw["d" + L] = d_
+            for L, wx, wy in (("i", .13, -.30), ("d", .34, -.02)): zz = hh(wx, wy); w, d_ = agarre(L, lo(o, yj, (wx, wy, zz + .004)), ld(yj, (.95, -.15, -.12)), ld(yj, (0, 1 if L == "i" else -1, 0)), -.004); q = ss(u, .20, .38) * (1 - ss(u, .47, .56)); fl = V(((-.42, .42)[L == "d"], -.34, 1.30 + .06 * math.sin(t * 9 + (L == "d") * 3))); kw["m" + L] = tuple(fl * (1 - q) + V(w) * q); kw["d" + L] = d_
             p.pose(pos=tuple(o), rot=(0, 0, yj), tr=(10 * sube - 26 * cae * (1 - ss(u, .75, .95)), 0, 0), cab=(-14 * sube + 6 * cae, 0, 0), cejas=.9, boca=.3 + .6 * cae * (1 - ss(u, .8, 1)), puno=(.15, .15), ci=(-.7, .4, -.4), cd=(.7, .4, -.4), **kw)
             kc = {}; oc = (cx, cy, zc_)
             for L, s_ in (("i", -1), ("d", 1)):   # palmas en los hombros de él
@@ -462,7 +476,7 @@ def bote_cerca(modo):
         q = ren(n, co.n, *[x.n for x in P]); A = px((0, -.2, .1))[1]; f = flota(f, q, A, t, hz, borde=4, ondas=False); Aq = px((-.2, -.2, .1))[1]; f = flota(f, ren(p.n), Aq, t, hz)
         if emp and .5 < u < .85:
             e = (u - .5) * D; X, Y = px((p.n.location.x, -.14, .1))
-            for kk in range(22): a = kk / 22 * math.pi; r = 420 * e ** .6 * (.5 + .5 * ((kk * 37) % 10) / 10); cv2.circle(f, (int(X + math.cos(a) * r), int(Y - math.sin(a) * r + 700 * e * e)), max(1, int(14 * (1 - e))), (255, 240, 225), -1, cv2.LINE_AA)
+            for kk in range(22): a = kk / 22 * math.pi; r = 640 * e ** .5 * (.45 + .55 * ((kk * 37) % 10) / 10); cv2.circle(f, (int(X + math.cos(a) * r), int(Y - math.sin(a) * r + 900 * e * e)), max(1, int((13 + (kk * 7) % 12) * (1 - e))), (255, 240, 225), -1, cv2.LINE_AA)
         f = cam2d(f, 1.04 + (.1 * u if emp else .22 * ss(u, .3, 1)), *temblor(t, 9 * emp * ss(u, .46, .50) * (1 - ss(u, .6, .8))), c=(540, 850)); vineta(f, .4); return letra(f, "¡LO EMPUJARON!", 130, 112, RO, (u - .5) * 8) if emp else letra(f, "ISAAC MAYNARD", 130, 104, AM, (u - .3) * 8)
     return cuadro
 def ciencia():
@@ -496,11 +510,12 @@ if __name__ == "__main__":
         ant = None
         for x in PR.split(","):
             i, u = x.split(":"); i, u = int(i), float(u)
-            if i != ant: escena(W, H, MU); fn = TOMAS[i](); ant = i
-            import time; t0 = time.time(); D = 4.0; f = fn(u, u * D, D); cv2.imwrite(f"{OUT}/p{i:02d}_{int(u * 100):02d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 92]); print("ok", i, u, round(time.time() - t0, 1), flush=True)
+            if (i, corte(i, u)) != ant: fn = arma_toma(i, u, MU); ant = (i, corte(i, u))
+            import time; t0 = time.time(); I = json.load(open("out/tiempos.json")); I = I["inicios"] + [I["total"]]; D = I[i + 1] - I[i]; f = fn(u, u * D, D); cv2.imwrite(f"{OUT}/p{i:02d}_{int(u * 100):02d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 92]); print("ok", i, u, round(time.time() - t0, 1), flush=True)
     else:
         T = json.load(open("out/tiempos.json")); I = T["inicios"] + [T["total"]]; I[0] = 0; ant = None
         for k in range(int(os.environ["A"]), int(os.environ["B"]) + 1):
             t = k / FPS; i = max(j for j in range(len(TOMAS)) if I[j] <= t + 1e-6)
-            if i != ant: escena(W, H, MU); fn = TOMAS[i](); ant = i
-            D = I[i + 1] - I[i]; f = fn(min(1, (t - I[i]) / D), t - I[i], D); cv2.imwrite(f"{OUT}/f_{k:04d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 93])
+            D = I[i + 1] - I[i]; u = min(1, (t - I[i]) / D)
+            if (i, corte(i, u)) != ant: fn = arma_toma(i, u, MU); ant = (i, corte(i, u))
+            f = fn(u, t - I[i], D); cv2.imwrite(f"{OUT}/f_{k:04d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 93])

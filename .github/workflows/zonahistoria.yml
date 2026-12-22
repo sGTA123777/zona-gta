@@ -12,12 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg >/dev/null
+      # Voz ya editada (sin pausas muertas): motor/animar/voz_<etiqueta>/{voz.flac,tiempos.json}. Si existe, manda sobre todo lo demás.
+      - id: ed
+        run: V=motor/animar/voz_$(cut -d' ' -f1 jobs/zh.txt); if [ -f $V/voz.flac ]; then mkdir -p out; ffmpeg -v error -y -i $V/voz.flac out/voz.wav; cp $V/tiempos.json out/; echo "si=1" >> $GITHUB_OUTPUT; fi
       - id: prev
         run: echo "run=$(cat jobs/zh_reusar.txt 2>/dev/null | tr -d '[:space:]')" >> $GITHUB_OUTPUT
-      - if: steps.prev.outputs.run != ''
+      - if: steps.prev.outputs.run != '' && steps.ed.outputs.si == ''
         uses: actions/download-artifact@v4
         with: {name: voz, path: out/, run-id: '${{ steps.prev.outputs.run }}', github-token: '${{ github.token }}'}
-      - if: steps.prev.outputs.run == ''
+      - if: steps.prev.outputs.run == '' && steps.ed.outputs.si == ''
         env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
         run: |
           pip install -q requests faster-whisper numpy

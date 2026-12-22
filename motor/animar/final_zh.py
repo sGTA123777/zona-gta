@@ -13,6 +13,9 @@ json.dump(usados, open("sonidos.json", "w"), ensure_ascii=False, indent=1)
 D = lambda i: I[i + 1] - I[i]; S = []
 def x(k, i, u=0., v=.6, s=0.): S.append((f"/tmp/z_{k}.wav", max(0, I[i] + u * D(i) + s), v))
 for i in range(1, 21): x("whoosh", i, v=.22, s=-.15)
+CO = eval(re.search(r"^CORTES = (\{.*?\]\})", open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "escena_zh.py")).read(), re.S | re.M).group(1))   # un soplido suave en cada corte de cámara
+for i, q in CO.items():
+    for a in q[1:]: x("whoosh", i, a[0], .13, -.12)
 x("viento", 0, v=.35); x("metal", 0, v=.7); x("madera", 0, 0, .9, .35); x("agua", 0, .2, .35); x("trago", 1, .3, .7); x("camara", 2, .08, .8); x("pasos", 3, 0, .5); x("pasos", 3, .5, .4)
 c = 1.9 if D(4) > 3.2 else D(4)
 for j in range(int(D(4) / c)): x("susto", 4, 0, .5, j * c + .36 * c); x("whoosh", 4, 0, .6, j * c + .45 * c); x("madera", 4, 0, .7, j * c + .82 * c)
@@ -21,7 +24,7 @@ for j in range(int(D(8) / 1.15)): x("whoosh", 8, 0, .65, j * 1.15 + .42)
 for j in range(6):
     s = j * .33 - .5 + 1.03
     if s < D(9): x("splash", 9, 0, .55, s)
-x("metal", 10, 0, 1.); x("trueno", 10, .35, 1.); x("apagon", 10, .4, .7); x("gente", 11, 0, .5); x("madera", 11, .6, .8); x("tela", 12, .4, .8); x("metal", 12, .1, .5); x("agua", 13, 0, .8); x("burbujas", 13, .5, .6); x("viento", 14, 0, .3); x("frio", 14, .1, .6); x("reloj", 15, 0, .7); x("olas", 16, 0, .4); x("golpe", 17, .5, .9); x("splash", 17, .54, .8); x("mano", 18, .5, .8); x("hielo", 19, .45, .8); x("viento", 20, 0, .4); x("metal", 20, .2, .6)
+x("metal", 10, 0, 1.); x("trueno", 10, .35, 1.); x("apagon", 10, .4, .7); x("gente", 11, 0, .5); x("madera", 11, .6, .8); x("tela", 12, .4, .8); x("metal", 12, .1, .5); x("agua", 13, 0, .8); x("burbujas", 13, .5, .6); x("viento", 14, 0, .3); x("frio", 14, .1, .3); x("reloj", 15, 0, .7); x("olas", 16, 0, .4); x("golpe", 17, .5, .9); x("splash", 17, .52, .9); x("mano", 18, .5, .8); x("hielo", 19, .45, .8); x("viento", 20, 0, .4); x("metal", 20, .2, .6)
 S = [a for a in S if a[1] < T["total"] - .1]; ins = " ".join(f"-i {f}" for f, _, _ in S); fc = "".join(f"[{k + 2}:a]adelay={int(s * 1000)}|{int(s * 1000)},volume={v}[s{k}];" for k, (_, s, v) in enumerate(S))
 fc += "[0:a]asplit=2[v1][v2];[1:a]aformat=channel_layouts=mono,volume=0.42[mu];" + "".join(f"[s{k}]" for k in range(len(S))) + f"[mu]amix=inputs={len(S) + 1}:normalize=0[f];[f][v2]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=260[fd];[v1]volume=1.25[vv];[vv][fd]amix=inputs=2:normalize=0,atrim=0:{T['total']},loudnorm=I=-14:TP=-1.5:LRA=9,volume=2.2dB,alimiter=limit=0.84:level=false[a]"
 sh(f"ffmpeg -v error -y -i out/voz.wav -i /tmp/musica.wav {ins} -filter_complex '{fc}' -map '[a]' -ar 48000 /tmp/audio.wav")
