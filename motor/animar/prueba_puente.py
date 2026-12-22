@@ -18,7 +18,7 @@ def puente():
     limpia(); return n,g,T,p
 LE=8; POS,YAW=(-.40,-.36,0),62
 def pon(T,p,a,t=0.):
-    T.mueve(a,respuesta=-120); C=T.puno(a); w,d=agarre("d",C,(1,.05,-.25),(0,-1,0),.017); L=lambda q:lo(POS,YAW,q)
+    T.mueve(a,respuesta=-120+120*ss((t*24-60)/9)); C=T.puno(a); w,d=agarre("d",C,(1,.05,-.25),(0,-1,0),.017); L=lambda q:lo(POS,YAW,q)
     p.pose(pos=POS,yaw=YAW,md=L(w),dd=(ld(YAW,d[0]),ld(YAW,d[1])),cd=(.8,.2,-.6),puno=(.3,.80),cab=(2,0,8),ojos=(.1,-.1),cejas=.6,boca=.25+.1*math.sin(t*9),cad=(0,0,-.07*max(0,-a)/120),tr=(5+LE*max(0,-a)/120,0,0),mi=(-.27,-.02,.93))
 TOM=[(26,(.75,-2.5,1.50),(-.17,-.1,1.12),46),(56,(.42,-1.30,1.36),(-.05,-.1,.97),46)]
 def ang(k):   # cuadro -> grados de la manija

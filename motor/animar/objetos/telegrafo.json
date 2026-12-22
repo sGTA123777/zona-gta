@@ -1,6 +1,6 @@
 {
  "units": "mm",
- "notas": "Piezas ya en su lugar; Z arriba, frente = -Y. Angulo positivo = giro de mano derecha sobre axis. En ambas caras, positivo = sentido del reloj visto de frente a esa cara. angulos de orden: -120 FULL ahead, -96 HALF, -72 SLOW, -48 DEAD SLOW, -24 STAND BY, 0 STOP, 24 FINISHED WITH ENGINES, 48 DEAD SLOW astern, 72 SLOW, 96 HALF, 120 FULL astern.",
+ "notas": "Piezas ya en su lugar; Z arriba, frente = -Y. Angulo positivo = giro de mano derecha sobre axis. En ambas caras, positivo = sentido del reloj visto de frente a esa cara. angulos de orden: -120 FULL ahead, -96 HALF, -72 SLOW, -48 DEAD SLOW, -24 STAND BY, 0 STOP, 24 STAND BY (astern), 48 DEAD SLOW astern, 72 SLOW, 96 HALF, 120 FULL astern.",
  "joints": {
   "manija_babor": {
    "parts": [

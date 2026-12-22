@@ -28,7 +28,7 @@ def objeto(nombre, mats, padre, quita=(), g=.0012, ang=35):
         if k[0] == "f" or k[2:].startswith(tuple(quita)): continue
         k = k[2:]; me = bpy.data.meshes.new(k); me.from_pydata((D["v_" + k] / 1000.).tolist(), [], D["f_" + k].tolist()); me.materials.append(mats(k)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.set_sharp_from_angle(angle=math.radians(ang)); o = bpy.data.objects.new(k, me); bpy.context.scene.collection.objects.link(o); o.parent = padre; linea(o, 0 if k.startswith(("letters", "plate", "dial")) else g); R[k] = o
     return R
-ORDEN = dict(toda_avante=-120, media_avante=-96, lenta_avante=-72, muy_lenta_avante=-48, listos=-24, alto=0, fin=24, muy_lenta_atras=48, lenta_atras=72, media_atras=96, toda_atras=120)
+ORDEN = dict(toda_avante=-120, media_avante=-96, lenta_avante=-72, muy_lenta_avante=-48, listos=-24, alto=0, listos_atras=24, muy_lenta_atras=48, lenta_atras=72, media_atras=96, toda_atras=120)
 class Telegrafo:
     """Telégrafo de órdenes de puente tipo J. W. Ray & Co. (1912), 1.13 m. Origen en el piso; la cara 'babor' mira hacia -Y."""
     def __init__(s, padre, abierto=False):
