@@ -1,0 +1,50 @@
+{
+ "id": "83a",
+ "slug": "cj_voces",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "narrador",
+   "t": 0,
+   "max": 9,
+   "texto": "CJ te vio crecer.",
+   "tono": "Soft, sure, a statement that hits. Short."
+  },
+  {
+   "q": "narrador",
+   "t": 0,
+   "max": 9,
+   "texto": "Lo conociste en el ciber, a diez pesos la hora.",
+   "tono": "Nostalgic smile, warm."
+  },
+  {
+   "q": "narrador",
+   "t": 0,
+   "max": 9,
+   "texto": "Con los códigos apuntados en una libreta.",
+   "tono": "Warm, amused, remembering."
+  },
+  {
+   "q": "narrador",
+   "t": 0,
+   "max": 9,
+   "texto": "Nunca pasaste la misión del tren… y te valía.",
+   "tono": "Playful, a small laugh on the last words."
+  },
+  {
+   "q": "narrador",
+   "t": 0,
+   "max": 9,
+   "texto": "Hasta que un día apagaste la consola… y no supiste que era la última vez.",
+   "tono": "Slower and lower, it hurts, long pause in the middle."
+  },
+  {
+   "q": "narrador",
+   "t": 0,
+   "max": 9,
+   "texto": "Tú creciste. Él sigue en Grove Street.",
+   "tono": "Almost whispering, pause between sentences, tender."
+  }
+ ]
+}
