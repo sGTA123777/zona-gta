@@ -1,2 +1,2 @@
-# 21-dic: cancelar océano (pedido por Pulines)
-borrar clipping/buffer/borrar_oceano.txt --cuenta2
+# 22-dic: ver que canal tiene la cuenta 2
+explorar --cuenta2
