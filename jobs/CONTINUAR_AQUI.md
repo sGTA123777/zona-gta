@@ -13,8 +13,8 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - Decisión 21-dic: historias reales animadas en 3D, en español, 1:30-2:00, suspenso cada ~3 s, datos en pantalla, subtítulo palabra por palabra. Referencia: Visión Sports (TikTok). Nombre elegido: **Zona Historia** (inglés: History Zone).
 - Regla suya: "todo en este tipo de videos tiene que ser real". Primero fotos y testimonios, después modelar.
 - Rama **agente/bolts**. Leer `jobs/zona_historia.md` (datos verificados, fuentes, qué es dudoso). Imágenes: `jobs/zona_historia/`.
-- Código en motor/animar: comic3d.py (motor), estilo_zh.py (2D), joughin.py, barco_real.py, muestra2.py + muestra2_comp.py.
-- Video 1: Charles Joughin, panadero del Titanic. **Estado: VIDEO TERMINADO (release zh-joughin1, 1:20, Gemini 82/100), enviado al chat el 21-dic; espera su "sí" para publicar.** Fábrica: workflow zonahistoria.yml, instrucciones en jobs/zona_historia.md.
+- Código en motor/animar: comic3d.py (motor), estilo_zh.py (2D), humano.py (personas), revisor.py (choques), escena_zh.py (tomas), barco_real.py.
+- Video 1: Charles Joughin, panadero del Titanic. **Estado: VERSIÓN 2 TERMINADA (release zh-joughin1, 1:20, Gemini 86/100; la v1 la rechazó por modelos que se atravesaban), enviado al chat el 21-dic; espera su "sí" para publicar.** Fábrica: workflow zonahistoria.yml, instrucciones en jobs/zona_historia.md.
 - Después: Violet Jessop, Tsutomu Yamaguchi. Demanda medida (Shorts, último año): Titanic animado 114M entre los 5 mejores; Yamaguchi en español 13M; Titanic animado en español solo ~85 mil (hueco).
 - Falta que Pulines cree el canal y lo conecte a vidIQ o Buffer. Se le prometió un logo (no hecho).
 
@@ -41,3 +41,4 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 ## Bitácora
 - 21-dic 14:48: estilo de Zona Historia rehecho con fotos reales; esperando respuesta.
 - 21-dic 18:00: video 1 de Zona Historia terminado y enviado. Falta: su "sí", el canal creado/conectado y el logo.
+- 21-dic 21:30: rechazó la v1. Se rehízo con anatomía real y revisor de choques; v2 enviada, espera su "sí". Regla nueva: revisar cada toma en grande ANTES de enseñarla.
