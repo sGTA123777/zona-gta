@@ -57,3 +57,10 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - **22-dic 3:30 am: Pulines aprobó el panadero (v3) y quedó PROGRAMADO en Buffer** para hoy 6:00 pm Hermosillo (post 6b2a5074824a0d9d5279fca3, plan `clipping/buffer/zh_joughin.json` en agente/bolts). NO volver a programarlo.
 - Canal real: UCR6saDKyQyG1uK2DaESsBkA, @ZonaHistoria99. En Buffer sale con el nombre viejo "GTA 6 Moments" (cuenta2); es el correcto. `canal --cuenta2` en orden.txt muestra la conexión y la cola. vidIQ NO tiene conectado este canal.
 - Sigue: video 2, Violet Jessop.
+- **22-dic 4 am: estudio de demanda** (releases `estudio-demanda` y `estudio-demanda2`, API oficial, agente/bolts `motor/animar/canales.py`). Hallazgos: 
+  - La historia del panadero YA pegó en inglés: onca "Drunk Man Survived The TITANIC" 27.3M (2Pf87WKUNFs). El gancho es "borracho", no "panadero".
+  - onca: 50 videos en 2 meses, mediana 4.85M, suma 255M. Patrón: una persona común + algo imposible + emoción, 37 a 73 s.
+  - En español Pajolc: 20 videos, mediana 853k, 32k subs ("tardó 28 años en volver a casa" 16M).
+  - Tendencia de 5 días: "Can the smartest man alive survive the Titanic?" 16.4M con 30k subs; no se encontró versión en español.
+  - Torturas, Roma, Pompeya, inventores y maratón 1904 en español: casi nada. Violet Jessop: sin demanda medida, en pausa.
+  - Dinero: desde 1-feb-2027 YouTube pide 20M de vistas de Shorts en 90 días u 8,000 h (antes 10M / 4,000 h) y mantener 10M/90 días para cobrar Shorts. Shorts México ~0.04 USD por mil, EE. UU. ~0.33.
