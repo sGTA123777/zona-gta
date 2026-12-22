@@ -20,3 +20,12 @@ Rehacer partes: jobs/zh_reusar.txt = id de la corrida anterior, jobs/zh_partes.t
 musica_zh.py y los efectos de final_zh.py están atados a las tomas de este guion: ajustarlos en cada video. Revisar nombres en sonidos.json (Freesound a veces trae audios de tragedias reales).
 Lecciones: acción desde el primer segundo; subtítulos Anton 150; que las manos se toquen; no repetir la misma persona; tomas de más de 5 s se parten en dos.
 Título propuesto: "El panadero que sobrevivió al Titanic 😳 (historia real)".
+
+## 21-dic 21:30: VIDEO 1, VERSIÓN 2 (release zh-joughin1, Gemini 86/100). Espera el "sí". NO publicado. La versión 1 fue RECHAZADA.
+Por qué rechazó la v1 (no repetir): modelos que se atravesaban, poses imposibles (parado en el barandal sin agarrarse), tirantes y cuello absurdos, y que Claude no revisó el video.
+**Motor nuevo (persona.py y joughin.py quedan viejos; de joughin.py solo se usan bloque() y silla()):**
+- humano.py: personas con anatomía real (base CC0 de MakeHuman/MPFB en humano_datos/), dedos, expresiones y ropa sacada de la superficie del cuerpo. Persona(sexo, edad, peso, estilo="chef|camisa|traje|abrigo|vestido", chaleco, mandil, falda, gorro, bigote, rasgos).pose(...).
+- agarre(L, punto, dedos, pulgar): calcula la muñeca para que la mano agarre de verdad un objeto.
+- revisor.py: mide choques en mm. `REVISA=todas python escena_zh.py` (necesita out/tiempos.json). Correrlo SIEMPRE antes de mandar a dibujar; meta: todas LIMPIA.
+**Control de calidad obligatorio antes de enseñar un video:** 1) revisor en limpio, 2) sacar 8 cuadros seguidos de CADA toma y verlos en grande, 3) contactos de manos en acercamiento, 4) Gemini, 5) preguntarse si una persona real podría estar en esa pose.
+Pendiente conocido: en la toma 17 el revisor marca que a las manos les faltan 12-16 cm un instante; en pantalla se ve bien.
