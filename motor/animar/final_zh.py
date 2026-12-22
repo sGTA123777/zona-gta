@@ -1,7 +1,7 @@
 # Zona Historia: sonido + subtítulos + video final. Uso: python final_zh.py guion.json salida.mp4   (frames/, out/voz.wav, out/tiempos.json, /tmp/musica.wav)
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
 G = json.load(open(sys.argv[1])); T = json.load(open("out/tiempos.json")); I = T["inicios"] + [T["total"]]; KEY = os.environ.get("FREESOUND_API_KEY", ""); sh = lambda c: subprocess.run(c, shell=True, check=True)
-B = {"viento": ("wind howling", 8, 90), "metal": ("metal creak", 3.5, 30), "trueno": ("metal impact deep", 3, 12), "whoosh": ("whoosh swing fast", .6, 2), "splash": ("water splash big", 1.6, 5), "servir": ("pouring drink glass", 1.6, 8), "trago": ("gulp drinking swallow", .8, 4), "camara": ("camera shutter click", .6, 3), "pasos": ("marching footsteps", 3, 20), "susto": ("woman gasp", .9, 4), "madera": ("wood thud impact", .6, 3), "polea": ("rope creak", 2.5, 12), "corazon": ("heartbeat slow", 4, 20), "gente": ("crowd panic screaming", 4, 40), "tela": ("fabric rustle clothes", 1, 5), "burbujas": ("underwater bubbles", 2.5, 12), "frio": ("man breathing heavy", 2.5, 20), "reloj": ("clock ticking", 5, 40), "olas": ("calm sea waves gentle", 9, 90), "golpe": ("body hit punch thud", .7, 3), "mano": ("hand clap single", .5, 3), "hielo": ("ice cracking freeze", 1.6, 8), "apagon": ("power down electric", 1.6, 6), "agua": ("water stream river", 4, 90)}
+B = {"viento": ("wind howling", 8, 90), "metal": ("metal creak", 3.5, 30), "trueno": ("metal impact deep", 3, 12), "whoosh": ("whoosh swing fast", .6, 2), "splash": ("water splash big", 1.6, 5), "servir": ("pouring drink glass", 1.6, 8), "trago": ("gulp drinking swallow", .8, 4), "camara": ("camera shutter click", .6, 3), "pasos": ("marching footsteps", 3, 20), "susto": ("woman gasp", .9, 4), "madera": ("wood thud impact", .6, 3), "polea": ("rope creak", 2.5, 12), "corazon": ("heartbeat slow", 4, 20), "gente": ("crowd panic screaming", 4, 40), "tela": ("fabric rustle clothes", 1, 5), "burbujas": ("underwater bubbles", 2.5, 12), "frio": ("man breathing heavy", 2.5, 20), "reloj": ("clock ticking", 5, 40), "olas": ("calm sea waves gentle", 9, 90), "golpe": ("body hit punch thud", .7, 3), "mano": ("hand clap single", .5, 3), "hielo": ("ice cracking freeze", 1.6, 8), "apagon": ("power down electric", 1.6, 6), "agua": ("water stream river", 4, 90), "choque": ("ship crash metal impact", 3, 12), "campana": ("ship bell ding", 1.6, 6), "papel": ("paper drop", .5, 3), "morse": ("morse code", 2.2, 30), "ronca": ("man snoring", 2.2, 15), "digital": ("ui blip data", .8, 4), "viva": ("small crowd cheer short", 1.4, 6), "correr": ("running footsteps wood", 1.6, 12)}
 usados = {}
 for k, (q, corte, dm) in B.items():
     sint = f"ffmpeg -v error -y -f lavfi -i 'anoisesrc=d={min(corte, 1)}:c=brown:a=0.5' -af 'afade=t=out:st=0.05:d={min(corte, 1) - .06}' -ar 48000 -ac 1 /tmp/z_{k}.wav"
@@ -12,19 +12,22 @@ for k, (q, corte, dm) in B.items():
 json.dump(usados, open("sonidos.json", "w"), ensure_ascii=False, indent=1)
 D = lambda i: I[i + 1] - I[i]; S = []
 def x(k, i, u=0., v=.6, s=0.): S.append((f"/tmp/z_{k}.wav", max(0, I[i] + u * D(i) + s), v))
-for i in range(1, 21): x("whoosh", i, v=.22, s=-.15)
-CO = eval(re.search(r"^CORTES = (\{.*?\]\})", open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "escena_zh.py")).read(), re.S | re.M).group(1))   # un soplido suave en cada corte de cámara
+for i in range(1, len(I) - 1): x("whoosh", i, v=.22 if i < 19 else .10, s=-.15)
+CO = eval(re.search(r"^CORTES = (\{.*?\]\})", open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), G.get("escena", "escena_zh.py"))).read(), re.S | re.M).group(1))   # un soplido suave en cada corte de cámara
 for i, q in CO.items():
     for a in q[1:]: x("whoosh", i, a[0], .13, -.12)
-x("viento", 0, v=.35); x("metal", 0, v=.7); x("madera", 0, 0, .9, .35); x("agua", 0, .2, .35); x("trago", 1, .3, .7); x("camara", 2, .08, .8); x("pasos", 3, 0, .5); x("pasos", 3, .5, .4)
-c = 1.9 if D(4) > 3.2 else D(4)
-for j in range(int(D(4) / c)): x("susto", 4, 0, .5, j * c + .36 * c); x("whoosh", 4, 0, .6, j * c + .45 * c); x("madera", 4, 0, .7, j * c + .82 * c)
-x("polea", 5, .3, .6); x("servir", 6, .2, .8); x("trago", 6, .75, .7); x("corazon", 7, 0, .7); x("viento", 7, 0, .4)
-for j in range(int(D(8) / 1.15)): x("whoosh", 8, 0, .65, j * 1.15 + .42)
-for j in range(6):
-    s = j * .33 - .5 + 1.03
-    if s < D(9): x("splash", 9, 0, .55, s)
-x("metal", 10, 0, 1.); x("trueno", 10, .35, 1.); x("apagon", 10, .4, .7); x("gente", 11, 0, .5); x("madera", 11, .6, .8); x("tela", 12, .4, .8); x("metal", 12, .1, .5); x("agua", 13, 0, .8); x("burbujas", 13, .5, .6); x("viento", 14, 0, .3); x("frio", 14, .1, .3); x("reloj", 15, 0, .7); x("olas", 16, 0, .4); x("golpe", 17, .5, .9); x("splash", 17, .52, .9); x("mano", 18, .5, .8); x("hielo", 19, .45, .8); x("viento", 20, 0, .4); x("metal", 20, .2, .6)
+def video1():
+    x("viento", 0, v=.35); x("metal", 0, v=.7); x("madera", 0, 0, .9, .35); x("agua", 0, .2, .35); x("trago", 1, .3, .7); x("camara", 2, .08, .8); x("pasos", 3, 0, .5); x("pasos", 3, .5, .4)
+    c = 1.9 if D(4) > 3.2 else D(4)
+    for j in range(int(D(4) / c)): x("susto", 4, 0, .5, j * c + .36 * c); x("whoosh", 4, 0, .6, j * c + .45 * c); x("madera", 4, 0, .7, j * c + .82 * c)
+    x("polea", 5, .3, .6); x("servir", 6, .2, .8); x("trago", 6, .75, .7); x("corazon", 7, 0, .7); x("viento", 7, 0, .4)
+    for j in range(int(D(8) / 1.15)): x("whoosh", 8, 0, .65, j * 1.15 + .42)
+    for j in range(6):
+        s = j * .33 - .5 + 1.03
+        if s < D(9): x("splash", 9, 0, .55, s)
+    x("metal", 10, 0, 1.); x("trueno", 10, .35, 1.); x("apagon", 10, .4, .7); x("gente", 11, 0, .5); x("madera", 11, .6, .8); x("tela", 12, .4, .8); x("metal", 12, .1, .5); x("agua", 13, 0, .8); x("burbujas", 13, .5, .6); x("viento", 14, 0, .3); x("frio", 14, .1, .3); x("reloj", 15, 0, .7); x("olas", 16, 0, .4); x("golpe", 17, .5, .9); x("splash", 17, .52, .9); x("mano", 18, .5, .8); x("hielo", 19, .45, .8); x("viento", 20, 0, .4); x("metal", 20, .2, .6)
+if "sonidos" in G: [x(*q) for q in G["sonidos"]]   # [sonido, toma, fracción, volumen, segundos extra]
+else: video1()
 S = [a for a in S if a[1] < T["total"] - .1]; ins = " ".join(f"-i {f}" for f, _, _ in S); fc = "".join(f"[{k + 2}:a]adelay={int(s * 1000)}|{int(s * 1000)},volume={v}[s{k}];" for k, (_, s, v) in enumerate(S))
 fc += "[0:a]asplit=2[v1][v2];[1:a]aformat=channel_layouts=mono,volume=0.42[mu];" + "".join(f"[s{k}]" for k in range(len(S))) + f"[mu]amix=inputs={len(S) + 1}:normalize=0[f];[f][v2]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=260[fd];[v1]volume=1.25[vv];[vv][fd]amix=inputs=2:normalize=0,atrim=0:{T['total']},loudnorm=I=-14:TP=-1.5:LRA=9,volume=2.2dB,alimiter=limit=0.84:level=false[a]"
 sh(f"ffmpeg -v error -y -i out/voz.wav -i /tmp/musica.wav {ins} -filter_complex '{fc}' -map '[a]' -ar 48000 /tmp/audio.wav")

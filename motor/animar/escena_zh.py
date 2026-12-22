@@ -39,6 +39,7 @@ def px(p):
 CORTES = {0: [(0, 1, .5, .5), (.40, 1.75, .50, .36), (.72, 1, .5, .5)], 1: [(0, 1, .5, .5), (.5, 1.5, .5, .50)], 3: [(0, 1, .5, .5), (.5, 1.45, .37, .48)], 4: [(0, 1, .58, .5), (.5, 1.25, .64, .48)], 5: [(0, 1, .55, .5), (.5, 1.7, .32, .42)],
           6: [(0, 1, .5, .5), (.58, 1.7, .5, .36)], 7: [(0, 1, .5, .5), (.55, 1.7, .42, .42)], 8: [(0, 1, .5, .5), (.52, 1.35, .45, .42)], 10: [(0, .84, .58, .5), (.60, 1.1, .52, .5)], 12: [(0, 1, .5, .5), (.42, 1.8, .52, .45)],
           13: [(0, 1, .5, .5), (.60, 1.6, .5, .40)], 14: [(0, 1, .5, .5), (.36, 1.45, .5, .50), (.70, 1, .5, .5)], 16: [(0, 1, .5, .5), (.5, 2.0, .5, .45)], 17: [(0, 1.15, .47, .5), (.40, 1.75, .47, .52)], 18: [(0, 1, .5, .5), (.42, 1.6, .42, .46)], 20: [(0, 1.75, .5, .34), (.48, 1, .5, .5)]}
+KC = [0]   # número de corte de cámara que se está armando (una toma puede cambiar de escenario entre cortes)
 ENC = (1., .5, .5); from comic3d import camara as camara_
 def camara(s, pos, mira, lente=50, giro=0):
     c = camara_(s, pos, mira, lente * ENC[0], giro); c.data.shift_x = (ENC[1] - .5) * ENC[0] * W / H; c.data.shift_y = (.5 - ENC[2]) * ENC[0]; return c
@@ -46,7 +47,7 @@ def yz(y): return (y / H - ENC[2]) * ENC[0] * H + H / 2   # altura en píxeles d
 def arma_toma(i, u, esc):
     """Construye la toma i con el encuadre que toca en u. Devuelve (función, clave del encuadre)."""
     global ENC
-    k = max(j for j, q in enumerate(CORTES.get(i, [(0, 1, .5, .5)])) if q[0] <= u + 1e-6); ENC = tuple(CORTES[i][k][1:]) if i in CORTES else (1., .5, .5); escena(W, H, esc); return TOMAS[i]()
+    k = max(j for j, q in enumerate(CORTES.get(i, [(0, 1, .5, .5)])) if q[0] <= u + 1e-6); KC[0] = k; ENC = tuple(CORTES[i][k][1:]) if i in CORTES else (1., .5, .5); escena(W, H, esc); return TOMAS[i]()
 def corte(i, u): return max(j for j, q in enumerate(CORTES.get(i, [(0, 1, .5, .5)])) if q[0] <= u + 1e-6)
 def horizonte(): c = bpy.context.scene.camera; bpy.context.view_layer.update(); d = c.matrix_world.to_quaternion() @ V((0, 0, -1)); return int(px((c.location.x + d.x * 900, c.location.y + d.y * 900, 0))[1])
 def cam2d(f, z=1., dx=0., dy=0., g=0., c=(540, 860)):
@@ -497,13 +498,15 @@ def ciencia():
         pegar(f, q, 5); f = cam2d(f, 1.0 + .1 * u); vineta(f, .4); f = letra(f, "EL ALCOHOL", 120, 96, BL, (u - .02) * 8); return letra(f, "ENFRÍA MÁS RÁPIDO", 235, 96, AZ, (u - .45) * 8) if u > .45 else letra(f, "¿LO SALVÓ?", 235, 96, AM, (u - .06) * 8)
     return cuadro
 TOMAS = [lambda: popa("gancho"), lambda: cabina("cerca"), presenta, panaderos, lambda: botes("avienta"), lambda: botes("sin_el"), lambda: cabina("lejos"), lambda: botes("vacio"), sillas, caen, rompe, gente, lambda: popa("chaleco"), lambda: popa("hunde"), lambda: agua("frio"), lambda: agua("horas"), bote_lejos, lambda: bote_cerca("empuja"), lambda: bote_cerca("mano"), ciencia, lambda: popa("loop")]
-if __name__ == "__main__":
+def principal():
     if REV:   # REVISA="todas" o "0,4,17": recorre cada toma y reporta choques en milímetros
         T = json.load(open("out/tiempos.json")); I = T["inicios"] + [T["total"]]; tot = 0; paso = float(os.environ.get("PASO", .16))
         for i in (range(len(TOMAS)) if os.environ["REVISA"] == "todas" else [int(x) for x in os.environ["REVISA"].split(",")]):
-            escena(W, H, 1); fn = TOMAS[i](); D = I[i + 1] - I[i]; peor = {}; k = 0
+            D = I[i + 1] - I[i]; peor = {}; k = 0; kc = None
             while k * paso < D:
-                t = k * paso; fn(min(1, t / D), t, D); k += 1
+                t = k * paso; k += 1
+                if corte(i, min(1, t / D)) != kc: kc = corte(i, min(1, t / D)); fn = arma_toma(i, min(1, t / D), 1)
+                fn(min(1, t / D), t, D)
                 for d, a, b, w in choques():
                     if d > peor.get((a, b), (0,))[0]: peor[(a, b)] = (d, round(t / D, 2), w)
             tot += len(peor); print(f"TOMA {i}: " + ("LIMPIA" if not peor else ""), flush=True)
@@ -523,3 +526,5 @@ if __name__ == "__main__":
             D = I[i + 1] - I[i]; u = min(1, (t - I[i]) / D)
             if (i, corte(i, u)) != ant: fn = arma_toma(i, u, MU); ant = (i, corte(i, u))
             f = fn(u, t - I[i], D); cv2.imwrite(f"{OUT}/f_{k:04d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 93])
+
+if __name__ == "__main__": principal()
