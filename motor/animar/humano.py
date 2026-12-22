@@ -1,0 +1,283 @@
+# Personas con anatomía real (base CC0 de MakeHuman/MPFB, ver humano_datos/). La ropa se confecciona desde la superficie del cuerpo:
+# la piel tapada se quita, así que no hay forma de que una cosa asome por otra. Mismo control que antes: P.pose(...).
+import comic3d, numpy as np, json, os
+from comic3d import *
+from mathutils import Matrix as Mx
+from mathutils.bvhtree import BVHTree
+_Z = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "humano_datos/base.npz")); D_ = {k: _Z[k] for k in _Z.files}
+BN = [str(b) for b in D_["bn"]]; IB = {b: i for i, b in enumerate(BN)}; TN = [str(x) for x in D_["tn"]]; GN = [str(x) for x in D_["gn"]]; JJ = json.loads(str(D_["J"])); OJ = json.loads(str(D_["ojo"]))
+EXP = [t for t in TN if t.startswith("x-")]; LUZ = [V((0, -.6, .8))]
+PIEL = ("f0ba94", "d18f6b", "94594a"); PELO = ("43322c", "2b1f1d", "171012"); LONA = ("e9d9b4", "c9b081", "866f58"); TINTA = "120c14"
+def conv(a): return np.stack([a[..., 0], -a[..., 2], a[..., 1]], -1) * .1
+def target(n): i = TN.index(n); a, b = D_["to"][i], D_["to"][i + 1]; o = np.zeros_like(D_["V"]); o[D_["ti"][a:b]] = D_["td"][a:b]; return o
+def suave(x, a, b): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
+def normales(P, F):
+    n = np.zeros_like(P); a, b, c, d = (P[F[:, i]] for i in range(4)); f = np.cross(c - a, d - b)
+    for i in range(4): np.add.at(n, F[:, i], f)
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+def aristas(F): e = np.concatenate([F[:, [i, (i + 1) % 4]] for i in range(4)]); e.sort(1); return np.unique(e, axis=0, return_inverse=True)
+def alisar(P, F, n, k=.5, fijo=None):
+    E, _ = aristas(F); g = np.zeros(len(P)); np.add.at(g, E[:, 0], 1); np.add.at(g, E[:, 1], 1)
+    for _ in range(n):
+        s = np.zeros_like(P); np.add.at(s, E[:, 0], P[E[:, 1]]); np.add.at(s, E[:, 1], P[E[:, 0]]); q = P + k * (s / g[:, None] - P); P = q if fijo is None else np.where(fijo[:, None], P, q)
+    return P
+def subdiv(F, *A):
+    """Divide cada cuadro en 4; interpola posiciones, pesos y expresiones."""
+    n = len(A[0]); E, inv = aristas(F); inv = inv.reshape(4, -1).T; c = np.arange(len(F)) + n + len(E); m = inv + n; Q = np.concatenate([np.stack([F[:, i], m[:, i], c, m[:, i - 1]], 1) for i in range(4)])
+    return Q, [np.concatenate([a, (a[E[:, 0]] + a[E[:, 1]]) / 2, a[F].mean(1)]) for a in A]
+def recorta(F, m, *A):
+    F = F[m]; u, i = np.unique(F, return_inverse=True); return i.reshape(-1, 4), [a[u] for a in A], u
+def bordes(F): e = np.concatenate([F[:, [i, (i + 1) % 4]] for i in range(4)]); s = np.sort(e, 1); _, i, c = np.unique(s, axis=0, return_inverse=True, return_counts=True); return e[c[i] == 1]
+def orilla(P, F, n=14):
+    """Empareja las orillas de la tela (bastillas, puños, cuello)."""
+    e = bordes(F); g = np.zeros(len(P)); np.add.at(g, e[:, 0], 1); np.add.at(g, e[:, 1], 1); u = g > 0; P = P.copy()
+    for _ in range(n): s = np.zeros_like(P); np.add.at(s, e[:, 0], P[e[:, 1]]); np.add.at(s, e[:, 1], P[e[:, 0]]); P[u] = P[u] * .5 + .5 * s[u] / g[u][:, None]
+    return P
+def curva(p, n):
+    p = np.array(p, float); q = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]]); o = []
+    for t in np.linspace(0, len(p) - 1.0001, n): i = int(t); u = t - i; a, b, c, d = q[i:i + 4]; o.append(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
+    return np.array(o)
+# ---------- materiales
+def _rampa(t, fac, pal, c1, c2):
+    q = t.nodes.new("ShaderNodeValToRGB"); q.color_ramp.interpolation = 'CONSTANT'; e = q.color_ramp.elements; e[0].position = 0; e[0].color = (*lin(hx(pal[2])), 1); e[1].position = c1; e[1].color = (*lin(hx(pal[1])), 1); n = e.new(c2); n.color = (*lin(hx(pal[0])), 1); t.links.new(fac, q.inputs[0]); return q.outputs[0]
+def _attr(t, n): a = t.nodes.new("ShaderNodeAttribute"); a.attribute_name = n; return a
+def _mezcla(t, f, a, b): m = t.nodes.new("ShaderNodeMix"); m.data_type = 'RGBA'; t.links.new(f, m.inputs[0]); t.links.new(a, m.inputs[6]); t.links.new(b, m.inputs[7]); return m.outputs[2]
+def _op(t, op, a, b): m = t.nodes.new("ShaderNodeMath"); m.operation = op; t.links.new(a, m.inputs[0]); m.inputs[1].default_value = b; return m.outputs[0]
+def _color(t, c): n = t.nodes.new("ShaderNodeRGB"); n.outputs[0].default_value = (*lin(hx(c)), 1); return n.outputs[0]
+def material(pal, zonas=(), cara=False, c1=.10, c2=.42):
+    """zonas = [(atributo, paleta, grosor de línea)]: el color cambia donde el atributo > 0, con línea de tinta en el borde."""
+    m = bpy.data.materials.new("h" + pal[0]); m.use_nodes = True; t = m.node_tree; t.nodes.clear()
+    if cara:
+        a = _attr(t, "ns"); d = t.nodes.new("ShaderNodeVectorMath"); d.operation = 'DOT_PRODUCT'; l = t.nodes.new("ShaderNodeCombineXYZ"); l.name = "LUZ"
+        for i in range(3): l.inputs[i].default_value = LUZ[0][i]
+        t.links.new(a.outputs["Vector"], d.inputs[0]); t.links.new(l.outputs[0], d.inputs[1]); fac = d.outputs["Value"]
+    else: d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (1, 1, 1, 1); r = t.nodes.new("ShaderNodeShaderToRGB"); t.links.new(d.outputs[0], r.inputs[0]); fac = r.outputs[0]
+    c = _rampa(t, fac, pal, c1, c2)
+    for n, p, g in zonas:
+        a = _attr(t, n).outputs["Fac"]; c = _mezcla(t, _op(t, 'GREATER_THAN', a, 0), c, _rampa(t, fac, p, c1, c2))
+        if g: c = _mezcla(t, _op(t, 'LESS_THAN', _op(t, 'ABSOLUTE', a, 0), g), c, _color(t, TINTA))
+    e = t.nodes.new("ShaderNodeEmission"); o = t.nodes.new("ShaderNodeOutputMaterial"); t.links.new(c, e.inputs[0]); t.links.new(e.outputs[0], o.inputs[0]); return m
+def luz(rot, e=3.0):
+    sol(rot, e); q = bpy.context.object.rotation_euler.to_matrix() @ V((0, 0, 1)); LUZ[0] = q
+    for m in bpy.data.materials:
+        n = m.node_tree.nodes.get("LUZ") if m.node_tree else None
+        if n: [setattr(n.inputs[i], "default_value", q[i]) for i in range(3)]
+# ---------- piezas sueltas
+def torno(perfil, c, rx, ry, n=36, tapa=True):
+    P = [[c[0] + rx * k * math.cos(a), c[1] + ry * k * math.sin(a), c[2] + z] for k, z in perfil for a in [2 * math.pi * i / n for i in range(n)]]; m = len(perfil); F = [[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(m - 1) for j in range(n)]; return np.array(P, np.float32), np.array(F)
+def bola(c, r, n=14):
+    P = [[c[0] + r[0] * math.sin(a) * math.cos(b), c[1] + r[1] * math.sin(a) * math.sin(b), c[2] + r[2] * math.cos(a)] for a in np.linspace(.02, math.pi - .02, n) for b in np.linspace(0, 2 * math.pi, 2 * n, endpoint=False)]; w = 2 * n; return np.array(P, np.float32), np.array([[i * w + j, (i + 1) * w + j, (i + 1) * w + (j + 1) % w, i * w + (j + 1) % w] for i in range(n - 1) for j in range(w)])
+def tubito(p, r, n=10):
+    p = np.array(p, float); r = np.broadcast_to(r, (len(p),)) if np.ndim(r) == 0 else np.array(r); t = np.gradient(p, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); P = []; u = np.array([0, 0, 1.]) if abs(t[0][2]) < .9 else np.array([1., 0, 0])
+    for q, d, k in zip(p, t, r): u = u - d * (u @ d); u /= np.linalg.norm(u); v = np.cross(d, u); P += [q + k * (math.cos(a) * u + math.sin(a) * v) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+    F = [[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(len(p) - 1) for j in range(n)]; m = len(P); P += [p[0], p[-1]]
+    for j in range(0, n, 2): F += [[m, (j + 2) % n, j + 1, j], [m + 1, m - n + j, m - n + j + 1, m - n + (j + 2) % n]]
+    return np.array(P, np.float32), np.array(F)
+def caja(c, r, b=.18):
+    """Bloque acolchado (superelipsoide): esquinas redondas."""
+    P, F = bola((0, 0, 0), (1, 1, 1), 16); f = lambda x: np.sign(x) * np.abs(x) ** .32; P = f(P / np.linalg.norm(P, axis=1, keepdims=True)); P /= np.abs(P).max(0); return P * np.array(r) + np.array(c), F
+def une(*L):
+    P, F, k = [], [], 0
+    for p, f in L: P.append(p); F.append(np.asarray(f) + k); k += len(p)
+    return np.concatenate(P), np.concatenate(F)
+class Persona:
+    def __init__(s, sexo="male", edad=.15, peso=0., piel=PIEL, pelo=PELO, saco=("f1eee6", "c6cad8", "7a819f"), pan=("39405a", "272c42", "161928"), estilo="camisa", bigote=True, chaleco=False, falda=False, abrigo=False, gorro=None, sombrero=("7a4a6a", "573450", "2f1d33"), rasgos=None, det=1, alto=None, mandil=False, corbata=("7c2f36", "5a2029", "33121b")):
+        s.n = bpy.data.objects.new("persona", None); bpy.context.scene.collection.objects.link(s.n); s.p = []; s.sexo = sexo; det = det if sexo else 1
+        Vb = D_["V"].copy(); a = edad; pw = "averageweight" if peso == 0 else "maxweight" if peso > 0 else "minweight"
+        for e, k in (("young", 1 - a), ("old", a)):
+            Vb += k * (target(f"cau-{sexo}-{e}") + (1 - abs(peso)) * target(f"uni-{sexo}-{e}-averageweight") + (abs(peso) * target(f"uni-{sexo}-{e}-{pw}") if peso else 0))
+        for n, k in {**{"d-l-eye-scale-incr": 1.25, "d-r-eye-scale-incr": 1.25}, **(rasgos or {})}.items(): Vb += k * target(n)
+        P = conv(Vb); z0 = P[:13380, 2].min(); alt = alto or (1.74 if sexo == "male" else 1.63); esc = alt / (P[:13380, 2].max() - z0); P[:, 2] -= z0; P *= esc; s.esc = esc
+        s.J = {k: V(P[r[0]:r[1] + 1].mean(0)) for k, r in JJ.items() if r}; y0 = s.J["pelvis.head"].y; P[:, 1] -= y0; [setattr(v, "y", v.y - y0) for v in s.J.values()]
+        W = D_["w"].astype(np.float32); X = np.stack([conv(target(t)) * esc for t in EXP]); s.nx = {t[2:]: i for i, t in enumerate(EXP)}; F, g = D_["F"], D_["g"]; J = s.J
+        # huesos extra: antebrazo con medio giro
+        s.B = BN + ["tw_l", "tw_r"]; W = np.c_[W, np.zeros((len(W), 2), np.float32)]
+        for L in "lr":
+            a_, b_ = np.array(J[f"lowerarm_{L}.head"]), np.array(J[f"hand_{L}.head"]); u = suave(((P - a_) @ (b_ - a_)) / ((b_ - a_) @ (b_ - a_)), .25, .95); i = IB[f"lowerarm_{L}"]; W[:, len(BN) + "lr".index(L)] = W[:, i] * u; W[:, i] *= 1 - u
+        W /= np.maximum(W.sum(1, keepdims=True), 1e-6); X2 = X.transpose(1, 0, 2).reshape(len(P), -1); s.zm = J["hand_l.head"].z
+        body = g == GN.index("body"); cu = P[F].mean(1); wf = W[F].mean(1); wc = lambda *b: sum(wf[:, s.B.index(x)] for x in b)
+        # --- cabeza (con pelo pintado y con volumen)
+        cab = body & (wc("head", "neck_01") > .5); Fc, (Pc, Wc, Xc), u = recorta(F, cab, P, W, X2)
+        for _ in range(det): Fc, (Pc, Wc, Xc) = subdiv(Fc, Pc, Wc, Xc); Pc = Pc + .5 * (alisar(Pc, Fc, 1) - Pc)
+        s.ojo = {}; oj = []
+        for L in "lr": r = OJ[f"helper-{L}-eye"][0]; q = P[r[0]:r[1] + 1]; s.ojo[L] = ((q.max(0) + q.min(0)) / 2, float((q.max(0) - q.min(0)).max() / 2))
+        eo = s.ojo["l"][0]; ze, xe, yo = eo[2], abs(eo[0]), eo[1]; yc = J["head.head"].y + .012 * esc * 10 / 10; top = Pc[:, 2].max(); H = top - ze
+        ang = np.degrees(np.arctan2(np.abs(Pc[:, 0]), -(Pc[:, 1] - (yo + .085)))); hb = [(0, .50 * H), (25, .50 * H), (48, .44 * H), (62, .30 * H), (70, .10 * H), (76, -.14 * H), (83, -.12 * H), (88, .17 * H), (104, .20 * H), (116, .06 * H), (128, -.34 * H), (180, -.62 * H)] if sexo == "male" else [(0, .44 * H), (30, .40 * H), (55, .18 * H), (75, -.10 * H), (100, -.16 * H), (130, -.42 * H), (180, -.70 * H)]
+        sp = Pc[:, 2] - ze - np.interp(ang, *zip(*hb)); lado = Pc[:, 0]; ray = suave(-ang, -52, -20) * (sexo == "male"); sp = sp - ray * (.016 * np.exp(-((lado - .034) / .010) ** 2) - .010 * np.exp(-((lado + .012) / .030) ** 2)) - .0025 * np.sin(lado * 260) * ray; N = normales(Pc, Fc); vol = suave(sp, -.001, .022) * (.0125 if sexo == "male" else .02) * (1 + .45 * suave(Pc[:, 2] - ze, .3 * H, .9 * H)); vol += .013 * suave(sp, .001, .02) * np.exp(-(((Pc[:, 0] + .015) / .038) ** 2 + ((ang) / 50) ** 2)) * (sexo == "male"); lisa = alisar(N, Fc, 4); lisa /= np.linalg.norm(lisa, axis=1, keepdims=True); 
+        if gorro in ("chef", "gorra", "bombin", "dama"): vol *= 1 - .75 * suave(Pc[:, 2] - ze, .32 * H, .5 * H)
+        Pp = Pc + lisa * vol[:, None]; pe_ = sp > .012; Pp = np.where(pe_[:, None], alisar(Pp, Fc, 5, .6), Pp)
+        mo = conv(target("d-mouth-scale-horiz-incr")); mx = mo[:13380, 0]; b = [P[np.argmax(mx)], P[np.argmin(mx)]]; zb, hw = (b[0][2] + b[1][2]) / 2, abs(b[0][0] - b[1][0]) / 2; hw = min(max(hw, .02), .03); fr = Pc[:, 1] < yo + .02
+        sl = np.where(fr, 1 - np.sqrt((Pc[:, 0] / (hw * 1.02)) ** 2 + ((Pc[:, 2] - zb) / .0098) ** 2), -1) * .01; s.zb = zb
+        cc = np.array([0, yo + .085, ze - .01]); d = Pp - cc; d /= np.linalg.norm(d, axis=1, keepdims=True); Np = normales(Pp, Fc); ns = Np * .62 + d * .38; ns /= np.linalg.norm(ns, axis=1, keepdims=True)
+        lab = tuple("%02x%02x%02x" % tuple(int(int(p[i:i + 2], 16) * k) for i, k in (((0, .93), (2, .80), (4, .80)) if sexo == "male" else ((0, .86), (2, .60), (4, .60)))) for p in piel)
+        peina = np.where((sp > .006), .16 - np.abs(np.sin((Pc[:, 0] + .35 * (Pc[:, 1] - yo) * np.sign(Pc[:, 0] - .034) + .08 * (Pc[:, 2] - ze)) * 150)) - 1.2 * np.abs(Pc[:, 2] - ze - .72 * H) / H, -1)
+        s._malla("piel", Pp, Fc, Wc, material(piel, [("lab", lab, 0), ("pel", pelo, .0016), ("bri", tuple("%02x%02x%02x" % tuple(min(255, int(int(p_[i:i + 2], 16) * 1.45) + 8) for i in (0, 2, 4)) for p_ in pelo), 0)], True, .02, .36), .0032, X=Xc, attr=dict(pel=sp, lab=sl, bri=peina), ns=ns); s.hd = (Pp, Fc, Wc, Xc); bvh = BVHTree.FromPolygons(Pp.tolist(), Fc.tolist()); s.bvc = bvh
+        def cara(x, z, o=0.):
+            h = bvh.ray_cast(V((x, -1, z)), V((0, 1, 0))); return np.array(h[0]) + np.array((0, -o, 0)) if h[0] else np.array((x, yo - .02, z))
+        # --- ojos
+        for L in "lr":
+            c, r = s.ojo[L]; r *= .985; Pe, Fe = bola((0, 0, 0), (r, r, r), 20); Pe = np.stack([Pe[:, 0], -Pe[:, 2], Pe[:, 1]], 1); k = np.degrees(np.arccos(np.clip(-Pe[:, 1] / r, -1, 1))); Wh = np.zeros((len(Pe), len(s.B)), np.float32); Wh[:, IB["head"]] = 1
+            m = material(("fbf8f2", "e6e4ea", "b9bccf"), [("iri", ("6b4a30", "553a27", "3c2a20"), .0), ("pup", ("17100f",) * 3, 0)], True, -.4, .0); s._malla("ojo" + L, Pe + c, Fe, Wh, m, 0, attr=dict(iri=(27 - k), pup=(12.5 - k)), ns=Pe / r, ojo=(c, r)); Pg, Fg = bola((-.35 * r * .5, -r * 1.0, .36 * r * .5), (r * .11, r * .03, r * .11), 7); s._malla("ojo" + L, Pg + c, Fg, np.repeat(Wh[:1], len(Pg), 0), plano("ffffff"), 0, ojo=(c, r))
+        # --- cejas y bigote sobre la piel
+        pm = material(pelo)
+        for q in (-1, 1):
+            z = ze + .0215 * esc / esc; pts = [cara(q * x, z + dz, .0012) for x, dz in ((xe - .0185, -.002), (xe - .008, .0025), (xe + .006, .005), (xe + .021, .0005))]; g_ = (.0036, .0043, .0038, .0014) if sexo == "male" else (.0018, .0024, .002, .0009); s._pega("ceja", *tubito(np.array([[np.interp(t, range(4), [p[i] for p in pts]) for i in range(3)] for t in np.linspace(0, 3, 13)]), np.interp(np.linspace(0, 3, 13), range(4), g_)), s.hd, pm, .0007)
+            if bigote:
+                f = [(0.0005, .0125), (.008, .0115), (.017, .0085), (.026, .0045), (.033, .006)] if bigote == True else [(.0005, .012), (.009, .012), (.018, .009), (.025, .004), (.029, -.002)]; pts = [cara(q * x, zb + dz, .0026) for x, dz in f]; T = np.linspace(0, 4, 17); s._pega("bigote", *tubito(np.array([[np.interp(t, range(5), [p[i] for p in pts]) for i in range(3)] for t in T]), np.interp(T, range(5), (.0046, .0055, .005, .0034, .001))), s.hd, pm, .0009)
+        # --- manos
+        for L in "lr":
+            h = body & (wc(*[b_ for b_ in s.B if b_.endswith("_" + L) and b_.split("_")[0] in ("hand", "index", "middle", "ring", "pinky", "thumb")]) + wc("tw_" + L) * (cu[:, 2] < 9) > .72); Fh, (Ph, Wh), _ = recorta(F, h, P, W); Fh, (Ph, Wh) = subdiv(Fh, Ph, Wh); Ph = alisar(Ph, Fh, 1, .35); s._malla("mano" + L, Ph, Fh, Wh, material(piel), .0026)
+        # --- ropa: sale de la malla "tights", alisada y separada del cuerpo
+        tg = g == GN.index("helper-tights"); Ft, (Pt, Wt), _ = recorta(F, tg, P, W); E0 = Pt.copy(); hol = .010 if estilo != "vestido" else .006
+        Pt = alisar(Pt, Ft, 3, .5); Pt = Pt + normales(Pt, Ft) * hol; ct = Pt[Ft].mean(1); wt = Wt[Ft].mean(1); pier = sum(wt[:, IB[x]] for x in ("thigh_l", "thigh_r", "calf_l", "calf_r", "foot_l", "foot_r", "ball_l", "ball_r")); zc = J["pelvis.head"].z + .035; torso = (ct[:, 2] > zc - .03) & (ct[:, 2] < J["neck_01.head"].z + .012) | (sum(wt[:, s.B.index(x)] for x in s.B if x.startswith(("upperarm", "lowerarm", "tw_", "hand"))) > .4); s.zc = zc
+        Fs, (Ps, Ws), _ = recorta(Ft, torso, Pt, Wt); Fs, (Ps, Ws) = subdiv(Fs, Ps, Ws); Ps = orilla(alisar(Ps, Fs, 2), Fs); Fs, (Ps, Ws) = subdiv(Fs, Ps, Ws) if det else (Fs, (Ps, Ws)); s.tr = (Ps, Fs, Ws, None); bvt = BVHTree.FromPolygons(Ps.tolist(), Fs.tolist()); s.bvt = bvt
+        def pecho(x, z, o=0., y=-1): h_ = bvt.ray_cast(V((x, y, z)), V((0, -y, 0))); return np.array(h_[0]) + np.array((0, o * y, 0)) if h_[0] else np.array((x, .1 * y, z))
+        s.pecho = pecho; zn = J["neck_01.head"].z; zs = J["upperarm_l.head"].z; x, y, z = Ps.T; fte = y < J["spine_02.head"].y; at = {}; zo = []
+        brazo = sum(Ws[:, s.B.index(b_)] for b_ in s.B if b_.startswith(("lowerarm", "tw_", "hand", "upperarm")))
+        if estilo in ("traje", "abrigo"):
+            zv = zs - .20; v = np.where(fte, (z - zv) * .42 - np.abs(x), -1); at["v"] = np.minimum(v, .3); at["co"] = np.where(fte, np.minimum(.019 + .012 * suave(zs + .02 - z, 0, .2) - np.abs(x), z - zv - .004), -1); zo = [("v", ("f4f1ea", "cfd2df", "8d93b0"), .0022), ("co", corbata, .0012)]
+        elif estilo == "chef": pass
+        s._malla("saco", Ps, Fs, Ws, material(saco, zo), .0042, attr=at)
+        # cuello: banda de pie que sigue el contorno del cuello real
+        c0 = np.array(J["neck_01.head"]); Q = []; na = 40; alt_c = {"chef": .036, "camisa": .032, "traje": .034, "abrigo": .036, "vestido": .042}[estilo]; ej = (np.array(J["head.head"]) - c0); ej /= np.linalg.norm(ej); hay = []
+        for i in range(na):
+            a_ = 2 * math.pi * i / na; dd = V((math.sin(a_), -math.cos(a_), 0)); o = V(c0 + ej * .030); h_ = bvh.ray_cast(o, dd); r_ = (h_[0] - o).length if h_[0] else .055; hay.append(r_)
+        hay = np.array(hay); hay = np.convolve(np.r_[hay[-3:], hay, hay[:3]], np.ones(7) / 7, "valid")
+        for h_, ex in ((-.030, .004), (-.008, .0085), (alt_c * .55, .0075), (alt_c, .0085), (alt_c + .001, .0045), (alt_c * .4, .003)):
+            for i in range(na): a_ = 2 * math.pi * i / na; caida = -.010 * math.cos(a_) ; q = c0 + ej * (.030 + h_ - .012) + (hay[i] + ex) * np.array((math.sin(a_), -math.cos(a_), 0)); q[2] += caida - .004; Q.append(q)
+        Fq = np.array([[i * na + j, i * na + (j + 1) % na, (i + 1) * na + (j + 1) % na, (i + 1) * na + j] for i in range(5) for j in range(na)]); wn = np.zeros((len(Q), len(s.B)), np.float32); wn[:, IB["neck_01"]] = .45; wn[:, IB["spine_03"]] = .55; blan = estilo in ("traje", "abrigo", "vestido"); s._malla("cuello", np.array(Q, np.float32), Fq, wn, material(("f8f5ee", "d3d6e2", "8d93b0") if blan else saco), .0028)
+        # puños
+        for L in "lr":
+            a_, b_ = np.array(J[f"lowerarm_{L}.head"]), np.array(J[f"hand_{L}.head"]); e = (b_ - a_) / np.linalg.norm(b_ - a_); pc = b_ - e * .012; m = np.linalg.norm(np.cross(Ps - pc, e), axis=1); sel = np.abs((Ps - pc) @ e) < .03; sel &= m < .09; R_ = m[sel].max() if sel.any() else .036; R_ = min(R_ + .004, .05); u_ = np.cross(e, (0, 1, 0)); u_ /= np.linalg.norm(u_); v_ = np.cross(e, u_); pf = [(-.055, R_ * .98), (-.05, R_ * 1.05), (.004, R_ * 1.03), (.008, R_ * .9), (-.01, R_ * .72)]
+            Q = np.array([pc + e * h_ + r_ * (math.cos(t_) * u_ + math.sin(t_) * v_) for h_, r_ in pf for t_ in [2 * math.pi * i / 24 for i in range(24)]], np.float32); Fq = np.array([[i * 24 + j, i * 24 + (j + 1) % 24, (i + 1) * 24 + (j + 1) % 24, (i + 1) * 24 + j] for i in range(4) for j in range(24)]); wn = np.zeros((len(Q), len(s.B)), np.float32); wn[:, s.B.index("tw_" + L)] = 1; s._malla("puno" + L, Q, Fq, wn, material(saco), .003)
+        # botones
+        bt = [(x_, z_) for x_ in (.0, .085) for z_ in (zs - .02, zs - .10, zs - .18, zs - .26)] if estilo == "chef" else [(0, zs - .23), (0, zs - .30)] if estilo in ("traje",) else [(q * .05, zs - .24 - .1 * i) for q in (-1, 1) for i in range(3)] if estilo == "abrigo" else [(0, zs - .02 - .075 * i) for i in range(5)]
+        cos = {"chef": [.064], "camisa": [.016], "vestido": [], "traje": [], "abrigo": []}[estilo]
+        for x_ in cos: s._pega("costura", *tubito([pecho(x_, z_, .0006) for z_ in np.linspace(zn - .035, zc + .01, 26)], .0011, 6), s.tr, plano("7d84a2"), 0)
+        if not chaleco:
+            for x_, z_ in bt: s._pega("boton", *bola(pecho(x_ - (.0 if estilo != "chef" else .035), z_, .001), (.0085, .005, .0085), 8), s.tr, material(("5b6178", "444a62", "2a2e44") if estilo in ("chef", "camisa", "vestido") else ("c9a25a", "9a773c", "5a4326")), .0012, rigido=True)
+        # --- pantalón / falda
+        zf = J["foot_l.head"].z; pz = (pier > .5) & (ct[:, 2] > zf - .02) | (ct[:, 2] <= zc) & (ct[:, 2] > J["thigh_l.head"].z - .25) & (np.abs(ct[:, 0]) < .2) & (sum(wt[:, s.B.index(x_)] for x_ in s.B if x_.startswith(("lowerarm", "tw_", "hand", "upperarm"))) < .2)
+        if not falda:
+            Fp, (Pp2, Wp), _ = recorta(Ft, pz, Pt, Wt); Fp, (Pp2, Wp) = subdiv(Fp, Pp2, Wp); Pp2 = orilla(alisar(Pp2, Fp, 3), Fp); nn = normales(Pp2, Fp); nn[:, 2] *= .2; Pp2 = Pp2 + nn * (.004 + .016 * suave(-Pp2[:, 2], -J["thigh_l.head"].z, -zf))[:, None]; Fp, (Pp2, Wp) = subdiv(Fp, Pp2, Wp) if det else (Fp, (Pp2, Wp)); s._malla("pantalon", Pp2, Fp, Wp, material(pan), .0042); bva = BVHTree.FromPolygons(Pp2.tolist(), Fp.tolist())
+        else: bva = BVHTree.FromPolygons(Pt.tolist(), Ft.tolist())
+        cint = []
+        for i in range(48): a_ = 2 * math.pi * i / 48; dd = V((math.sin(a_), -math.cos(a_), 0)); o = V((0, .012, zc)); q = [(h_[0] - o).length for b_ in (bva, bvt) for dz in (-.02, 0, .02) for h_ in [b_.ray_cast(o + V((0, 0, dz)), dd)] if h_[0] and abs(h_[0].x) < .20]; cint.append(max(q + [.11]) + .004)
+        cint = np.array(cint); cint = np.convolve(np.r_[cint[-3:], cint, cint[:3]], np.ones(7) / 7, 'valid') + .002
+        if estilo in ("camisa", "vestido"): Q = np.array([[math.sin(a_) * (c_ + e_), .012 - math.cos(a_) * (c_ + e_), zc + h_] for h_, e_ in ((-.021, -.006), (-.02, .001), (.02, .001), (.021, -.006)) for a_, c_ in zip([2 * math.pi * i / 48 for i in range(48)], cint)]); Fq = np.array([[i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j] for i in range(3) for j in range(48)]); s._pieza("cinturon", Q, Fq, "pelvis", material(("4a3630", "33241f", "1a1210") if not falda else pan), .0028)
+        if falda or abrigo or estilo in ("traje", "chef"):
+          for mandil_ in ([False, True] if mandil else [False]):
+              hem = .045 if falda else .50 if abrigo else zc - (.17 if estilo == "traje" else .11); mk = lambda ini, largo, r1x, r1y, sep: [(ini + (largo - ini) * t_, t_) for t_ in np.linspace(0, 1, 14)]
+              lar = []; nz = 44; zt = zc + .035
+              for z_ in np.linspace(zt, hem, 15):
+                  t_ = (zt - z_) / (zt - hem)
+                  for i in range(nz):
+                      a_ = 2 * math.pi * i / nz; dd = V((math.sin(a_), -math.cos(a_), 0)); o = V((0, .012, max(z_, zc - .12))); r_ = max([(h_[0] - o).length for b_ in (bvt, bva) for h_ in [b_.ray_cast(o, dd)] if h_[0] and abs(h_[0].x) < .21] + [.118 + .035 * abs(math.sin(a_))]); r_ += (.007 if not mandil_ else .013) + ((.115 + .02 * math.cos(3 * a_)) * t_ ** 1.05 if falda else (.055 if abrigo else .022) * t_); lar.append((math.sin(a_) * r_, .012 - math.cos(a_) * r_, z_))
+              Q = np.array(lar, np.float32).reshape(15, nz, 3); Q = (np.roll(Q, 1, 1) + 2 * Q + np.roll(Q, -1, 1)) / 4; Q = Q.reshape(-1, 3); Fq = np.array([[i * nz + j, i * nz + (j + 1) % nz, (i + 1) * nz + (j + 1) % nz, (i + 1) * nz + j] for i in range(14) for j in range(nz)]); zp = J["thigh_l.head"].z
+              if mandil_:
+                  Q0 = Q.reshape(15, nz, 3); j_ = [i % nz for i in range(-11, 12)]; Q = Q0[:, j_].reshape(-1, 3).copy(); hz = .52; Q[:, 2] = zt + (Q[:, 2] - zt) / (zt - hem) * (zt - hz); nz2 = len(j_); Q[:, 1] -= .008 + .012 * suave(-Q[:, 2], -zt, -hz); Fq = np.array([[i * nz2 + j, i * nz2 + j + 1, (i + 1) * nz2 + j + 1, (i + 1) * nz2 + j] for i in range(14) for j in range(nz2 - 1)])
+              wn = np.zeros((len(Q), len(s.B)), np.float32); k = suave(-Q[:, 2], -(zp + .02), -(zp - .20)) * (.92 if falda else .85); lad = .5 + .5 * np.tanh(Q[:, 0] * (9 if falda else 5)); wn[:, IB["pelvis"]] = (1 - k); kk = suave(-Q[:, 2], -.50, -.25) * .6; wn[:, IB["thigh_l"]] = k * lad * (1 - kk); wn[:, IB["thigh_r"]] = k * (1 - lad) * (1 - kk); wn[:, IB["calf_l"]] = k * lad * kk; wn[:, IB["calf_r"]] = k * (1 - lad) * kk
+              col = ("fbf8f0", "d5d8e2", "8d93b0") if mandil_ else pan if falda else saco; s._malla("mandil" if mandil_ else "falda", Q, Fq, wn, material(col, [("ab", (TINTA,) * 3, 0)] if not falda and not mandil_ else []), .0045, attr=dict(ab=np.where(Q[:, 1] < 0, .0016 - np.abs(Q[:, 0]), -1)))
+              if mandil_: cin = [(math.sin(a_) * 1., -math.cos(a_)) for a_ in np.linspace(0, 2 * math.pi, 40)]; Qc = [np.array(o_) for o_ in [Q0[1, i % nz] + np.array((math.sin(2 * math.pi * i / nz), -math.cos(2 * math.pi * i / nz), 0)) * .004 for i in range(nz + 1)]]; Pq, Fq = tubito(Qc, .008, 8); wn = np.zeros((len(Pq), len(s.B)), np.float32); wn[:, IB["pelvis"]] = 1; s._malla("cinta", Pq, Fq, wn, material(("fbf8f0", "d5d8e2", "8d93b0")), .002)
+        # --- zapatos
+        for L in "lr":
+            m = (np.arange(len(P)) < 13380) & (W[:, IB["foot_" + L]] + W[:, IB["ball_" + L]] > .55) & (P[:, 2] < zf + .012); q = P[m]; b_ = bmesh_casco(q); Pz, Fz = b_; c_ = Pz.mean(0); Pz = c_ + (Pz - c_) * np.array((1.1, 1.05, 1.0)) + np.array((0, -.004, 0)); Pz[:, 2] = np.maximum(Pz[:, 2] - .004, .0); wn = np.zeros((len(Pz), len(s.B)), np.float32); kb = suave(-Pz[:, 1], -J["ball_" + L + ".head"].y - .02, -J["ball_" + L + ".head"].y + .03); wn[:, IB["foot_" + L]] = 1 - kb; wn[:, IB["ball_" + L]] = kb; s._malla("zapato" + L, Pz, Fz, wn, material(("4a3630", "33241f", "1a1210")), .004)
+        if chaleco: s._chaleco()
+        if gorro: s._gorro(gorro, sombrero, ze, H, pelo)
+        if sexo == "female" and gorro != "x": s._pega("chongo", *bola((0, s.hd[0][:, 1].max() + .012, ze + .02), (.05, .04, .045), 14), s.hd, material(pelo), .003, rigido=True)
+        s.L = {}; s.pose()
+    def _malla(s, tipo, P, F, W, mat, g, X=None, attr=None, ns=None, ojo=None):
+        me = bpy.data.meshes.new(tipo); me.from_pydata(np.asarray(P, float).tolist(), [], [list(dict.fromkeys(f)) for f in np.asarray(F).tolist()]); me.materials.append(mat); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); o = bpy.data.objects.new(tipo, me); bpy.context.scene.collection.objects.link(o); o.parent = s.n
+        for k, v in (attr or {}).items(): me.attributes.new(k, 'FLOAT', 'POINT').data.foreach_set("value", np.asarray(v, np.float32))
+        if ns is not None: me.attributes.new("ns", 'FLOAT_VECTOR', 'POINT')
+        me.update(); linea(o, g); W = np.asarray(W, np.float32); u = np.where(W.max(0) > .001)[0]; W = W[:, u]; W = W / np.maximum(W.sum(1, keepdims=True), 1e-6); s.p.append(dict(o=o, t=tipo, r=np.asarray(P, np.float32), F=np.asarray(F), W=W, u=u, X=X, ns=ns, ojo=ojo)); return o
+    def _pega(s, tipo, P, F, base, mat, g, rigido=False):
+        """Accesorio pegado a la superficie: sigue al punto más cercano (huesos y expresión)."""
+        Pb, Fb, Wb, Xb = base; P = np.asarray(P, np.float32)
+        if rigido: j = np.full(len(P), np.argmin(((Pb - P.mean(0)) ** 2).sum(1)))
+        else: j = np.array([np.argmin(((Pb - q) ** 2).sum(1)) for q in P])
+        s._malla(tipo, P, F, Wb[j], mat, g, X=None if Xb is None else Xb[j])
+    def _chaleco(s):
+        J = s.J; zs = J["upperarm_l.head"].z; m = material(LONA); ci = material(("f3ead2", "d8c8a0", "94805f")); Pt = s.tr[0]; W = s.tr[2]; tor = sum(W[:, IB[b]] for b in ("spine_01", "spine_02", "spine_03", "pelvis")) > .6; fr = {}
+        for y in (-1, 1):
+            for za, zb in ((zs - .015, zs - .105), (zs - .115, zs - .215), (zs - .225, zs - .365)):
+                sel = tor & (np.abs(Pt[:, 0]) < .165) & (Pt[:, 2] < za + .02) & (Pt[:, 2] > zb - .02); ys = (Pt[sel, 1] * y).max() if sel.any() else .12; fr[(y, za)] = ys
+                for q in (-1, 1): s._pieza("vest", *caja((q * .083, y * (ys + .033), (za + zb) / 2), (.079, .031, (za - zb) / 2)), "spine_03" if za > zs - .1 else "spine_02", m, .004)
+        yf, yb = fr[(-1, zs - .015)] + .03, fr[(1, zs - .015)] + .03
+        for q in (-1, 1):
+            pts = [(q * .085, -yf, zs - .03)]
+            for y in np.linspace(-.085, .10, 7):
+                h = s.bvt.ray_cast(V((q * .088, y, 2)), V((0, 0, -1))); pts.append((q * .088, y, (h[0].z if h[0] else zs) + .022))
+            pts.append((q * .085, yb, zs - .03)); T = np.linspace(0, len(pts) - 1, 26); C = np.array([[np.interp(t, range(len(pts)), [p[i] for p in pts]) for i in range(3)] for t in T]); C[1:-1] = (C[:-2] + 2 * C[1:-1] + C[2:]) / 4; Pq, Fq = tubito(C, .02, 12); Pq[:, 0] = q * .086 + (Pq[:, 0] - q * .086) * 1.5; s._pieza("vest", Pq, Fq, "spine_03", m, .004)
+        for za, b in ((zs - .11, "spine_03"), (zs - .22, "spine_02")):
+            y1, y2 = max(fr[(-1, zs - .115)], fr[(-1, zs - .015)]) + .066, max(fr[(1, zs - .115)], fr[(1, zs - .015)]) + .066; C = [(.172 * np.sign(math.sin(a)) * abs(math.sin(a)) ** .55, (-y1 if math.cos(a) > 0 else y2) * abs(math.cos(a)) ** .55, za) for a in np.linspace(0, 2 * math.pi, 49)]; s._pieza("cinta", *tubito(C, .0062, 8), b, ci, .0022)
+            for q in (-1, 1): s._pieza("cinta", *tubito(curva([(0, -y1 - .004, za), (q * .02, -y1 - .012, za + .016), (q * .038, -y1 - .010, za + .010), (q * .034, -y1 - .009, za - .007), (0, -y1 - .005, za - .001)], 18), .0052, 8), b, ci, .002); s._pieza("cinta", *tubito([(0, -y1 - .004, za), (q * .012, -y1 - .009, za - .035), (q * .022, -y1 - .006, za - .072)], (.0052, .0052, .004), 8), b, ci, .002)
+    def _pieza(s, tipo, P, F, hueso, mat, g): W = np.zeros((len(P), len(s.B)), np.float32); W[:, s.B.index(hueso)] = 1; return s._malla(tipo, P, F, W, mat, g)
+    def _gorro(s, t, col, ze, H, pelo):
+        Pc = s.hd[0]; zh = ze + (.40 if t != "dama" else .46) * H; q = Pc[(Pc[:, 2] > zh - .012)]; cx, cy = 0, (q[:, 1].max() + q[:, 1].min()) / 2; rx, ry = np.abs(q[:, 0]).max() + .005, (q[:, 1].max() - q[:, 1].min()) / 2 + .005; top = Pc[:, 2].max() - zh; c = (cx, cy, zh); f = lambda *a: s._pieza("gorro", *a)
+        if t == "chef": f(*torno([(.97, -.004), (1.03, -.004), (1.04, .045), (1.06, .10), (1.12, .13), (1.30, .165), (1.36, .20), (1.22, .235), (.7, .25), (.02, .252)], c, rx, ry), "head", material(("fbf8f0", "d5d8e2", "8d93b0")), .0038); f(*torno([(1.045, .040), (1.055, .043), (1.045, .046)], c, rx, ry), "head", plano("8d93b0"), 0)
+        elif t == "gorra":
+            m = material(("3a4159", "272c42", "14172a")); f(*torno([(.97, -.002), (1.02, -.002), (1.03, .025), (1.16, .05), (1.18, .07), (1.0, top + .02), (.5, top + .03), (.02, top + .032)], c, rx, ry), "head", m, .0036); P = np.array([[rx * (1.0 + .42 * k * max(0, math.cos(a))) * math.sin(a), cy - ry * (1.0 + .55 * k * max(0, math.cos(a))) * math.cos(a), zh + .004 - .014 * k + dz] for dz in (0, .006) for k in np.linspace(0, 1, 5) for a in np.linspace(-1.25, 1.25, 21)]); n = 21; F = [[b + i * n + j, b + i * n + j + 1, b + (i + 1) * n + j + 1, b + (i + 1) * n + j] for b in (0, 105) for i in range(4) for j in range(n - 1)]; F = [x[::-1] if x[0] < 105 else x for x in F]; f(P, np.array(F), "head", m, .003)
+        elif t == "bombin": m = material(("3f373c", "2a2329", "131014")); f(*torno([(.98, 0), (1.42, .006), (1.46, .014), (1.43, .018), (1.05, .012), (1.05, .05), (1.0, top + .012), (.7, top + .04), (.35, top + .052), (.02, top + .055)], c, rx, ry), "head", m, .0036); f(*torno([(1.06, .013), (1.072, .015), (1.07, .035), (1.06, .037)], c, rx, ry), "head", material(("6a5a4e", "4a3e38", "2a2224")), 0)
+        elif t == "dama": m = material(col); f(*torno([(1.0, 0), (1.95, -.004), (2.02, .004), (1.98, .012), (1.1, .012), (1.1, .05), (1.06, top + .02), (.7, top + .04), (.02, top + .046)], (0, cy, zh), rx, ry), "head", m, .0036); f(*torno([(1.11, .013), (1.125, .015), (1.12, .04), (1.1, .042)], c, rx, ry), "head", material(("efe0c0", "c9b48e", "80705e")), 0)
+    # ---------- movimiento
+    def pose(s, pos=(0, 0, 0), yaw=0, rot=None, cad=(0, 0, 0), tr=(0, 0, 0), cab=(0, 0, 0), mi=None, md=None, ci=(-.45, .75, -.35), cd=(.45, .75, -.35), di=None, dd=None, pi=None, pd=None, ri=(-.12, -1, 0), rd=(.12, -1, 0), pie=(0, 0), ojos=(0, 0), parp=0., cejas=0., boca=0., puno=(.35, .35), expr=None):
+        """Ángulos en grados. m* = muñecas, p* = tobillos (espacio de la persona, i = su derecha x<0). d* = (dirección de dedos, dirección del pulgar). puno 0-1 = qué tan cerrada la mano. cejas >0 preocupado, <0 enojado."""
+        s.n.location = pos; s.n.rotation_euler = [math.radians(a) for a in (rot or (0, 0, yaw))]; J = s.J; I4 = Mx.Identity(4); M = {b: None for b in s.B}; R = lambda a, k=1.: Mx.Rotation(math.radians(a[2] * k), 4, 'Z') @ Mx.Rotation(math.radians(a[0] * k), 4, 'X') @ Mx.Rotation(math.radians(a[1] * k), 4, 'Y'); en = lambda M0, p, r: M0 @ Mx.Translation(p) @ r @ Mx.Translation(-p)
+        M["pelvis"] = en(Mx.Translation(V(cad)), J["pelvis.head"], R(tr, .3)); M["spine_01"] = en(M["pelvis"], J["spine_01.head"], R(tr, .25)); M["spine_02"] = en(M["spine_01"], J["spine_02.head"], R(tr, .25)); M["spine_03"] = en(M["spine_02"], J["spine_03.head"], R(tr, .2)); M["neck_01"] = en(M["spine_03"], J["neck_01.head"], R(cab, .4)); M["head"] = en(M["neck_01"], J["head.head"], R(cab, .6)); M["Root"] = I4; s.codo = {}; s.fin = {}
+        def marco(d, n): d = d.normalized(); n = (n - d * n.dot(d)).normalized(); return Mx((d, n, d.cross(n))).transposed()
+        def ik(Mb, A, K_, C, obj, polo, pr):
+            a = Mb @ A; c = V(obj); l1, l2 = (K_ - A).length, (C - K_).length; d = c - a; L = min(max(d.length, abs(l1 - l2) + .03), (l1 + l2) * .9985); d = d.normalized() if d.length > 1e-6 else V((0, 0, -1)); po = V(polo); po = po - d * po.dot(d); po = po.normalized() if po.length > 1e-5 else d.orthogonal().normalized(); x = (l1 * l1 - l2 * l2 + L * L) / (2 * L); y = max(0, l1 * l1 - x * x) ** .5; k = a + d * x + po * y; c = a + d * L; dr = (C - A).normalized(); n0 = -dr.cross(V(pr)); n1 = -d.cross(po)
+            lleva = lambda p0, m0, p1, m1: Mx.Translation(p1) @ (m1 @ m0.transposed()).to_4x4() @ Mx.Translation(-p0); return lleva(A, marco(K_ - A, n0), a, marco(k - a, n1)), lleva(K_, marco(C - K_, n0), k, marco(c - k, n1)), k, c
+        for L, q, m, co, de, p, ro, pp, gr in (("r", -1, mi, ci, di, pi, ri, pie[0], puno[0]), ("l", 1, md, cd, dd, pd, rd, pie[1], puno[1])):
+            sh, el, wr = J[f"upperarm_{L}.head"], J[f"lowerarm_{L}.head"], J[f"hand_{L}.head"]; T3 = M["spine_03"]
+            if m is None: m = T3 @ V((q * .27, -.02, .87)); m = tuple(m)
+            v = T3.to_3x3().inverted() @ (V(m) - T3 @ sh); el_ = math.degrees(math.atan2(v.z, math.hypot(v.x, v.y) + .05)); su = max(0, el_ + 25) * .22; ade = max(0, min(18, (-v.y - .25) * 60)); M["clavicle_" + L] = en(T3, J[f"clavicle_{L}.head"], Mx.Rotation(math.radians(-q * min(su, 24)), 4, 'Y') @ Mx.Rotation(math.radians(-q * ade), 4, 'Z'))
+            A, B, k, c = ik(M["clavicle_" + L], sh, el, wr, m, co, (q * .1, .9, -.3)); M["upperarm_" + L] = A; M["lowerarm_" + L] = B; s.codo[L] = k; s.fin[L] = (c, (c - V(m)).length)
+            d0 = (J[f"middle_01_{L}.head"] - wr).normalized(); t0 = (J[f"thumb_01_{L}.tail"] - J[f"pinky_01_{L}.head"]).normalized()
+            if de: Hm = marco(V(de[0]), V(de[1])) @ marco(d0, t0).transposed()
+            else: Hm = B.to_3x3()
+            M["hand_" + L] = Mx.Translation(c) @ Hm.to_4x4() @ Mx.Translation(-wr); rel = B.to_3x3().inverted() @ Hm; ax = (wr - el).normalized(); qt = rel.to_quaternion(); tw = 2 * math.atan2(V((qt.x, qt.y, qt.z)).dot(ax), qt.w); tw = (tw + math.pi) % (2 * math.pi) - math.pi; s.L[L] = math.degrees(tw); M["tw_" + L] = en(B, el, Mx.Rotation(tw * .55, 4, ax))
+            pal = d0.cross(t0) * (1 if L == "l" else -1)   # normal de la mano
+            for f in ("index", "middle", "ring", "pinky"):
+                pa = M["hand_" + L]
+                for i, an in ((1, 62), (2, 88), (3, 55)): b = f"{f}_0{i}_{L}"; h, t = J[b + ".head"], J[b + ".tail"]; e = (t - h).normalized(); ax = t0.copy(); ax = (ax - e * ax.dot(e)).normalized(); pa = en(pa, h, Mx.Rotation(math.radians(-q * an * gr * (1. if f != "index" else .95) * s._sg(L)), 4, ax)); M[b] = pa
+            pa = M["hand_" + L]
+            for i, an in ((1, 26), (2, 30), (3, 40)): b = f"thumb_0{i}_{L}"; h, t = J[b + ".head"], J[b + ".tail"]; e = (t - h).normalized(); ax = d0 - e * d0.dot(e); ax = ax.normalized(); pa = en(pa, h, Mx.Rotation(math.radians(-q * an * gr * s._sg(L) * -1), 4, ax)); M[b] = pa
+            hip, kn, an_ = J[f"thigh_{L}.head"], J[f"calf_{L}.head"], J[f"foot_{L}.head"]; p = p or tuple(an_ + V((0, 0, 0))); A, B, k, c = ik(M["pelvis"], hip, kn, an_, p, ro, (q * .12, -1, 0)); M["thigh_" + L] = A; M["calf_" + L] = B; giro_ = Mx.Rotation(math.radians(pp), 4, 'X'); M["foot_" + L] = Mx.Translation(c) @ giro_ @ Mx.Translation(-an_); M["ball_" + L] = en(M["foot_" + L], J[f"ball_{L}.head"], Mx.Rotation(math.radians(max(0, -pp) * -.8), 4, 'X')); s.fin["p" + L] = (c, (c - V(p)).length)
+        s.M = M; T = np.stack([np.array(M[b] if M[b] is not None else I4)[:3] for b in s.B]).astype(np.float32); e = dict(expr or {}); c = cejas; caps = [(np.array((M[b + L] @ J[b + L + '.head'])), np.array((M[b + L] @ J[b + L + '.tail'])), r0, r1) for L in 'lr' for b, r0, r1 in (('thigh_', .112, .076), ('calf_', .073, .062))]
+        for k, x in (("eye-left-closure", parp), ("eye-right-closure", parp), ("mouth-open", boca * .55), ("eye-left-opened-up", max(0, min(1.2, c)) * .8 * (1 - parp)), ("eye-right-opened-up", max(0, min(1.2, c)) * .8 * (1 - parp)), ("eyebrows-left-inner-up", max(0, c)), ("eyebrows-right-inner-up", max(0, c)), ("eyebrows-left-up", max(0, c) * .35), ("eyebrows-right-up", max(0, c) * .35), ("eyebrows-left-down", max(0, -c)), ("eyebrows-right-down", max(0, -c)), ("mouth-depression", max(0, c) * .35)): e[k] = e.get(k, 0) + x
+        for k in ("eye-left-opened-up", "eye-right-opened-up"): e[k] = e.get(k, 0) + .45 * (1 - parp)
+        ex = np.zeros(len(EXP), np.float32)
+        for k, x in e.items(): ex[s.nx[k]] = x
+        Rn = np.array(s.n.rotation_euler.to_matrix(), np.float32)
+        for q in s.p:
+            r = q["r"]
+            if q["X"] is not None: r = r + (q["X"].reshape(len(r), len(EXP), 3) * ex[None, :, None]).sum(1)
+            ro_ = None
+            if q["ojo"]: c0, rr = q["ojo"]; ro_ = np.array((Mx.Rotation(math.radians(ojos[0] * 20), 3, 'Z') @ Mx.Rotation(math.radians(-ojos[1] * 16), 3, 'X')), np.float32); r = (r - c0) @ ro_.T + c0
+            Tb = np.tensordot(q["W"], T[q["u"]], (1, 0)); o = np.einsum("nij,nj->ni", Tb[:, :, :3], r) + Tb[:, :, 3]; 
+            if q["t"] in ("falda", "mandil"):   # la tela nunca se mete en las piernas
+                ex_ = .020 if q["t"] == "falda" else .048
+                for _ in range(2):
+                    for a, b, r0, r1 in caps:
+                        e_ = b - a; u_ = np.clip((o - a) @ e_ / (e_ @ e_), 0, 1); c_ = a + u_[:, None] * e_; d_ = o - c_; l_ = np.linalg.norm(d_, axis=1); R_ = r0 + (r1 - r0) * u_ + ex_; m_ = l_ < R_; d_[:, 1] = np.where(m_ & (q["r"][:, 1] < .012), -np.abs(d_[:, 1]) - .01, d_[:, 1]); l_ = np.maximum(np.linalg.norm(d_, axis=1), 1e-5); o = np.where(m_[:, None], c_ + d_ / l_[:, None] * R_[:, None], o)
+                o = alisar(o, q["F"], 2, .5)
+            q["v"] = o; me = q["o"].data; me.vertices.foreach_set("co", o.astype(np.float32).ravel())
+            if q["ns"] is not None: n_ = q["ns"] if ro_ is None else q["ns"] @ ro_.T; n_ = np.einsum("nij,nj->ni", Tb[:, :, :3], n_) @ Rn.T; me.attributes["ns"].data.foreach_set("vector", n_.astype(np.float32).ravel())
+            me.update()
+    def _sg(s, L): return 1
+    def mano(s, L):
+        """Centro del puño (espacio de la persona) como matriz: X hacia los dedos, Y hacia el pulgar."""
+        L = {"i": "r", "d": "l"}.get(L, L); J = s.J; wr = J[f"hand_{L}.head"]; d = (J[f"middle_01_{L}.head"] - wr).normalized(); t = (J[f"thumb_01_{L}.tail"] - J[f"pinky_01_{L}.head"]); t = (t - d * t.dot(d)).normalized(); q = 1 if L == "l" else -1; pal = d.cross(t) * q; c = J[f"middle_01_{L}.head"] - pal * (-.022) * 1
+        return s.M["hand_" + L] @ Mx.Translation(c) @ Mx((d, t, d.cross(t))).transposed().to_4x4()
+    def solido(s, tipos=None):
+        """Malla actual en el mundo (para el revisor de choques)."""
+        bpy.context.view_layer.update(); Mw = np.array(s.n.matrix_world); P, F, k = [], [], 0
+        for q in s.p:
+            if q["o"].get("no") or (tipos and q["t"] not in tipos): continue
+            P.append(q["v"] @ Mw[:3, :3].T + Mw[:3, 3]); F.append(q["F"] + k); k += len(q["v"])
+        return np.concatenate(P), np.concatenate(F)
+def bmesh_casco(q):
+    """Zapato: envolvente convexa del pie, remallada y alisada."""
+    import bmesh; me = bpy.data.meshes.new("t"); b = bmesh.new(); [b.verts.new(v) for v in q.tolist()]; r = bmesh.ops.convex_hull(b, input=b.verts[:]); bmesh.ops.delete(b, geom=[v for v in b.verts if not v.link_faces], context='VERTS'); b.to_mesh(me); b.free(); o = bpy.data.objects.new("t", me); bpy.context.scene.collection.objects.link(o); m = o.modifiers.new("r", 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = .007; m = o.modifiers.new("s", 'SMOOTH'); m.iterations = 5; m.factor = .5; bpy.context.view_layer.update(); e = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); P = np.array([v.co for v in e.vertices], np.float32); F = np.array([list(p.vertices) if len(p.vertices) == 4 else list(p.vertices)[:3] + [p.vertices[0]] for p in e.polygons]); bpy.data.objects.remove(o); return P, F

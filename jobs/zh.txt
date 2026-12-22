@@ -1,1 +1,1 @@
-joughin1 guion_joughin.json escena_zh.py v3
+joughin1 guion_joughin.json escena_zh.py v4
