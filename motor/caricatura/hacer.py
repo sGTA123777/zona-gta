@@ -28,7 +28,7 @@ for i, l in enumerate(job["lineas"]):
 if job.get("solo_voces"):
     open(OUT / "preparacion.md", "w").write("voces listas\n"); sys.exit()
 from playwright.sync_api import sync_playwright
-html = (AQUI / "base.html").read_text(encoding="utf-8").replace("/*DATOS*/", f"const BOCA={json.dumps(boca.round(2).tolist())},SUBS={json.dumps(subs, ensure_ascii=False)},D={D};")
+html = (AQUI / "base.html").read_text(encoding="utf-8").replace("/*DATOS*/", f"const BOCA={json.dumps(boca.round(2).tolist())},SUBS={json.dumps(subs, ensure_ascii=False)},D={D},JOBT={json.dumps(job.get("tiempos", {}))};")
 html = html.replace("/*RIG*/", (AQUI / "rig.js").read_text(encoding="utf-8")).replace("/*EPISODIO*/", (AQUI / job["episodio"]).read_text(encoding="utf-8"))
 html = html.replace("FUENTE_B64", __import__("base64").b64encode((AQUI.parent / "fonts/Poppins-Bold.ttf").read_bytes()).decode()); (T / "p.html").write_text(html, encoding="utf-8")
 with sync_playwright() as p:

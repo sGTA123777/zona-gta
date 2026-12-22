@@ -21,12 +21,14 @@ Datos en jobs/estudio.md. Los nuestros eran el mismo video siempre: narrador + k
 2. Descarta: datos, easter eggs explicados, noticias, precio, fecha, listas, tomas oscuras, mods o GTA V vendidos como GTA 6. Rechazados: tigre de Santa Julia, Lucia en el motel.
 3. Revisa que no esté hecho: `grep -i "<palabra>" jobs/canal_videos.tsv jobs/historial.json`.
 
-## Formatos (nunca el mismo que el Short anterior de historial.json, salvo doblaje mientras dure la prueba)
-- **A. Doblaje mexicano** (prueba principal): escena de GTA 6 con 2 personajes y diálogo NUESTRO sobre algo que le pasa a todos. Motor `"motor": "escena", "audio": "doblaje"`, ejemplo jobs/78a/job.json.
+## Formatos (nunca el mismo que el Short anterior de historial.json, salvo la serie de Beto mientras dure la prueba)
+- **A. CARICATURA PROPIA "La vida de un NPC"** (apuesta principal, 22-dic). Beto, un NPC con mala suerte, sufre lo que los jugadores hacen en GTA. Sin clips de nadie, sin marcas de agua. `"motor": "caricatura"`, ejemplo jobs/80a/job.json + motor/caricatura/ep1.js (personajes y fondos en rig.js). Pasos: 1) job con "solo_voces": true para tener las voces; 2) escribir epN.js; 3) `python3 motor/caricatura/hacer.py <id> --cuadros 0.5,1.2,... hoja.jpg` y corregir; 4) `motor/hacer_short.sh <id>`.
+  Reglas del chiste: algo que TODO jugador ha hecho, visto por la víctima; escala 3-4 veces; pantalla "−1 ..."; el último golpe le cae a quien no esperabas; Beto cierra con 1-3 palabras. Personajes propios: nunca dibujar a Jason, Lucia ni a otros de Rockstar.
+- **A2. Doblaje mexicano:** solo con escenas SIN marca de agua de otro canal (cinemática limpia o partida propia). `"motor": "escena"`, ejemplo jobs/78a/job.json. **Nunca se borra ni se tapa la marca de otro: se cambia de fuente.**
 - **B. Escena real:** el audio del juego y subtítulo en español, sin narrador. `"motor": "escena", "audio": "original"`.
 - **C. Comparación sin voz:** lo mismo en cada GTA o contra la vida real; se ve todo en el segundo 0.
 - **D. Nostalgia narrada** (Trevor, 84 mil vistas): voz Orus con el motor de siempre, máximo 1 por semana.
-Prueba: 4 doblajes. A las 48 h de cada uno, mira jobs/analytics.md. Sigue si la mediana supera 6,500 vistas o si "% se quedó" pasa de 55; si no, se cambia de idea. No juzgar con uno solo.
+Prueba: 4 caricaturas. A las 48 h de cada uno, mira jobs/analytics.md. Sigue si la mediana supera 6,500 vistas o si "% se quedó" pasa de 55; si no, se cambia de idea. No juzgar con uno solo.
 
 ## Guion y edición
 1. Doblaje: 2-5 líneas cortas, como se habla. La primera línea ya trae el problema. El remate es la ÚLTIMA y la más corta. Nada de explicar el chiste. 8-18 s.

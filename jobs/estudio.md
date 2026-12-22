@@ -24,3 +24,8 @@ Gemini vio con las mismas preguntas 57 Shorts con 1M+ vistas (búsquedas de GTA 
 - El radar mandaba spam de #gta6 como tema (7 de 8 candidatos el 22-dic).
 - preparar.py leía "videos" y el historial usa "shorts": Gemini nunca supo qué temas ya estaban hechos.
 - La semana con los de 1M+ no llegaba a preparado.md.
+
+## Por qué dejar los clips de otros (agregado el 22-dic)
+- Digital Trends, 2-oct-2026: los canales que sobre todo re-suben videos ajenos tienen "noticeably less reach" en Shorts. Una voz que solo describe lo que se ve NO cuenta como cambio. https://digitaltrends.com/phones/youtube-cracks-down-on-reposted-shorts-with-a-new-recommendation-update/
+- Para ganar dinero: hoy 1,000 subs + 10M de vistas de Shorts en 90 días; desde el 1-feb-2027 serían 20M para canales nuevos (Metricool, fuente secundaria). https://metricool.com/youtube-partner-program-2027-changes/
+- Caricaturas de GTA que pegaron en canales chicos: 5.8M (GTAUnlisted, 3,540 subs), 4.9M (Sumario Animation, 6,300 subs), 3.7M (RID, 400 mil subs). También hay flojas: CP Animations, 280 mil con 1.98M subs.

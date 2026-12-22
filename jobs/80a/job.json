@@ -1,9 +1,157 @@
-{"id": "80a", "slug": "vida_npc_1", "motor": "caricatura", "episodio": "ep1.js", "solo_voces": true, "duracion": 18, "formato": "caricatura propia: la vida de un NPC",
+{
+ "id": "80a",
+ "slug": "vida_npc_1",
+ "motor": "caricatura",
+ "episodio": "ep1.js",
+ "duracion": 17.9,
+ "formato": "caricatura propia: la vida de un NPC",
  "texto": "¡Por fin terminé de pagar mi carro! / Ok. En bici. / En patineta. / A pie. A pie nadie te roba nada. / ¿¡Otra vez tarde, Beto!? / ¿Ya vio?",
  "lineas": [
- {"q": "beto", "t": 0.1, "texto": "¡Por fin terminé de pagar mi carro!", "tono": "Overjoyed, proud, almost crying of happiness."},
- {"q": "beto", "t": 4.4, "texto": "Ok… en bici.", "tono": "Forced optimism, slightly shaken."},
- {"q": "beto", "t": 6.8, "texto": "En patineta.", "tono": "Less optimistic, tense, short."},
- {"q": "beto", "t": 9.0, "texto": "A pie. A pie nadie te roba nada.", "tono": "Smug, convinced he has finally outsmarted everyone."},
- {"q": "jefe", "t": 13.0, "texto": "¿¡Otra vez tarde, Beto!?", "tono": "Yelling, furious."},
- {"q": "beto", "t": 16.0, "texto": "¿Ya vio?", "tono": "Deadpan, exhausted, vindicated."}]}
+  {
+   "q": "beto",
+   "t": 0.08,
+   "texto": "¡Por fin terminé de pagar mi carro!",
+   "tono": "Overjoyed, proud, almost crying of happiness.",
+   "vel": 1.02,
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-80a/linea0.wav"
+  },
+  {
+   "q": "beto",
+   "t": 4.65,
+   "texto": "Ok… en bici.",
+   "tono": "Forced optimism, slightly shaken.",
+   "vel": 1.1,
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-80a/linea1.wav"
+  },
+  {
+   "q": "beto",
+   "t": 6.95,
+   "texto": "En patineta.",
+   "tono": "Less optimistic, tense, short.",
+   "vel": 1.02,
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-80a/linea2.wav"
+  },
+  {
+   "q": "beto",
+   "t": 8.8,
+   "texto": "A pie. A pie nadie te roba nada.",
+   "tono": "Smug, convinced he has finally outsmarted everyone.",
+   "vel": 1.12,
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-80a/linea3.wav"
+  },
+  {
+   "q": "jefe",
+   "t": 12.95,
+   "texto": "¿¡Otra vez tarde, Beto!?",
+   "tono": "Yelling, furious.",
+   "vel": 1,
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-80a/linea4.wav"
+  },
+  {
+   "q": "beto",
+   "t": 16.7,
+   "texto": "¿Ya vio?",
+   "tono": "Deadpan, exhausted, vindicated.",
+   "vel": 1,
+   "wav": "https://github.com/sGTA123777/zona-gta/releases/download/short-80a/linea5.wav"
+  }
+ ],
+ "tiempos": {
+  "s1": 0,
+  "rob1": 2.45,
+  "s2": 4.6,
+  "rob2": 6.15,
+  "s3": 6.9,
+  "rob3": 8.05,
+  "s4": 8.75,
+  "llega": 11.0,
+  "rob4": 12.15,
+  "s5": 12.9,
+  "rob5": 14.75,
+  "s6": 16.45
+ },
+ "golpes": [
+  [
+   "impact",
+   2.62,
+   0.8
+  ],
+  [
+   "whoosh",
+   2.95,
+   0.7
+  ],
+  [
+   "boom",
+   3.6,
+   0.7
+  ],
+  [
+   "whoosh",
+   5.95,
+   0.6
+  ],
+  [
+   "impact",
+   6.13,
+   0.8
+  ],
+  [
+   "whoosh",
+   7.85,
+   0.6
+  ],
+  [
+   "impact",
+   8.03,
+   0.8
+  ],
+  [
+   "scratch",
+   11.15,
+   0.35
+  ],
+  [
+   "swoosh",
+   12.12,
+   0.8
+  ],
+  [
+   "pop",
+   12.33,
+   0.8
+  ],
+  [
+   "whoosh",
+   14.55,
+   0.6
+  ],
+  [
+   "impact",
+   14.75,
+   0.9
+  ],
+  [
+   "swoosh",
+   14.95,
+   0.6
+  ],
+  [
+   "impact",
+   15.65,
+   0.45
+  ],
+  [
+   "pop",
+   16.0,
+   0.7
+  ],
+  [
+   "ding",
+   17.35,
+   0.35
+  ]
+ ],
+ "musica": "funny",
+ "clips": ""
+}
