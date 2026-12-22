@@ -11,3 +11,12 @@ Fuentes: titanicinquiry.org BOTInq06Joughin01-03 (testimonio 1912), Encyclopedia
 - Ropa exacta de esa noche: no documentada (filipina blanca = suposición razonable). El ángulo del barco varía según el testigo.
 ## Falta
 Aprobación de las 4 escenas -> guion -> animación (jobs/corto5.txt) -> revisión Gemini -> enviar al chat. El usuario crea el canal y lo conecta. Siguientes temas: Violet Jessop, Tsutomu Yamaguchi.
+
+## 21-dic noche: VIDEO 1 TERMINADO (release zh-joughin1, 1:20, Gemini 82/100). Espera el "sí" de Pulines. NO publicado.
+El usuario dijo "si continua": estilo aprobado.
+Archivos: guion_joughin.json (voz Charon), persona.py (personajes animables), escena_zh.py (21 tomas), musica_zh.py, final_zh.py (sonidos CC0 + subtítulos).
+**Cómo hacer el siguiente video:** nuevo guion_X.json + nueva escena (copiar escena_zh.py: reusar utilidades, sets y Persona) -> probar cuadros sueltos con PRUEBA="toma:fracción" -> escribir "<etiqueta> <guion> <escena> v1" en jobs/zh.txt -> release zh-<etiqueta>. Tarda ~40 min en Actions.
+Rehacer partes: jobs/zh_reusar.txt = id de la corrida anterior, jobs/zh_partes.txt = partes (cada una dura total/20 s); vacío = solo rehace sonido y subtítulos (~5 min). PARA UN VIDEO NUEVO, VACIAR zh_reusar.txt.
+musica_zh.py y los efectos de final_zh.py están atados a las tomas de este guion: ajustarlos en cada video. Revisar nombres en sonidos.json (Freesound a veces trae audios de tragedias reales).
+Lecciones: acción desde el primer segundo; subtítulos Anton 150; que las manos se toquen; no repetir la misma persona; tomas de más de 5 s se parten en dos.
+Título propuesto: "El panadero que sobrevivió al Titanic 😳 (historia real)".
