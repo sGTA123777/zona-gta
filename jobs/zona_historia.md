@@ -29,3 +29,9 @@ Por qué rechazó la v1 (no repetir): modelos que se atravesaban, poses imposibl
 - revisor.py: mide choques en mm. `REVISA=todas python escena_zh.py` (necesita out/tiempos.json). Correrlo SIEMPRE antes de mandar a dibujar; meta: todas LIMPIA.
 **Control de calidad obligatorio antes de enseñar un video:** 1) revisor en limpio, 2) sacar 8 cuadros seguidos de CADA toma y verlos en grande, 3) contactos de manos en acercamiento, 4) Gemini, 5) preguntarse si una persona real podría estar en esa pose.
 Pendiente conocido: en la toma 17 el revisor marca que a las manos les faltan 12-16 cm un instante; en pantalla se ve bien.
+
+## Ritmo obligatorio (desde v3)
+- Duración 50 a 62 s; un encuadre nuevo cada 1.3 a 2 s. Cada toma lleva 2 o 3 encuadres en `CORTES` (fracción, acercamiento, centro x, centro y).
+- Voz sin silencios de más de 0.17 s, salvo la pausa antes de una revelación. Voz editada: `motor/animar/voz_<etiqueta>/voz.flac` + `tiempos.json`; si existe, el flujo la usa y no gasta Gemini.
+- Personas que caminan o corren: siempre `movreal.py`, nunca `corre()`.
+- Manos en un tubo visto de frente: dedos hacia (0, .6, .8) para que se vea el dorso y el pulgar por debajo.
