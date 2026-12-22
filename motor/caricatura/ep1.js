@@ -37,7 +37,7 @@ function escena56(t){const r=K.rob5,f=K.s6,z=t>f?mix(1,1.15,sua(pr(t,f,f+.5))):1
   if(t<r){silla(800,1560);persona({q:'jefe',x:800,y:1560-(b*16),s:1.14,sinpiernas:true,bi:[1.5+b*.5,.5],bd:[-1.6-b*.6,-.5],boca:b,ceja:1,enojo:true,ojo:[-.9,.1],cab:Math.sin(t*30)*.03*b,sq:1+b*.05,susto:t>r-.12?1:0})}
   else{const k=pr(t,r,r+.95),s=ent(pr(t,r+.12,r+.6));if(s<1){silla(800+s*600,1560,.1);persona({q:'jug',x:800+s*600,y:1480,s:1.1,pi:[1.3,-1],pd:[1.2,-.9],bi:[1.4,0],ojo:[.8,0]})}
    if(k<1)con(()=>{c.beginPath();c.rect(-W,-H,W*3,H+(k>.5?1230:3000));c.clip();persona({q:'jefe',x:800-k*40,y:1500-Math.sin(k*3.14)*640+k*260,s:1.1,rot:-k*6.3,sinpiernas:k>.72,susto:1,boca:.9,bi:[2.4,.3],bd:[-2.4,-.3]});});
-   else{const a=reb(pr(t,r+1.15,r+1.6));persona({q:'jefe',x:810,y:1880-a*265,s:1.1,sinpiernas:true,susto:.9,boca:0,fel:1,ojo:[-.9,-.1],cab:.12})}}
+   else{const a=reb(pr(t,r+1.15,r+1.6));con(()=>{c.beginPath();c.rect(-W,-H,W*3,H+1230);c.clip();persona({q:'jefe',x:810,y:1880-a*265,s:1.1,sinpiernas:true,susto:.9,boca:0,fel:1,ojo:[-.9,-.1],cab:.12})})}}
   escritorio();golpe(800,1020,pr(t,r-.02,r+.2),1.2);
   if(t>r-.2&&t<r){const k=ent(pr(t,r-.2,r));persona({q:'jug',x:1400-k*470,y:1330,s:1.1,dir:-1,rot:-.9,pi:[1.5,0],pd:[1.2,-.3]})}
   sombra(265,1580,115);const cam=pr(t,f+.05,f+.2);persona({q:'beto',x:265,y:1580,s:1.18,zap:false,roto:2,boca:boca(0,t),parp:t>r&&t<f?.1:.45,susto:t>r&&t<r+1?.7:0,fel:1,ceja:-.3,ojo:[.8*(1-cam),t>r&&t<r+.6?-.7:.1],bi:[.18,.1],bd:[-.18,-.1],cab:-.04+cam*.06,sq:t<K.s5+1.3?1-b*.05:1})});
