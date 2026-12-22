@@ -44,7 +44,56 @@ def _attr(t, n): a = t.nodes.new("ShaderNodeAttribute"); a.attribute_name = n; r
 def _mezcla(t, f, a, b): m = t.nodes.new("ShaderNodeMix"); m.data_type = 'RGBA'; t.links.new(f, m.inputs[0]); t.links.new(a, m.inputs[6]); t.links.new(b, m.inputs[7]); return m.outputs[2]
 def _op(t, op, a, b): m = t.nodes.new("ShaderNodeMath"); m.operation = op; t.links.new(a, m.inputs[0]); m.inputs[1].default_value = b; return m.outputs[0]
 def _color(t, c): n = t.nodes.new("ShaderNodeRGB"); n.outputs[0].default_value = (*lin(hx(c)), 1); return n.outputs[0]
-def material(pal, zonas=(), cara=False, c1=.10, c2=.42):
+CONTRA = [V((.55, .75, .38)), (.62, .80, 1.0), .85]   # luz de contorno: dirección (mundo), color, fuerza
+def suave2(t, f, a, b): m = t.nodes.new("ShaderNodeMapRange"); m.interpolation_type = 'SMOOTHSTEP'; m.inputs[1].default_value = a; m.inputs[2].default_value = b; t.links.new(f, m.inputs[0]); return m.outputs[0]
+def _rampa2(t, fac, pal, c1, c2):
+    """Luz -> sombra con paso suave y una franja más saturada en la frontera (así se ve la piel y la tela iluminada de verdad)."""
+    q = t.nodes.new("ShaderNodeValToRGB"); q.color_ramp.interpolation = 'EASE'; e = q.color_ramp.elements; S, M, L = (np.array(hx(p_)) for p_ in (pal[2], pal[1], pal[0])); g = M.mean(); M2 = np.clip(g + (M - g) * 1.18, 0, 1); a = max(.02, c1); st = [(0, S * .88), (a, S), (a + (c2 - a) * .85, M2), (.80, L), (1, np.clip(L * 1.06, 0, 1))]
+    e[0].position = 0; e[0].color = (*lin(st[0][1]), 1); e[1].position = 1; e[1].color = (*lin(st[-1][1]), 1)
+    for x, c in st[1:-1]: n = e.new(float(x)); n.color = (*lin(c), 1)
+    t.links.new(fac, q.inputs[0]); return q.outputs[0]
+def _vec(t, op, a, b=None):
+    m = t.nodes.new("ShaderNodeVectorMath"); m.operation = op; t.links.new(a, m.inputs[0])
+    if b is not None:
+        if hasattr(b, "links"): t.links.new(b, m.inputs[1])
+        else: m.inputs[1].default_value = b
+    return m
+def material2(pal, zonas=(), cara=False, c1=.10, c2=.42, brillo=0., rug=.35, ao=.6, var=None):
+    m = bpy.data.materials.new("h" + pal[0]); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); geo = t.nodes.new("ShaderNodeNewGeometry"); N_ = geo.outputs["Normal"]
+    d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (1, 1, 1, 1); r = t.nodes.new("ShaderNodeShaderToRGB"); t.links.new(d.outputs[0], r.inputs[0]); fac = r.outputs[0]
+    if cara:
+        a = _attr(t, "ns"); v = _vec(t, 'DOT_PRODUCT', a.outputs["Vector"]); l = t.nodes.new("ShaderNodeCombineXYZ"); l.name = "LUZ"; t.links.new(l.outputs[0], v.inputs[1]); N_ = a.outputs["Vector"]
+        for i in range(3): l.inputs[i].default_value = LUZ[0][i]
+        k = t.nodes.new("ShaderNodeMix"); k.inputs[0].default_value = .30; t.links.new(v.outputs["Value"], k.inputs[2]); t.links.new(fac, k.inputs[3]); fac = k.outputs[0]
+    c = _rampa2(t, fac, pal, c1, c2)
+    for n, p, g in zonas:
+        a = _attr(t, n).outputs["Fac"]
+        if n == "rub": c = _mezcla(t, a, c, _rampa2(t, fac, p, c1, c2)); continue
+        c = _mezcla(t, suave2(t, a, -.0006, .0006), c, _rampa2(t, fac, p, c1, c2))
+        if g: c = _mezcla(t, _op(t, 'LESS_THAN', _op(t, 'ABSOLUTE', a, 0), g * .5), c, _color(t, TINTA))
+    if var:   # cada mechón un poco más claro u oscuro
+        k = _attr(t, var).outputs["Fac"]; k = _op(t, 'ADD', _op(t, 'MULTIPLY', k, .7), .65); q = _vec(t, 'SCALE', c); t.links.new(k, q.inputs[3]); c = q.outputs[0]
+    if ao:   # sombra suave en los huecos
+        o_ = t.nodes.new("ShaderNodeAmbientOcclusion"); o_.inputs["Distance"].default_value = .07; o_.samples = 8; k = _op(t, 'ADD', _op(t, 'MULTIPLY', suave2(t, o_.outputs["AO"], .15, .95), ao), 1 - ao); q = _vec(t, 'SCALE', c); t.links.new(k, q.inputs[3]); c = q.outputs[0]
+    if brillo:
+        g_ = t.nodes.new("ShaderNodeBsdfAnisotropic") if hasattr(bpy.types, "ShaderNodeBsdfAnisotropic") else t.nodes.new("ShaderNodeBsdfGlossy"); g_.inputs["Roughness"].default_value = rug; r2 = t.nodes.new("ShaderNodeShaderToRGB"); t.links.new(g_.outputs[0], r2.inputs[0]); q = _vec(t, 'SCALE', r2.outputs[0]); q.inputs[3].default_value = brillo; q2 = _vec(t, 'MINIMUM', q.outputs[0], (.5, .5, .5)); w = _vec(t, 'ADD', c, q2.outputs[0]); c = w.outputs[0]
+    lw = t.nodes.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value = .5; bo = suave2(t, lw.outputs["Facing"], .48, .88); cn = t.nodes.new("ShaderNodeCombineXYZ"); cn.name = "CONTRA"
+    for i in range(3): cn.inputs[i].default_value = CONTRA[0].normalized()[i]
+    dn = _vec(t, 'DOT_PRODUCT', geo.outputs["Normal"], cn.outputs[0]).outputs["Value"]; k = t.nodes.new("ShaderNodeMath"); k.operation = 'MULTIPLY'; t.links.new(bo, k.inputs[0]); t.links.new(suave2(t, dn, .10, .55), k.inputs[1]); k2 = _op(t, 'MULTIPLY', k.outputs[0], CONTRA[2]); q = t.nodes.new("ShaderNodeVectorMath"); q.operation = 'SCALE'; q.inputs[0].default_value = CONTRA[1]; t.links.new(k2, q.inputs[3]); c = _vec(t, 'ADD', c, q.outputs[0]).outputs[0]
+    e = t.nodes.new("ShaderNodeEmission"); o = t.nodes.new("ShaderNodeOutputMaterial"); t.links.new(c, e.inputs[0]); t.links.new(e.outputs[0], o.inputs[0]); return m
+comic3d.GANCHO = lambda pal, c1, c2: material2(pal, (), False, c1, c2, ao=.65) if ESTILO == 2 else None
+ESTILO = int(os.environ.get("ESTILO", 2))   # 1 = cómic plano (video 1), 2 = luz suave, mechones y arrugas
+def ruido(P, k, s=0):
+    """Ruido de valor 3D suave (-1 a 1)."""
+    Q = np.asarray(P, float) * k + 71.3 + s * 17.1; i = np.floor(Q).astype(np.int64); f = Q - i; f = f * f * (3 - 2 * f); h = lambda a, b, c: (((a * 73856093) ^ (b * 19349663) ^ (c * 83492791) ^ (s * 2654435)) % 10007) / 5003.5 - 1; r = 0
+    for a in (0, 1):
+        for b in (0, 1):
+            for c in (0, 1): r = r + h(i[:, 0] + a, i[:, 1] + b, i[:, 2] + c) * (f[:, 0] if a else 1 - f[:, 0]) * (f[:, 1] if b else 1 - f[:, 1]) * (f[:, 2] if c else 1 - f[:, 2])
+    return r
+def material(pal, zonas=(), cara=False, c1=.10, c2=.42, **k):
+    if ESTILO == 2: return material2(pal, zonas, cara, c1, c2, **k)
+    return material1(pal, zonas, cara, c1, c2)
+def material1(pal, zonas=(), cara=False, c1=.10, c2=.42):
     """zonas = [(atributo, paleta, grosor de línea)]: el color cambia donde el atributo > 0, con línea de tinta en el borde."""
     m = bpy.data.materials.new("h" + pal[0]); m.use_nodes = True; t = m.node_tree; t.nodes.clear()
     if cara:
@@ -80,13 +129,14 @@ def une(*L):
     P, F, k = [], [], 0
     for p, f in L: P.append(p); F.append(np.asarray(f) + k); k += len(p)
     return np.concatenate(P), np.concatenate(F)
+OJOS = 1.25 if ESTILO == 1 else 2.1
 class Persona:
     def __init__(s, sexo="male", edad=.15, peso=0., piel=PIEL, pelo=PELO, saco=("f1eee6", "c6cad8", "7a819f"), pan=("39405a", "272c42", "161928"), estilo="camisa", bigote=True, chaleco=False, falda=False, abrigo=False, gorro=None, sombrero=("7a4a6a", "573450", "2f1d33"), rasgos=None, det=1, alto=None, mandil=False, corbata=("7c2f36", "5a2029", "33121b")):
-        s.n = bpy.data.objects.new("persona", None); bpy.context.scene.collection.objects.link(s.n); s.p = []; s.sexo = sexo; s.larga = falda or abrigo; det = det if sexo else 1
+        s.n = bpy.data.objects.new("persona", None); bpy.context.scene.collection.objects.link(s.n); s.p = []; s.sexo = sexo; s.larga = falda or abrigo; det = det if sexo else 1; s.fino = bool(det)
         Vb = D_["V"].copy(); a = edad; pw = "averageweight" if peso == 0 else "maxweight" if peso > 0 else "minweight"
         for e, k in (("young", 1 - a), ("old", a)):
             Vb += k * (target(f"cau-{sexo}-{e}") + (1 - abs(peso)) * target(f"uni-{sexo}-{e}-averageweight") + (abs(peso) * target(f"uni-{sexo}-{e}-{pw}") if peso else 0))
-        for n, k in {**{"d-l-eye-scale-incr": 1.25, "d-r-eye-scale-incr": 1.25}, **(rasgos or {})}.items(): Vb += k * target(n)
+        for n, k in {**{"d-l-eye-scale-incr": OJOS, "d-r-eye-scale-incr": OJOS}, **(rasgos or {})}.items(): Vb += k * target(n)
         P = conv(Vb); z0 = P[:13380, 2].min(); alt = alto or (1.74 if sexo == "male" else 1.63); esc = alt / (P[:13380, 2].max() - z0); P[:, 2] -= z0; P *= esc; s.esc = esc
         s.J = {k: V(P[r[0]:r[1] + 1].mean(0)) for k, r in JJ.items() if r}; y0 = s.J["pelvis.head"].y; P[:, 1] -= y0; [setattr(v, "y", v.y - y0) for v in s.J.values()]
         W = D_["w"].astype(np.float32); X = np.stack([conv(target(t)) * esc for t in EXP]); s.nx = {t[2:]: i for i, t in enumerate(EXP)}; F, g = D_["F"], D_["g"]; J = s.J
@@ -111,13 +161,14 @@ class Persona:
         cc = np.array([0, yo + .085, ze - .01]); d = Pp - cc; d /= np.linalg.norm(d, axis=1, keepdims=True); Np = normales(Pp, Fc); ns = Np * .62 + d * .38; ns /= np.linalg.norm(ns, axis=1, keepdims=True)
         lab = tuple("%02x%02x%02x" % tuple(int(int(p[i:i + 2], 16) * k) for i, k in (((0, .93), (2, .80), (4, .80)) if sexo == "male" else ((0, .86), (2, .60), (4, .60)))) for p in piel)
         peina = np.where((sp > .006), .16 - np.abs(np.sin((Pc[:, 0] + .35 * (Pc[:, 1] - yo) * np.sign(Pc[:, 0] - .034) + .08 * (Pc[:, 2] - ze)) * 150)) - 1.2 * np.abs(Pc[:, 2] - ze - .72 * H) / H, -1)
-        s._malla("piel", Pp, Fc, Wc, material(piel, [("lab", lab, 0), ("pel", pelo, .0016), ("bri", tuple("%02x%02x%02x" % tuple(min(255, int(int(p_[i:i + 2], 16) * 1.45) + 8) for i in (0, 2, 4)) for p_ in pelo), 0)], True, .02, .36), .0032, X=Xc, attr=dict(pel=sp, lab=sl, bri=peina), ns=ns); s.hd = (Pp, Fc, Wc, Xc); bvh = BVHTree.FromPolygons(Pp.tolist(), Fc.tolist()); s.bvc = bvh
+        s._malla("piel", Pp, Fc, Wc, material(piel, [*([("rub", tuple("%02x%02x%02x" % (min(255, int(int(p_[0:2], 16) * 1.0)), int(int(p_[2:4], 16) * .74), int(int(p_[4:6], 16) * .70)) for p_ in piel), 0)] if ESTILO == 2 else []), ("lab", lab, 0), ("pel", pelo, .0016), ("bri", tuple("%02x%02x%02x" % tuple(min(255, int(int(p_[i:i + 2], 16) * 1.45) + 8) for i in (0, 2, 4)) for p_ in pelo), 0)], True, .02, .36, **(dict(brillo=.05, rug=.40) if ESTILO == 2 else {})), .0032, X=Xc, attr=dict(pel=sp, lab=sl, bri=peina if ESTILO == 1 else peina * 0 - 1, rub=s._rubor(Pp, ze, xe, yo)), ns=ns); s.hd = (Pp, Fc, Wc, Xc); bvh = BVHTree.FromPolygons(Pp.tolist(), Fc.tolist()); s.bvc = bvh
         def cara(x, z, o=0.):
             h = bvh.ray_cast(V((x, -1, z)), V((0, 1, 0))); return np.array(h[0]) + np.array((0, -o, 0)) if h[0] else np.array((x, yo - .02, z))
         # --- ojos
         for L in "lr":
             c, r = s.ojo[L]; r *= .985; Pe, Fe = bola((0, 0, 0), (r, r, r), 20); Pe = np.stack([Pe[:, 0], -Pe[:, 2], Pe[:, 1]], 1); k = np.degrees(np.arccos(np.clip(-Pe[:, 1] / r, -1, 1))); Wh = np.zeros((len(Pe), len(s.B)), np.float32); Wh[:, IB["head"]] = 1
-            m = material(("fbf8f2", "e6e4ea", "b9bccf"), [("iri", ("6b4a30", "553a27", "3c2a20"), .0), ("pup", ("17100f",) * 3, 0)], True, -.4, .0); s._malla("ojo" + L, Pe + c, Fe, Wh, m, 0, attr=dict(iri=(27 - k), pup=(12.5 - k)), ns=Pe / r, ojo=(c, r)); Pg, Fg = bola((-.35 * r * .5, -r * 1.0, .36 * r * .5), (r * .11, r * .03, r * .11), 7); s._malla("ojo" + L, Pg + c, Fg, np.repeat(Wh[:1], len(Pg), 0), plano("ffffff"), 0, ojo=(c, r))
+            m = material(("fbf8f2", "e6e4ea", "b9bccf"), [("aro", ("2c1a12",) * 3, 0), ("iri", ("6b4a30", "553a27", "3c2a20"), .0), ("lum", ("b07a45", "a06c3c", "7a5030"), 0), ("pup", ("17100f",) * 3, 0)] if ESTILO == 2 else [("iri", ("6b4a30", "553a27", "3c2a20"), .0), ("pup", ("17100f",) * 3, 0)], True, -.4, .0, **(dict(ao=.0) if ESTILO == 2 else {})); s._malla("ojo" + L, Pe + c, Fe, Wh, m, 0, attr=dict(aro=(31 - k) * .01, iri=(27.5 - k) * .01, lum=np.minimum(24.5 - k, (-Pe[:, 2] / r - .06) * 60) * .01, pup=(13.5 - k) * .01), ns=Pe / r, ojo=(c, r)); Pg, Fg = bola((-.35 * r * .5, -r * 1.0, .36 * r * .5), (r * (.11 if ESTILO == 1 else .15), r * .03, r * (.11 if ESTILO == 1 else .15)), 9); s._malla("ojo" + L, Pg + c, Fg, np.repeat(Wh[:1], len(Pg), 0), plano("ffffff"), 0, ojo=(c, r))
+        if ESTILO == 2 and det and gorro is None: s._mechones(sp, ze, H, yo, pelo, sexo, gorro)
         # --- cejas y bigote sobre la piel
         pm = material(pelo)
         for q in (-1, 1):
@@ -130,7 +181,7 @@ class Persona:
         # --- ropa: sale de la malla "tights", alisada y separada del cuerpo
         tg = g == GN.index("helper-tights"); Ft, (Pt, Wt), _ = recorta(F, tg, P, W); E0 = Pt.copy(); hol = .010 if estilo != "vestido" else .006
         Pt = alisar(Pt, Ft, 3, .5); Pt = Pt + normales(Pt, Ft) * hol; ct = Pt[Ft].mean(1); wt = Wt[Ft].mean(1); pier = sum(wt[:, IB[x]] for x in ("thigh_l", "thigh_r", "calf_l", "calf_r", "foot_l", "foot_r", "ball_l", "ball_r")); zc = J["pelvis.head"].z + .035; torso = (ct[:, 2] > zc - .03) & (ct[:, 2] < J["neck_01.head"].z + .012) | (sum(wt[:, s.B.index(x)] for x in s.B if x.startswith(("upperarm", "lowerarm", "tw_", "hand"))) > .4); s.zc = zc
-        Fs, (Ps, Ws), _ = recorta(Ft, torso, Pt, Wt); Fs, (Ps, Ws) = subdiv(Fs, Ps, Ws); Ps = orilla(alisar(Ps, Fs, 2), Fs); Fs, (Ps, Ws) = subdiv(Fs, Ps, Ws) if det else (Fs, (Ps, Ws)); s.tr = (Ps, Fs, Ws, None); bvt = BVHTree.FromPolygons(Ps.tolist(), Fs.tolist()); s.bvt = bvt
+        Fs, (Ps, Ws), _ = recorta(Ft, torso, Pt, Wt); Fs, (Ps, Ws) = subdiv(Fs, Ps, Ws); Ps = orilla(alisar(Ps, Fs, 2), Fs); Fs, (Ps, Ws) = subdiv(Fs, Ps, Ws) if det else (Fs, (Ps, Ws)); Ps = s._arrugas(Ps, Fs, Ws) if ESTILO == 2 else Ps; s.tr = (Ps, Fs, Ws, None); bvt = BVHTree.FromPolygons(Ps.tolist(), Fs.tolist()); s.bvt = bvt
         def pecho(x, z, o=0., y=-1): h_ = bvt.ray_cast(V((x, y, z)), V((0, -y, 0))); return np.array(h_[0]) + np.array((0, o * y, 0)) if h_[0] else np.array((x, .1 * y, z))
         s.pecho = pecho; zn = J["neck_01.head"].z; zs = J["upperarm_l.head"].z; x, y, z = Ps.T; fte = y < J["spine_02.head"].y; at = {}; zo = []
         brazo = sum(Ws[:, s.B.index(b_)] for b_ in s.B if b_.startswith(("lowerarm", "tw_", "hand", "upperarm")))
@@ -164,7 +215,7 @@ class Persona:
         cint = []
         for i in range(48): a_ = 2 * math.pi * i / 48; dd = V((math.sin(a_), -math.cos(a_), 0)); o = V((0, .012, zc)); q = [(h_[0] - o).length for b_ in (bva, bvt) for dz in (-.02, 0, .02) for h_ in [b_.ray_cast(o + V((0, 0, dz)), dd)] if h_[0] and abs(h_[0].x) < .20]; cint.append(max(q + [.11]) + .004)
         cint = np.array(cint); cint = np.convolve(np.r_[cint[-3:], cint, cint[:3]], np.ones(7) / 7, 'valid') + .002
-        if estilo in ("camisa", "vestido"): Q = np.array([[math.sin(a_) * (c_ + e_), .012 - math.cos(a_) * (c_ + e_), zc + h_] for h_, e_ in ((-.021, -.006), (-.02, .001), (.02, .001), (.021, -.006)) for a_, c_ in zip([2 * math.pi * i / 48 for i in range(48)], cint)]); Fq = np.array([[i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j] for i in range(3) for j in range(48)]); s._pieza("cinturon", Q, Fq, "pelvis", material(("4a3630", "33241f", "1a1210") if not falda else pan), .0028)
+        if estilo in ("camisa", "vestido"): Q = np.array([[math.sin(a_) * (c_ + e_), .012 - math.cos(a_) * (c_ + e_), zc + h_] for h_, e_ in (((-.021, -.006), (-.02, .001), (.02, .001), (.021, -.006)) if not falda else ((-.046, .004), (-.045, .016), (.040, .014), (.044, -.004))) for a_, c_ in zip([2 * math.pi * i / 48 for i in range(48)], cint)]); Fq = np.array([[i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j] for i in range(3) for j in range(48)]); s._pieza("cinturon", Q, Fq, "pelvis", material(("4a3630", "33241f", "1a1210") if not falda else pan), .0028)
         if falda or abrigo or estilo in ("traje", "chef"):
           for mandil_ in ([False, True] if mandil else [False]):
               hem = .045 if falda else .50 if abrigo else zc - (.17 if estilo == "traje" else .11); mk = lambda ini, largo, r1x, r1y, sep: [(ini + (largo - ini) * t_, t_) for t_ in np.linspace(0, 1, 14)]
@@ -267,6 +318,26 @@ class Persona:
             if q["ns"] is not None: n_ = q["ns"] if ro_ is None else q["ns"] @ ro_.T; n_ = np.einsum("nij,nj->ni", Tb[:, :, :3], n_) @ Rn.T; me.attributes["ns"].data.foreach_set("vector", n_.astype(np.float32).ravel())
             me.update()
     def _sg(s, L): return 1
+    def _arrugas(s, P, F, W):
+        J = s.J; N = normales(P, F); d = np.zeros(len(P))
+        for L in "lr":
+            a, b, c = (np.array(J[f"{k}_{L}.head"]) for k in ("upperarm", "lowerarm", "hand")); e1, e2 = (b - a) / np.linalg.norm(b - a), (c - b) / np.linalg.norm(c - b); w = sum(W[:, s.B.index(x)] for x in s.B if x.endswith("_" + L) and x.startswith(("upperarm", "lowerarm", "tw_"))); u = np.where((P - b) @ e2 > 0, (P - b) @ e2, (P - b) @ e1); g = np.cross(e2, (0, 0, 1)); lat = (P - b) @ (g / np.linalg.norm(g)); on = ruido(P, 14, 1) * .9
+            d += w * np.exp(-(u / .075) ** 2) * .0095 * (1 - 2 * np.abs(np.sin(u * 62 + lat * 26 + on * 2.0)) ** .7) * (.55 + .45 * on); d += w * np.exp(-((u + .20) / .07) ** 2) * .0085 * (1 - 2 * np.abs(np.sin(u * 48 - lat * 40 + on * 2)) ** .7) * (.55 + .45 * on); d += w * np.exp(-((u - .17) / .06) ** 2) * .0062 * (1 - 2 * np.abs(np.sin(u * 80 + on * 2.2)) ** .7) * (.55 + .45 * on)
+        t = sum(W[:, IB[x]] for x in ("spine_01", "spine_02", "spine_03", "pelvis")); z1 = J["spine_01.head"].z; zh = J["upperarm_l.head"].z; q = np.abs(P[:, 0]); on = ruido(P * (1, 1, .45), 16, 2) + .5 * ruido(P, 34, 3); d += t * np.exp(-((P[:, 2] - z1) / .10) ** 2) * .0062 * on; d += t * np.exp(-(((q - .13) / .06) ** 2 + ((P[:, 2] - zh + .11) / .08) ** 2)) * .0080 * (1 - 2 * np.abs(np.sin((q * .8 + P[:, 2]) * 60 + on)) ** .7); d += t * .0020 * on
+        return P + alisar(N, F, 3) * d[:, None] * (1 if s.fino else .45)
+    def _rubor(s, P, ze, xe, yo):
+        g = lambda x, z, a, b: np.exp(-(((np.abs(P[:, 0]) - x) / a) ** 2 + ((P[:, 2] - z) / b) ** 2)); f = P[:, 1] < yo + .06; return np.where(f, np.clip(.30 * g(xe + .012, ze - .038, .020, .016) + .30 * g(0, ze - .040, .014, .012), 0, .35), .0) + .45 * np.exp(-((np.abs(P[:, 0]) - P[:, 0].max()) / .010) ** 2) * (np.abs(P[:, 2] - ze) < .05)
+    def _mechones(s, sp, ze, H, yo, pelo, sexo, gorro):
+        """Pelo de verdad: cientos de mechones que salen de la raíz y siguen el peinado sobre el cráneo."""
+        P, F, W, X = s.hd; r = np.random.default_rng(7); Nn = normales(P, F); c = P[F].mean(1); m = sp[F].min(1) > .003; A = np.linalg.norm(np.cross(P[F[:, 2]] - P[F[:, 0]], P[F[:, 3]] - P[F[:, 1]]), axis=1) * m; hom = sexo == "male"; n = 900 if hom else 700; I = r.choice(len(F), n, p=A / A.sum()); raya = .034 if hom else 0.; V_, Fa, Va, k0 = [], [], [], 0; orden = np.argsort(c[I][:, 2])
+        for q in I[orden]:
+            u = r.dirichlet(np.ones(4)); p = (P[F[q]] * u[:, None]).sum(0); alto = (p[2] - ze) / H; lado = 1 if p[0] > raya else -1; fr_ = p[1] < yo + .05; L = (.036 + .050 * max(0, min(1, (alto - .15) / .5))) * r.uniform(.8, 1.2) if hom else .085 * r.uniform(.8, 1.2); w = r.uniform(.0040, .0070) * (.6 if alto < .3 else 1); C, D_n = [], []; g = np.array([lado * ((1.0 if lado < 0 or not hom else .45) if alto > .3 else .12), (.95 if lado < 0 or not hom else 1.3) if alto > .3 else .75, -.25 if alto > .5 else -1.0]) + r.normal(0, .16, 3)
+            if hom and fr_ and alto > .4: g = np.array([lado * (1.1 if lado < 0 else .7), .55 if lado < 0 else 1.0, .35]) + r.normal(0, .14, 3)
+            for j in range(7):
+                h, nn, _, _ = s.bvc.find_nearest(V(p)); nn = np.array(nn); t = j / 6; al = .0015 + (.0075 if hom else .010) * math.sin(math.pi * min(1, t * .85 + .12)) * (1 if alto > .25 else .45); C.append(np.array(h) + nn * al); D_n.append(nn); d = g - nn * (g @ nn); d /= np.linalg.norm(d) + 1e-9; p = np.array(h) + d * L / 6; g = g + np.array([0, .02, -.16 * t])
+            C = np.array(C); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); B = np.cross(T, D_n); B /= np.linalg.norm(B, axis=1, keepdims=True); pw = w * np.array([.6, .9, 1, .92, .72, .42, .03]); th = pw * .36; ring = [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * math.pi, 6, endpoint=False)]
+            V_ += [C[j] + B[j] * x * pw[j] + np.array(D_n[j]) * y * th[j] for j in range(7) for x, y in ring]; Fa += [[k0 + j * 6 + i, k0 + j * 6 + (i + 1) % 6, k0 + (j + 1) * 6 + (i + 1) % 6, k0 + (j + 1) * 6 + i] for j in range(6) for i in range(6)]; Va += [r.uniform(0, 1)] * 42; k0 += 42
+        V_ = np.array(V_, np.float32); wn = np.zeros((len(V_), len(s.B)), np.float32); wn[:, IB["head"]] = 1; s._malla("mechon", V_, np.array(Fa), wn, material(pelo, brillo=.22, rug=.30, ao=.75, var="va"), .0007, attr=dict(va=Va))
     def mano(s, L):
         """Centro del puño (espacio de la persona) como matriz: X hacia los dedos, Y hacia el pulgar."""
         L = {"i": "r", "d": "l"}.get(L, L); J = s.J; wr = J[f"hand_{L}.head"]; d = (J[f"middle_01_{L}.head"] - wr).normalized(); t = (J[f"thumb_01_{L}.tail"] - J[f"pinky_01_{L}.head"]); t = (t - d * t.dot(d)).normalized(); q = 1 if L == "l" else -1; pal = d.cross(t) * q; c = J[f"middle_01_{L}.head"] - pal * (-.022) * 1

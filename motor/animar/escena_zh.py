@@ -3,7 +3,7 @@
 import os, sys, json, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from humano import *; import bmesh; import revisor; from barco_real import titanic, malla, palo; from estilo_zh import *; import joughin as J; import movreal as MR
-AQUI = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 24; MU = int(os.environ.get("TAA", 6)); OUT = os.environ.get("OUT", "frames"); os.makedirs(OUT, exist_ok=True)
+AQUI = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 24; MU = int(os.environ.get("TAA", 8)); OUT = os.environ.get("OUT", "frames"); os.makedirs(OUT, exist_ok=True)
 AM, AZ, BL, RO = (255, 205, 70), (120, 215, 255), (255, 255, 255), (255, 92, 80)
 FA = os.path.join(AQUI, "../fonts/Anton-Regular.ttf"); FA = FA if os.path.exists(FA) else F
 # ---------- utilidades
@@ -154,14 +154,18 @@ def set_botes(bote=True):
 def tablas_c(n):
     for i in range(40): J.bloque((-2.9, -2.6 + i * .19, -.03), (3.24, .088, .03), tono("a8794e", "8f6442", "4e3630") if i % 3 else tono("9c6e46", "835b3c", "4e3630"), n, 0, bis=.004)
 def lancha(n, L=2.6, B=.95, Hh=.66):
-    def sup(k, dz=0.):
-        P = []; N, M = 24, 12
-        for i in range(N + 1):
-            u = -1 + 2 * i / N; w = max(.02, (1 - abs(u) ** 2.6)) * B * k; sh = .16 * u * u
-            for j in range(M + 1): a = math.pi * j / M; P.append((-w * math.cos(a), u * L * (.98 if k < 1 else 1), -Hh * k * math.sin(a) ** .8 * (1 - .45 * abs(u) ** 3) + sh + dz))
-        return P, [(i * (M + 1) + j, i * (M + 1) + j + 1, (i + 1) * (M + 1) + j + 1, (i + 1) * (M + 1) + j) for i in range(N) for j in range(M)]
-    P, Q = sup(1.); malla(P, Q, tono("f4efe2", "c3c6d4", "7f86a4"), .014, n); P, Q = sup(.93); malla(P, Q, tono("b98a58", "946a44", "56403a"), 0, n)
-    for s in (-1, 1): fundir([tubo([(s * max(.02, 1 - abs(u) ** 2.6) * B * 1.02, u * L, .16 * u * u + .01) for u in [-1 + i / 9 for i in range(19)]], [.034] * 19)], tono(*MAD), vox=.02, suave=1, g=.006, padre=n)
+    def sup(k, e=0., N=56, M=14):   # casco de tingladillo (tablas montadas una sobre otra, como los botes reales del Titanic)
+        P, Q = [], []
+        for j in range(M):
+            sm = 1 if j < M / 2 else -1; c0 = len(P)
+            for q in range(3):
+                a = math.pi * (j + q / 2) / M; f = (q / 2 if sm > 0 else 1 - q / 2); kk = k + e * f
+                for i in range(N + 1): u = -1 + 2 * i / N; w = max(.02, (1 - abs(u) ** 2.6)) * B * kk; P.append((-w * math.cos(a), u * L * (.98 if k < 1 else 1), -Hh * kk * math.sin(a) ** .8 * (1 - .45 * abs(u) ** 3) + .16 * u * u))
+            Q += [(c0 + q * (N + 1) + i, c0 + (q + 1) * (N + 1) + i, c0 + (q + 1) * (N + 1) + i + 1, c0 + q * (N + 1) + i + 1) for q in range(2) for i in range(N)]
+        return P, Q
+    def pon(k, e, m, g): o = malla(*sup(k, e), m, g, n); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); return o
+    pon(1., .022, tono("f4efe2", "c3c6d4", "7f86a4"), .006); pon(.93, -.012, tono("b98a58", "946a44", "56403a"), 0)
+    for s in (-1, 1): fundir([tubo([(s * max(.02, 1 - abs(u) ** 2.6) * B * 1.02, u * L, .16 * u * u + .01) for u in [-1 + i / 18 for i in range(37)]], [.034] * 37)], tono(*MAD), vox=.02, suave=1, g=.006, padre=n)
 def partir(n):
     """Parte el barco entre la 3a y la 4a chimenea: devuelve (popa, proa) con el corte tapado."""
     bpy.context.view_layer.update(); A, B = nodo(), nodo(); dg = bpy.context.evaluated_depsgraph_get()

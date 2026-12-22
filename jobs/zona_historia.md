@@ -35,3 +35,9 @@ Pendiente conocido: en la toma 17 el revisor marca que a las manos les faltan 12
 - Voz sin silencios de más de 0.17 s, salvo la pausa antes de una revelación. Voz editada: `motor/animar/voz_<etiqueta>/voz.flac` + `tiempos.json`; si existe, el flujo la usa y no gasta Gemini.
 - Personas que caminan o corren: siempre `movreal.py`, nunca `corre()`.
 - Manos en un tubo visto de frente: dedos hacia (0, .6, .8) para que se vea el dorso y el pulgar por debajo.
+
+## Aspecto nuevo (22-dic-2026, `ESTILO=2`, ya es el normal)
+- Luz suave con volumen, pelo por mechones, arrugas en la ropa, ojos más grandes, luz de contorno, línea de tinta fina. **Sin la orilla blanca** de calcomanía: ahora un resplandor frío solo donde el fondo es oscuro (`estilo_zh.py`, `BLANCO=1` la regresa). `ESTILO=1` = como el video 1.
+- Sombras sin grano: 8 muestras + 2 rayos (`TAA`, `RAYOS`, `SOL`). Los botes son de tablas montadas (tingladillo), como los reales.
+- **Objetos de 3D Builds:** se diseñan en Claude (artefacto "3D Builds"), se exportan a STL, `python motor/animar/objetos3d.py carpeta nombre` los empaca y `objetos3d.py` los carga con sus piezas móviles y metal pulido. Primero: `telegrafo` (artefacto https://claude.ai/artifact/3zyFto5nBW8mwmJeSHpyh6). Escena de prueba: `prueba_puente.py`. Usarlo solo en los 2 o 3 objetos que salen de cerca: gasta más del plan. No sirve para personas y no hace armas.
+- El telégrafo NO es copia exacta: medidas de los J. W. Ray reales (1.13 m), pero la ventana de engranes es añadida y el orden de los sectores falta compararlo con foto.

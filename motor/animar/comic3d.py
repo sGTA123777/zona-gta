@@ -2,10 +2,11 @@
 # El borde blanco tipo calcomanía y el fondo 2D se ponen después, en 2D (ver estilo_zh.py).
 import bpy, math
 from mathutils import Vector as V
-_m = {}
+GANCHO = None; _m = {}; import os; LINEA = .55 if int(os.environ.get('ESTILO', 2)) == 2 else 1.
 def escena(w, h, muestras=16):
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; _m.clear()
     s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = muestras
+    if int(os.environ.get('ESTILO', 2)) == 2: s.eevee.shadow_ray_count = int(os.environ.get('RAYOS', 2)); s.eevee.shadow_step_count = 4
     s.render.resolution_x, s.render.resolution_y = w, h; s.render.film_transparent = True
     s.view_settings.view_transform = 'Standard'; s.render.image_settings.file_format = 'PNG'; s.render.image_settings.color_mode = 'RGBA'
     s.world = bpy.data.worlds.new("w"); s.world.use_nodes = True; s.world.node_tree.nodes["Background"].inputs[1].default_value = 0.0
@@ -16,6 +17,9 @@ def tono(luz, medio=None, sombra=None, c1=0.10, c2=0.42):
     k = (luz, medio, sombra)
     if k in _m: return _m[k]
     L = hx(luz); M = hx(medio) if medio else tuple(x * .80 for x in L); S = hx(sombra) if sombra else tuple(x * f for x, f in zip(L, (.50, .50, .62)))
+    if GANCHO:   # materiales de luz suave (humano.py)
+        m = GANCHO(tuple('%02x%02x%02x' % tuple(int(max(0, min(1, x)) * 255) for x in c) for c in (L, M, S)), c1, c2)
+        if m: _m[k] = m; return m
     m = bpy.data.materials.new(luz); m.use_nodes = True; t = m.node_tree; t.nodes.clear()
     d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (1, 1, 1, 1); r = t.nodes.new("ShaderNodeShaderToRGB"); q = t.nodes.new("ShaderNodeValToRGB")
     e = t.nodes.new("ShaderNodeEmission"); o = t.nodes.new("ShaderNodeOutputMaterial"); q.color_ramp.interpolation = 'CONSTANT'
@@ -28,6 +32,7 @@ def plano(c, culling=False):
     o = t.nodes.new("ShaderNodeOutputMaterial"); t.links.new(e.outputs[0], o.inputs[0]); m.use_backface_culling = culling; m.use_backface_culling_shadow = True; _m[k] = m; return m
 def linea(o, g):
     if g <= 0: return
+    g = g * LINEA
     o.data.materials.append(plano("120c14", True)); d = o.modifiers.new("l", 'SOLIDIFY'); d.thickness = g; d.offset = 1; d.use_flip_normals = True; d.use_rim = False; d.material_offset = 1
 def eli(c, r, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=1, location=c, rotation=rot); o = bpy.context.object; o.scale = r if hasattr(r, '__len__') else (r,) * 3; return [o]
@@ -56,4 +61,4 @@ def camara(s, pos, mira, lente=50, giro=0):
     c = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); s.collection.objects.link(c); c.location = pos; c.data.lens = lente; q = (V(mira) - V(pos)).to_track_quat('-Z', 'Y')
     c.rotation_euler = q.to_euler(); c.rotation_euler.rotate_axis('Z', math.radians(giro)); s.camera = c; return c
 def sol(rot, e=3.0):
-    bpy.ops.object.light_add(type='SUN', rotation=[math.radians(x) for x in rot]); bpy.context.object.data.energy = e; bpy.context.object.data.angle = 0.02
+    bpy.ops.object.light_add(type='SUN', rotation=[math.radians(x) for x in rot]); bpy.context.object.data.energy = e if int(os.environ.get('ESTILO', 2)) == 1 else e * .92; bpy.context.object.data.angle = 0.02 if int(os.environ.get('ESTILO', 2)) == 1 else float(os.environ.get('SOL', .05))

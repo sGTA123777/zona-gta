@@ -1,5 +1,6 @@
 # Composición 2D de Zona Historia: borde blanco tipo calcomanía, fondos pintados, brillo y subtítulos.
-import cv2, numpy as np
+import cv2, os, numpy as np
+BLANCO = int(os.environ.get('BLANCO', 1 if int(os.environ.get('ESTILO', 2)) == 1 else 0))   # 1 = orilla blanca de calcomanía (video 1), 0 = halo suave
 from PIL import Image, ImageDraw, ImageFont
 F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def pegar(f, p, borde=4, dx=0, dy=0, tinte=None, blanco=(255, 255, 255)):
@@ -7,7 +8,9 @@ def pegar(f, p, borde=4, dx=0, dy=0, tinte=None, blanco=(255, 255, 255)):
     if dx or dy: p = cv2.warpAffine(p, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H))
     a = p[..., 3]; rgb = p[..., :3].astype(np.float32); al = np.maximum(a, 1)[..., None] / 255.; rgb = np.clip(rgb, 0, 255)
     if tinte is not None: rgb = rgb * np.float32(tinte)
-    if borde:
+    if borde and not BLANCO:   # separa la figura del fondo con un resplandor frío, sin recortarla
+        q = cv2.GaussianBlur(cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), borde * .75).astype(np.float32); q = cv2.resize(q, (W, H))[..., None] / 255.; f += q * np.float32((86, 58, 40)) * .8 * np.clip(1 - f.mean(2, keepdims=True) / 110., 0, 1)   # solo sobre fondo oscuro
+    elif borde:
         k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * borde + 1,) * 2); b = cv2.GaussianBlur(cv2.dilate(a, k), (0, 0), .8)[..., None] / 255.; f[:] = f * (1 - b) + np.float32(blanco) * b
     A = a[..., None] / 255.; f[:] = f * (1 - A) + rgb * A; return f
 def degradado(W, H, pts):
