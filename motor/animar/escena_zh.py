@@ -144,17 +144,18 @@ def set_panaderia():
     for z in (1.35, 1.8): J.bloque((1.05, 1.75, z), (.75, .2, .025), tono(*MAD), n, .006); [pan((.5 + i * .27, 1.68, z + .1), n) for i in range(5)]
     m = nodo(); J.bloque((0, -.55, .86), (1.9, .32, .045), tono("c9a06a", "a57d50", "61463a"), m, .008); J.bloque((0, -.5, .4), (1.7, .22, .42), tono(*BLC), m, .008); [pan((x, -.62 + .1 * (i % 2), .98), m) for i, x in enumerate((-.95, -.68, .62, .9, 1.17))]; limpia(); return n, m
 def pan(c, n): fundir([eli(c, (.12, .085, .07)), eli((c[0], c[1], c[2] + .05), (.085, .065, .045))], tono("d9964a", "b57134", "74452a"), vox=.012, suave=3, g=.005, padre=n)
-def set_botes(bote=True):
+def set_botes(bote=True, bx=1.45):
     """Corte de la cubierta: suelo a la izquierda, hueco, bote 10 colgado a la derecha."""
     n = nodo(); bl = tono(*BLC); tablas_c(n); J.bloque((-3.0, 1.5, -2.55), (3.35, 6, 2.45), tono(*NEG), n, .014); J.bloque((.36, 1.5, -.06), (.03, 6, .06), bl, n, .006)
     J.bloque((-2.9, 4.4, 1.3), (2.1, .1, 1.4), bl, n, .01)
     for x in (-3.6, -2.7, -1.8): J.bloque((x, 4.27, 1.5), (.27, .03, .36), plano(CAL), n, .008); J.bloque((x, 4.24, 1.5), (.012, .012, .36), tono(*MAD), n, 0)
     solo([cap((-2.6, 6.5, 0), (-2.8, 6.5, 7.5), 1.0)[0]], tono("d99a4e", "ad6d33", "643a2c"), .02, n)
-    for y in (3.4,): fundir([tubo([(.15, y, 0), (.15, y, 1.55), (.42, y, 2.15), (.95, y, 2.42), (1.45, y, 2.38)], [.06, .06, .055, .05, .045])], tono("eee6d6", "b9bccb", "707794"), vox=.02, suave=2, g=.008, padre=n)
+    for y in (3.4,): fundir([tubo([(.15, y, 0), (.15, y, 1.55), (.42, y, 2.15), (.95, y, 2.42), (bx, y, 2.38)], [.06, .06, .055, .05, .045])], tono("eee6d6", "b9bccb", "707794"), vox=.02, suave=2, g=.008, padre=n)
     limpia(); return n
 def tablas_c(n):
     for i in range(40): J.bloque((-2.9, -2.6 + i * .19, -.03), (3.24, .088, .03), tono("a8794e", "8f6442", "4e3630") if i % 3 else tono("9c6e46", "835b3c", "4e3630"), n, 0, bis=.004)
-def lancha(n, L=2.6, B=.95, Hh=.66):
+def lancha(n, L=2.6, B=.95, Hh=.66, bancas=()):
+    for y in bancas: w = max(.05, 1 - (abs(y / L) + .04) ** 2.6) * B * .84; J.bloque((0, y, -.12), (w, .13, .022), tono('a87a4c', '7f5736', '4a3024'), n, .003, bis=.004)
     def sup(k, e=0., N=56, M=14):   # casco de tingladillo (tablas montadas una sobre otra, como los botes reales del Titanic)
         P, Q = [], []
         for j in range(M):
@@ -499,6 +500,7 @@ def ciencia():
     return cuadro
 TOMAS = [lambda: popa("gancho"), lambda: cabina("cerca"), presenta, panaderos, lambda: botes("avienta"), lambda: botes("sin_el"), lambda: cabina("lejos"), lambda: botes("vacio"), sillas, caen, rompe, gente, lambda: popa("chaleco"), lambda: popa("hunde"), lambda: agua("frio"), lambda: agua("horas"), bote_lejos, lambda: bote_cerca("empuja"), lambda: bote_cerca("mano"), ciencia, lambda: popa("loop")]
 def principal():
+    import humano
     if REV:   # REVISA="todas" o "0,4,17": recorre cada toma y reporta choques en milímetros
         T = json.load(open("out/tiempos.json")); I = T["inicios"] + [T["total"]]; tot = 0; paso = float(os.environ.get("PASO", .16))
         for i in (range(len(TOMAS)) if os.environ["REVISA"] == "todas" else [int(x) for x in os.environ["REVISA"].split(",")]):
@@ -506,7 +508,7 @@ def principal():
             while k * paso < D:
                 t = k * paso; k += 1
                 if corte(i, min(1, t / D)) != kc: kc = corte(i, min(1, t / D)); fn = arma_toma(i, min(1, t / D), 1)
-                fn(min(1, t / D), t, D)
+                humano.RELOJ[0] = I[i] + t; fn(min(1, t / D), t, D)
                 for d, a, b, w in choques():
                     if d > peor.get((a, b), (0,))[0]: peor[(a, b)] = (d, round(t / D, 2), w)
             tot += len(peor); print(f"TOMA {i}: " + ("LIMPIA" if not peor else ""), flush=True)
@@ -518,13 +520,13 @@ def principal():
         for x in PR.split(","):
             i, u = x.split(":"); i, u = int(i), float(u)
             if (i, corte(i, u)) != ant: fn = arma_toma(i, u, MU); ant = (i, corte(i, u))
-            import time; t0 = time.time(); I = json.load(open("out/tiempos.json")); I = I["inicios"] + [I["total"]]; D = I[i + 1] - I[i]; f = fn(u, u * D, D); cv2.imwrite(f"{OUT}/p{i:02d}_{int(u * 100):02d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 92]); print("ok", i, u, round(time.time() - t0, 1), flush=True)
+            import time; t0 = time.time(); I = json.load(open("out/tiempos.json")); I = I["inicios"] + [I["total"]]; D = I[i + 1] - I[i]; humano.RELOJ[0] = I[i] + u * D; f = fn(u, u * D, D); cv2.imwrite(f"{OUT}/p{i:02d}_{int(u * 100):02d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 92]); print("ok", i, u, round(time.time() - t0, 1), flush=True)
     else:
         T = json.load(open("out/tiempos.json")); I = T["inicios"] + [T["total"]]; I[0] = 0; ant = None
         for k in range(int(os.environ["A"]), int(os.environ["B"]) + 1):
             t = k / FPS; i = max(j for j in range(len(TOMAS)) if I[j] <= t + 1e-6)
             D = I[i + 1] - I[i]; u = min(1, (t - I[i]) / D)
             if (i, corte(i, u)) != ant: fn = arma_toma(i, u, MU); ant = (i, corte(i, u))
-            f = fn(u, t - I[i], D); cv2.imwrite(f"{OUT}/f_{k:04d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 93])
+            humano.RELOJ[0] = t; f = fn(u, t - I[i], D); cv2.imwrite(f"{OUT}/f_{k:04d}.jpg", np.clip(f, 0, 255).astype(np.uint8), [1, 93])
 
 if __name__ == "__main__": principal()

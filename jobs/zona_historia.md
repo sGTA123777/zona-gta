@@ -41,3 +41,10 @@ Pendiente conocido: en la toma 17 el revisor marca que a las manos les faltan 12
 - Sombras sin grano: 8 muestras + 2 rayos (`TAA`, `RAYOS`, `SOL`). Los botes son de tablas montadas (tingladillo), como los reales.
 - **Objetos de 3D Builds:** se diseñan en Claude (artefacto "3D Builds"), se exportan a STL, `python motor/animar/objetos3d.py carpeta nombre` los empaca y `objetos3d.py` los carga con sus piezas móviles y metal pulido. Primero: `telegrafo` (artefacto https://claude.ai/artifact/3zyFto5nBW8mwmJeSHpyh6). Escena de prueba: `prueba_puente.py`. Usarlo solo en los 2 o 3 objetos que salen de cerca: gasta más del plan. No sirve para personas y no hace armas.
 - El telégrafo NO es copia exacta: medidas de los J. W. Ray reales (1.13 m), pero la ventana de engranes es añadida y ya lleva los dos STAND BY de White Star (titanicology.com, nota 7), sin FINISHED WITH ENGINES.
+
+## Mejora v4 (22-dic): personajes con más carácter
+- `CARAC=1` (humano.py): cabeza y ojos más grandes, cejas y boca exageradas, interior de boca oscuro, respiración con `RELOJ`. Usarlo en todos los videos.
+- Bote de tamaño real con 28 personas usando `copia()` (instancias). Las tomas con mucha gente se prueban UNA a la vez: dos juntas se quedan sin memoria.
+- `litera()`: operador dormido acostado, en vez de sobre la mesa.
+- El de camisa naranja y lentes puede ser el personaje fijo del canal.
+- El revisor marca piernas x bote en tomas 10 y 11: van dentro del casco y no se ven en cámara.
