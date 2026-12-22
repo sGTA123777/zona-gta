@@ -22,7 +22,7 @@ Datos en jobs/estudio.md. Los nuestros eran el mismo video siempre: narrador + k
 3. Revisa que no esté hecho: `grep -i "<palabra>" jobs/canal_videos.tsv jobs/historial.json`.
 
 ## Formatos (nunca el mismo que el Short anterior de historial.json, salvo la serie de Beto mientras dure la prueba)
-- **N. NOSTALGIA / EMOCIÓN DE GTA 5** (la mejor prueba: 80 % de los del radar llegó a 1M, 8 canales; y es el mejor nuestro: Trevor, 84 mil vistas y 275 subs). Un personaje que el jugador abandonó, hechos REALES verificados, "tú" como culpable, 40-55 palabras, 16-20 s, motor narrado de siempre. Ejemplos: jobs/63b y jobs/82a. Cada uno con otro personaje; máximo 3 por semana.
+- **N. NOSTALGIA / EMOCIÓN DE GTA 5** (la mejor prueba: 80 % de los del radar llegó a 1M, 8 canales; y es el mejor nuestro: Trevor, 84 mil vistas y 275 subs). Un personaje que el jugador abandonó, hechos REALES verificados, "tú" como culpable, 40-55 palabras, 16-20 s, motor narrado de siempre. **Se hace con el motor de cine** (abajo), ejemplo jobs/82b. Cada uno con otro personaje; máximo 3 por semana.
 - **PRIMERO: "ELIGE EL CORRECTO" con dibujo propio** (el de mejor probabilidad). 5-6 s, sin voz, bucle perfecto, dos dibujos que cambian en UN color o detalle, y una lupa que solo roza la respuesta 3-6 cuadros. La respuesta NUNCA se da. Cambia solo jobs/81a/job.json y la función `escena` de motor/caricatura/ep_elige.js; que cada uno tenga otra escena y otro detalle. Cuida que la lupa no enseñe la respuesta en otro momento.
 - **A. CARICATURA PROPIA "La vida de un NPC"** (segunda apuesta, 22-dic). Beto, un NPC con mala suerte, sufre lo que los jugadores hacen en GTA. Sin clips de nadie, sin marcas de agua. `"motor": "caricatura"`, ejemplo jobs/80a/job.json + motor/caricatura/ep1.js (personajes y fondos en rig.js). Pasos: 1) job con "solo_voces": true para tener las voces; 2) escribir epN.js; 3) `python3 motor/caricatura/hacer.py <id> --cuadros 0.5,1.2,... hoja.jpg` y corregir; 4) `motor/hacer_short.sh <id>`.
   Reglas del chiste: algo que TODO jugador ha hecho, visto por la víctima; escala 3-4 veces; pantalla "−1 ..."; el último golpe le cae a quien no esperabas; Beto cierra con 1-3 palabras. Personajes propios: nunca dibujar a Jason, Lucia ni a otros de Rockstar.
@@ -30,6 +30,16 @@ Datos en jobs/estudio.md. Los nuestros eran el mismo video siempre: narrador + k
 - **B. Escena real:** el audio del juego y subtítulo en español, sin narrador. `"motor": "escena", "audio": "original"`.
 - **C. Comparación sin voz:** lo mismo en cada GTA o contra la vida real; se ve todo en el segundo 0.
 Prueba: 4 de "elige el correcto" y 2 de Beto. A las 48 h de cada uno, mira jobs/analytics.md. Sigue si la mediana supera 6,500 vistas o si "% se quedó" pasa de 55; si no, se cambia de idea. No juzgar con uno solo.
+
+## Calidad de cine (22-dic; a Pulines los videos con "clips + texto en fondo negro" le parecen básicos)
+`"motor": "cine"` + jobs/<id>/edicion.py; copia jobs/82b y cambia planos. Medido en un edit de 17M contra el nuestro viejo: plano 1.3 s (2.3), movimiento 15 (3), cortes en la música 57 % (29 %).
+1. Pantalla completa, sin franjas. La cámara SIEMPRE se mueve hacia lo que importa (claves de encuadre por toma).
+2. Color por acto: cálido = pasado, frío = pérdida, neón = Vice City, y vuelve la luz al final.
+3. Un golpe a los ~6 s (choque, silencio, corazón) y UN momento que nadie más tiene (en Chop: 13 años escritos en la arena).
+4. Texto dentro de la escena: detrás del personaje o pintado en el piso. Subtítulos palabra por palabra, chicos.
+5. Cortes en el compás; la música baja, se calla y vuelve a crecer. Sonido real del juego debajo.
+6. Nunca más de 3 destellos por segundo. Revisa con `python3 motor/cine.py <id> --cuadros ... hoja.jpg` antes de renderizar.
+Fuente: 1080p o más y 60 cuadros si se puede. La PC de Pulines baja en 1440p; vidIQ a veces da 360p.
 
 ## Guion y edición
 1. Doblaje: 2-5 líneas cortas, como se habla. La primera línea ya trae el problema. El remate es la ÚLTIMA y la más corta. Nada de explicar el chiste. 8-18 s.

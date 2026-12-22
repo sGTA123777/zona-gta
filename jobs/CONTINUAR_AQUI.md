@@ -25,7 +25,7 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - La fábrica de `jobs/fabrica_bolts.md` queda en pausa; ahora la idea es Zona Historia. El español "Profe Tuercas" no se creó.
 
 ## 3. ZONA GTA
-- **22-dic tarde: sistema arreglado** (motor/comun.sh, validar_job.py, lecciones.py con números, radar). Orden de formatos: nostalgia (82a Chop), elige el correcto (81a), Beto (80a). Los tres hechos y SIN publicar: esperan el "sí". En San hay que cambiar el texto de las tareas por el de jobs/prompt_tareas.md.
+- **22-dic tarde: sistema arreglado** (motor/comun.sh, validar_job.py, lecciones.py con números, radar). Orden de formatos: nostalgia (82b Chop en cine; 82a es la versión básica, descartada), elige el correcto (81a), Beto (80a). Los tres hechos y SIN publicar: esperan el "sí". En San hay que cambiar el texto de las tareas por el de jobs/prompt_tareas.md.
 - **22-dic: cambio de formato pedido por Pulines.** Leer jobs/estudio.md y jobs/receta_tarea.md: apuesta principal = caricatura propia "La vida de un NPC" (motor/caricatura, capítulo 1 = 80a), sin narrador ni puntaje de Gemini. El 78a (doblaje) NO se publica: trae la marca BUMZY.
 - Shorts 2 pm y 5 pm. Receta: jobs/receta_tarea.md y jobs/receta_short.md; el estado real está en jobs/historial.json y los commits.
 - Arreglado aquí: audio limpio (mix4/make4/hacer), encuadre "ancho" y 9º valor para aclarar tomas, revisar.py ya no compara contra videos de más de 75 s.

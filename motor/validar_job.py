@@ -4,7 +4,9 @@ import json, sys, re, subprocess, pathlib
 R = pathlib.Path(__file__).resolve().parents[1]; j = json.load(open(R / "jobs" / sys.argv[1] / "job.json", encoding="utf-8")); E = []; A = []
 n = lambda t: re.sub(r"[^\wáéíóúñü]+", " ", t.lower()).strip(); m = j.get("motor")
 if j.get("id") != sys.argv[1]: E.append(f'"id" dice {j.get("id")} y la carpeta es {sys.argv[1]}')
-if m == "caricatura":
+if m == "cine":
+    if not (R / "jobs" / sys.argv[1] / "edicion.py").exists(): E.append("falta jobs/<id>/edicion.py")
+elif m == "caricatura":
     if not (R / "motor/caricatura" / j.get("episodio", "?")).exists(): E.append("no existe el episodio " + str(j.get("episodio")))
     if j.get("duracion", 0) > 25: A.append("dura más de 25 s")
 elif m == "escena":

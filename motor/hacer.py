@@ -4,6 +4,8 @@ vid = sys.argv[1]; os.environ["ZG_JOB"] = vid
 AQUI = pathlib.Path(__file__).resolve().parent; os.chdir(AQUI)
 job = json.load(open(AQUI.parent / "jobs" / vid / "job.json", encoding="utf-8"))
 OUT = AQUI.parent / "out"; OUT.mkdir(exist_ok=True)
+if job.get("motor") == "cine":   # 22-dic: edición de cine (motor/cine.py + jobs/<id>/edicion.py)
+    sys.exit(subprocess.run([sys.executable, "cine.py", vid]).returncode)
 if job.get("motor") == "caricatura":   # 22-dic: animación propia (motor/caricatura)
     if not job.get("solo_voces"): subprocess.run("python -m playwright install --with-deps chromium", shell=True, check=True)
     sys.exit(subprocess.run([sys.executable, "caricatura/hacer.py", vid]).returncode)
