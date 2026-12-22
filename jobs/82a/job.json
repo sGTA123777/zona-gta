@@ -1,0 +1,73 @@
+{
+ "id": "82a",
+ "slug": "chop_te_espera",
+ "motor": "escena",
+ "solo_voces": true,
+ "formato": "nostalgia / emoción: personaje abandonado (Chop)",
+ "titulo": "chop no sabe que te fuiste",
+ "audio": "doblaje",
+ "texto": "Este perro no sabe que salió GTA 6. Se llama Chop. Lo atropellaban por tu culpa… y siempre regresaba contigo. Hasta que un día te fuiste a Vice City. Él no entendió. Y todavía te está esperando.",
+ "brutas": {
+  "c": "https://github.com/sGTA123777/zona-gta/releases/download/fu-82c/c.mp4",
+  "b": "https://github.com/sGTA123777/zona-gta/releases/download/fu-82c/b.mp4",
+  "v": "https://github.com/sGTA123777/zona-gta/raw/e6c9a446a0ce9f6b884abd7da28849ebb36f57d1/c63/vice.mp4"
+ },
+ "recorte": {
+  "c": [
+   0,
+   574,
+   1080,
+   884
+  ],
+  "b": [
+   0,
+   560,
+   1080,
+   884
+  ],
+  "v": [
+   0,
+   500,
+   1080,
+   884
+  ]
+ },
+ "cortes": [
+  [
+   "c",
+   1.0,
+   3.3
+  ]
+ ],
+ "lineas": [
+  {
+   "q": "narrador",
+   "t": 0.1,
+   "max": 3,
+   "texto": "Este perro no sabe que salió GTA 6.",
+   "tono": "Soft, matter-of-fact, like opening a sad story."
+  },
+  {
+   "q": "narrador",
+   "t": 3,
+   "max": 6,
+   "texto": "Se llama Chop. Lo atropellaban por tu culpa… y siempre regresaba contigo.",
+   "tono": "Tender, a small guilty smile, pause in the middle."
+  },
+  {
+   "q": "narrador",
+   "t": 9,
+   "max": 3,
+   "texto": "Hasta que un día te fuiste a Vice City.",
+   "tono": "Quieter, regretful."
+  },
+  {
+   "q": "narrador",
+   "t": 12,
+   "max": 4,
+   "texto": "Él no entendió. Y todavía te está esperando.",
+   "tono": "Almost whispering, holding back emotion, long pause between the two sentences."
+  }
+ ],
+ "clips": "TBD"
+}

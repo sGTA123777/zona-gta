@@ -8,12 +8,15 @@ job.json:
   "titulo":  "una línea corta"                  la situación, arriba
   "audio":   "doblaje" | "original"             doblaje = quita las voces y pone las nuestras; original = se oye la escena
   "lineas":  [{"q": "lucia", "t": 0.2, "max": 3.3, "texto": "...", "sub": "(opcional)", "tono": "..."}]   t = segundo del Short terminado
+  "subs":    [[t0, t1, "texto"], ...]           subtítulos propios (si no, salen de cada línea)
+  "musica":  "triste", "vol_musica": 0.5        de motor/musica_lib (opcional);  "solo_voces": true = nada más las voces
   "golpes":  [["boom", 12.3, 0.6]]              sonidos de motor/sfx (opcional)
 Uso: python motor/escena.py <id> [--voz-falsa]   (la voz falsa es para probar el montaje sin gastar cuota)"""
 import os, sys, json, re, base64, subprocess, time, pathlib, requests
 from PIL import Image, ImageDraw, ImageFont
 AQUI = pathlib.Path(__file__).resolve().parent; RAIZ = AQUI.parent; W, H, FPS = 1080, 1920, 30
-VOCES = {"lucia": ("Kore", "#FF8AD0", "A Mexican woman in her late 20s, sharp, theatrical, funny when angry. Real couple argument, natural Mexican Spanish, not an announcer. "),
+VOCES = {"narrador": ("Orus", "#FFFFFF", "A 24-year-old Mexican man quietly telling a friend something that hurt him. Warm, slightly raspy, intimate, close to the mic, restrained sadness, natural pauses. Not an announcer, not dramatic. "),
+         "lucia": ("Kore", "#FF8AD0", "A Mexican woman in her late 20s, sharp, theatrical, funny when angry. Real couple argument, natural Mexican Spanish, not an announcer. "),
          "jason": ("Puck", "#8FD3FF", "A laid-back Mexican man in his late 20s, dry deadpan, caught red-handed by his girlfriend. Natural Mexican Spanish, not an announcer. "),
          "otro": ("Fenrir", "#FFFFFF", "A Mexican man, natural comedic acting, not an announcer. ")}
 
@@ -66,10 +69,14 @@ def letrero(txt, f, tam, color, ancho=960):
 def main(vid, falsa=False):
     job = json.load(open(RAIZ / "jobs" / vid / "job.json", encoding="utf-8")); T = pathlib.Path(f"/tmp/escena_{vid}"); T.mkdir(exist_ok=True)
     OUT = RAIZ / "out"; OUT.mkdir(exist_ok=True); doblaje = job.get("audio", "original") == "doblaje"
+    if job.get("solo_voces"):
+        for i, l in enumerate(job["lineas"]): tts(l, OUT / f"linea{i}.wav"); print(f"línea {i}: {dur(OUT / f'linea{i}.wav'):.2f} s", flush=True)
+        open(OUT / "preparacion.md", "w").write("voces listas\n"); return
     for n, u in job["brutas"].items():
         v = T / f"{n}.mp4"
         if not v.exists(): sh(f'curl -sSfL -o "{v}" "{u}"')
-        sh(f'ffmpeg -v error -y -i "{v}" -vn -ac 2 -ar 48000 {T}/{n}.wav')
+        if sh(f'ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "{v}"').strip(): sh(f'ffmpeg -v error -y -i "{v}" -vn -ac 2 -ar 48000 {T}/{n}.wav')
+        else: sh(f"ffmpeg -v error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t {dur(v)} {T}/{n}.wav")
         if doblaje and not falsa:
             sh(f"python -m demucs --two-stems=vocals -n htdemucs -o {T}/sep {T}/{n}.wav && ffmpeg -v error -y -i {T}/sep/htdemucs/{n}/no_vocals.wav -ar 48000 {T}/{n}.wav")
     # Imagen: el juego casi completo (no se recorta a 9:16) sobre fondo oscuro
@@ -98,7 +105,10 @@ def main(vid, falsa=False):
             info.append(f"- línea {i} ({l['q']}): {d0:.2f} s, cabe {l['max']} s, velocidad x{vel:.2f}" + ("  <- MUY LARGA, acorta el texto" if vel > 1.3 else ""))
             vel = min(vel, 1.3); fin = l["t"] + d0 / vel
             sh(f"ffmpeg -v error -y -i {T}/r{i}.wav -af atempo={vel},loudnorm=I=-15:TP=-2,aresample=48000 {T}/k{i}.wav"); voces.append((T / f"k{i}.wav", l["t"], 1.0))
+        if job.get("subs"): continue
         letrero(l.get("sub") or l["texto"], T / f"s{i}.png", 66, VOCES[l["q"]][1]); poner(T / f"s{i}.png", y0 + alto + 28, l["t"], tot if i == len(job["lineas"]) - 1 else min(max(fin + 0.12, l["t"] + 0.8), tot))   # el remate se queda hasta el final
+    for i, (a, b, s) in enumerate(job.get("subs", [])): letrero(s, T / f"u{i}.png", 66, "white"); poner(T / f"u{i}.png", y0 + alto + 28, a, b)
+    if job.get("musica"): voces.append((AQUI / f"musica_lib/{job['musica']}.mp3", 0, job.get("vol_musica", 0.5)))
     voces += [(AQUI / f"sfx/{s}.mp3", t, v) for s, t, v in job.get("golpes", [])]
     mez = f"[amb]volume={job.get('vol_ambiente', 0.8 if doblaje else 1)}[m0];"
     for i, (f, t, v) in enumerate(voces):
