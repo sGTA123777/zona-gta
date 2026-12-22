@@ -4,6 +4,10 @@ vid = sys.argv[1]; os.environ["ZG_JOB"] = vid
 AQUI = pathlib.Path(__file__).resolve().parent; os.chdir(AQUI)
 job = json.load(open(AQUI.parent / "jobs" / vid / "job.json", encoding="utf-8"))
 OUT = AQUI.parent / "out"; OUT.mkdir(exist_ok=True)
+if job.get("motor") == "escena":   # 22-dic: escenas con diálogo, sin narrador (motor/escena.py)
+    if job.get("audio") == "doblaje":
+        subprocess.run("pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs", shell=True, check=True)
+    sys.exit(subprocess.run([sys.executable, "escena.py", vid]).returncode)
 import re as _re
 def pron(t):  # solo para la voz: se pronuncia en español; subtítulos siguen diciendo "GTA"
     t = _re.sub(r"\bGTA\s*VI\b", "ge te a seis", t)

@@ -9,16 +9,30 @@ Bajar el video: YouTube bloquea las descargas desde GitHub ("confirma que no ere
 gratis, así que Claude baja SOLO el escogido con vidIQ (vidiq_video_upload) y pasa el link en "brutas" del job.
 Uso: python motor/preparar.py
 """
-import os, json, time, datetime as dt, requests
+import os, re, json, time, collections, datetime as dt, requests
 from concurrent.futures import ThreadPoolExecutor
 
 R = json.load(open("jobs/radar.json", encoding="utf-8"))
 KEY = os.environ.get("GEMINI_KEY", "").strip()
 ahora = dt.datetime.utcnow() - dt.timedelta(hours=7)
-CUANTOS = 8
+CUANTOS = 12
+
+# 22-dic: 7 de los 8 candidatos eran trucos de magia, baile o manualidades que solo ponen #gta6. Se quitan antes de gastar Gemini:
+# por título, y por canal (el que mete 3 o más videos en la lista es una fábrica de spam, no un tema de GTA).
+SPAM = re.compile(r"boom clap|gangnam|style trend|choose (the )?correct|which one is|kpop|do you know this feeling|doing it wrong|happened to you|"
+                  r"paper|puzzle|lipstick|#art\b|craft|magic|drama lucu|challenge! a or b|love lives in", re.I)
+def limpiar(vs, todos):
+    veces = collections.Counter(v["canal"] for v in todos); out, canales = [], set()
+    for v in vs:
+        if SPAM.search(v["titulo"]) or SPAM.search(v["canal"]) or veces[v["canal"]] >= 3 or v["canal"] in canales: continue
+        canales.add(v["canal"]); out.append(v)
+    return out
 
 vistos, cands = set(), []
-for v in R.get("hoy", []) + R.get("ayer", []):
+_todos = list({v["id"]: v for k in ("hoy", "ayer", "semana", "outliers") for v in R.get(k, [])}.values())
+_dia = limpiar(sorted(R.get("hoy", []) + R.get("ayer", []), key=lambda v: -(v["vph"] or 0)), _todos)[:6]
+_sem = limpiar(sorted([v for v in R.get("semana", []) + R.get("outliers", []) if (v["vistas"] or 0) >= 1_000_000], key=lambda v: -v["vistas"]), _todos)
+for v in _dia + _sem:   # 6 de hoy/ayer + los de 1M+ de la semana (idea ya probada)
     if v["id"] not in vistos:
         vistos.add(v["id"]); cands.append(v)
 cands = cands[:CUANTOS]
@@ -29,6 +43,9 @@ Responde SOLO un objeto JSON:
  "momento_fuerte": "m:ss-m:ss", "emocion": "morbo|curiosidad|ternura|risa|nostalgia|polemica|asombro|reto",
  "fuerza_1a5": n, "calidad": "nítido 1080p / borroso / grabado de pantalla", "marca_agua": "sí/no y dónde",
  "idea_es": "cómo lo haríamos en español en 15-18 s, con un gancho que AFIRMA algo fuerte (nunca pregunta)",
+ "motor": "chiste|sorpresa|emoción|comparación|historia|dato", "situacion": "la situación en máx 8 palabras, como la contaría un amigo",
+ "se_entiende_sin_sonido": true|false, "oscuro": true|false,
+ "escena_para_doblar": "m:ss-m:ss y quién habla, si hay 2 personajes con cara visible y gestos claros a los que se les pueda inventar un diálogo; si no, vacío",
  "problema": "lo que lo haría mal tema (no es GTA 6, aburrido, noticia fría, lista, borroso...) o vacío"}"""
 
 
@@ -60,7 +77,7 @@ def puntos(a):
     v, g = a
     try: f = int(g.get("fuerza_1a5") or 0)
     except Exception: f = 0
-    return (g.get("es_gta6") is True, f, v.get("vph") or 0)
+    return (g.get("es_gta6") is True, g.get("motor") != "dato", not g.get("oscuro"), f, v.get("vph") or 0)
 
 
 A.sort(key=puntos, reverse=True)
@@ -95,21 +112,22 @@ WEB = llamar([{"text": f"Hoy es {ahora:%d-%m-%Y %H:%M} (hora de México). Busca 
              ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"], buscar=True, js=False).strip()
 try:
     H = json.load(open("jobs/historial.json", encoding="utf-8"))
-    H = H if isinstance(H, list) else H.get("videos", [])
-    hechos = "; ".join(str(h.get("tema") or h.get("titulo") or "") for h in H[-20:])
+    H = H if isinstance(H, list) else H.get("shorts", []) + H.get("publicados", [])   # 22-dic: decía "videos" y salía vacío: Gemini nunca supo qué ya se hizo
+    hechos = "; ".join(str(h.get("tema") or h.get("titulo") or "") for h in H if isinstance(h, dict) and h.get("yt"))
 except Exception:
     hechos = ""
 fichas = "\n".join(f"[{i}] {v['titulo']} | {n(v['vistas'])} vistas, {n(v['vph'])}/h, hace {float(v['horas'] or 0):.0f} h | "
                    f"https://youtube.com/shorts/{v['id']} | {json.dumps(g, ensure_ascii=False)}" for i, (v, g) in enumerate(A, 1))
-REGLAS = """Canal ZONA GTA: Shorts de GTA 6 en español para México, voz de un compa (no locutor). Pulines rechaza los temas ABURRIDOS: manda lo que
-entretiene (risa, sorpresa, emoción, polémica que se comenta) y lo más reciente. Prueba final: ¿un chavo de 13 años se lo mandaría a un amigo?
-Pegan: "elige el correcto" (A o B), juego vs vida real, Jason/Lucia haciendo algo absurdo o despiadado, física/comparación con otro juego,
-rankings de momentos, memes viejos y nostalgia de GTA 5, venganza o historia corta de Lucia, "NUNCA hagas esto en GTA 6".
-No: eventos random sin chiste, mods o GTA V vendidos como GTA 6, escenas sin chiste (motel, misiones), noticias/precio/fecha, animales sueltos,
-edits ajenos sin aporte. Rechazados: tigre de Santa Julia, Lucia en el motel.
-Guion: 35-55 palabras (15-18 s), 1a frase AFIRMA algo fuerte (nunca pregunta, lista ni noticia), frases cortas como habla la gente,
-sin "¿Sabías que…?", "nadie habla de esto", "brutal", moralejas ni comparaciones a la fuerza. Si el chiste ya está en el audio del
-juego, que se oiga (sin voz encima, subtítulo en español) y la voz solo da contexto. Si no necesita voz, dilo. Nunca termina a media frase."""
+REGLAS = """Canal ZONA GTA: Shorts de GTA 6 en español para México. Estudio propio (57 virales de 1M+ contra 43 nuestros):
+los virales son una SITUACIÓN con diálogo o reacción que se entiende sin sonido y con buena luz; solo 11 % lleva narrador y ninguno es "un dato".
+Los nuestros que son "un dato" sacan 1,387 vistas de mediana; los demás, 6,571. Los oscuros 1,547; los claros 6,309.
+Formatos, del que más queremos al que menos:
+1) doblaje: escena de GTA 6 con 2 personajes y un diálogo mexicano inventado sobre algo que le pasa a todos (pareja, mamá, jefe, compa que no paga).
+   2-5 líneas cortas, el remate es la ÚLTIMA y la más corta. 2) escena real con su audio y subtítulo en español, sin narrador.
+3) comparación visual sin voz (lo mismo en cada GTA / vida real). 4) emoción o nostalgia narrada (Trevor: 84 mil vistas), máximo una por semana.
+No: datos, easter eggs explicados, noticias, precio, fecha, listas, escenas oscuras, mods o GTA V vendidos como GTA 6. Rechazados: tigre de Santa Julia,
+Lucia en el motel. Sin "chavas/morras", "brutal", moralejas, voces de personas reales. Dura 8-18 s.
+Prueba final: ¿alguien etiquetaría a una persona concreta ("este eres tú")? Si no, no sirve."""
 JUR = llamar([{"text": REGLAS + f"""
 
 Ya hicimos estos temas (no repetir): {hechos}
@@ -123,8 +141,8 @@ LO QUE EXPLOTA EN LA WEB (búsqueda de hoy):
 Califica los candidatos del radar y de la web del 1 al 5 en: reciente, ya_exploto, entretiene, se_puede (hay clip nítido de GTA 6 real).
 Responde SOLO JSON:
 {{"ranking": [{{"cand": "[n] o web: <qué>", "reciente": n, "ya_exploto": n, "entretiene": n, "se_puede": n, "total": n, "por_que": "1 frase"}}] (los 5 mejores, de mayor a menor),
- "propuestas": [{{"cand": "...", "formato": "momento meme / narrado / elige el correcto / ...", "titulo": "chiste u opinión, 3-6 palabras + 1 emoji",
-   "guion": "texto completo para la voz, o vacío si va sin voz", "texto_pantalla": "si va sin voz", "tomas": ["m:ss-m:ss qué se ve y para qué (gancho/remate)"],
+ "propuestas": [{{"cand": "...", "formato": "doblaje / escena real / comparación / nostalgia", "titulo": "chiste u opinión, 3-6 palabras + 1 emoji",
+   "guion": "el diálogo, LUCIA: ... / JASON: ..., o vacío si va sin voz", "texto_pantalla": "si va sin voz", "tomas": ["m:ss-m:ss qué se ve y para qué (gancho/remate)"],
    "original": "link del viral en que se basa"}}] (para los 2 primeros),
  "aviso": "si el mejor saca menos de 14/20, dilo claro; si no, vacío"}}"""}],
              ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"])
@@ -150,6 +168,8 @@ if J:
                f"- Guion: {pr.get('guion') or '(sin voz) ' + str(pr.get('texto_pantalla') or '')}",
                f"- Tomas: {' · '.join(pr.get('tomas') or [])}", f"- Original: {pr.get('original')}"]
     md.append("")
+else:
+    md += ["AVISO: Gemini no dio veredicto en esta corrida (cuota o error). Escoge tú con las fichas de abajo.", ""]
 if WEB:
     md += ["## Lo que explota en la web (Gemini con Google, hoy)", WEB[:1800], ""]
 for i, (v, g) in enumerate(A, 1):
@@ -158,6 +178,8 @@ for i, (v, g) in enumerate(A, 1):
            f"- GTA 6: {g.get('es_gta6', '?')} · fuerza {g.get('fuerza_1a5', '?')}/5 · {g.get('emocion', '?')} · momento fuerte {g.get('momento_fuerte', '?')} · {g.get('calidad', '?')}",
            f"- Qué pasa: {g.get('que_pasa', '(Gemini no lo analizó)')}",
            f"- Se oye: {g.get('dice', '?')} · marca de agua: {g.get('marca_agua', '?')}",
+           f"- Motor: {g.get('motor', '?')} · situación: {g.get('situacion', '?')} · sin sonido: {g.get('se_entiende_sin_sonido', '?')} · oscuro: {g.get('oscuro', '?')}",
+           f"- Escena para doblar: {g.get('escena_para_doblar') or '-'}",
            f"- Idea: {g.get('idea_es', '?')}",
            f"- Problema: {g.get('problema') or '-'}",
            f"- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): {DESC}/{v['id']}.mp4", ""]

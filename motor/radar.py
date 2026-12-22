@@ -142,7 +142,7 @@ def tendencias(H):
     # 11-dic: datos en JSON para motor/preparar.py (deja los mejores temas con sus clips ya bajados)
     corto = lambda v: {k: v.get(k) for k in ("id", "titulo", "canal", "vistas", "vph", "horas", "lang", "subs", "outlier", "dur")}
     json.dump({"hora": hora_mx, "hoy": [corto(v) for v in hoy], "ayer": [corto(v) for v in d2], "es": [corto(v) for v in es],
-               "outliers": [corto(v) for v in out]}, open("jobs/radar.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, default=str)
+               "outliers": [corto(v) for v in out], "semana": [corto(v) for v in sem]}, open("jobs/radar.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, default=str)
 
 
 def canal(H):

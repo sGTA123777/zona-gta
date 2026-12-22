@@ -23,7 +23,7 @@ def fin(msg=None):
     open(OUT / "preparacion.md", "w", encoding="utf-8").write("\n".join(md) + "\n"); print("\n".join(md), flush=True)
     if msg: raise SystemExit(msg)
 
-if not any(k in job for k in ("brutas", "tomas", "gancho", "voz")):
+if job.get("motor") == "escena" or not any(k in job for k in ("brutas", "tomas", "gancho", "voz")):
     print("job sin campos nuevos: nada que preparar"); sys.exit(0)
 
 # 1) Fuentes brutas, todas en paralelo y con varios métodos

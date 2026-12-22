@@ -1,0 +1,13 @@
+{"id": "78a", "slug": "le_conteste_ok", "motor": "escena", "formato": "doblaje mexicano",
+ "titulo": "le contesté “ok”", "audio": "doblaje",
+ "texto": "Te mandé un audio de ocho minutos, ¿y me pusiste ok? / Es que… estaba dormido. / ¡Estabas en línea, Jason! ¡En línea! / ¿Sabes qué? Haz lo que quieras. / …Ok.",
+ "brutas": {"v1": "https://github.com/sGTA123777/zona-gta/releases/download/fu-74a/roast.mp4"},
+ "recorte": {"v1": [0, 496, 1080, 930]},
+ "cortes": [["v1", 2.5, 6.0], ["v1", 8.4, 10.2], ["v1", 10.4, 14.4], ["v1", 16.4, 19.2], ["v1", 21.3, 22.9]],
+ "lineas": [
+  {"q": "lucia", "t": 0.1, "max": 3.4, "texto": "Te mandé un audio de ocho minutos… ¿¡y me pusiste ok!?", "sub": "Te mandé un audio de 8 minutos… ¿¡y me pusiste “ok”!?", "tono": "Starts controlled, explodes on the last words, fast."},
+  {"q": "jason", "t": 3.6, "max": 1.7, "texto": "Es que… estaba dormido.", "tono": "Nervous, guilty, low voice."},
+  {"q": "lucia", "t": 5.4, "max": 3.7, "texto": "¡Estabas en línea, Jason! ¡En línea!", "tono": "Outraged, over-dramatic, as if it were a crime."},
+  {"q": "lucia", "t": 9.35, "max": 2.7, "texto": "¿Sabes qué? Haz lo que quieras.", "tono": "Suddenly cold and dangerous calm."},
+  {"q": "jason", "t": 12.55, "max": 0.9, "texto": "Ok.", "sub": "ok.", "tono": "Totally flat, deadpan, short."}],
+ "clips": "Bumzy"}
