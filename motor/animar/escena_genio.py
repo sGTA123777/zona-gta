@@ -39,8 +39,10 @@ def reloj(f, c, r, h, m, u, seg=None):
     cv2.circle(f, (x, y - r - 34), 26, (30, 70, 120), 14, L); cv2.circle(f, (x, y - r - 34), 26, (90, 180, 235), 8, L)
     for q, co in ((r + 18, (22, 14, 16)), (r + 13, (52, 118, 182)), (r + 4, (110, 200, 250)), (r - 6, (40, 90, 140)), (r - 12, (214, 232, 242))): cv2.circle(f, (x, y), int(q), co, -1, L)
     for i in range(60): a = math.radians(i * 6); q = r - 22; w = 20 if i % 5 == 0 else 8; cv2.line(f, (int(x + math.sin(a) * q), int(y - math.cos(a) * q)), (int(x + math.sin(a) * (q - w)), int(y - math.cos(a) * (q - w))), (40, 26, 26), 7 if i % 5 == 0 else 2, L)
+    f8 = np.clip(f, 0, 255).astype(np.uint8)
     for i in range(1, 13):
-        a = math.radians(i * 30); q = r - 66; e = r / 190; (w, hh), _ = cv2.getTextSize(str(i), cv2.FONT_HERSHEY_DUPLEX, e, 3); cv2.putText(f, str(i), (int(x + math.sin(a) * q - w / 2), int(y - math.cos(a) * q + hh / 2)), cv2.FONT_HERSHEY_DUPLEX, e, (40, 26, 26), max(2, int(r / 60)), L)
+        a = math.radians(i * 30); q = r - 66; e = r / 190; (w, hh), _ = cv2.getTextSize(str(i), cv2.FONT_HERSHEY_DUPLEX, e, 3); cv2.putText(f8, str(i), (int(x + math.sin(a) * q - w / 2), int(y - math.cos(a) * q + hh / 2)), cv2.FONT_HERSHEY_DUPLEX, e, (40, 26, 26), max(2, int(r / 60)), L)
+    f[:] = f8
     for a, q, w in ((math.radians((h % 12 + m / 60) * 30), .46, 14), (math.radians(m * 6), .70, 9)): cv2.line(f, (x, y), (int(x + math.sin(a) * r * q), int(y - math.cos(a) * r * q)), (34, 20, 22), max(4, int(w * r / 230)), L)
     if seg is not None: a = math.radians(seg * 6); cv2.line(f, (int(x - math.sin(a) * r * .16), int(y + math.cos(a) * r * .16)), (int(x + math.sin(a) * r * .76), int(y - math.cos(a) * r * .76)), (52, 48, 210), 4, L)
     cv2.circle(f, (x, y), int(r * .055), (34, 20, 22), -1, L); return f
@@ -94,7 +96,7 @@ def despierta():
     def cuadro(u, t, D):
         f = np.full((H, W, 3), (70, 62, 60), np.float32); pegar(f, fijo, 0); k = ss(u, .02, .12); s = ss(u, .30, .42)
         p.pose(yaw=6 - 14 * s, tr=(16 * (1 - k), 0, 0), cab=(22 * (1 - k) - 3 * s, 0, K(u, (0, -18), (.14, 26), (.28, -30), (.42, -16))), ojos=(K(u, (.1, .9), (.28, -.9), (.42, -.4)), .1), cejas=.3 + .8 * s, boca=.15 + .5 * s, parp=1. if u < .04 else parpadea(t, 2.3), mi=(-.30, -.30 - .1 * s, 1.0 + .22 * s), md=(.30, -.30 - .1 * s, 1.0 + .22 * s), ci=(-.8, .3, -.5), cd=(.8, .3, -.5), puno=(.12, .12), pi=(-.12, -.1, p.J["foot_l.head"].z))
-        pegar(f, ren(p.n), 5); f *= np.float32((.88, .95, 1.0)); f = cam2d(f, 1.03 + .06 * u, g=1.5 * math.sin(t)); vineta(f, .48); f = reloj(f, (255, 420), 170, 11, 30 + 1.5 * u, (u - .20) * 7, t * 6 % 60); return letra(f, "CHOCAN EN 10 MIN", 130, 104, RO, (u - .62) * 8)
+        pegar(f, ren(p.n), 5); f *= np.float32((.88, .95, 1.0)); f = cam2d(f, 1.03 + .06 * u, g=1.5 * math.sin(t)); vineta(f, .48); f = reloj(f, (255, 500), 170, 11, 30 + 1.5 * u, (u - .20) * 7, t * 6 % 60); return letra(f, "CHOCAN EN 10 MIN", 130, 104, RO, (u - .62) * 8)
     return cuadro
 def puente(modo):
     n = nodo(); g = nodo(); T = Telegrafo(g, True); tablas(n, -2.6, 2.6, -2.2, 1.3); B, Md = tono("f4efe2", "c8cbd8", "7f86a4"), tono(*MAD); from barco_real import caja
@@ -187,7 +189,7 @@ def bote(modo):
     der = modo not in ("izq",); n = set_botes(); s = bpy.context.scene; LX, LY, LZ = 1.52, 1.15, .28; L = nodo((LX, LY, LZ)); lancha(L); limpia(); p = genio(); cel((50, 0, -35)); cerca = modo in ("cuenta", "salvo")
     AS_ = [(-.33, .98, 0), (.33, 1.12, 3), (-.31, 1.95, 4), (.31, 2.1, 6), (0, 2.75, 5)]; G = []
     for x, y, k in (AS_ if modo not in ("fin", "vacios") else AS_[1:] if modo == "fin" else AS_[2:]): e = extra(k, chaleco=True); e.off = (x, y); G.append(e)
-    of = marinero(0) if modo in ("izq", "der", "llena") else None; dama = extra(2, chaleco=True) if modo in ("izq", "llena") else None; fan = [extra(k, chaleco=False, det=0) for k in ((2, 1, 4, 3) if modo in ("vacios", "llenos") else ())]; C2 = [cuerda(.016), cuerda(.016)]
+    of = marinero(0) if modo in ("izq", "der", "llena") else None; dama = extra(2, chaleco=True) if modo in ("izq", "llena") else None; fan = [extra(k, chaleco=False, det=0) for k in ((2, 4, 1, 3) if modo in ("vacios", "llenos") else ())]; C2 = [cuerda(.016), cuerda(.016)]
     v = dict(izq=((.05, -4.9, 1.75), (.20, 0, 1.14), 31), der=((.05, -4.9, 1.75), (.20, 0, 1.14), 31), primero=((.35, -4.6, 2.1), (.85, .3, .95), 34), salvo=((1.0, -2.6, 1.55), (1.45, .4, .95), 40), cuenta=((1.0, -2.6, 1.55), (1.45, .4, .95), 40), vacios=((.55, -4.2, 2.6), (1.15, .5, .75), 36), llenos=((.55, -4.2, 2.6), (1.15, .5, .75), 36), baja=((.15, -4.8, 1.75), (.45, 0, 1.14), 33), llena=((.15, -4.8, 1.75), (.40, 0, 1.14), 33), fin=((.55, -3.9, 2.7), (1.30, .6, .70), 38))[modo]
     camara(s, *v, -2); hz = horizonte(); fijo = ren(n); base = mar(noche(hz, 4), hz, MA, MB); zt = p.J["foot_l.head"].z
     vigila({"genio": p, **{f"pasajero{i}": e for i, e in enumerate(G)}, **({"oficial": of} if of else {}), **({"dama": dama} if dama else {})}, {"cubierta": n, "bote": L}, {("dama", "oficial"): .03, ("dama", "genio"): .03})
@@ -205,7 +207,7 @@ def bote(modo):
             vis += [p.n, of.n]
         elif modo in ("primero", "llenos"):
             p.n.location = (0, 90, 0)
-            if modo == "llenos": [sienta(e, LX + x, y, dz, t, i + 6, cejas=.3) for i, (e, (x, y)) in enumerate(zip(fan, ((-.36, .28), (.36, .30), (-.23, -.34), (.23, -.32))))]; vis += [e.n for e in fan]
+            if modo == "llenos": [sienta(e, LX + x, y, dz, t, i + 6, cejas=.3) for i, (e, (x, y)) in enumerate(zip(fan, ((-.36, .28), (.36, .30), (-.23, -.24), (.23, -.22))))]; vis += [e.n for e in fan]
         elif modo == "salvo": q = ss(u, .30, .5); sienta(p, HX, HY, dz, t, cejas=.35 - .1 * q, boca=.2 + .35 * q, cab=(-10 * q, 0, -14), ojos=(0, .3 * q), mi=tuple(V((-.15, -.36, .73)) * (1 - q) + V((-.34, -.20, 1.37 + .03 * w)) * q), md=tuple(V((.15, -.36, .73)) * (1 - q) + V((.34, -.20, 1.37 - .03 * w)) * q), di=((0, -.1, 1), (1, 0, 0)) if q > .5 else None, dd=((0, -.1, 1), (-1, 0, 0)) if q > .5 else None, ci=(-1, .1, -.2), cd=(1, .1, -.2), puno=(.75, .75), expr={"mouth-corner-puller": .6 * q} if "mouth-corner-puller" in p.nx else None); vis += [p.n]
         elif modo == "cuenta": q = ss(u, .15, .5); sienta(p, HX, HY, dz, t, cejas=.1 + .5 * q, boca=.04, cab=(6 * q, 0, K(u, (0, -14), (.3, -30), (.6, 24), (1, 6))), ojos=(K(u, (0, 0), (.3, -.9), (.6, .9), (1, 0)), 0)); vis += [p.n]
         elif modo == "vacios": p.n.location = (0, 90, 0); sienta(p, HX, HY, dz, t, cejas=.9, boca=.08, cab=(10, 0, 30)); vis += [p.n]
@@ -225,7 +227,7 @@ def bote(modo):
         pegar(f, fijo, 0); pegar(f, ren(*vis), 4)
         if modo == "llenos": pass
         if modo in ("vacios", "fin"):   # asientos vacíos: siluetas de luz
-            FA = [(-.40, .98), (.40, 1.02), (-.25, -.42), (.25, -.40)] if modo == "vacios" else [(HX - LX, HY - .0)]; Q = fan if modo == "vacios" else [p]
+            FA = [(-.40, .98), (.40, 1.02), (-.27, -.24), (.27, -.22)] if modo == "vacios" else [(HX - LX, HY - .0)]; Q = fan if modo == "vacios" else [p]
             for i, (e, (x, y)) in enumerate(zip(Q, FA)): sienta(e, LX + x, y, dz, t, i, cejas=0, boca=0)
             q0 = ren(*vis); q = ren(*vis, *[e.n for e in Q]); q[..., 3] = cv2.blur((np.abs(q[..., :3].astype(int) - q0[..., :3]).max(-1) > 6).astype(np.uint8) * 255, (3, 3)); lu = cv2.cvtColor(q[..., :3], cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None] / 255.; al = q[..., 3:].astype(np.float32) / 255. * ss(u, .16, .42) * (.62 + .12 * math.sin(t * 5)); co = np.float32((255, 214, 130)) if modo == "vacios" else np.float32((110, 200, 255)); bo = cv2.resize(cv2.GaussianBlur(cv2.resize(q[..., 3], (W // 4, H // 4)), (0, 0), 7), (W, H)).astype(np.float32)[..., None] / 255.; f += bo * co * .28 * ss(u, .16, .42); f = f * (1 - al) + (co * (.45 + .75 * lu)) * al
         if modo != "izq": f = f[:, ::-1].copy()
