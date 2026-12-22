@@ -50,3 +50,5 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - **Movimiento real:** `motor/animar/movreal.py` + `humano_datos/movs.npz` (CMU Mocap, mocap.cs.cmu.edu, gratis y comercial; no se revenden las grabaciones). `MR.aplica(persona, "correr1", t)`; `MR.vel()` da la velocidad para que no patinen los pies. Usado en multitud, panaderos y llegada al sitio del bote.
 - Herramientas: Jules y Mixamo descartados; Quaternius (CC0) y Kimodo (en Kaggle) quedan como opción para nadar o empujar.
 - **Nada se publica sin el "sí" de Pulines.**
+- **v3 terminada** (release `zh-joughin1`, corrida 50996716771, 1:02). Entregada a Pulines la madrugada del 22-dic; ESPERA SU "SÍ". Falta que cree el canal Zona Historia y lo conecte. Gemini 82/100 "listo" (modelo ligero; el bueno sin cuota).
+- Después: logo de Zona Historia y video 2 (Violet Jessop) con las mismas reglas de ritmo.
