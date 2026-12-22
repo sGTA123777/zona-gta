@@ -64,3 +64,9 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
   - Tendencia de 5 días: "Can the smartest man alive survive the Titanic?" 16.4M con 30k subs; no se encontró versión en español.
   - Torturas, Roma, Pompeya, inventores y maratón 1904 en español: casi nada. Violet Jessop: sin demanda medida, en pausa.
   - Dinero: desde 1-feb-2027 YouTube pide 20M de vistas de Shorts en 90 días u 8,000 h (antes 10M / 4,000 h) y mantener 10M/90 días para cobrar Shorts. Shorts México ~0.04 USD por mil, EE. UU. ~0.33.
+
+## 22-dic 4:30 am: estado para quien siga
+- **Panadero programado** (hoy 6:00 pm Hermosillo) con título nuevo "¿Sobrevivió al Titanic por estar BORRACHO? 🤯🚢", post `6b2a53e20ae31c9840a05235` (el 6b2a5074... se borró). NO reprogramar.
+- **Video 2 EN PAUSA** hasta que Pulines diga: "¿El hombre más listo del mundo sobreviviría al Titanic?". Luego: huérfanos, montaña por su esposa, dos bombas atómicas, el mexicano del Titanic (era de Hermosillo).
+- **Aspecto 3D nuevo** y telégrafo hecho en 3D Builds: ver el final de `jobs/zona_historia.md` en agente/bolts. Pulines quiere objetos bien construidos con piezas que se mueven, como los ejemplos de claude.com/es/resources/articles/claude-3d-builds.
+- **Estudio de videos:** Pulines pidió verlos NUNCA con vidIQ. Se usa Gemini con el enlace de YouTube, cuadro por cuadro y con audio (`canales.py`, resultado en el release `estudio-lupa`).
