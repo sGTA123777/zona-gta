@@ -43,14 +43,25 @@ def tts(l, f):
     b = {"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": re.sub(r"\bGTA\b", "ge te a", l["texto"]),
          "annotations": [{"type": "speech_metadata", "style": estilo + l.get("tono", "")}]}]}], "response_format": {"type": "audio"},
          "generation_config": {"speech_config": [{"voice": l.get("voz", voz)}]}}
-    for i in range(4):
-        r = requests.post("https://generativelanguage.googleapis.com/v1beta/interactions", json=b, headers={"x-goog-api-key": os.environ["GEMINI_KEY"].strip()}, timeout=300)
-        if r.ok and (d := dato_audio(r.json())):
-            open("/tmp/l.bin", "wb").write(base64.b64decode(d))
-            try: sh(f"ffmpeg -v error -y -i /tmp/l.bin -ac 1 -ar 48000 {f}")
-            except SystemExit: sh(f"ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/l.bin -ar 48000 {f}")
-            return
-        print("voz", i, r.status_code, r.text[:160], flush=True); time.sleep(25)
+    def guarda(d):
+        open("/tmp/l.bin", "wb").write(base64.b64decode(d))
+        try: sh(f"ffmpeg -v error -y -i /tmp/l.bin -ac 1 -ar 48000 {f}")
+        except SystemExit: sh(f"ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/l.bin -ar 48000 {f}")
+    H = {"x-goog-api-key": os.environ["GEMINI_KEY"].strip()}; G = "https://generativelanguage.googleapis.com/v1beta/"
+    for i in range(3):
+        r = requests.post(G + "interactions", json=b, headers=H, timeout=300)
+        if r.ok and (d := dato_audio(r.json())): return guarda(d)
+        print("voz", i, r.status_code, r.text[:120], flush=True)
+        if "per day" in r.text: break   # cuota del día: esperar no sirve, se cambia de modelo
+        time.sleep(25)
+    # 22-dic: la voz gratis da 10 peticiones al día por modelo; los demás modelos de voz tienen su propia cuota y la misma voz
+    ms = [m["name"].split("/")[1] for m in requests.get(G + "models?pageSize=1000", headers=H, timeout=60).json().get("models", []) if "tts" in m["name"] and "3.8-flash-tts" not in m["name"]]
+    print("otros modelos de voz:", ms, flush=True)
+    for m in sorted(ms, reverse=True):
+        r = requests.post(G + f"models/{m}:generateContent", headers=H, timeout=300, json={"contents": [{"parts": [{"text": f"Voice direction: {estilo}{l.get('tono', '')}\nSay exactly this in Mexican Spanish: {l['texto']}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": l.get("voz", voz)}}}}})
+        if r.ok and (d := dato_audio(r.json())): print("voz con", m, flush=True); return guarda(d)
+        print("voz", m, r.status_code, r.text[:120].replace("\n", " "), flush=True)
     raise SystemExit("No se pudo generar la voz de: " + l["texto"])
 
 
