@@ -29,3 +29,7 @@ Gemini vio con las mismas preguntas 57 Shorts con 1M+ vistas (búsquedas de GTA 
 - Digital Trends, 2-oct-2026: los canales que sobre todo re-suben videos ajenos tienen "noticeably less reach" en Shorts. Una voz que solo describe lo que se ve NO cuenta como cambio. https://digitaltrends.com/phones/youtube-cracks-down-on-reposted-shorts-with-a-new-recommendation-update/
 - Para ganar dinero: hoy 1,000 subs + 10M de vistas de Shorts en 90 días; desde el 1-feb-2027 serían 20M para canales nuevos (Metricool, fuente secundaria). https://metricool.com/youtube-partner-program-2027-changes/
 - Caricaturas de GTA que pegaron en canales chicos: 5.8M (GTAUnlisted, 3,540 subs), 4.9M (Sumario Animation, 6,300 subs), 3.7M (RID, 400 mil subs). También hay flojas: CP Animations, 280 mil con 1.98M subs.
+
+## Probabilidad por formato (22-dic, 34 radares desde el 28-nov, 836 Shorts de canales con menos de 100 mil subs)
+Rehacer: motor/formatos_prob.py. "Llega a 1M": nostalgia GTA 5 80 % (15 videos), caricatura 62 % (8), risa/actores 48 % (33), ranking 43 % (14), **elige/adivina 38 % (45, 16 canales, máximo 67.9M)**, baile 37 %, física 18 % (102), NPC 13 % (61), **secreto/easter egg/dato 4 % (48)**: lo que más hacíamos.
+Ojo: el radar solo guarda los más vistos, así que los porcentajes reales son mucho más bajos; sirven para comparar formatos, no como promesa. Casi todos los "elige" usan a Jason y Lucia; el nuestro usa personajes propios y puede jalar menos.

@@ -1,0 +1,124 @@
+{
+ "id": "81a",
+ "slug": "elige_carro",
+ "motor": "caricatura",
+ "episodio": "ep_elige.js",
+ "duracion": 6.0,
+ "formato": "elige el correcto (dibujo propio)",
+ "texto": "(sin voz) Dos dibujos iguales, cambia el color del carro. Una lupa enseña el dibujo de abajo por partes y roza la punta del cofre cerca del segundo 4. La respuesta no se da a propósito.",
+ "lineas": [],
+ "musica": "hype",
+ "vol_musica": 0.5,
+ "golpes": [
+  [
+   "pop",
+   0.02,
+   0.5
+  ],
+  [
+   "swoosh",
+   1.5,
+   0.35
+  ],
+  [
+   "swoosh",
+   3.0,
+   0.35
+  ],
+  [
+   "whoosh",
+   3.95,
+   0.8
+  ],
+  [
+   "swoosh",
+   5.0,
+   0.35
+  ]
+ ],
+ "tiempos": {
+  "col1": "#f0413e",
+  "col2": "#2f7df0",
+  "boton1": "#f0413e",
+  "boton2": "#2f7df0",
+  "correcto": 2,
+  "radio": 112,
+  "ruta": [
+   [
+    0,
+    190,
+    290
+   ],
+   [
+    0.7,
+    180,
+    430
+   ],
+   [
+    1.4,
+    130,
+    730
+   ],
+   [
+    1.7,
+    150,
+    640
+   ],
+   [
+    2.4,
+    410,
+    300
+   ],
+   [
+    2.9,
+    560,
+    322
+   ],
+   [
+    3.3,
+    740,
+    250
+   ],
+   [
+    3.75,
+    960,
+    300
+   ],
+   [
+    3.95,
+    1075,
+    540
+   ],
+   [
+    4.12,
+    1085,
+    760
+   ],
+   [
+    4.35,
+    900,
+    905
+   ],
+   [
+    4.8,
+    420,
+    910
+   ],
+   [
+    5.15,
+    90,
+    840
+   ],
+   [
+    5.6,
+    150,
+    560
+   ],
+   [
+    6.0,
+    190,
+    290
+   ]
+  ]
+ }
+}

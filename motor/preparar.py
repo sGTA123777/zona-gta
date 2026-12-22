@@ -19,8 +19,8 @@ CUANTOS = 12
 
 # 22-dic: 7 de los 8 candidatos eran trucos de magia, baile o manualidades que solo ponen #gta6. Se quitan antes de gastar Gemini:
 # por título, y por canal (el que mete 3 o más videos en la lista es una fábrica de spam, no un tema de GTA).
-SPAM = re.compile(r"boom clap|gangnam|style trend|choose (the )?correct|which one is|kpop|do you know this feeling|doing it wrong|happened to you|"
-                  r"paper|puzzle|lipstick|#art\b|craft|magic|drama lucu|challenge! a or b|love lives in", re.I)
+SPAM = re.compile(r"boom clap|gangnam|style trend|kpop|do you know this feeling|doing it wrong|happened to you|"
+                  r"lipstick|#art\b|craft|magic|drama lucu|challenge! a or b|love lives in", re.I)
 def limpiar(vs, todos):
     veces = collections.Counter(v["canal"] for v in todos); out, canales = [], set()
     for v in vs:
@@ -124,6 +124,7 @@ Los nuestros que son "un dato" sacan 1,387 vistas de mediana; los demás, 6,571.
 Formatos, del que más queremos al que menos:
 1) doblaje: escena de GTA 6 con 2 personajes y un diálogo mexicano inventado sobre algo que le pasa a todos (pareja, mamá, jefe, compa que no paga).
    2-5 líneas cortas, el remate es la ÚLTIMA y la más corta. 2) escena real con su audio y subtítulo en español, sin narrador.
+0) "elige el correcto" con dibujo propio, 6 s, sin dar la respuesta (38 % de los de canales chicos llega a 1M).
 3) comparación visual sin voz (lo mismo en cada GTA / vida real). 4) emoción o nostalgia narrada (Trevor: 84 mil vistas), máximo una por semana.
 No: datos, easter eggs explicados, noticias, precio, fecha, listas, escenas oscuras, mods o GTA V vendidos como GTA 6. Rechazados: tigre de Santa Julia,
 Lucia en el motel. Sin "chavas/morras", "brutal", moralejas, voces de personas reales. Dura 8-18 s.

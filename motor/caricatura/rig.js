@@ -58,10 +58,10 @@ function cabeza(p,k){
   con(()=>{c.scale(p.dir,1);c.textAlign='center';c.font='34px Pop';caja(-104,-352,208,56,16,'#39e07a',7);c.fillStyle=INK;c.fillText('JUGADOR',0,-312);forma(()=>{c.moveTo(-18,-294);c.lineTo(18,-294);c.lineTo(0,-270);c.closePath()},'#39e07a',7)})}}
 function llanta(x,y,r,g){con(()=>{c.translate(x,y);c.rotate(g);elip(0,0,r,r,'#2a2333');elip(0,0,r*.55,r*.55,'#e9e4ee',7);for(let i=0;i<5;i++){c.rotate(Math.PI*2/5);forma(()=>{c.moveTo(0,0);c.lineTo(0,-r*.45)},null,7)}})}
 function carro(x,y,s,g,o={}){con(()=>{c.translate(x,y);c.scale(s,s);c.rotate(o.rot||0);
- forma(()=>{c.moveTo(-150,-205);c.lineTo(-95,-318);c.quadraticCurveTo(-88,-332,-66,-332);c.lineTo(96,-332);c.quadraticCurveTo(118,-332,130,-314);c.lineTo(196,-205);c.closePath()},'#ff5b7f');
+ forma(()=>{c.moveTo(-150,-205);c.lineTo(-95,-318);c.quadraticCurveTo(-88,-332,-66,-332);c.lineTo(96,-332);c.quadraticCurveTo(118,-332,130,-314);c.lineTo(196,-205);c.closePath()},(o.col||'#ff5b7f'));
  forma(()=>{c.moveTo(-118,-208);c.lineTo(-76,-298);c.lineTo(4,-298);c.lineTo(4,-208);c.closePath()},'#bfeaf7',7);forma(()=>{c.moveTo(24,-208);c.lineTo(24,-298);c.lineTo(94,-298);c.lineTo(152,-208);c.closePath()},'#bfeaf7',7);
  if(o.jug)con(()=>{c.beginPath();c.rect(24,-300,130,92);c.clip();elip(84,-222,46,56,'#2b2b35',7);caja(62,-244,62,26,13,'#e0a87c',6);c.fillStyle=INK;c.fillRect(90,-238,9,13);c.fillRect(108,-238,9,13)});
- forma(()=>{c.moveTo(-340,-92);c.quadraticCurveTo(-350,-196,-300,-204);c.lineTo(210,-210);c.quadraticCurveTo(332,-196,350,-140);c.quadraticCurveTo(356,-92,340,-60);c.lineTo(-330,-60);c.closePath()},'#ff5b7f');
+ forma(()=>{c.moveTo(-340,-92);c.quadraticCurveTo(-350,-196,-300,-204);c.lineTo(210,-210);c.quadraticCurveTo(332,-196,350,-140);c.quadraticCurveTo(356,-92,340,-60);c.lineTo(-330,-60);c.closePath()},(o.col||'#ff5b7f'));
  c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.roundRect(-300,-186,470,16,8);c.fill();forma(()=>{c.moveTo(14,-204);c.lineTo(14,-74);},null,6);caja(-40,-160,40,14,7,'#fff',5);
  elip(322,-146,22,26,'#fff3a8',7);caja(-350,-160,26,42,8,'#ff3344',7);caja(-356,-84,712,26,12,'#d9d5e2',7);
  if(o.mono){for(const d of[-1,1])forma(()=>{c.moveTo(16,-346);c.bezierCurveTo(16+d*30,-420,16+d*120,-410,16+d*96,-350);c.bezierCurveTo(16+d*86,-318,16+d*30,-326,16,-346)},'#ffd23e',8);elip(16,-348,20,20,'#ffb800',8)}
