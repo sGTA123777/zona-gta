@@ -52,3 +52,4 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - **Nada se publica sin el "sí" de Pulines.**
 - **v3 terminada** (release `zh-joughin1`, corrida 50996716771, 1:02). Entregada a Pulines la madrugada del 22-dic; ESPERA SU "SÍ". Falta que cree el canal Zona Historia y lo conecte. Gemini 82/100 "listo" (modelo ligero; el bueno sin cuota).
 - Después: logo de Zona Historia y video 2 (Violet Jessop) con las mismas reglas de ritmo.
+- **22-dic: Zona Historia usará el MISMO canal de Professor Bolts** (Pulines lo va a reemplazar; ya está en Buffer como `cuenta2`, no hay que crear ni conectar otro). Foto, banner, marca de agua y textos: agente/bolts `motor/animar/marca/` (se rehacen con `marca_zh.py logo banner marca`). Professor Bolts queda cerrado.
