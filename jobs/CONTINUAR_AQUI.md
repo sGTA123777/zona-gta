@@ -42,3 +42,11 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - 21-dic 14:48: estilo de Zona Historia rehecho con fotos reales; esperando respuesta.
 - 21-dic 18:00: video 1 de Zona Historia terminado y enviado. Falta: su "sí", el canal creado/conectado y el logo.
 - 21-dic 21:30: rechazó la v1. Se rehízo con anatomía real y revisor de choques; v2 enviada, espera su "sí". Regla nueva: revisar cada toma en grande ANTES de enseñarla.
+
+## 21-dic noche: versión 3 del panadero (v7 en jobs/zh.txt)
+- Pulines pidió arreglar el agarre del barandal, revisar todo, mejorar el formato e investigar videos virales. Dijo que "en sí es bastante bueno".
+- **Estudio de virales** (release `estudio-virales`): los Shorts de historias reales con 3 a 7 millones de vistas (canal onca) duran 47 a 57 s y cambian de plano cada 1.3 a 1.8 s. El nuestro duraba 80 s con planos de 3.8 s.
+- **Cambios:** misma voz sin pausas muertas (62 s, `motor/animar/voz_joughin1/`), cortes de cámara dentro de cada toma (`CORTES` en `escena_zh.py`, se redibuja en 3D), cámara más alta en la popa y mano que envuelve el tubo (`GD`, `CZ`).
+- **Movimiento real:** `motor/animar/movreal.py` + `humano_datos/movs.npz` (CMU Mocap, mocap.cs.cmu.edu, gratis y comercial; no se revenden las grabaciones). `MR.aplica(persona, "correr1", t)`; `MR.vel()` da la velocidad para que no patinen los pies. Usado en multitud, panaderos y llegada al sitio del bote.
+- Herramientas: Jules y Mixamo descartados; Quaternius (CC0) y Kimodo (en Kaggle) quedan como opción para nadar o empujar.
+- **Nada se publica sin el "sí" de Pulines.**
