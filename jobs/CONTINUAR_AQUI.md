@@ -70,3 +70,12 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - **Video 2 EN PAUSA** hasta que Pulines diga: "¿El hombre más listo del mundo sobreviviría al Titanic?". Luego: huérfanos, montaña por su esposa, dos bombas atómicas, el mexicano del Titanic (era de Hermosillo).
 - **Aspecto 3D nuevo** y telégrafo hecho en 3D Builds: ver el final de `jobs/zona_historia.md` en agente/bolts. Pulines quiere objetos bien construidos con piezas que se mueven, como los ejemplos de claude.com/es/resources/articles/claude-3d-builds.
 - **Estudio de videos:** Pulines pidió verlos NUNCA con vidIQ. Se usa Gemini con el enlace de YouTube, cuadro por cuadro y con audio (`canales.py`, resultado en el release `estudio-lupa`).
+
+## 22-dic 7 am: video 2 hecho, falta el "sí"
+- **"¿El hombre más listo del mundo sobreviviría al Titanic?"** 61 s. Rama agente/bolts: guion `motor/animar/guion_genio.json` (con fuentes y sonidos), escenas `escena_genio.py`, voz `voz_genio/`. Resultado en el release `zh-genio`. NO publicar sin el "sí" de Pulines.
+- Giro propio: se sube al primer bote (28 de 65), hace la cuenta y SE BAJA para llenarlos. Cierre: "¿Tú te habrías bajado del bote?".
+- Un video nuevo = copiar `escena_genio.py` como base: importa el motor (`escena_zh.py`), define TOMAS y CORTES; `KC[0]` permite cambiar de escenario dentro de una toma.
+- Ya hechos y reutilizables: capitán con barba, oficiales, operadores de radio, genio con lentes, puente con telégrafo, cuarto de radio, iceberg, reloj, mapa, cuadrícula de personas, siluetas de luz.
+- Voz sola: `jobs/voz.txt` -> release `voz-<etiqueta>`; luego se recorta en `voz_<etiqueta>/`.
+- Crítico: Gemini dio 88 y un agente aparte 58; el agente encontró errores reales de continuidad que Gemini no vio. Usar siempre los dos.
+- Sigue: huérfanos del Titanic, la montaña por su esposa, dos bombas atómicas, el mexicano del Titanic.
