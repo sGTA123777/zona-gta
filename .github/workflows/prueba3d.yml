@@ -1,0 +1,29 @@
+name: prueba3d
+# Clip corto de prueba. jobs/prueba3d.txt: "<etiqueta> <escena.py>"; la escena recibe "parte partes" y deja clip/f_###.jpg -> release prueba-<etiqueta>
+on:
+  push: {branches: ['**'], paths: ['jobs/prueba3d.txt']}
+permissions: {contents: write, actions: read}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null
+          pip install -q bpy==5.3.1 pillow numpy opencv-python-headless
+          python motor/animar/$(cut -d' ' -f2 jobs/prueba3d.txt) ${{ matrix.parte }} 14 > log.txt 2>&1 || (tail -30 log.txt; exit 1)
+          grep "^ok" log.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: 'f${{ matrix.parte }}', path: clip/}
+  final:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'f*', path: clip/, merge-multiple: true}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: T=prueba-$(cut -d' ' -f1 jobs/prueba3d.txt); tar cf cuadros.tar clip; gh release delete $T -y --cleanup-tag || true; gh release create $T cuadros.tar -t "$T" -n "prueba"
