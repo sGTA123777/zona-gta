@@ -2,7 +2,7 @@
  "voz": "Charon",
  "idioma": "es",
  "titulo": "Se subió a 3 barcos gemelos… y los 3 chocaron",
- "estilo": "Mexican Spanish storyteller for a viral animated history Short. Fast, gripping, conversational, like telling an unbelievable true story to a friend; never a movie-trailer voice. Amazed at the start, tender and quiet on lines 5 and 6, playful on the toothbrush line, urgent on lines 12 and 13, amused disbelief on the last two lines. Very short pauses.",
+ "estilo": "A real person from Mexico City telling a close friend an unbelievable true story, off the cuff, close to the microphone. NOT a narrator, NOT an announcer, NOT a trailer. Natural Mexican Spanish with real breaths, small hesitations, words that speed up and slow down, and pitch that moves with the meaning, never the same melody twice. Brisk pace, flowing from one sentence into the next. Starts intrigued, almost laughing in disbelief at 'los tres chocaron'. Softer and warmer with the baby. A little outraged when the woman grabs it. Smiling on the toothbrush. Tense and quick at the propellers, a tiny held breath before 'y salta'. Amused at the end, really asking the listener.",
  "fuentes": [
   "en.wikipedia.org/wiki/Violet_Jessop",
   "mentalfloss.com titanic-survivor-violet-jessop-facts (bebé, no sabía nadar, quilla, se retiró en 1950)",
@@ -13,49 +13,49 @@
  "escena": "escena_violet.py",
  "lineas": [
   {
-   "voz": "Esta mujer se subió a tres barcos gemelos. Y los tres chocaron."
+   "voz": "Esta mujer se subió a tres barcos gemelos, y los tres chocaron."
   },
   {
-   "voz": "Se llama Violet Jessop. Es camarera."
+   "voz": "Se llama Violet Jessop, y es camarera."
   },
   {
-   "voz": "Barco uno: el Olympic. Un buque de guerra le abre dos hoyos."
+   "voz": "El primero es el Olympic: un buque de guerra le abre dos hoyos."
   },
   {
-   "voz": "Nadie muere. Y al año siguiente le toca otro barco: el Titanic."
+   "voz": "Nadie muere, y al año siguiente le toca otro barco: el Titanic."
   },
   {
-   "voz": "Choca. La suben a un bote. Y ya bajando, un oficial le deja un bebé en los brazos."
+   "voz": "Choca, la suben a un bote, y cuando ya va bajando, un oficial le deja un bebé en los brazos."
   },
   {
-   "voz": "No es suyo. Pero lo abraza toda la noche, mientras el Titanic se hunde."
+   "voz": "No es suyo, pero lo abraza toda la noche, mientras el Titanic se hunde."
   },
   {
-   "voz": "En el rescate, una mujer se lo arrebata, y se va corriendo sin decir nada."
+   "voz": "En el barco de rescate, una mujer se lo arrebata y se va corriendo, sin decirle nada."
   },
   {
-   "voz": "¿Y Violet? Vuelve al mar."
+   "voz": "¿Y Violet? Pues vuelve al mar."
   },
   {
-   "voz": "Barco tres: el Britannic. Hay guerra, y ahora es enfermera."
+   "voz": "Tercer barco: el Britannic. Hay guerra, y ahora es enfermera."
   },
   {
-   "voz": "Choca con una mina. Se hunde en menos de una hora."
+   "voz": "Choca con una mina, y se hunde en menos de una hora."
   },
   {
-   "voz": "Pero esta vez no olvida lo que extrañó en el Titanic: ¡su cepillo de dientes!"
+   "voz": "Pero esta vez no se le olvida lo que más extrañó del Titanic: ¡su cepillo de dientes!"
   },
   {
    "voz": "Su bote va directo a las hélices, y siguen girando."
   },
   {
-   "voz": "No sabe nadar. Y salta."
+   "voz": "Ella no sabe nadar... y salta."
   },
   {
-   "voz": "El barco le golpea la cabeza. Y vuelve a sobrevivir."
+   "voz": "El barco le pega en la cabeza, y otra vez sobrevive."
   },
   {
-   "voz": "¿Y qué hizo después? Volver a trabajar… en barcos."
+   "voz": "¿Y qué hizo después? Volver a trabajar... en barcos."
   },
   {
    "voz": "¿Tú te subirías a un barco con ella?"
