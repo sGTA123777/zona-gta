@@ -161,7 +161,7 @@ CABEZA = 1 + (.14 if ESTILO == 3 else .21) * CARAC
 OJOS = 1.25 if ESTILO == 1 else 1.7 if ESTILO == 3 else 2.1 + 1.7 * CARAC
 class Persona:
     def __init__(s, sexo="male", edad=.15, peso=0., piel=PIEL, pelo=PELO, saco=("f1eee6", "c6cad8", "7a819f"), pan=("39405a", "272c42", "161928"), estilo="camisa", bigote=True, chaleco=False, falda=False, abrigo=False, gorro=None, sombrero=("7a4a6a", "573450", "2f1d33"), rasgos=None, det=1, alto=None, mandil=False, barba=False, galones=0, medallas=False, escudo=False, peto=None, manguito=False, ceja=1., mandil_col=None, corbata=("7c2f36", "5a2029", "33121b")):
-        s.n = bpy.data.objects.new("persona", None); bpy.context.scene.collection.objects.link(s.n); s.p = []; s.sexo = sexo; s.larga = falda or abrigo; det = det if sexo else 1; s.fino = bool(det)
+        s.n = bpy.data.objects.new("persona", None); bpy.context.scene.collection.objects.link(s.n); s.p = []; s.sexo = sexo; s.larga = falda or abrigo; s.sexo = sexo; det = det if sexo else 1; s.fino = bool(det)
         Vb = D_["V"].copy(); a = edad; pw = "averageweight" if peso == 0 else "maxweight" if peso > 0 else "minweight"
         for e, k in (("young", 1 - a), ("old", a)):
             Vb += k * (target(f"cau-{sexo}-{e}") + (1 - abs(peso)) * target(f"uni-{sexo}-{e}-averageweight") + (abs(peso) * target(f"uni-{sexo}-{e}-{pw}") if peso else 0))
@@ -174,6 +174,8 @@ class Persona:
         for L in "lr":
             a_, b_ = np.array(J[f"lowerarm_{L}.head"]), np.array(J[f"hand_{L}.head"]); u = suave(((P - a_) @ (b_ - a_)) / ((b_ - a_) @ (b_ - a_)), .25, .95); i = IB[f"lowerarm_{L}"]; W[:, len(BN) + "lr".index(L)] = W[:, i] * u; W[:, i] *= 1 - u
         W /= np.maximum(W.sum(1, keepdims=True), 1e-6); X2 = X.transpose(1, 0, 2).reshape(len(P), -1); s.zm = J["hand_l.head"].z
+        if sexo == "female" and ESTILO == 3:   # cuello más fino
+            n0 = np.array(J["neck_01.head"]); e0 = np.array(J["head.head"]) - n0; l0 = np.linalg.norm(e0); e0 /= l0; al_ = (P - n0) @ e0; kn = W[:, s.B.index("neck_01")] * suave(al_, -.02, .02) * suave(-al_, -l0 - .035, -l0 + .015); P = P - (P - n0 - al_[:, None] * e0) * (.17 * kn)[:, None]
         body = g == GN.index("body"); cu = P[F].mean(1); wf = W[F].mean(1); wc = lambda *b: sum(wf[:, s.B.index(x)] for x in b)
         # --- cabeza (con pelo pintado y con volumen)
         cab = body & (wc("head", "neck_01") > .5); Fc, (Pc, Wc, Xc), u = recorta(F, cab, P, W, X2)
@@ -230,6 +232,8 @@ class Persona:
             mg = np.full(len(Ps), -1.)
             for L in "lr": a_, b_ = np.array(J[f"lowerarm_{L}.head"]), np.array(J[f"hand_{L}.head"]); e_ = (b_ - a_) / np.linalg.norm(b_ - a_); wb = sum(Ws[:, s.B.index(k_ + L)] for k_ in ("lowerarm_", "tw_", "hand_")); mg = np.maximum(mg, np.where(wb > .3, (Ps - a_) @ e_ - .035, -1))
             at["mg"] = mg; zo = zo + [("mg", ("fbf8f0", "dfe1ea", "a3a9c4"), .0012)]
+        if manguito:   # manga abombada de la época: ancha en el brazo y recogida en el codo
+            for L in "lr": a_, b_ = np.array(J[f"upperarm_{L}.head"]), np.array(J[f"lowerarm_{L}.head"]); e_ = b_ - a_; u_ = (Ps - a_) @ e_ / (e_ @ e_); wb = sum(Ws[:, s.B.index(k_ + L)] for k_ in ("upperarm_", "lowerarm_", "tw_")); Ps = Ps + alisar(normales(Ps, Fs), Fs, 6) * (wb * .013 * suave(u_, .05, .45) * suave(-u_, -1.12, -.80))[:, None]
         s._malla("saco", Ps, Fs, Ws, material(saco, zo), .0042, attr=at)
         # cuello: banda de pie que sigue el contorno del cuello real
         c0 = np.array(J["neck_01.head"]); Q = []; na = 40; alt_c = {"chef": .036, "camisa": .032, "traje": .034, "abrigo": .036, "vestido": .042}[estilo]; ej = (np.array(J["head.head"]) - c0); ej /= np.linalg.norm(ej); hay = []
@@ -386,7 +390,7 @@ class Persona:
                     for a, b, r0, r1 in caps:
                         e_ = b - a; u_ = np.clip((o - a) @ e_ / (e_ @ e_), 0, 1); c_ = a + u_[:, None] * e_; d_ = o - c_; l_ = np.linalg.norm(d_, axis=1); R_ = r0 + (r1 - r0) * u_ + ex_; m_ = l_ < R_; d_[:, 1] = np.where(m_ & (q["r"][:, 1] < .012), -np.abs(d_[:, 1]) - .01, d_[:, 1]); l_ = np.maximum(np.linalg.norm(d_, axis=1), 1e-5); o = np.where(m_[:, None], c_ + d_ / l_[:, None] * R_[:, None], o)
                 o = alisar(o, q["F"], 2, .5); kz_ = suave(-q["r"][:, 2], -(s.zc - .046), -(s.zc - .17))[:, None] if s.larga else 1.; o = o * kz_ + o0_ * (1 - kz_)   # arriba manda el cinturón
-            if q["t"] == "piel" and s.pes is not None: q["o"].data.attributes["pes"].data.foreach_set("value", (s.pes - .00105 * min(1, max(0, parp))).astype(np.float32))
+            if q["t"] == "piel" and s.pes is not None: q["o"].data.attributes["pes"].data.foreach_set("value", (s.pes + (.0007 if s.sexo == 'female' else 0) - .00105 * min(1, max(0, parp))).astype(np.float32))
             q["v"] = o; me = q["o"].data; me.vertices.foreach_set("co", o.astype(np.float32).ravel())
             if q["ns"] is not None: n_ = q["ns"] if ro_ is None else q["ns"] @ ro_.T; n_ = np.einsum("nij,nj->ni", Tb[:, :, :3], n_) @ Rn.T; me.attributes["ns"].data.foreach_set("vector", n_.astype(np.float32).ravel())
             me.update()

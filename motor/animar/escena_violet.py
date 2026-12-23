@@ -6,7 +6,7 @@ from humano import tubito, bola, IB, material, suave
 from escena_genio import marinero, iceberg, reloj, CI, VE, DO, MAR
 from estilo_zh import *
 NEGRO, GRIS = ("33323f", "23222d", "12121a"), ("8d9bb0", "66748c", "3a445a"); PELV = ("5a3626", "3a2119", "1c0f0c"); BLA = ("fbf8f0", "dfe1ea", "a3a9c4")
-RV = {"d-head-oval": .35, "d-l-cheek-volume-incr": .35, "d-r-cheek-volume-incr": .35, "d-chin-width-decr": .2, "d-l-eye-scale-incr": 2.3, "d-r-eye-scale-incr": 2.3, "d-nose-width3-incr": .25, "d-mouth-scale-horiz-decr": .15}
+RV = {"d-head-oval": .6, "d-head-scale-horiz-decr": .35, "d-l-cheek-volume-incr": .1, "d-r-cheek-volume-incr": .1, "d-l-cheek-bones-incr": .3, "d-r-cheek-bones-incr": .3, "d-chin-width-decr": .55, "d-l-eye-scale-incr": 3.5, "d-r-eye-scale-incr": 3.5, "d-nose-volume-decr": .35, "d-nose-width3-decr": .2, "d-mouth-scale-horiz-decr": .35}
 def violet(enf=False, **k):
     """Según su foto de 1916: pelo castaño oscuro partido en medio, cejas rectas y pobladas, cara ovalada y llena. enf = uniforme de enfermera; si no, camarera."""
     return Persona(**{**dict(sexo="female", bigote=False, edad=.12, piel=("f7cda9", "dba07c", "9c614e"), pelo=PELV, estilo="vestido", falda=True, mandil=True, peto="cruz" if enf else "blanco", manguito=enf, gorro="cofia", saco=GRIS if enf else NEGRO, pan=GRIS if enf else NEGRO, rasgos=RV, ceja=.95), **k})
@@ -66,7 +66,7 @@ def retrato(modo):
     def cuadro(u, t, D):
         f = base.copy(); brillos(f, wa, 90, 4, BRD, t); q = cv2.warpAffine(BA, np.float32([[1, 0, -40 + 26 * t], [0, 1, 0]]), (W, H)); reflejo(f, q, wa, .4, t); q[wa:, :, 3] = 0; pegar(f, q, 2)
         h = ss(u, .0, .22) if fin else 0; a, d_ = agarre("d", (.125, -.31, 1.325 + .012 * math.sin(t * 9)), (-.35, .25, .75), (.25, -.05, 1)); kw = dict(md=tuple(V((.27, -.06, .88)) * (1 - h) + V(a) * h), dd=d_ if h > .5 else None, cd=(.8, .2, -.8), puno=(.35, .85)) if fin else {}
-        p.pose(yaw=5, cab=(1, 0, -6 + 3 * math.sin(t * 1.5)), ojos=(0, 0), cejas=.12 if fin else .25, boca=.10 if fin else .03, parp=parpadea(t, 2.6, .9), expr={"mouth-corner-puller": .95 if fin else .45, **({"eyebrows-left-up": .7, "eyebrows-left-extern-up": .5} if fin else {})}, **kw)
+        p.pose(yaw=5, cab=(1, 0, -6 + 3 * math.sin(t * 1.5)), ojos=(0, 0), cejas=.12 if fin else .25, boca=.10 if fin else .03, parp=parpadea(t, 2.6, .9), expr={"mouth-corner-puller": .65 if fin else .45, **({"eyebrows-left-up": .7, "eyebrows-left-extern-up": .5} if fin else {})}, **kw)
         if h > .02: pende(c, p, p_mano(p, "l"), V(d_[1]) - V(d_[0]) * V(d_[0]).dot(V(d_[1])), 200)
         else: c.parent = None; c.location = (0, 90, 0)
         pegar(f, ren(p.n), 5); f = cam2d(f, 1.0 + .07 * u); vineta(f, .36)
