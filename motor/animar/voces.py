@@ -2,7 +2,7 @@
 # jobs/voces.txt: "<etiqueta> <guion.json> Voz1,Voz2,... vN"  ->  release voces-<etiqueta> (mp3 de cada voz + jurado.json)
 import os, json, base64, subprocess, requests, random, sys, time, re
 E, GU, VS = open("jobs/voces.txt").read().split()[:3]; G = json.load(open(f"motor/animar/{GU}")); K = os.environ["GEMINI_KEY"].strip(); B = "https://generativelanguage.googleapis.com/v1beta"; HD = {"x-goog-api-key": K, "Content-Type": "application/json"}; os.makedirs("out", exist_ok=True)
-TXT = "\n".join(l["voz"] for l in G["lineas"]); ESTILO = G["estilo"]
+TXT = "\n".join(l["voz"] for l in G["lineas"]); ESTILO = G["estilo"] + " " + G.get("ritmo", "")
 try: print("modelos tts:", [m["name"] for m in requests.get(f"{B}/models?pageSize=300", headers=HD, timeout=60).json()["models"] if "tts" in m["name"]], flush=True)
 except Exception as e: print(e)
 def buscar(o):
@@ -25,13 +25,13 @@ R_ = "https://github.com/" + os.environ["GITHUB_REPOSITORY"] + f"/releases/downl
 for v in VS.split(","):
     if v.startswith("ya:"):   # voz que ya se hizo en el concurso anterior
         n = v[3:]; a = requests.get(R_ + n + ".flac", timeout=120); open(f"out/{n}.flac", "wb").write(a.content); subprocess.run(f"ffmpeg -v error -y -i out/{n}.flac -af loudnorm=I=-16 -ar 44100 -b:a 128k out/{n}.mp3; ffmpeg -v error -y -i out/{n}.mp3 -ac 1 -b:a 64k /tmp/{n}.mp3", shell=True, check=True); hechas.append(n); continue
-    p_, _, voz = v.rpartition(":"); MO = {"pro": "gemini-2.5-pro-preview-tts", "31": "gemini-3.1-flash-tts-preview", "lite": "gemini-3.8-flash-lite-tts", "25": "gemini-2.5-flash-preview-tts"}
+    p_, _, voz = v.rpartition(":"); voz = voz.split("#")[0]; MO = {"pro": "gemini-2.5-pro-preview-tts", "31": "gemini-3.1-flash-tts-preview", "lite": "gemini-3.8-flash-lite-tts", "25": "gemini-2.5-flash-preview-tts"}
     fn = (lambda x: pro(x, MO[p_])) if p_ else nuevo
     try: r = fn(voz)
     except Exception as e: print(v, e); continue
     d = buscar(r.json()) if r.status_code == 200 else None; print(v, r.status_code, "" if d else r.text[:200], flush=True)
     if not d: continue
-    n = v.replace(":", "_"); open("/tmp/v.bin", "wb").write(base64.b64decode(d)); f = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+    n = v.replace(":", "_").replace("#", "_"); open("/tmp/v.bin", "wb").write(base64.b64decode(d)); f = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
     subprocess.run(f"ffmpeg -v error -y -i /tmp/v.bin -af '{f}' -ar 48000 -ac 1 out/{n}.wav || ffmpeg -v error -y -f s16le -ar 24000 -ac 1 -i /tmp/v.bin -af '{f}' -ar 48000 out/{n}.wav", shell=True, check=True)
     subprocess.run(f"ffmpeg -v error -y -i out/{n}.wav -af loudnorm=I=-16 -ar 44100 -b:a 128k out/{n}.mp3; ffmpeg -v error -y -i out/{n}.mp3 -ac 1 -b:a 64k /tmp/{n}.mp3; ffmpeg -v error -y -i out/{n}.wav -c:a flac out/{n}.flac", shell=True); hechas.append(n); time.sleep(8)
 import itertools

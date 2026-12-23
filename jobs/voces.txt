@@ -1,1 +1,1 @@
-violet guion_violet.json ya:Charon,ya:Umbriel,31:Charon,31:Achird,31:Sulafat,31:Zubenelgenubi,31:Aoede v2
+violet guion_violet.json ya:Charon,31:Charon#2,31:Charon#3,31:Umbriel,31:Puck,31:Charon#4 v3
