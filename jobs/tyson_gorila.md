@@ -24,3 +24,8 @@ Persona famosísima, historia absurda y corta, pocos personajes, un solo lugar, 
 
 ## Estilo propio (23-dic, 2 am)
 Pulines: le gusta el nivel de Tyson, pero pide "más personalidad, más estilo, que sea auténtico y genuino". Se le mandaron 4 estilos del mismo modelo 3D (`estilos_pro.py T.blend A,B,C,D` + `estilos_fondo.py`): 1 cómic de tinta con borde celeste, 2 caricatura (cabeza y puños grandes, piernas cortas), 3 pintado a pincel, 4 cine con luz roja. Recomendación: proporciones del 2 con la tinta y colores del 1; el 4 para momentos dramáticos. ESPERANDO SU ELECCIÓN.
+
+## ESTILO ELEGIDO: el 1, cómic (23-dic)
+- Pulines eligió el 1. Se quejó de que la cara parecía "calcomanía pegada". ARREGLADO con `cara_unida.py T.blend dibujo.png salida`: quita la luz gris del dibujo, extiende la piel del rostro hacia los lados sin saltos, pelo continuo y orejas reales (malla CC0 de MakeHuman). Usar siempre después de `personaje_pro.py`.
+- Las medidas de la cabeza (ojos, línea del pelo, orejas) están puestas para Tyson: ajustarlas por personaje.
+- Falta: esqueleto, movimiento y gestos. Siguiente: personajes de Ronaldo y UNA escena terminada para que la apruebe.
