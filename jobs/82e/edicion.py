@@ -13,7 +13,7 @@ def preparar(T):
         F = Fuente(str(f), (0, 0, 704, 1280)); a, fr = F.cargar(0, 3.05); Q[n] = (a, fr, F.fps)
 def toma(n, ts, K, u, t, vib=1.):
     cx, cy, w = claves(K, u); s = w / W; dx, dy, g = (np.sin(t * 2.1) + .6 * np.sin(t * 5.3)) * 5 * vib, (np.sin(t * 1.7 + 2) + .5 * np.sin(t * 4.6)) * 5 * vib, np.sin(t * 1.3) * .3 * vib
-    return encuadre(muestra(*Q[n], ts), cx + dx * s, cy + dy * s, w, g)
+    a, fr, fps = Q[n]; im = fr[int(cl((ts - a) * fps, 0, len(fr) - 1))] if n == "r5" else muestra(a, fr, fps, ts); return encuadre(im, cx + dx * s, cy + dy * s, w, g)
 def polvo(x, t, k, col=(150, 215, 255)):
     cp = np.zeros((H // 4, W // 4), F32)
     for a, b, v, s in PO: cv2.circle(cp, (int(((a + t * (.01 + v * .03)) % 1) * W / 4), int(((b - t * (.015 + v * .04)) % 1) * H / 4)), 1 + int(s * 3), float(.25 + .6 * v) * (.6 + .4 * np.sin(t * 3 + a * 30)), -1)
@@ -31,7 +31,7 @@ def cielo(n):   # año grande en el cielo, detrás del perro
     return NUM[n]
 def oscuro(img): g = cv2.GaussianBlur(img.max(axis=2), (0, 0), 3).astype(F32); return np.clip((95 - g) / 40, 0, 1)
 def limpia(x):   # mancha naranja en la manga del abrazo: se lleva al gris de la sudadera
-    f = x.astype(F32); m = np.clip((f[..., 2] - f[..., 0] - 38) / 40, 0, 1); z = np.zeros_like(m); z[780:930, 130:420] = 1; z[840:1040, 330:515] = 1; z = cv2.GaussianBlur(z, (0, 0), 12); m = cv2.GaussianBlur(m, (0, 0), 7) * z; m = np.clip(m * 2.2, 0, 1)[..., None]; g = cv2.GaussianBlur(f, (0, 0), 9).mean(axis=2, keepdims=True); return (f * (1 - m) + np.minimum(g, 74) * np.array([.93, .97, 1.05], F32) * m).astype(np.uint8)
+    f = x.astype(F32); m = np.clip((f[..., 2] - f[..., 0] - 38) / 40, 0, 1); z = np.zeros_like(m); z[780:930, 130:420] = 1; z[840:1040, 330:515] = 1; z = cv2.GaussianBlur(z, (0, 0), 12); m = cv2.GaussianBlur(m, (0, 0), 7) * z; m = np.clip(m * 2.2, 0, 1)[..., None]; g = cv2.GaussianBlur(f, (0, 0), 9).mean(axis=2, keepdims=True); return (f * (1 - m) + np.minimum(g * .55, 34) * np.array([.93, .97, 1.05], F32) * m).astype(np.uint8)
 def cuadro(t):
     t = min(t, D - .001)
     if t < B1:
