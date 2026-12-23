@@ -3,35 +3,23 @@
  "pasos": 4,
  "trabajos": [
   {
-   "nombre": "cr_kit",
-   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: serious modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC adult human anatomy and proportions, normal sized head, body is seven and a half heads tall. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. Cristiano Ronaldo, instantly recognizable likeness: long face, strong square jaw, defined high cheekbones, straight nose, deep set brown eyes, groomed straight dark eyebrows, short black hair with clean faded sides and short textured top combed up, tanned skin, clean shaven, serious intense look, lean muscular athlete body, broad shoulders, narrow waist, very muscular thighs. Wearing a completely plain dark red football jersey with thin green collar, plain dark red shorts, plain dark red long socks, black football boots.",
+   "nombre": "ninoa",
+   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC anatomy and proportions of a real thin 12 year old boy, normal sized head, body is six and a half heads tall, long thin legs, narrow shoulders. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. A real 12 year old Portuguese boy from Madeira island in 1997, clearly a CHILD: small childish body, very skinny, thin smooth arms and thin smooth legs with no muscle definition, narrow shoulders, slim neck. Child's face: soft smooth skin, small soft chin, narrow oval face, slightly long face, small nose, slightly big front teeth, brown almond eyes, straight dark eyebrows, slightly protruding ears, olive tan skin. Short dark brown hair, tight little curls on top, short on the sides, shy tired hopeful look. Wearing an old plain green long sleeve football training shirt slightly too big, plain dark shorts, thin white socks, worn white sneakers.",
    "semillas": [
     3,
     11,
-    21,
-    42
+    21
    ],
    "ancho": 928,
    "alto": 1328
   },
   {
-   "nombre": "cr_traje",
-   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: serious modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC adult human anatomy and proportions, normal sized head, body is seven and a half heads tall. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. Cristiano Ronaldo, instantly recognizable likeness: long face, strong square jaw, defined high cheekbones, straight nose, deep set brown eyes, groomed straight dark eyebrows, short black hair with clean faded sides and short textured top combed up, tanned skin, clean shaven, serious intense look, lean muscular athlete body, broad shoulders, narrow waist, very muscular thighs. Wearing a fitted charcoal black suit, white shirt with open collar, no tie, black leather shoes.",
-   "semillas": [
-    3,
-    11
-   ],
-   "ancho": 928,
-   "alto": 1328
-  },
-  {
-   "nombre": "nino",
-   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: serious modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC anatomy and proportions of a real thin 12 year old boy, normal sized head, body is six and a half heads tall, long thin legs, narrow shoulders. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. Cristiano Ronaldo as a boy in Lisbon in 1997: very skinny poor football academy boy, thin narrow oval face, slim neck, thin jaw, olive tan skin, brown eyes, thick straight dark eyebrows, slightly protruding ears, slightly prominent upper teeth, short dark brown hair with tight small curls on top, serious hungry tired look. Wearing an old plain green football training sweatshirt slightly too big, plain dark shorts, thin bare legs, worn white sneakers.",
+   "nombre": "ninob",
+   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC anatomy and proportions of a real thin 12 year old boy, normal sized head, body is six and a half heads tall, long thin legs, narrow shoulders. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. A real 12 year old Portuguese boy from Madeira island in 1997, clearly a CHILD: small childish body, very skinny, thin smooth arms and thin smooth legs with no muscle definition, narrow shoulders, slim neck. Child's face: soft smooth skin, small soft chin, narrow oval face, slightly long face, small nose, slightly big front teeth, brown almond eyes, straight dark eyebrows, slightly protruding ears, olive tan skin. Short straight dark brown hair with slightly spiky wet looking fringe, lighter brown tips, shy tired hopeful look. Wearing an old plain green long sleeve football training shirt slightly too big, plain dark shorts, thin white socks, worn white sneakers.",
    "semillas": [
     3,
     11,
-    21,
-    42
+    21
    ],
    "ancho": 928,
    "alto": 1328
