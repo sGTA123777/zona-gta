@@ -55,7 +55,7 @@ def sonido(T, sal):
         pan = np.asarray(pan) * np.ones(len(y)); y = y * np.stack([1 - np.clip(pan, 0, 1), 1 + np.clip(pan, -1, 0)], 1); i = int(max(0, t) * sr); X[i:i + len(y)] += v * y[:len(X) - i]
     banda = lambda l, a, b: sosfilt(butter(2, [a, b], "band", fs=sr, output="sos"), R.normal(0, 1, int(l * sr)))
     m = lee(T / "musica.wav")[:N]; q = np.arange(len(m)) / sr   # sube lo callado: en el celular el piano solo no se oye
-    m *= (10 ** (np.interp(q, [0, 5.8, 7.4, 8.4, 10.4, 11.8, 12, 17.6, 18.6, 21], [17, 16, 10, 16, 15, 3, 0, 0, 9, 15]) / 20))[:, None]; X[:len(m)] += m
+    m *= (10 ** (np.interp(q, [0, 5.8, 7.4, 8.4, 10.4, 11.8, 12, 17.6, 18.6, 21], [11, 10, 6, 10, 11, 2, 1, 1, 6, 10]) / 20))[:, None]; X[:len(m)] += m
     mar = banda(D, 160, 1300) * (.4 + .6 * np.sin(2 * np.pi * n_(D) / 4.4) ** 2); mar *= np.interp(n_(D), [0, 1.45, 1.55, 4.45, 4.6, 8.2, 8.5, 11.8, 12, 21], [.9, .9, .12, .12, 1, 1, 1.5, 1.2, .45, .5]); pon(mar, 0, .05)
     l = 2.5; e = np.exp(-((n_(l) - 1.1) / .5) ** 2); mot = (np.sin(2 * np.pi * np.cumsum(np.interp(n_(l), [0, 1.1, 1.5, l], [92, 88, 74, 70])) / sr) + .5 * np.sin(2 * np.pi * np.cumsum(np.interp(n_(l), [0, 1.1, 1.5, l], [184, 176, 148, 140])) / sr)) * .5 + banda(l, 250, 2200) * .8; pon(mot * e, 6, .28, .1, np.linspace(-.7, .7, len(e)))   # el carro que pasa de largo
     l = .95; f = np.interp(n_(l), [0, .1, .34, .42, .5, .7, l], [1250, 1900, 2050, 2050, 1500, 2450, 1700]); v = np.interp(n_(l), [0, .05, .33, .38, .44, .5, .85, l], [0, 1, .9, 0, 0, 1, .8, 0]); ch = (np.sin(2 * np.pi * np.cumsum(f * (1 + .006 * np.sin(2 * np.pi * 27 * n_(l)))) / sr) + .05 * banda(l, 1500, 4000)) * v   # el chiflido
