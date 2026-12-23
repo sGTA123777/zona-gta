@@ -1,2 +1,2 @@
-dibujos.py
-gestos-b
+hunyuan.py
+hunyuan-ronaldo-b
