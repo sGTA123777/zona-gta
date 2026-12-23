@@ -1,0 +1,8 @@
+{"trabajos":[
+{"nombre":"tiro","prompt":"A soccer player runs up to a ball and kicks it very hard with the right foot, the leg swings high in the follow through.","dur":4,"n":5},
+{"nombre":"siu","prompt":"A person runs forward and jumps high while turning around in the air and lands firmly with the legs wide apart, swinging both arms down and back with the chest out.","dur":5,"n":5},
+{"nombre":"carrera","prompt":"A person sprints forward very fast like a professional athlete.","dur":3,"n":3},
+{"nombre":"regate","prompt":"A soccer player dribbles a ball quickly, stepping over it and changing direction.","dur":5,"n":3},
+{"nombre":"parado","prompt":"A person stands confidently, breathing deeply, slowly raises the head and looks straight ahead.","dur":4,"n":3},
+{"nombre":"toca","prompt":"A person walks to a door, knocks on it three times with the right hand and waits looking up.","dur":6,"n":3},
+{"nombre":"recibe","prompt":"A person receives a bag with both hands, looks inside and smiles happily.","dur":5,"n":3}]}
