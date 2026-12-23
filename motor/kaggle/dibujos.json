@@ -1,65 +1,198 @@
 {
- "modo": "crear",
+ "modo": "editar",
  "pasos": 4,
+ "lado_ref": 704,
  "trabajos": [
   {
-   "nombre": "nino",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cartoon version of young Cristiano Ronaldo as a small skinny 11 year old boy: round childish face, soft cheeks, no beard, big hopeful brown eyes, thick dark eyebrows, slightly big ears, messy short curly dark brown hair with fringe, tan skin, shy little closed-mouth smile. Wearing a slightly oversized plain dark green tracksuit jacket with two white stripes on the sleeves, plain dark green tracksuit pants, old worn white sneakers.",
+   "nombre": "edna_normal",
+   "prompt": "Redraw this same picture in much higher detail and sharpness: crisp clean edges, detailed eyes, hair and skin, 3D animated family movie quality. Change nothing else, same expression.",
    "semillas": [
-    7,
-    21,
-    33
+    5
    ],
-   "ancho": 928,
-   "alto": 1216
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/edna_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704
   },
   {
-   "nombre": "cr_futbol",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cartoon caricature of Cristiano Ronaldo as a football star: strong square jaw, high cheekbones, short black spiky styled hair with faded sides, groomed dark eyebrows, brown cartoon eyes, tan skin, confident closed-mouth smile, very athletic body. Wearing a completely plain dark red football shirt with thin green collar and no number, plain dark red shorts, plain dark red long socks, black football boots.",
+   "nombre": "chica2_normal",
+   "prompt": "Redraw this same picture in much higher detail and sharpness: crisp clean edges, detailed eyes, hair and skin, 3D animated family movie quality. Change nothing else, same expression.",
    "semillas": [
-    7,
-    21
+    5
    ],
-   "ancho": 928,
-   "alto": 1216
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/chica2_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704
   },
   {
-   "nombre": "cr_traje",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cartoon caricature of Cristiano Ronaldo at 34: strong square jaw, high cheekbones, short black spiky styled hair with faded sides, groomed dark eyebrows, brown cartoon eyes, tan skin, clean shaven, calm warm closed-mouth smile, athletic body. Wearing an elegant fitted navy blue suit, white shirt with open collar, no tie, black leather shoes.",
+   "nombre": "chica3_normal",
+   "prompt": "Redraw this same picture in much higher detail and sharpness: crisp clean edges, detailed eyes, hair and skin, 3D animated family movie quality. Change nothing else, same expression.",
    "semillas": [
-    7,
-    21
+    5
    ],
-   "ancho": 928,
-   "alto": 1216
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/chica3_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704
   },
   {
-   "nombre": "paula",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A warm Portuguese mother about 38 years old, slim, long face, shoulder-length curly black hair, thick dark eyebrows, gentle brown eyes, playful closed-mouth smile. Wearing a cozy teal knitted sweater, dark blue jeans, brown ankle boots.",
+   "nombre": "hijo_normal",
+   "prompt": "Redraw this same picture in much higher detail and sharpness: crisp clean edges, detailed eyes, hair and skin, 3D animated family movie quality. Change nothing else, same expression.",
    "semillas": [
-    7,
-    21
+    5
    ],
-   "ancho": 928,
-   "alto": 1216
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/hijo_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704
   },
   {
-   "nombre": "amigo",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A 12 year old Portuguese boy, chubby cheeks, short blond-brown hair, mischievous friendly closed-mouth smile. Wearing a plain grey hooded sweatshirt, plain dark blue tracksuit pants, white sneakers.",
+   "nombre": "edna_parpado",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
    "semillas": [
-    21
+    5
    ],
-   "ancho": 928,
-   "alto": 1216
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/edna_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "edna_normal"
   },
   {
-   "nombre": "amigo2",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A tall thin 13 year old Portuguese boy with dark brown skin, very short black hair, kind big eyes, closed-mouth smile. Wearing a plain orange windbreaker jacket, plain black tracksuit pants, white sneakers.",
+   "nombre": "edna_feliz",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
    "semillas": [
-    7
+    5
    ],
-   "ancho": 928,
-   "alto": 1216
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/edna_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "edna_normal"
+  },
+  {
+   "nombre": "edna_sorpresa",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: surprised expression, eyebrows raised high, eyes wide open, small open mouth.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/edna_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "edna_normal"
+  },
+  {
+   "nombre": "chica2_parpado",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/chica2_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "chica2_normal"
+  },
+  {
+   "nombre": "chica2_feliz",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/chica2_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "chica2_normal"
+  },
+  {
+   "nombre": "chica3_parpado",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/chica3_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "chica3_normal"
+  },
+  {
+   "nombre": "chica3_feliz",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/chica3_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "chica3_normal"
+  },
+  {
+   "nombre": "hijo_parpado",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/hijo_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "hijo_normal"
+  },
+  {
+   "nombre": "hijo_feliz",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/hijo_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "hijo_normal"
+  },
+  {
+   "nombre": "hijo_risa",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: laughing out loud, eyes squeezed shut with joy, mouth wide open showing the teeth.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/hijo_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "hijo_normal"
+  },
+  {
+   "nombre": "hijo_asombro",
+   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: astonished expression, jaw dropped, mouth wide open, eyes very wide open, eyebrows raised very high.",
+   "semillas": [
+    5
+   ],
+   "imagenes": [
+    "motor/animar/conceptos/ronaldo/hijo_cara.png"
+   ],
+   "ancho": 704,
+   "alto": 704,
+   "de": "hijo_normal"
   }
  ]
 }

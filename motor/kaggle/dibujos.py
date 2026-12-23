@@ -10,6 +10,7 @@ from diffusers.utils import load_image
 from transformers import Qwen2_5_VLForConditionalGeneration, BitsAndBytesConfig
 RAW = "https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/"; D = json.loads(urllib.request.urlopen(RAW + "motor/kaggle/dibujos.json").read()); ED = D["modo"] == "editar"; SAL = "/kaggle/working"
 BASE, GG, LO = ("Qwen/Qwen-Image-Edit-2511", "unsloth/Qwen-Image-Edit-2511-GGUF", "lightx2v/Qwen-Image-Edit-2511-Lightning") if ED else ("Qwen/Qwen-Image-2512", "unsloth/Qwen-Image-2512-GGUF", "lightx2v/Qwen-Image-2512-Lightning")
+if ED and D.get("lado_ref"): import diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus as pep; pep.VAE_IMAGE_SIZE = D["lado_ref"] ** 2
 P = QwenImageEditPlusPipeline if ED else QwenImagePipeline; bf = torch.bfloat16
 # 1. textos (codificador en 4 bits, luego se suelta)
 te = Qwen2_5_VLForConditionalGeneration.from_pretrained(BASE, subfolder="text_encoder", quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16), torch_dtype=torch.float16, device_map={"": 0})
@@ -53,6 +54,7 @@ for t, s in [(t, s) for i in range(9) for t in T for s in t["semillas"][i:i + 1]
     try:
         kw = dict(prompt_embeds=t["e"].to("cuda:0"), prompt_embeds_mask=None if t["m"] is None else t["m"].to("cuda:0"), num_inference_steps=PASOS, true_cfg_scale=1.0, generator=torch.Generator("cpu").manual_seed(s))
         if ED: kw["image"] = t["im"]
+        if t.get("de") and os.path.exists(f"{SAL}/{t['de']}_{s}.png"): kw["image"] = [load_image(f"{SAL}/{t['de']}_{s}.png")]   # parte de la versión ya mejorada
         if "ancho" in t or not ED: kw.update(width=t.get("ancho", 832), height=t.get("alto", 1216))
         with torch.no_grad(): q(**kw).images[0].save(f"{SAL}/{t['nombre']}_{s}.png")
         print("ok", t["nombre"], s, round(time.time() - t0), flush=True)
