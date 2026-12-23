@@ -139,8 +139,8 @@ def muelle(modo):
     U0 = CORTES[3][1][0] if modo == "titanic" else 0.
     def cuadro(u, t, D):
         e = (u - U0) * D; f = base.copy(); brillos(f, wl, 60, 4, BRD, t); pegar(f, fijo, 0); v = 1.05; Q_ = MR.cuerpo(p, 'caminar2', t, 0, v / MR.vel('caminar2', p)); an_ = 0
-        if modo == "titanic": x0 = -1.55; pa = 1.15; x = x0 + v * min(e, pa); an_ = e >= pa; yw = K(e, (pa - .1, 86), (pa + .35, 142))
-        else: x = -1.75 + v * e; yw = 86
+        if modo == "titanic": x0 = -1.35; pa = .96; x = x0 + v * min(e, pa); an_ = e >= pa; yw = K(e, (pa - .1, 86), (pa + .35, 142))
+        else: x = (-1.20 if modo == "vuelve" else -1.38) + v * e; yw = 86
         w, d_ = agarre("d", (.27, -.02 + (0 if an_ else .05 * math.sin(t * 6)), .70), (0, 0, -1), (0, -1, 0)); kw = dict(md=w, dd=d_, puno=(.35, .88), cd=(.5, .6, -.4))
         if an_: q = ss(e, pa, pa + .3); p.pose(pos=(x, 0, 0), yaw=yw, cab=(-16 * q, 0, 10), cejas=.5 * q, boca=.25 * q, parp=parpadea(t, 2.4), **kw)
         else: p.pose(**{**Q_, **dict(pos=(x, 0, 0), yaw=yw, cejas=.1, cab=(0, 0, K(e, (.5, -20), (1.1, -52)) if modo != "titanic" else -10), parp=parpadea(t, 2.2, .7), expr={"mouth-corner-puller": .9 if modo == "otra" else .4}), **kw})
@@ -225,19 +225,19 @@ def britannic(modo):
     def cuadro(u, t, D):
         f = base.copy(); brillos(f, wl, 120, 4, BRD, t); X0 = 0
         if modo == "llega": a.location = (-1.2 + 1.4 * u, 0, -.15)
-        else: k = ss(u, .30, 1.0); n.matrix_basis = Mx.Translation((0, 0, -.75 * k)) @ Mx.Rotation(math.radians(7.5 * k), 4, 'Y'); giro(a, (4 * k, 0, -20))
+        else: k = ss(u, .28, 1.0); n.matrix_basis = Mx.Translation((0, 0, -.95 * k)) @ Mx.Rotation(math.radians(11 * k), 4, 'Y'); giro(a, (4 * k, 0, -20))
         q = ren(a); y = int(px(a.matrix_world @ V((0, -1.1, .15)))[1]) if modo == "llega" else int(px((0, -1.2, 0))[1]); reflejo(f, q, y, .34, t); c = q.copy(); x = np.arange(W)[None]; mk = np.clip((y + 5 * np.sin(x / 40 + t * 2) - np.arange(H)[:, None]) / 5 + .5, 0, 1); c[..., 3] = (c[..., 3] * mk).astype(np.uint8); pegar(f, c, 3)
         if modo == "llega": f = cam2d(f, 1.04 + .05 * u); vineta(f, .36); return letra(letra(f, "BARCO 3", 112, 96, BL, u * 14 + .2), "BRITANNIC", 226, 128, AM, (u - .10) * 10)
         e = u * D - .30
         if e > 0:   # columna de agua de la explosión
             X, Y = px((5.8, -3.0, 0)); r = random.Random(7); Y = y + 6
             g_ = np.zeros((H, W), np.uint8); som = np.zeros((H, W), np.uint8)
-            h_ = 900 * math.sin(math.pi * min(1, (e + .10) / 2.5)) ** .8; an2 = 30 + 34 * min(1.6, e); rr = random.Random(int(t * 12))
+            h_ = 900 * (1 - math.exp(-4.2 * (e + .05))); al_ = 1 - ss(e, .95, 1.65); an2 = 30 + 34 * min(1.6, e); rr = random.Random(int(t * 12))
             for j in range(420):
                 q_ = r.random() ** .8; s = r.uniform(12, 42) * (1.15 - .5 * q_); xx = X + r.gauss(0, 1) * an2 * (.55 + 1.1 * q_ ** 1.6 + (.9 if q_ < .08 else 0)) + rr.uniform(-5, 5); yy = Y - h_ * q_ + rr.uniform(-5, 5)
                 if h_ > 20: cv2.circle(g_, (int(xx), int(yy)), int(s), 255, -1, cv2.LINE_AA); j % 3 == 0 and cv2.circle(som, (int(xx + s * .5), int(yy + s * .4)), int(s * .8), 255, -1, cv2.LINE_AA)
             g_[int(Y) + 8:] = 0
-            a_ = g_[..., None].astype(np.float32) / 255.; bo_ = cv2.dilate(g_, np.ones((7, 7), np.uint8))[..., None].astype(np.float32) / 255.; so_ = cv2.GaussianBlur(som, (0, 0), 3)[..., None].astype(np.float32) / 255. * a_; f = f * (1 - bo_) + np.float32((150, 104, 62)) * bo_; f = f * (1 - a_) + (np.float32((254, 248, 240)) * (1 - .55 * so_) + np.float32((214, 180, 146)) * .55 * so_) * a_
+            a_ = g_[..., None].astype(np.float32) / 255. * al_; bo_ = cv2.dilate(g_, np.ones((7, 7), np.uint8))[..., None].astype(np.float32) / 255. * al_; so_ = cv2.GaussianBlur(som, (0, 0), 3)[..., None].astype(np.float32) / 255. * a_; f = f * (1 - bo_) + np.float32((150, 104, 62)) * bo_; f = f * (1 - a_) + (np.float32((254, 248, 240)) * (1 - .55 * so_) + np.float32((214, 180, 146)) * .55 * so_) * a_
             for j in range(26): an_ = r.uniform(-2.7, -.4); v = r.uniform(300, 950); xx, yy = X + math.cos(an_) * v * e, Y + math.sin(an_) * v * e + 900 * e * e; s = r.uniform(10, 26); yy < Y and cv2.fillPoly(f, [np.int32([(xx + s * math.cos(b_ + e * 7), yy + s * math.sin(b_ + e * 7)) for b_ in (0, 1.9, 3.7)])], (62, 54, 58), cv2.LINE_AA)
             e < .5 and halo(f, (int(X), int(Y - 40)), 150, (255, 170, 70), 1.1 * (1 - e / .5))
         f = cam2d(f, 1.05 + .06 * u, *temblor(t, 30 * (e > 0) * math.exp(-3 * max(0, e))), c=(700, 1000)); 
@@ -258,7 +258,7 @@ def camarote(modo):
     def cuadro(u, t, D):
         f = np.full((H, W, 3), (70, 62, 60), np.float32); pegar(f, fijo, 0); al = .5 + .5 * math.sin(t * 9)
         if modo == "corre":
-            e = u * D; v = 2.7; T1 = .66; T2 = .95; T3 = 1.55
+            e = u * D; v = 2.7; T1 = .66; T2 = .95; T3 = 2.05
             if e < T1: p.n.location = (0, 0, 0); MR.aplica(p, 'correr2', t, 0, v / MR.vel('correr2', p), pos=(-1.5 + v * e, -.12, 0), yaw=86, cejas=1, boca=.35)
             elif e < T2: q = ss(e, T1, T2); p.pose(pos=(-1.5 + v * T1 + .10 * q, -.12, 0), yaw=86 - 86 * q, tr=(-6 * math.sin(math.pi * q), 0, 0), cejas=1.2, boca=.5, cab=(-4, 0, -30 * (1 - q)), mi=(-.40, -.22, 1.12), md=(.40, -.22, 1.12), ci=(-.8, .3, -.5), cd=(.8, .3, -.5), puno=(.12, .12))
             elif e < T3: p.pose(pos=(-1.5 + v * T1 + .10, -.12, 0), yaw=0, cejas=1.2, boca=.6, cab=(-4, 0, 0), mi=(-.40, -.22, 1.12), md=(.40, -.22, 1.12), ci=(-.8, .3, -.5), cd=(.8, .3, -.5), puno=(.12, .12))
@@ -318,7 +318,7 @@ def sale():
         f = cam2d(f, 1.10 - .06 * s); vineta(f, .36); return letra(letra(f, "¡SOBREVIVE", 112, 118, VE, (e - .2) * 8), "OTRA VEZ!", 246, 130, VE, (e - .35) * 8)
     return cuadro
 # ---------- orden y cortes
-CORTES = {0: [(0, 1, .5, .5), (.60, 1, .5, .5)], 2: [(0, 1, .5, .5), (.62, 1, .5, .5)], 3: [(0, 1, .5, .5), (.27, 1, .5, .5)], 4: [(0, 1, .5, .5), (.13, 1, .5, .5)], 8: [(0, 1, .5, .5), (.52, 1, .5, .5)], 10: [(0, 1, .5, .5), (.62, 1, .5, .5)], 13: [(0, 1, .5, .5), (.50, 1, .5, .5)]}
+CORTES = {0: [(0, 1, .5, .5), (.60, 1, .5, .5)], 2: [(0, 1, .5, .5), (.62, 1, .5, .5)], 3: [(0, 1, .5, .5), (.27, 1, .5, .5)], 4: [(0, 1, .5, .5), (.13, 1, .5, .5)], 5: [(0, 1, .5, .5), (.50, 1.55, .5, .47)], 6: [(0, 1, .5, .5), (.56, 1.8, .32, .42)], 8: [(0, 1, .5, .5), (.52, 1, .5, .5)], 10: [(0, 1, .5, .5), (.62, 1, .5, .5)], 13: [(0, 1, .5, .5), (.50, 1, .5, .5)]}
 Z.CORTES.clear(); Z.CORTES.update(CORTES); C0 = lambda a, b: a() if Z.KC[0] == 0 else b()
 Z.TOMAS[:] = [lambda: C0(lambda: retrato("gancho"), tres), pasillo, lambda: C0(lambda: olympic("choca"), lambda: olympic("hoyos")), lambda: C0(alivio, lambda: muelle("titanic")), lambda: C0(hielo_t, entrega), noche_bote, arrebata, lambda: muelle("vuelve"), lambda: C0(lambda: britannic("llega"), enfermera), lambda: britannic("mina"), lambda: C0(lambda: camarote("corre"), lambda: camarote("cepillo")), lambda: helices("lejos"), lambda: helices("salta"), lambda: C0(golpe, sale), lambda: muelle("otra"), lambda: retrato("fin")]
 if __name__ == "__main__": Z.principal()
