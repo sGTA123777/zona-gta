@@ -9,6 +9,6 @@ Propuesta sin fusionar. Nada cambia en un job viejo, salvo lo marcado con (solo)
 | Sin velo gris entre cortes de la misma toma, y aviso si una toma se congela (solo) | preparacion.md dice CONGELADO, qué toma y cuántos segundos | player/v4.html, v4/plan4.py |
 | Avisos | validar_job.py avisa si falta "titulo" o si es muy largo; hacer.py guarda también el cuadro 0.00 | validar_job.py, hacer.py |
 
-Probado con 77a completo, motor viejo contra nuevo (sin el sonido del juego, porque aquí no se corrió Demucs): brillo de revisar.py 76 -> 94. En cine, solo cuadros sueltos de 83b.
+Probado con 77a completo, motor viejo contra nuevo (sin el sonido del juego, porque aquí no se corrió Demucs): brillo de revisar.py 76 -> 96. En cine, solo cuadros sueltos de 83b.
 Lo que NO arregla: el rango del audio sigue en 1.1 LU. Con narración de corrido no hay huecos; eso se arregla en el guion.
 Ojo: `kw` no se ve en "estilo": "viral" (player/v4.html oculta #kw), aunque los jobs lo sigan llenando.
