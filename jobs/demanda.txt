@@ -1,12 +1,3 @@
-es|Mike Tyson gorila
-en|Mike Tyson gorilla zoo 10000
-es|Mike Tyson paloma primera pelea
-es|Cristiano Ronaldo hamburguesas McDonalds niño
 en|Cristiano Ronaldo McDonalds burgers story
-es|Messi contrato servilleta historia
-es|Usain Bolt nuggets record
-en|Usain Bolt 1000 nuggets
-es|Muhammad Ali bicicleta robada
-es|granjero botas ultramaraton Cliff Young
-es|historia animada 3D boxeador
-es|Cristiano Ronaldo historia animada
+es|Cristiano Ronaldo hamburguesas McDonalds niño
+en|Cristiano Ronaldo childhood animated story
