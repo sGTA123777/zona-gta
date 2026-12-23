@@ -11,7 +11,10 @@ def k(*a): r = subprocess.run(["kaggle", *a], capture_output=True, text=True); p
 j = open("jobs/kaggle.txt").read().split("\n")
 for l in j[2:]:   # "borra:slug" quita una corrida propia que se lanzó mal, para liberar la tarjeta
     if l.startswith("borra:"): k("kernels", "delete", "-y", f"{U}/{l[6:].strip()}"); time.sleep(20)
-r = k("kernels", "push", "-p", d)
+for _ in range(100):   # si las dos tarjetas están ocupadas, espera su turno
+    r = k("kernels", "push", "-p", d)
+    if "maximum batch" not in r.lower(): break
+    time.sleep(60)
 if "error" in r.lower(): raise SystemExit("no se pudo subir a Kaggle")
 for i in range(240):
     time.sleep(30); s = k("kernels", "status", f"{U}/{slug}").lower()
