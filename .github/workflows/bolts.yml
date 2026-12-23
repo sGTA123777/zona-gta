@@ -13,7 +13,7 @@ jobs:
       - env:
           YT_TV_CLIENT_ID: ${{ secrets.YT_TV_CLIENT_ID }}
           YT_TV_CLIENT_SECRET: ${{ secrets.YT_TV_CLIENT_SECRET }}
-        run: python clipping/links/publicar_bolts.py || echo "FALLO" >> jobs/bolts_resultado.md
+        run: python clipping/links/$(head -1 jobs/bolts.txt | cut -d" " -f1).py || echo "FALLO" >> jobs/bolts_resultado.md
       - if: always()
         run: |
           git config user.name bolts-bot; git config user.email actions@github.com
