@@ -58,5 +58,318 @@
   {
    "voz": "¿Y a ti, quién te ayudó cuando no tenías nada?"
   }
+ ],
+ "busca": {
+  "toc": [
+   "knocking wooden door",
+   1.2,
+   6
+  ],
+  "puerta": [
+   "metal door open",
+   1.6,
+   8
+  ],
+  "publico": [
+   "stadium crowd cheer goal",
+   4.5,
+   30
+  ],
+  "panza": [
+   "stomach growl",
+   1.6,
+   8
+  ],
+  "patada": [
+   "soccer ball kick",
+   0.7,
+   4
+  ],
+  "grillos": [
+   "crickets night ambience",
+   9,
+   90
+  ],
+  "lluvia": [
+   "rain ambience",
+   2.2,
+   90
+  ],
+  "mordida": [
+   "bite apple crunch",
+   0.6,
+   3
+  ],
+  "bolsa": [
+   "paper bag rustle",
+   1.0,
+   6
+  ],
+  "tele": [
+   "tv static short",
+   0.5,
+   6
+  ],
+  "tictac": [
+   "clock ticking",
+   3,
+   40
+  ],
+  "pop": [
+   "pop cartoon",
+   0.3,
+   2
+  ],
+  "golpecito": [
+   "comic impact hit",
+   0.6,
+   3
+  ],
+  "viento": [
+   "wind blowing cold",
+   5,
+   90
+  ],
+  "radio": [
+   "radio tuning",
+   1.2,
+   10
+  ],
+  "brillo": [
+   "magic chime sparkle",
+   1.6,
+   5
+  ],
+  "pasos": [
+   "footsteps concrete walking",
+   3,
+   20
+  ]
+ },
+ "sonidos": [
+  [
+   "golpecito",
+   0,
+   0.02,
+   0.35,
+   0
+  ],
+  [
+   "whoosh",
+   0,
+   0.61,
+   0.3,
+   0
+  ],
+  [
+   "pop",
+   1,
+   0.08,
+   0.5,
+   0
+  ],
+  [
+   "whoosh",
+   2,
+   0.7,
+   0.4,
+   0
+  ],
+  [
+   "grillos",
+   3,
+   0,
+   0.22,
+   0
+  ],
+  [
+   "golpecito",
+   3,
+   0.74,
+   0.5,
+   0
+  ],
+  [
+   "tictac",
+   4,
+   0,
+   0.45,
+   0
+  ],
+  [
+   "panza",
+   4,
+   0.53,
+   0.9,
+   0
+  ],
+  [
+   "grillos",
+   5,
+   0,
+   0.18,
+   0
+  ],
+  [
+   "pasos",
+   5,
+   0.02,
+   0.4,
+   0
+  ],
+  [
+   "toc",
+   5,
+   0.7,
+   1.0,
+   0
+  ],
+  [
+   "grillos",
+   6,
+   0,
+   0.2,
+   0
+  ],
+  [
+   "puerta",
+   7,
+   0,
+   0.75,
+   0
+  ],
+  [
+   "brillo",
+   7,
+   0.08,
+   0.35,
+   0
+  ],
+  [
+   "pop",
+   7,
+   0.8,
+   0.5,
+   0
+  ],
+  [
+   "bolsa",
+   8,
+   0.12,
+   0.6,
+   0
+  ],
+  [
+   "mordida",
+   8,
+   0.52,
+   0.7,
+   0
+  ],
+  [
+   "lluvia",
+   9,
+   0,
+   0.4,
+   0
+  ],
+  [
+   "pop",
+   9,
+   0.02,
+   0.5,
+   0
+  ],
+  [
+   "pop",
+   9,
+   0.26,
+   0.5,
+   0
+  ],
+  [
+   "pop",
+   9,
+   0.5,
+   0.5,
+   0
+  ],
+  [
+   "patada",
+   10,
+   0.05,
+   1.0,
+   0.35
+  ],
+  [
+   "publico",
+   10,
+   0.4,
+   0.8,
+   0
+  ],
+  [
+   "pop",
+   11,
+   0.05,
+   0.45,
+   0
+  ],
+  [
+   "pop",
+   11,
+   0.12,
+   0.45,
+   0
+  ],
+  [
+   "pop",
+   11,
+   0.18,
+   0.45,
+   0
+  ],
+  [
+   "viento",
+   11,
+   0.48,
+   0.4,
+   0
+  ],
+  [
+   "tele",
+   12,
+   0,
+   0.5,
+   0
+  ],
+  [
+   "radio",
+   13,
+   0,
+   0.35,
+   0
+  ],
+  [
+   "brillo",
+   13,
+   0.45,
+   0.4,
+   0
+  ],
+  [
+   "brillo",
+   14,
+   0.45,
+   0.4,
+   0
+  ],
+  [
+   "puerta",
+   15,
+   0,
+   0.15,
+   0
+  ]
  ]
 }
