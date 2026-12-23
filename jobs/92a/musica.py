@@ -20,8 +20,8 @@ for t,b,ms,me in [(12.4,48,[55,60,64,67],[(0,.6,67),(.6,.6,72)]),(13.6,53,[57,60
     for a,d,m in me: n(4,m-12,t+a,d,104); n(1,m,t+a,d,100); n(3,m+12,t+a,.8,60)
     for i in range(8): n(0,ms[i%4]+12,t+i*.15,.14,62)
 # 21.4-24.5: vuelve el caminadito, chiquito
-for t,m,v in [(21.4,48,60),(21.9,55,52),(22.4,51,56),(22.9,47,52)]: n(0,m,t,.25,v); n(7,m-12,t,.3,v)
-n(0,60,24.05,.2,88); n(0,55,24.18,.2,84); n(0,48,24.31,.2,96); n(7,36,24.31,.2,96); n(2,48,24.31,.18,80)
+for t,m,v in [(21.1,48,60),(21.6,55,52),(22.1,51,56),(22.6,47,52)]: n(0,m,t,.25,v); n(7,m-12,t,.3,v)
+n(0,60,23.86,.2,88); n(0,55,23.98,.2,84); n(0,48,24.1,.2,96); n(7,36,24.1,.2,96); n(2,48,24.1,.18,80)
 mf=mido.MidiFile(ticks_per_beat=TB); tr=mido.MidiTrack(); mf.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo',tempo=int(B*1e6)))
 for c,p in P.items(): tr.append(mido.Message('program_change',channel=c,program=p)); tr.append(mido.Message('control_change',channel=c,control=91,value=55))
 u=0
@@ -30,4 +30,4 @@ for t,k,c,m,v in sorted(EV,key=lambda e:(tk(e[0]),e[1])):
 T=pathlib.Path('/tmp/cine_92a'); mf.save(T/'m.mid')
 subprocess.run(f'fluidsynth -ni -g 0.6 -r 48000 -F {T}/m0.wav /usr/share/sounds/sf2/FluidR3_GM.sf2 {T}/m.mid',shell=True,capture_output=True,check=True)
 # corte en seco cuando la orca regresa
-subprocess.run(f"ffmpeg -v error -y -i {T}/m0.wav -af \"volume=0:enable='between(t,16.06,21.35)'\" {T}/musica.wav",shell=True,check=True)
+subprocess.run(f"ffmpeg -v error -y -i {T}/m0.wav -af \"volume=0:enable='between(t,16.06,21.05)'\" {T}/musica.wav",shell=True,check=True)
