@@ -1,5 +1,5 @@
 name: escena
-# Render de una escena suelta sin voz. jobs/escena.txt: "<etiqueta> <escena.py> <cuadros>" -> release escena-<etiqueta> (video casi sin pérdida)
+# Render de una escena suelta sin voz. jobs/escena.txt: "<etiqueta> <escena.py> <cuadros>" -> release escena-<etiqueta> (cuadros.tar)
 on: {push: {branches: ['**'], paths: ['jobs/escena.txt']}}
 permissions: {contents: write}
 jobs:
@@ -25,5 +25,4 @@ jobs:
         with: {pattern: 'f*', path: frames/, merge-multiple: true}
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          sudo apt-get install -y -q ffmpeg >/dev/null; T=escena-$(cut -d' ' -f1 jobs/escena.txt); ffmpeg -v error -framerate 24 -pattern_type glob -i 'frames/*.jpg' -c:v libx264 -crf 12 -pix_fmt yuv420p mudo.mp4
-          gh release delete $T -y --cleanup-tag || true; gh release create $T mudo.mp4 -t $T -n "Escena suelta"
+          T=escena-$(cut -d' ' -f1 jobs/escena.txt); tar cf cuadros.tar frames; gh release delete $T -y --cleanup-tag || true; gh release create $T cuadros.tar -t $T -n "Escena suelta"

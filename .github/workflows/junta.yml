@@ -1,0 +1,15 @@
+name: junta
+# jobs/junta.txt: "<etiqueta> <id de corrida>" -> release escena-<etiqueta> con cuadros.tar (sin instalar nada)
+on: {push: {branches: ['**'], paths: ['jobs/junta.txt']}}
+permissions: {contents: write, actions: read}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: read T I < jobs/junta.txt; echo "t=$T" >> $GITHUB_OUTPUT; echo "i=$I" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'f*', path: frames/, merge-multiple: true, run-id: '${{ steps.r.outputs.i }}', github-token: '${{ github.token }}'}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: T=escena-${{ steps.r.outputs.t }}; tar cf cuadros.tar frames; gh release delete $T -y --cleanup-tag || true; gh release create $T cuadros.tar -t $T -n "Escena suelta"

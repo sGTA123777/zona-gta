@@ -1,2 +1,2 @@
 dibujos.py
-ninos-reales
+nino-plano

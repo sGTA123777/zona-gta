@@ -1,28 +1,79 @@
 {
- "modo": "crear",
+ "modo": "editar",
  "pasos": 4,
+ "lado_ref": 800,
  "trabajos": [
   {
-   "nombre": "ninoa",
-   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC anatomy and proportions of a real thin 12 year old boy, normal sized head, body is six and a half heads tall, long thin legs, narrow shoulders. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. A real 12 year old Portuguese boy from Madeira island in 1997, clearly a CHILD: small childish body, very skinny, thin smooth arms and thin smooth legs with no muscle definition, narrow shoulders, slim neck. Child's face: soft smooth skin, small soft chin, narrow oval face, slightly long face, small nose, slightly big front teeth, brown almond eyes, straight dark eyebrows, slightly protruding ears, olive tan skin. Short dark brown hair, tight little curls on top, short on the sides, shy tired hopeful look. Wearing an old plain green long sleeve football training shirt slightly too big, plain dark shorts, thin white socks, worn white sneakers.",
-   "semillas": [
-    3,
-    11,
-    21
+   "nombre": "cuerpo",
+   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Clothes as solid flat colors with almost no shading and no folds. Same pose, whole body, closed mouth.",
+   "imagenes": [
+    "motor/animar/conceptos/real/nino.png"
    ],
    "ancho": 928,
-   "alto": 1328
+   "alto": 1152,
+   "semillas": [
+    5
+   ]
   },
   {
-   "nombre": "ninob",
-   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC anatomy and proportions of a real thin 12 year old boy, normal sized head, body is six and a half heads tall, long thin legs, narrow shoulders. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. A real 12 year old Portuguese boy from Madeira island in 1997, clearly a CHILD: small childish body, very skinny, thin smooth arms and thin smooth legs with no muscle definition, narrow shoulders, slim neck. Child's face: soft smooth skin, small soft chin, narrow oval face, slightly long face, small nose, slightly big front teeth, brown almond eyes, straight dark eyebrows, slightly protruding ears, olive tan skin. Short straight dark brown hair with slightly spiky wet looking fringe, lighter brown tips, shy tired hopeful look. Wearing an old plain green long sleeve football training shirt slightly too big, plain dark shorts, thin white socks, worn white sneakers.",
-   "semillas": [
-    3,
-    11,
-    21
+   "nombre": "cara_normal",
+   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Determined hopeful look, closed mouth.",
+   "imagenes": [
+    "motor/animar/conceptos/real/nino_cara.png"
    ],
-   "ancho": 928,
-   "alto": 1328
+   "ancho": 768,
+   "alto": 768,
+   "semillas": [
+    5
+   ]
+  },
+  {
+   "nombre": "cara_parpado",
+   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Both eyes fully closed, relaxed, closed mouth.",
+   "imagenes": [
+    "motor/animar/conceptos/real/nino_cara.png"
+   ],
+   "ancho": 768,
+   "alto": 768,
+   "semillas": [
+    5
+   ]
+  },
+  {
+   "nombre": "cara_triste",
+   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Hungry and sad, eyebrows raised in the middle, closed mouth, looking slightly up.",
+   "imagenes": [
+    "motor/animar/conceptos/real/nino_cara.png"
+   ],
+   "ancho": 768,
+   "alto": 768,
+   "semillas": [
+    5
+   ]
+  },
+  {
+   "nombre": "cara_feliz",
+   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Big joyful open smile showing the upper teeth.",
+   "imagenes": [
+    "motor/animar/conceptos/real/nino_cara.png"
+   ],
+   "ancho": 768,
+   "alto": 768,
+   "semillas": [
+    5
+   ]
+  },
+  {
+   "nombre": "cara_habla",
+   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Talking, mouth half open, friendly.",
+   "imagenes": [
+    "motor/animar/conceptos/real/nino_cara.png"
+   ],
+   "ancho": 768,
+   "alto": 768,
+   "semillas": [
+    5
+   ]
   }
  ]
 }
