@@ -31,6 +31,7 @@ class Actor:
             for m in o.modifiers:
                 if m.type == 'SOLIDIFY': m.thickness *= e
             s.p.append((o, q, w))
+        for m in {x for o in obs for x in o.data.materials if x and x.name.startswith('tinta')}: m.use_backface_culling = True; m.use_backface_culling_shadow = True
         s.tx = [(m, n) for m in {x for o in obs for x in o.data.materials if x} if m.use_nodes for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.name.startswith("dibujo")]; s.exp = {}
         for f in sorted(os.listdir(d)):
             if f.startswith("cara_"): s.exp[f[5:-4]] = os.path.join(d, f)
