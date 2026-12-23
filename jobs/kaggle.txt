@@ -1,2 +1,2 @@
-hunyuan.py
-hunyuan-real
+dibujos.py
+planos-cr
