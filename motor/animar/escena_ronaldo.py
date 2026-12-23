@@ -7,7 +7,7 @@ DOBLE = os.environ.get("DOBLE"); sen = math.sin
 def A_(n, **k): return Actor(n if os.path.isdir(os.path.join(actor.PER, n)) else DOBLE or n)
 def parp(t, f=0., e="normal", c="parpado"): q = (t * .9 + f) % 3.1; return c if q < .10 else e
 def habla(t, f=0., a="habla", b="normal"): q = sen(t * 13 + f) + sen(t * 7.7 + f * 2) + .3; return a if q > .1 else b
-CORTES = {0: [(0,), (.62,)], 3: [(0,), (.36,), (.72,)], 5: [(0,), (.70,)], 6: [(0,), (.42,)], 7: [(0,), (.50,)], 8: [(0,), (.42,)], 10: [(0,), (.42,)], 12: [(0,), (.46,)], 11: [(0,), (.48,)], 14: [(0,), (.45,)]}
+CORTES = {0: [(0,), (.62,)], 3: [(0,), (.36,), (.72,)], 5: [(0,), (.70,)], 6: [(0,), (.42,)], 7: [(0,), (.50,)], 8: [(0,), (.42,)], 10: [(0,), (.42,)], 12: [(0,), (0.463,)], 11: [(0,), (.48,)], 14: [(0,), (.45,)]}
 # ---------- utilería
 def hamburguesa(p=(0, 0, 0), r=.085, padre=None, envuelta=True, mordida=False):
     n = nodo(p, padre=padre); t = .005
@@ -106,7 +106,7 @@ def t0a():   # página de cómic: arriba Cristiano comiendo, abajo la mamá cont
         m = ss(e, .9, 1.25) - ss(e, 1.7, 2.1); cr.pose(yaw=-6 + 3 * sen(t), **sostiene(cr, .80, .02 + .16 * m, .10), tr=(6 + 5 * m, 0, 3), cab=(-3 + 6 * m, 4, 3), expr=parp(t, .6, "feliz")); entre_manos(b, cr, (0, -.02, .02)); z = cr.alto; camara((.05, -1.62 + .10 * k, cr.oj - .10), (.0, 0, cr.oj - .27), 36, -3); f1 = junta(rayos(trama(fo.copy() * .9, "ff7a2a", .3, 1.1, 20), .5, .30, 11, .16, t * .25), render(), int(7 * E_)); f1 = brillo(f1, 235, .25)
         for o in T1: o.hide_render = True
         for o in T2: o.hide_render = False
-        g = .5 + .5 * sen(t * 4.2); ps.pose(pos=(-.40, .02 + .30, 0), yaw=24, cad=(0, 0, 0), mi=ps.m("i", .15, .62, -.50 + .22 * g), md=ps.m("d", .15, .62, -.30 - .20 * g), gi=-50, gd=50, cab=(2 + 2 * sen(t * 5), 0, 6), tr=(5, 0, 4), expr=habla(t)); hj.pose(pos=(.42, .42, .10), yaw=-30, mi=hj.m("i", .10, .45, -.80), md=hj.m("d", .10, .45, -.80), cab=(-6, 6, -4), expr=parp(t, 1.4)); camara((.05, -2.5, 1.30), (.03, .2, .93), 38); f2 = junta(np.full((H, W, 3), 60, np.float32), render()); f2 = acaba(f2, .25); f2 = np.roll(f2, int(.245 * H), 0)
+        g = .5 + .5 * sen(t * 4.2); ps.pose(pos=(-.40, .02 + .30, 0), yaw=24, cad=(0, 0, 0), mi=ps.m("i", .15, .62, -.50 + .22 * g), md=ps.m("d", .15, .62, -.30 - .20 * g), gi=-50, gd=50, cab=(2 + 2 * sen(t * 5), 0, 6), tr=(5, 0, 4), expr=habla(t)); hj.pose(pos=(.42, .42, .10), yaw=-30, mi=hj.m("i", .10, .45, -.80), md=hj.m("d", .10, .45, -.80), cab=(-6, 6, -4), expr=parp(t, 1.4)); camara((.05, -2.5, 1.26), (.03, .2, .83), 38); f2 = junta(np.full((H, W, 3), 60, np.float32), render()); f2 = acaba(f2, .25); f2 = np.roll(f2, int(.245 * H), 0)
         dy = (1 - q) * .0; f = np.full((H, W, 3), 250, np.float32); f1 = np.roll(f1, int(-.075 * H), 0); f = vineta_comic(f, f1, ((-.02, -.02), (1.02, -.02), (1.02, .455), (-.02, .545)), 12); f = vineta_comic(f, f2, ((-.02, .565), (1.02, .475), (1.02, 1.02), (-.02, 1.02)), 12); return acaba(f, .12)
     return cuadro
 def t0b():   # acercamiento a la mamá cuando dice el nombre: globo con la hamburguesa

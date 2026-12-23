@@ -1,1 +1,1 @@
-ronaldo guion_ronaldo.json escena_ronaldo.py v2
+ronaldo guion_ronaldo.json escena_ronaldo.py v3
