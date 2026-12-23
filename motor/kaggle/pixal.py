@@ -10,7 +10,7 @@ sh("nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv; 
 sh("pip install -q uv; uv python install 3.10; uv venv -p 3.10 /tmp/v; git clone -q --depth 1 https://github.com/TencentARC/Pixal3D")
 PIP = "uv pip install -p /tmp/v/bin/python "; PY = "/tmp/v/bin/python"
 req = [l.strip() for l in open("Pixal3D/requirements-hfdemo.txt").read().replace(".whlgit+", ".whl\ngit+").split("\n") if l.strip()]
-rue = [l for l in req if l.endswith(".whl")]; nor = [l for l in req if not l.endswith(".whl") and l != "gradio" and not l.startswith("--")]
+rue = [l for l in req if l.endswith(".whl")]; nor = [l for l in req if not l.endswith(".whl") and l != "gradio" and "MoGe" not in l and not l.startswith("--")]
 sh(PIP + "torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124"); sh(PIP + "setuptools wheel ninja scipy " + " ".join(f"'{l}'" for l in nor if not l.startswith(("torch==", "torchvision==")))); sh(PIP + "https://github.com/LDYang694/Storages/releases/download/20260430/utils3d-0.0.2-py3-none-any.whl", True)
 for r in rue:
     if "flash_attn" not in r: sh(PIP + f"--no-deps '{r}'", True)

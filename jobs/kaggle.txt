@@ -1,2 +1,3 @@
-dibujos.py
-busto-cr
+pixal.py
+pixal-prueba
+# 2
