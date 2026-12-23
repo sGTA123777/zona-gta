@@ -220,7 +220,6 @@ def plan(vid):
     rnd = random.Random((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) * 13 + 5)
     sfx = [{"k": "boom", "t": 0.0, "v": rnd.randrange(3)}, {"k": "riser", "t": max(0, hook_end - 0.9), "v": rnd.randrange(3)}]
     mgaps = []
-    if v["job"].get("silencio") and len(anchors) > 1: r = anchors[-1][0]; mgaps.append([round(r - 0.5, 3), round(r, 3)])   # 23-dic: la música se calla medio segundo antes del remate
     LAYS = {"anim": "pop", "split": "swish", "card": "swoosh_up", "shot": "swoosh_up", "focus": "zoom_in", "slam": "bass_drop", "count": "counter", "news": "typing", "cine": "boom_soft", "mono": "scratch"}
     for j, s_ in enumerate(shots[1:], 1):
         L = s_.get("lay")
