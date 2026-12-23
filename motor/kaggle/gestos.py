@@ -2,7 +2,7 @@
 import json, sys, os, cv2
 A = os.path.dirname(os.path.abspath(__file__)); C = os.path.join(A, "../animar/conceptos/ronaldo"); CA = json.load(open(f"{C}/caras.json"))
 K = "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. "
-G = dict(normal="Redraw this same picture in much higher detail and sharpness: crisp clean edges, detailed eyes, hair and skin, 3D animated family movie quality. Change nothing else, same expression.",
+G = dict(normal="Only change: much sharper and more detailed eyes, hair and skin, same expression.",
  parpado="Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.", feliz="Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
  habla="Only change: the mouth is open in the middle of talking, saying 'ah', eyebrows slightly raised.", sorpresa="Only change: surprised expression, eyebrows raised high, eyes wide open, small open mouth.",
  asombro="Only change: astonished expression, jaw dropped, mouth wide open, eyes very wide open, eyebrows raised very high.", risa="Only change: laughing out loud, eyes squeezed shut with joy, mouth wide open showing the teeth.",
@@ -13,5 +13,5 @@ Q = dict(edna="normal parpado feliz sorpresa", chica2="normal parpado feliz", ch
 T = []
 for n in sys.argv[1:]:
     x0, y0, x1, y1 = CA[n]; I = cv2.imread(f"{C}/{n}.png")[y0:y1, x0:x1]; cv2.imwrite(f"{C}/{n}_cara.png", cv2.resize(I, (704, 704), interpolation=cv2.INTER_CUBIC))
-    for g in Q[n].split(): T.append(dict(nombre=f"{n}_{g}", prompt=(K if g != "normal" else "") + G[g], semillas=[5], imagenes=[f"motor/animar/conceptos/ronaldo/{n}_cara.png"], ancho=704, alto=704, **({} if g == "normal" else {"de": f"{n}_normal"})))
+    for g in Q[n].split(): T.append(dict(nombre=f"{n}_{g}", prompt=K + G[g], semillas=[5], imagenes=[f"motor/animar/conceptos/ronaldo/{n}_cara.png"], ancho=704, alto=704))
 T.sort(key=lambda t: not t["nombre"].endswith("normal")); json.dump({"modo": "editar", "pasos": 4, "lado_ref": 704, "trabajos": T}, open(f"{A}/dibujos.json", "w"), indent=1, ensure_ascii=False); print(len(T))
