@@ -3,10 +3,17 @@ const O=JOBT,COLS=[O.col1,O.col2];
 const AX=0,AY=640,AW=1080,AH=900; // zona de la escena que se usa
 function hoja(fn){const k=document.createElement('canvas');k.width=AW;k.height=AH;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;fn();k.getContext('2d').drawImage(cv,AX,AY,AW,AH,0,0,AW,AH);return k}
 function billete(x,y,r,s=1){con(()=>{c.translate(x,y);c.rotate(r);c.scale(s,s);caja(-46,-24,92,48,6,'#7fd38a',7);elip(0,0,14,14,'#d8f5d2',5)})}
-function escena(col){ciudad(260,.4);sombra(660,1440,380);carro(650,1440,1.05,.6,{col,jug:true});
+function escena(col){if(O.escena=='semaforo')return semaforo(col);ciudad(260,.4);sombra(660,1440,380);carro(650,1440,1.05,.6,{col,jug:true});
  con(()=>{c.translate(560,1092);c.rotate(-.12);forma(()=>{c.moveTo(-88,0);c.bezierCurveTo(-130,-130,-60,-160,-34,-176);c.lineTo(34,-176);c.bezierCurveTo(60,-160,130,-130,88,0);c.closePath()},'#d9b98a');caja(-46,-190,92,26,10,'#a8794c',8);texto('$',0,-46,96,'#3f9b57',.12)});
  billete(400,930,-.5);billete(300,1010,.4,.9);billete(700,880,.3,.95);billete(880,960,-.3,.9);
  polvo(255,1440,.3,.9);persona({q:'beto',x:150,y:1490,s:.92,zap:false,roto:2,boca:.9,susto:.5,ceja:.8,ojo:[1,-.1],pi:[.9,-.5],pd:[-.8,-.7],bi:[2.3,.4],bd:[1.5,.5],rot:.12})}
+// 85a: semáforo. Solo cambia el color del foco de en medio; Beto cruza la cebra frente al carro del jugador.
+function semaforo(col){ciudad(520,.4);c.fillStyle='#fff';for(let i=0;i<6;i++)c.fillRect(330+i*120,1360,70,180);
+ sombra(270,1520,330);carro(270,1520,.82,.3,{col:'#ff5b7f',jug:true});
+ caja(905,900,34,640,10,'#7b7387',8);caja(842,740,160,330,30,'#3b3346',10);caja(830,722,184,30,12,'#3b3346',9);
+ elip(922,800,44,44,'#6a5a6f',8);elip(922,906,52,52,col,9);elip(922,1012,44,44,'#6a5a6f',8);
+ c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(906,890,13,0,7);c.fill();
+ persona({q:'beto',x:600,y:1500,s:.86,zap:false,boca:.9,susto:.6,ceja:.8,ojo:[-1,-.1],pi:[.9,-.5],pd:[-.8,-.7],bi:[2.3,.4],bd:[1.5,.5],rot:-.06})}
 let H1,H2,HC,HS;
 function preparar(){H1=hoja(()=>escena(COLS[0]));H2=hoja(()=>escena(COLS[1]));HC=O.correcto==1?H1:H2;HS=document.createElement('canvas');HS.width=AW;HS.height=AH;const g=HS.getContext('2d');g.drawImage(HC,0,0);const d=g.getImageData(0,0,AW,AH),p=d.data;
  for(let i=0;i<p.length;i+=4){const ink=p[i]<62&&p[i+1]<48&&p[i+2]<70,v=ink?72:250;p[i]=v;p[i+1]=v-(ink?6:4);p[i+2]=v-(ink?0:12)}g.putImageData(d,0,0)}
