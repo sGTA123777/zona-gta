@@ -39,3 +39,7 @@ Pulines aprobó: "Si haz el video entero ya, lo quiero sin errores y que sea un 
 - **Escenas** `escena_ronaldo.py` + `set_comic.py`. Probar tomas: `FIJAS="0:.3,8:.5" OUT=x TIEMPOS=motor/animar/voz_ronaldo/tiempos.json ANCHO=432 ALTO=768 FINAL=0 python motor/animar/escena_ronaldo.py`.
 - **Música** `musica_ronaldo.py` (original, FluidR3 MIT). Las manos se colocan con `a.m("i", fuera, frente, arriba)` en largos de brazo.
 - Kaggle: no más de 2 corridas a la vez; cada edición de cara ~5 min, cada personaje 3D ~12 min.
+
+## 23-dic 12:30: VERSIÓN BUENA = v4 (run 51408426880, release zh-ronaldo)
+Enviada a Pulines; ESPERANDO SU SÍ. Para cambiar solo una parte: jobs/zh_reusar.txt = 51408426880 y jobs/zh_partes.txt = partes (cada parte = 67.8 cuadros; cuadro = segundo x 24).
+Puntos débiles: el revisor automático dio 88 a la v1 y 78 a las v3 y v4 (cambia mucho entre corridas); los sonidos de Freesound se eligen por nombre, nadie los ha oído; las manos por detrás se ven lisas.
