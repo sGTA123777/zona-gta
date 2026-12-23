@@ -11,7 +11,16 @@ for c in d["cells"]:
     if t.startswith("%%writefile"):
         r, _, b = t.partition("\n"); q = "'''" if "'''" not in b else None; assert q; S.append(f"open({r.split()[1]!r}, 'w').write(r'''{b}''')"); continue
     t = "\n".join(f"os.system({l[1:]!r})" if l.startswith("!") else l for l in t.split("\n"))
-    for a, b in (("steps=30,", "steps=50,"), ("octree_resolution=256,", "octree_resolution=384,"), ("max_faces=40000,", "max_faces=110000,"), ('glob.glob("/kaggle/input/**/*", recursive=True)', 'glob.glob("/tmp/entradas/*")')): t = t.replace(a, b)
+    for a, b in (("steps=30,", "steps=50,"), ("octree_resolution=256,", "octree_resolution=384,"), ("max_faces=40000,", "max_faces=110000,"), ("        mesh = face_reducer(mesh,", """        # quita la tarima que a veces inventa bajo los zapatos, para que la textura sea toda del personaje
+        import numpy as np
+        V_ = np.asarray(mesh.vertices); h_ = np.ptp(V_[:, 1]); k_ = (V_[:, 1] - V_[:, 1].min()) / h_; piso = 0
+        for b_ in np.arange(0, .12, .002):
+            q_ = V_[(k_ >= b_) & (k_ < b_ + .004)]
+            if len(q_) and (np.ptp(q_[:, 0]) > 1.0 * h_ or np.ptp(q_[:, 2]) > .6 * h_): piso = b_ + .005
+        if piso:
+            mesh.update_faces((k_[np.asarray(mesh.faces)] >= piso).all(1)); mesh.remove_unreferenced_vertices(); log(f"{name}: tarima quitada {piso:.3f}")
+            p_ = mesh.split(only_watertight=False); mesh = max(p_, key=lambda m: len(m.faces)) if len(p_) else mesh
+        mesh = face_reducer(mesh,"""), ('glob.glob("/kaggle/input/**/*", recursive=True)', 'glob.glob("/tmp/entradas/*")')): t = t.replace(a, b)
     S.append(t)
 S.append('''# deja en la salida solo los modelos terminados y los registros
 for p in glob.glob(OUT_DIR + "/*"):

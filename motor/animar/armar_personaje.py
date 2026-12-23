@@ -9,18 +9,24 @@ AQ = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(os.environ.get
 lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
 def tinta(a, esc=1., k=26):
     g = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255; g = cv2.GaussianBlur(g, (0, 0), .8 * esc); d = cv2.GaussianBlur(g, (0, 0), 1.1 * esc) - .97 * cv2.GaussianBlur(g, (0, 0), 3.2 * esc); return np.clip(1 + np.tanh(k * (d + .000) * 1.0) * (d < 0), .12, 1)
-def comic(a, esc):
+def comic(a, esc, kt=1.):
     """colores planos con tinta, sin perder los rasgos"""
     e = a
     for _ in range(3): e = cv2.bilateralFilter(e, 9, 30, 4 * max(1, esc / 2))
     q = cv2.cvtColor(e, cv2.COLOR_BGR2LAB).astype(np.float32); n = 7; l = q[..., 0] / 255 * n; f = l - np.floor(l); q[..., 0] = (np.floor(l) + ss(f, .36, .64)) / n * 255 * .7 + q[..., 0] * .3; q[..., 0] = np.clip((q[..., 0] - 118) * 1.10 + 124, 0, 255); q[..., 1:] = 128 + (q[..., 1:] - 128) * 1.16; e = cv2.cvtColor(np.clip(q, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
-    return (e * tinta(a, 1.15 * esc, 30)[..., None]).astype(np.uint8)
+    return (e * (1 - kt + kt * tinta(a, 1.15 * esc, 30))[..., None]).astype(np.uint8)
 # ---------- malla limpia
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f"{D}/modelo.glb"); s = bpy.context.scene; o = next(x for x in bpy.data.objects if x.type == 'MESH'); M = o.matrix_world.copy(); o.parent = None; o.matrix_world = M
 for x in bpy.data.objects: x.select_set(x == o)
 bpy.context.view_layer.objects.active = o; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); me = o.data; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
 zs = [v.co.z for v in bm.verts]; H = max(zs) - min(zs)
-if F.get("piso", 0) > 0: z = min(zs) + F["piso"] * H; bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < z], context='VERTS')
+if "piso" not in F or F["piso"] == "auto":   # tarima inventada: rebanadas de abajo mucho más anchas que el cuerpo
+    Q_ = np.array([v.co[:] for v in bm.verts]); k_ = (Q_[:, 2] - min(zs)) / H; F["piso"] = 0
+    for b_ in np.arange(.0, .12, .002):
+        q_ = Q_[(k_ >= b_) & (k_ < b_ + .004)]
+        if len(q_) and (np.ptp(q_[:, 0]) > .95 * H or np.ptp(q_[:, 1]) > .60 * H): F["piso"] = b_ + .005
+    print("tarima", F["piso"])
+if F["piso"] > 0: z = min(zs) + F["piso"] * H; bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < z], context='VERTS')
 vis, sueltas = set(), []
 for v in bm.verts:
     if v in vis: continue
@@ -37,7 +43,10 @@ bm.normal_update(); bm.to_mesh(me); bm.free(); me.polygons.foreach_set("use_smoo
 P = np.zeros(n * 3, np.float32); me.vertices.foreach_get("co", P); P = P.reshape(-1, 3); N = np.array([v.normal[:] for v in me.vertices]); lo, hi = P.min(0), P.max(0); h = hi[2] - lo[2]; E = np.array([e.vertices[:] for e in me.edges]); print("verts", n, "medidas", (hi - lo) / h)
 # ---------- dibujo: silueta y correspondencia con el modelo
 I = cv2.imread(f"{D}/dibujo.png")[:, :, :3]; H_, W_ = I.shape[:2]; bg = np.median(np.concatenate([I[:H_ // 2, :14].reshape(-1, 3), I[:H_ // 2, -14:].reshape(-1, 3)]), 0); dif = np.linalg.norm(cv2.cvtColor(I, cv2.COLOR_BGR2LAB).astype(np.float32) - cv2.cvtColor(np.uint8([[bg]]), cv2.COLOR_BGR2LAB).astype(np.float32), axis=2)
-mk = np.full((H_, W_), cv2.GC_PR_BGD, np.uint8); mk[dif > 26] = cv2.GC_PR_FGD; mk[:8] = mk[-6:] = cv2.GC_BGD; mk[:, :8] = mk[:, -8:] = cv2.GC_BGD; cv2.grabCut(I.copy(), mk, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK); m = ((mk == 1) | (mk == 3)).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5))); nl, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8); ys, xs = np.where(m); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+lis = np.abs(I[:, :6].astype(int) - bg).max() < 4   # fondo ya liso (limpiado antes): la silueta es exacta
+if lis: m = (np.abs(I.astype(int) - bg).max(2) > 9).astype(np.uint8); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m = cv2.drawContours(np.zeros_like(m), [max(cs, key=cv2.contourArea)], -1, 1, -1); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5)))
+else: mk = np.full((H_, W_), cv2.GC_PR_BGD, np.uint8); mk[dif > 26] = cv2.GC_PR_FGD; mk[:8] = mk[-6:] = cv2.GC_BGD; mk[:, :8] = mk[:, -8:] = cv2.GC_BGD; cv2.grabCut(I.copy(), mk, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK); m = ((mk == 1) | (mk == 3)).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5)))
+nl, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8); ys, xs = np.where(m); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
 if "caja" in F: x0, x1, y0, y1 = F["caja"]
 esz = (y1 - y0) / h; cx3 = (lo[0] + hi[0]) / 2; print("dibujo", x0, x1, y0, y1, "aspecto dibujo %.3f modelo %.3f" % ((x1 - x0) / (y1 - y0), (hi[0] - lo[0]) / h)); cv2.imwrite(f"{D}/_silueta.jpg", I * m[..., None])
 px = x0 + (P[:, 0] - lo[0]) / (hi[0] - lo[0]) * (x1 - x0); py = y1 - (P[:, 2] - lo[2]) * esz
@@ -58,7 +67,7 @@ Wm = suaviza(d, 3); Wm = np.minimum(Wm, d * 1.6 + .02); Wm = Wm * Wm * (3 - 2 * 
 G = 3; C = comic(cv2.resize(I, None, fx=G, fy=G, interpolation=cv2.INTER_CUBIC), G); cv2.imwrite(f"{D}/_cuerpo.jpg", C, [1, 93])
 mt = me.materials[0]; tex = [q for q in mt.node_tree.nodes if q.type == 'TEX_IMAGE']; tex = next((q for q in tex if any(l.to_socket.name == 'Base Color' for l in q.outputs[0].links)), tex[0]); im = tex.image; w1, h1 = im.size; A = (np.array(im.pixels[:], np.float32).reshape(h1, w1, -1)[::-1, :, :3][..., ::-1] * 255).clip(0, 255).astype(np.uint8)
 if w1 > 2048: A = cv2.resize(A, (2048, 2048), interpolation=cv2.INTER_AREA)
-A = comic(A.copy(), 2.); cv2.imwrite(f"{D}/_ia.jpg", A, [1, 93])
+A = comic(A.copy(), 2., .15); cv2.imwrite(f"{D}/_ia.jpg", A, [1, 93])
 uv = np.zeros(len(me.loops) * 2, np.float32); me.uv_layers[0].data.foreach_get("uv", uv); uv = uv.reshape(-1, 2); lv = np.zeros(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", lv); UV = np.zeros((n, 2)); UV[lv] = uv
 def sm(im_, u, v):
     k = -len(u) % 256; q = [np.pad(np.asarray(x, np.float32), (0, k), mode='edge').reshape(256, -1) for x in (u * im_.shape[1], (1 - v) * im_.shape[0])]; return cv2.remap(im_, q[0], q[1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3)[:len(u), ::-1] / 255.
@@ -67,7 +76,7 @@ Cp = lin(sm(cv2.GaussianBlur(C, (0, 0), 6), u, v)); Ca = lin(sm(cv2.GaussianBlur
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import splu
 Ad = coo_matrix((np.ones(2 * len(E)), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), (n, n)).tocsr(); deg = np.asarray(Ad.sum(1)).ravel(); fijo = (Wm > .45) & (Wm < .98); lon = np.median(np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)); apaga = (lon / (F.get("alcance", .10) * h)) ** 2 * 3
-X = splu((diags(deg) - Ad + diags(np.where(fijo, 1e3, apaga))).tocsc()); lg = np.log((Cp + .015) / (Ca + .015)); Df = np.stack([X.solve(lg[:, i] * np.where(fijo, 1e3, 0)) for i in range(3)], 1); gan = np.exp(np.clip(Df, -1.3, 1.3))
+X = splu((diags(deg) - Ad + diags(np.where(fijo, 1e3, apaga))).tocsc()); lg = np.log((Cp + .015) / (Ca + .015)); Df = np.stack([X.solve(lg[:, i] * np.where(fijo, 1e3, 0)) for i in range(3)], 1); lu_ = Df @ np.array((.3, .59, .11)); gan = np.exp(np.clip(lu_, -.8, .7)[:, None] + np.clip(Df - lu_[:, None], -.30, .30))
 AT = lambda nom, q: me.attributes.new(nom, 'FLOAT_VECTOR', 'POINT').data.foreach_set("vector", np.asarray(q, np.float32).ravel())
 AT("py", np.stack([u, v, Wm], 1)); AT("gan", gan)
 # ---------- cara: retrato grande puesto justo encima de la cara del dibujo; un archivo por gesto
@@ -77,11 +86,20 @@ def alinea(R, ref, M0=None):
     sf = cv2.SIFT_create(6000); k1, d1 = sf.detectAndCompute(cv2.cvtColor(R, cv2.COLOR_BGR2GRAY), None); k2, d2 = sf.detectAndCompute(cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY), None); g = [a for a, b in cv2.BFMatcher().knnMatch(d1, d2, k=2) if a.distance < .82 * b.distance]; T, inl = cv2.estimateAffinePartial2D(np.float32([k1[a.queryIdx].pt for a in g]), np.float32([k2[a.trainIdx].pt for a in g]), ransacReprojThreshold=9); print("  alineación: coincidencias", len(g), "buenas", int(inl.sum()), "escala %.3f" % np.hypot(*T[0, :2])); return T
 if gestos:
     if "alinear" in F: a_ = F["alinear"]; Mt = cv2.estimateAffinePartial2D(np.float32(a_["retrato"]), np.float32([[(x - fx0) * esc, (y - fy0) * esc] for x, y in a_["dibujo"]]))[0]
-    else: Mt = alinea(gestos["normal"], base)
+    else:   # el retrato sale del mismo recuadro: casi no se mueve; se afina solo si la medida es confiable
+        Mt = np.float64([[TAM / gestos["normal"].shape[1], 0, 0], [0, AL / gestos["normal"].shape[0], 0]])
+        try:
+            q = alinea(gestos["normal"], base)
+            if abs(np.hypot(*q[0, :2]) / Mt[0, 0] - 1) < .04 and np.abs(q[:, 2]).max() < 40: Mt = q
+            else: print("  se deja directo", q.round(2).tolist())
+        except Exception as e: print("  sin afinar", e)
     for g, R in gestos.items():
         T = Mt
         if g != "normal" and F.get("realinear", True):   # el editor a veces corre la imagen unos pixeles
-            q = alinea(R, gestos["normal"]); q = np.vstack([q, [0, 0, 1]]); T = (np.vstack([Mt, [0, 0, 1]]) @ q)[:2]
+            try:
+                q = alinea(R, gestos["normal"])
+                if abs(np.hypot(*q[0, :2]) - 1) < .06 and np.abs(q[:, 2]).max() < 45: T = (np.vstack([Mt, [0, 0, 1]]) @ np.vstack([q, [0, 0, 1]]))[:2]
+            except Exception as e: print("  sin afinar", g, e)
         Y = cv2.warpAffine(R, T, (TAM, AL), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); a = cv2.cvtColor(Y, cv2.COLOR_BGR2LAB).astype(np.float32); b = cv2.cvtColor(base, cv2.COLOR_BGR2LAB).astype(np.float32); z_ = ova[..., 0] > .3; a += (np.median(b[z_], 0) - np.median(a[z_], 0)) * .8; Y = cv2.cvtColor(np.clip(a, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR); K = comic((Y * ova + base * (1 - ova)).astype(np.uint8), 2.2); cv2.imwrite(f"{D}/cara_{g}.png", K)
 else: cv2.imwrite(f"{D}/cara_normal.png", comic(base, 2.2))
 # ---------- material
