@@ -1,2 +1,2 @@
-prueba_gpu.py
-prueba-gpu
+hunyuan.py
+hunyuan-personajes
