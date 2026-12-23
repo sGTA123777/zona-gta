@@ -1,1 +1,1 @@
-ronaldo guion_ronaldo.json 31:Charon,31:Charon#2,31:Charon#3,31:Charon#4 v1
+ronaldo guion_ronaldo.json 31:Charon,31:Charon#2,Charon,pro:Charon v2
