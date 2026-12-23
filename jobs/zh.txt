@@ -1,1 +1,1 @@
-violet guion_violet.json escena_violet.py v5
+violet guion_violet.json escena_violet.py v6
