@@ -1,4 +1,4 @@
-# música original de 91c: piano, chelo, cuerdas, corno, coro y timbales (FluidR3 GM, licencia MIT). 80 bpm, 21 s
+# música original de 91c: piano, chelo, cuerdas, corno, coro y timbales (FluidR3 GM, licencia MIT). 80 bpm, 19.5 s
 import mido,random,subprocess
 random.seed(4); TB=480; B=.75; tk=lambda t:int(round(t/B*TB)); EV=[]
 P={0:0,1:48,2:42,3:60,4:52,5:47,6:46,7:49}
@@ -11,10 +11,8 @@ n(0,45,0,3,52);
 for t,m,v in [(0,76,66),(.75,72,52),(1.5,69,50),(2.25,71,48),(2.625,72,54),(3,74,66),(3.75,72,52),(4.5,69,56),(5.25,67,48)]: n(0,m,t,1.6,v)
 n(0,52,.75,2,38); n(0,57,1.5,1.5,40); n(0,41,3,3,50); n(0,53,3.75,2,38); n(0,57,4.5,1.5,40)
 exp(2,3,6,35,80); n(2,53,3,3,60)
-# el carro: esperanza y caída
-exp(1,6,7.6,30,105); exp(1,7.6,8.4,105,10); ac(1,[50,57,62,65,69],6,2.35,70); n(0,38,6,2.4,56)
-for i,m in enumerate([62,65,69,74,77,74]): n(0,m,6+i*.375,1,50+i*4)
-n(0,57,8.25,2.2,34); n(0,64,9,1.5,30)
+# solo otra vez: casi silencio
+exp(1,6,7.4,60,8); ac(1,[50,57,65],6,1.5,52); n(0,57,6.75,2.2,34); n(0,64,7.5,1.5,30); EV0=len(EV)
 # el chiflido (9.75) y la subida
 exp(7,10.4,12,20,115); ac(7,[43,55,60,62,67],10.4,1.62,80)
 for i,m in enumerate([67,72,74,79]): n(0,m,10.5+i*.375,.6,48+i*9)
@@ -31,6 +29,7 @@ for i,m in enumerate([60,64,67,72,76,79,84]): n(6,m,11.72+i*.045,1.5,84)
 exp(1,18,21,95,25); exp(7,18,21,90,20); ac(1,[48,55,60,64],18,3,66); ac(7,[60,64,67],18,3,56)
 for t,m,v in [(18,76,70),(18.75,74,58),(19.5,72,64),(20.25,67,48)]: n(0,m,t,2,v)
 n(0,36,18,3,56); n(0,48,18,3,50); n(0,55,18.75,2,40)
+EV[EV0:]=[(e[0]-1.5,)+tuple(e[1:]) for e in EV[EV0:]]
 mf=mido.MidiFile(ticks_per_beat=TB); tr=mido.MidiTrack(); mf.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo',tempo=int(B*1e6)))
 for c,p in P.items(): tr.append(mido.Message('program_change',channel=c,program=p)); tr.append(mido.Message('control_change',channel=c,control=91,value=80)); tr.append(mido.Message('control_change',channel=c,control=10,value=[64,44,78,84,64,64,40,90][c]))
 u=0
