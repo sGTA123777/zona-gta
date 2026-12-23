@@ -12,9 +12,8 @@ jobs:
         run: |
           sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q requests faster-whisper numpy; read -a A < jobs/alinear.txt; export GUION=motor/animar/${A[0]}; mkdir sal
           sed -i 's/WhisperModel("small"/WhisperModel("medium"/' motor/animar/alinear.py
-          for f in "${A[@]:1}"; do case $f in *.flac) n=$(basename $f .flac); mkdir -p $n; ffmpeg -v error -y -i $f $n/voz.wav; python motor/animar/alinear.py $n | tee $n/log.txt; python3 -c "
-          from faster_whisper import WhisperModel
-          import sys
-          s,_=WhisperModel('medium',device='cpu',compute_type='int8').transcribe('$n/voz.wav',language='es',beam_size=5)
-          print(' '.join(x.text for x in s))" > $n/oido.txt; for x in $(ls $n | grep -v wav); do cp $n/$x sal/${n}__$x; done;; esac; done
+          for f in "${A[@]:1}"; do case $f in *.flac)
+            n=$(basename $f .flac); mkdir -p $n; ffmpeg -v error -y -i $f $n/voz.wav; python motor/animar/alinear.py $n > $n/log.txt; python motor/animar/oir.py $n/voz.wav > $n/oido.txt
+            for x in log.txt oido.txt alineado.json; do cp $n/$x sal/${n}__$x; done;;
+          esac; done
           gh release delete alineado -y --cleanup-tag || true; gh release create alineado sal/* -t alineado -n alineado
