@@ -7,15 +7,93 @@
  "formato": "caricatura propia: la vida de un NPC (cap. 2, GTA 6 en tostadora)",
  "texto": "¡Salió GTA 6! Me veo guapísimo. / ¿Por qué... me muevo... así? / Ok... ahora soy pixeles. / Ya ni me veo. / Pobre.",
  "original": "https://youtube.com/shorts/Fgfq66kAGmk",
- "tiempos": {"s2": 3.3, "s3": 6.7, "s4": 9.9, "s5": 12.7, "fin": 14.7},
+ "tiempos": {
+  "s2": 3.3,
+  "s3": 6.7,
+  "s4": 9.9,
+  "s5": 12.7,
+  "fin": 14.7
+ },
  "lineas": [
-  {"q": "beto", "t": 0.15, "texto": "¡Salió GTA 6! Me veo guapísimo.", "tono": "Overjoyed, vain, admiring himself, very proud.", "vel": 1.05},
-  {"q": "beto", "t": 3.75, "texto": "¿Por qué... me muevo... así?", "tono": "Confused and worried, words come out choppy as if lagging.", "vel": 1.0},
-  {"q": "beto", "t": 7.0, "texto": "Ok... ahora soy pixeles.", "tono": "Resigned, tired sigh, deadpan.", "vel": 1.05},
-  {"q": "beto", "t": 10.3, "texto": "Ya ni me veo.", "tono": "Small, panicked, almost a whimper.", "vel": 1.05},
-  {"q": "beto", "t": 14.85, "texto": "Pobre.", "tono": "Deadpan pity, short, dry.", "vel": 1.0}
+  {
+   "q": "beto",
+   "t": 0.05,
+   "texto": "¡Salió GTA 6! Me veo guapísimo.",
+   "vel": 1.1,
+   "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/T9DooGIAzVdXJhCfEf8n/ES3SvKwdSmVCXZWg54Ql/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=jahQ4JwrKY9RXVpxNo70o79eYtc="
+  },
+  {
+   "q": "beto",
+   "t": 3.75,
+   "texto": "¿Por qué... me muevo... así?",
+   "vel": 1.0,
+   "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/326wGnfTmvslBENuE4Or/Zrc4JEPIH8w87YgbXUOQ/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=bYtA6dmrvdtJEjdCRhnSPeQiXgA="
+  },
+  {
+   "q": "beto",
+   "t": 6.85,
+   "texto": "Ok... ahora soy pixeles.",
+   "vel": 1.1,
+   "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/JPyJBDQ4C92CdRvqtoS6/8y0iYN5g7puVZgJ6zsNE/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=qaLopI7i72XNaF5fskpme1IlGLo="
+  },
+  {
+   "q": "beto",
+   "t": 10.3,
+   "texto": "Ya ni me veo.",
+   "vel": 1.0,
+   "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/UQ9bDzURGXBY1iF6kDaf/kYRRbqzYnVPKLLkgHGwY/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=p47C07CQT7WReJR3Izl4UkFYD6o="
+  },
+  {
+   "q": "beto",
+   "t": 14.75,
+   "texto": "Pobre.",
+   "vel": 1.0,
+   "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/0DPQ8zqzAxi3jCOQJUDk/nmjo3pnHpiVvfnaW77qM/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=ZOQ1-lyh86J99avJ1ftcPIM7RCM="
+  }
  ],
- "golpes": [["glitch", 3.3, 0.7], ["pop", 5.92, 0.8], ["glitch", 6.7, 0.7], ["glitch", 9.9, 0.7], ["impact", 9.92, 0.6], ["swoosh", 12.7, 0.6], ["scratch", 13.25, 0.35], ["ding", 15.7, 0.35]],
+ "golpes": [
+  [
+   "glitch",
+   3.3,
+   0.7
+  ],
+  [
+   "pop",
+   5.92,
+   0.8
+  ],
+  [
+   "glitch",
+   6.7,
+   0.7
+  ],
+  [
+   "glitch",
+   9.9,
+   0.7
+  ],
+  [
+   "impact",
+   9.92,
+   0.6
+  ],
+  [
+   "swoosh",
+   12.7,
+   0.6
+  ],
+  [
+   "scratch",
+   13.25,
+   0.35
+  ],
+  [
+   "ding",
+   15.7,
+   0.35
+  ]
+ ],
  "musica": "funny",
- "clips": ""
+ "clips": "",
+ "voz": "ElevenLabs Teodoro (Gemini TTS leyó la dirección en inglés)"
 }
