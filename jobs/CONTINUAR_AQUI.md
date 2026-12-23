@@ -91,3 +91,8 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - ESTILO 3 pintado a mano (Pulines mandó un TikTok de boxeo como ejemplo de cara) y ropa lisa: en la v4 las arrugas parecían costillas.
 - Falta su "sí" para programar: 23-dic 6:00 pm Hermosillo (2026-12-24T01:00Z).
 - Para el siguiente video: al parpadear, la línea del párpado se ve como mancha 2 cuadros (`_pestana`).
+
+## 22-dic 6:30 pm: video 2 versión 6 (run 51204938005, release zh-genio): ESTA es la buena, reemplaza a la v5
+- Lentes, barba y cuellos ya no atraviesan nada; capitán Smith, Lightoller y Murdoch hechos según fotos reales; parpadeo limpio.
+- El protagonista de este video es inventado (no hay foto). En los siguientes, el protagonista se hace a partir de la foto real: ver "Reglas de Pulines" en jobs/zona_historia.md (agente/bolts).
+- Falta su "sí" para programar: 23-dic 6:00 pm Hermosillo (2026-12-24T01:00Z).
