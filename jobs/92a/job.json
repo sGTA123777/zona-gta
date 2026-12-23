@@ -1,0 +1,13 @@
+{
+ "id": "92a",
+ "slug": "orca_hermana",
+ "motor": "cine",
+ "formato": "risa negra: historia real de una misión de GTA 6, narrada, con el grito original del juego",
+ "texto": "Esta chica cree que una orca… es su hermana. Y para que la reconozca, se bañó en carnada de pescado. Se roban a la orca y se la llevan al mar. Hasta le regala un collar, para que la proteja siempre. Bueno… sí la reconoció. Como cena.",
+ "brutas": {
+  "a": "https://github.com/sGTA123777/zona-gta/releases/download/descargas/g4CpFK1kRBI.mp4",
+  "c": "https://github.com/sGTA123777/zona-gta/releases/download/descargas/jtGL-H7fQm8.mp4"
+ },
+ "voces": ["https://github.com/sGTA123777/zona-gta/releases/download/short-92v/linea0.wav"],
+ "clips": "MindYourGames (g4CpFK1kRBI) y Croke Gaming (jtGL-H7fQm8)"
+}
