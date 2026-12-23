@@ -21,3 +21,6 @@ Persona famosísima, historia absurda y corta, pocos personajes, un solo lugar, 
 - API oficial de YouTube (`jobs/demanda.txt`): el mejor Short del gorila tiene 1.17 M; con Cristiano hay varios de 30 a 138 M. Quedan búsquedas por medir (cupo diario se renueva a la 1 am de Hermosillo).
 - Historia comprobada por los dos lados: Ronaldo (ITV con Piers Morgan, sep-2019): a los 11-12 años, en Lisboa, con hambre, tocaba la puerta de atrás de un McDonald's a las 10:30-11 pm; Edna y otras dos chicas le daban lo que sobraba; nunca las volvió a encontrar y quería invitarlas a cenar. Luego Radio Renascença halló a Paula Leça: "era el más tímido".
 - NO decir que la cena ocurrió (sin prueba). Varias personas dijeron ser Edna: no afirmar cuál. Sin logos de McDonald's ni escudos.
+
+## Estilo propio (23-dic, 2 am)
+Pulines: le gusta el nivel de Tyson, pero pide "más personalidad, más estilo, que sea auténtico y genuino". Se le mandaron 4 estilos del mismo modelo 3D (`estilos_pro.py T.blend A,B,C,D` + `estilos_fondo.py`): 1 cómic de tinta con borde celeste, 2 caricatura (cabeza y puños grandes, piernas cortas), 3 pintado a pincel, 4 cine con luz roja. Recomendación: proporciones del 2 con la tinta y colores del 1; el 4 para momentos dramáticos. ESPERANDO SU ELECCIÓN.
