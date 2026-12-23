@@ -35,6 +35,7 @@ class Actor:
         s.tx = [(m, n) for m in {x for o in obs for x in o.data.materials if x} if m.use_nodes for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.name.startswith("dibujo")]; s.exp = {}
         for f in sorted(os.listdir(d)):
             if f.startswith("cara_"): s.exp[f[5:-4]] = os.path.join(d, f)
+        J = s.J; s.L = (J["lowerarm_r"] - J["upperarm_r"]).length + (J["hand_r"] - J["lowerarm_r"]).length; s.hz = J["upperarm_r"].z; s.hx = abs(J["upperarm_r"].x); s.men = J["head"].z - .012 * s.alto; hc = s.alto - s.men; s.oj = s.men + .40 * hc; s.boca = s.men + .15 * hc; ca = (np.abs(P0[:, 0]) < .06 * s.alto) & (np.abs(P0[:, 2] - s.boca) < .03 * s.alto); s.fr = float(P0[ca, 1].min()) if ca.any() else -.15 * s.alto; s.cad = J["thigh_r"].z
         s.act = None; s.fase = sum(map(ord, nom)) % 17
     def huesos(s, H, P, me):
         """puntos del dibujo -> articulaciones 3D: la profundidad sale del centro de la malla en ese punto"""
@@ -110,6 +111,9 @@ class Actor:
         s.M = M; T = np.stack([np.array(M[b])[:3] for b in B]).astype(np.float32)
         for o, r, w in s.p: Tb = np.tensordot(w, T, (1, 0)); v = np.einsum("nij,nj->ni", Tb[:, :, :3], r) + Tb[:, :, 3]; o.data.vertices.foreach_set("co", v.astype(np.float32).ravel()); o.data.update()
         s.cara(expr)
+    def m(s, l, fuera, frente, arriba):
+        """punto para la mano medido en brazos desde el hombro (l = 'i'/'d'): así sirve para cualquier proporción"""
+        q = -1 if l == "i" else 1; return (q * (s.hx + fuera * s.L), -frente * s.L, s.hz + arriba * s.L)
     def mano(s, L):
         """matriz mundial de la mano (para pegarle objetos). L: 'i' su derecha, 'd' su izquierda"""
         L = dict(i="r", d="l")[L]; bpy.context.view_layer.update(); return s.n.matrix_world @ s.M["hand_" + L], s.n.matrix_world @ s.M["hand_" + L] @ s.J["dedos_" + L]

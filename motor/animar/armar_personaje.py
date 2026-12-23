@@ -59,6 +59,7 @@ dx = np.convolve(np.pad(dx, 3, mode='edge'), np.ones(7) / 7, 'valid'); print("co
 u, v = px / W_, 1 - py / H_; me2 = cv2.erode(m, np.ones((5, 5))); d = np.zeros(n, np.float32)
 for i in np.where(N[:, 1] < -.15)[0]:
     if me2[min(H_ - 1, max(0, int(py[i]))), min(W_ - 1, max(0, int(px[i])))] and bv.ray_cast(V(P[i]) + V((0, -.004 * h, 0)), V((0, -1, 0)))[0] is None: d[i] = min(1, (-N[i, 1] - .15) / .40)
+zc_ = (y1 - F['p']['menton']) / (y1 - y0) - .03; cab_ = (P[:, 2] - lo[2]) / h > zc_; d[cab_] = np.minimum(d[cab_], np.clip((-N[cab_, 1] - .40) / .28, 0, 1))   # en la cabeza el dibujo solo cubre lo que mira al frente
 def suaviza(f, k):
     for _ in range(k): a = f.copy(); c = np.ones(n); np.add.at(a, E[:, 0], f[E[:, 1]]); np.add.at(a, E[:, 1], f[E[:, 0]]); np.add.at(c, E[:, 0], 1); np.add.at(c, E[:, 1], 1); f = a / (c if f.ndim == 1 else c[:, None])
     return f
@@ -91,6 +92,8 @@ gestos = {f[8:-4]: cv2.imread(f"{D}/{f}")[:, :, :3] for f in sorted(os.listdir(D
 def alinea(R, ref, M0=None):
     sf = cv2.SIFT_create(6000); k1, d1 = sf.detectAndCompute(cv2.cvtColor(R, cv2.COLOR_BGR2GRAY), None); k2, d2 = sf.detectAndCompute(cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY), None); g = [a for a, b in cv2.BFMatcher().knnMatch(d1, d2, k=2) if a.distance < .82 * b.distance]; T, inl = cv2.estimateAffinePartial2D(np.float32([k1[a.queryIdx].pt for a in g]), np.float32([k2[a.trainIdx].pt for a in g]), ransacReprojThreshold=9); print("  alineación: coincidencias", len(g), "buenas", int(inl.sum()), "escala %.3f" % np.hypot(*T[0, :2])); return T
 if gestos:
+    if "normal" not in gestos: gestos["normal"] = base.copy()
+    ym_ = (F["p"]["menton"] - fy0) / (fy1 - fy0); ova = ova * (1 - ss(yy / AL, ym_ + .07, ym_ + .13))[..., None]   # el retrato solo manda en la cara, no en la ropa
     if "alinear" in F: a_ = F["alinear"]; Mt = cv2.estimateAffinePartial2D(np.float32(a_["retrato"]), np.float32([[(x - fx0) * esc, (y - fy0) * esc] for x, y in a_["dibujo"]]))[0]
     else:   # el retrato sale del mismo recuadro: casi no se mueve; se afina solo si la medida es confiable
         Mt = np.float64([[TAM / gestos["normal"].shape[1], 0, 0], [0, AL / gestos["normal"].shape[0], 0]])
