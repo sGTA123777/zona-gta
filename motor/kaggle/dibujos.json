@@ -4,65 +4,62 @@
  "trabajos": [
   {
    "nombre": "nino",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cristiano Ronaldo as a skinny 12 year old Portuguese boy in 1997, instantly recognizable young Cristiano Ronaldo: thin face, short dark brown curly wavy hair with small fringe, thick dark eyebrows, brown eyes, slightly prominent ears, small beauty mark under the right eye, olive tan skin, shy hopeful closed-mouth expression. Wearing a slightly oversized plain dark green tracksuit jacket zipped up with two white stripes on the sleeves, plain dark green tracksuit pants, old worn white sneakers.",
+   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cartoon version of young Cristiano Ronaldo as a small skinny 11 year old boy: round childish face, soft cheeks, no beard, big hopeful brown eyes, thick dark eyebrows, slightly big ears, messy short curly dark brown hair with fringe, tan skin, shy little closed-mouth smile. Wearing a slightly oversized plain dark green tracksuit jacket with two white stripes on the sleeves, plain dark green tracksuit pants, old worn white sneakers.",
    "semillas": [
     7,
     21,
     33
-   ]
-  },
-  {
-   "nombre": "edna",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A kind Portuguese woman in her early twenties in 1997, fast food restaurant worker, warm round face, big gentle brown eyes, freckles, dark brown hair in a ponytail, sweet caring smile with closed mouth. Wearing a plain burgundy short-sleeve polo shirt, plain cream apron, plain burgundy visor cap, dark trousers, black work shoes.",
-   "semillas": [
-    7,
-    21
-   ]
-  },
-  {
-   "nombre": "cr_traje",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cristiano Ronaldo at 34 years old, instantly recognizable: athletic, strong angular jaw, high cheekbones, short black hair with clean fade on the sides and textured top, sharply groomed dark eyebrows, brown eyes, tanned skin, clean shaven, calm emotional soft expression. Wearing an elegant fitted navy blue suit, white shirt with open collar, no tie, black leather shoes.",
-   "semillas": [
-    7,
-    21
-   ]
-  },
-  {
-   "nombre": "chica2",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A cheerful tall Portuguese woman around 20 years old in 1997, fast food restaurant worker, slim, long face, short curly black hair, thick eyebrows, playful half smile. Wearing a plain burgundy short-sleeve polo shirt, plain cream apron, plain burgundy visor cap, dark trousers, black work shoes.",
-   "semillas": [
-    7,
-    21
-   ]
+   ],
+   "ancho": 928,
+   "alto": 1216
   },
   {
    "nombre": "cr_futbol",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cristiano Ronaldo as a professional footballer at 32 years old, instantly recognizable: very athletic, strong angular jaw, high cheekbones, short black hair with clean fade and textured top, groomed dark eyebrows, brown eyes, tanned skin, clean shaven, determined confident expression. Wearing a completely plain dark red football shirt with thin green collar and no number, no crest, plain dark red shorts, plain dark red socks, black football boots.",
+   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cartoon caricature of Cristiano Ronaldo as a football star: strong square jaw, high cheekbones, short black spiky styled hair with faded sides, groomed dark eyebrows, brown cartoon eyes, tan skin, confident closed-mouth smile, very athletic body. Wearing a completely plain dark red football shirt with thin green collar and no number, plain dark red shorts, plain dark red long socks, black football boots.",
    "semillas": [
     7,
     21
-   ]
+   ],
+   "ancho": 928,
+   "alto": 1216
   },
   {
-   "nombre": "hijo",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A 10 year old boy in 2019, short curly black hair, thick eyebrows, skeptical amused face with closed-mouth smile. Wearing a plain yellow t-shirt, blue jeans, red sneakers.",
+   "nombre": "cr_traje",
+   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. Cartoon caricature of Cristiano Ronaldo at 34: strong square jaw, high cheekbones, short black spiky styled hair with faded sides, groomed dark eyebrows, brown cartoon eyes, tan skin, clean shaven, calm warm closed-mouth smile, athletic body. Wearing an elegant fitted navy blue suit, white shirt with open collar, no tie, black leather shoes.",
    "semillas": [
-    7
-   ]
+    7,
+    21
+   ],
+   "ancho": 928,
+   "alto": 1216
+  },
+  {
+   "nombre": "paula",
+   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A warm Portuguese mother about 38 years old, slim, long face, shoulder-length curly black hair, thick dark eyebrows, gentle brown eyes, playful closed-mouth smile. Wearing a cozy teal knitted sweater, dark blue jeans, brown ankle boots.",
+   "semillas": [
+    7,
+    21
+   ],
+   "ancho": 928,
+   "alto": 1216
   },
   {
    "nombre": "amigo",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A 12 year old Portuguese boy in 1997, chubby cheeks, buzz cut blond-brown hair, mischievous friendly smile, one eyebrow raised. Wearing a plain grey hooded sweatshirt, plain dark blue tracksuit pants, white sneakers.",
+   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A 12 year old Portuguese boy, chubby cheeks, short blond-brown hair, mischievous friendly closed-mouth smile. Wearing a plain grey hooded sweatshirt, plain dark blue tracksuit pants, white sneakers.",
    "semillas": [
-    7
-   ]
+    21
+   ],
+   "ancho": 928,
+   "alto": 1216
   },
   {
-   "nombre": "chica3",
-   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees, hands open, legs slightly apart, whole body visible from head to shoes, centered with margin. Style: premium stylized 3D animated feature film character with bold comic book look, hand-painted textures, clean soft cel-shaded light, slightly larger head, strong expressive appealing face, crisp details, warm even skin with no grey highlights. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A shy Portuguese young woman, fast food restaurant worker in 1997, short stature, soft oval face, straight light brown hair in a low bun, rosy cheeks, gentle smile. Wearing a plain burgundy short-sleeve polo shirt, plain cream apron, plain burgundy visor cap, dark trousers, black work shoes.",
+   "nombre": "amigo2",
+   "prompt": "Full body character reference, FRONT VIEW, one single character standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: 3D animated family movie cartoon character, big oversized head, large expressive cartoon eyes, small simplified nose, smooth simplified shapes, chunky stylized hair, rosy cheeks, hand-painted textures, clean soft light. NOT realistic, NOT a photo. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no props. A tall thin 13 year old Portuguese boy with dark brown skin, very short black hair, kind big eyes, closed-mouth smile. Wearing a plain orange windbreaker jacket, plain black tracksuit pants, white sneakers.",
    "semillas": [
     7
-   ]
+   ],
+   "ancho": 928,
+   "alto": 1216
   }
  ]
 }
