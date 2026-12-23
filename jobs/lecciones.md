@@ -9,7 +9,7 @@ Guías con dato, no reglas. Manda jobs/receta_tarea.md (22-dic) y el tema más f
 7. Nicho: pegan "Choose correct / elige" de Jason y Lucia (1.6 M y 1.1 M en un día, canales chicos), despedida de la era GTA 5 (17 M) y comedia de la vida real (abuelo, 220 mil en 4 h). Encaja con la prueba de "elige el correcto" y el 84a.
 Prueba de cierres (11-17 dic): sin "suscríbete" 6.4 subs por 10 mil vistas (5 Shorts, 87,529 vistas); con "suscríbete" 6.7 (4 Shorts, 23,967). Empate: el CTA genérico no trae subs. Ya quedó "sin suscríbete" en la receta del 22-dic.
 
-# Lecciones con números — 2026-12-23 02:05 (YouTube Analytics; se calcula solo, sin opiniones de IA)
+# Lecciones con números — 2026-12-23 08:55 (YouTube Analytics; se calcula solo, sin opiniones de IA)
 
 Mediana del canal con 48 h o más: 3,914 vistas, 46 % se quedó, 93 % visto (49 Shorts).
 
