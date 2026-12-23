@@ -72,3 +72,5 @@ Piezas nuevas en `Persona`: `galones=n, medallas=True, escudo=1|2, barba=True`; 
 - `revisor`: ahora vigila objetos con padre y se limpia entre tomas.
 - Ideas con demanda para después: Yamaguchi (dos bombas atómicas, 11 M y 4.4 M), huérfanos del Titanic, el hombre que partió una montaña por su esposa, el único mexicano del Titanic.
 - Buffer: apareció un canal nuevo de YouTube "ZonaHistoria" (UCf4mK02rnWHXdNpj0ezpC4A) además de "GTA 6 Moments". `programar()` elige por servicio: con dos YouTube hay que indicarle el canal. El video del panadero NO se publicó (quedó en borrador). Nada se programa sin un "sí" de Pulines.
+- **Violet v5 TERMINADA** (release `zh-violet`, 51.6 s, corrida 51240246954). Entregada a Pulines el 22-dic en la noche; falta su "sí" y en qué canal. Título: "Se subió a 3 barcos gemelos… y los 3 chocaron". Para rehacer solo unas partes: `jobs/zh_reusar.txt` (corrida) + `jobs/zh_partes.txt` (0-19, cada una dura total/20).
+- La música sigue cada historia con `"musica": {"mapa": [20 tomas]}` en el guion.
