@@ -1,0 +1,29 @@
+name: escena
+# Render de una escena suelta sin voz. jobs/escena.txt: "<etiqueta> <escena.py> <cuadros>" -> release escena-<etiqueta> (video casi sin pérdida)
+on: {push: {branches: ['**'], paths: ['jobs/escena.txt']}}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null; pip install -q bpy==5.3.1 pillow numpy scipy opencv-python-headless
+          touch motor/animar/personajes/*/pesos.npz; read T E N < jobs/escena.txt; A=$((N * ${{ matrix.parte }} / 20)); B=$((N * (${{ matrix.parte }} + 1) / 20 - 1)); A=$A B=$B OUT=$PWD/frames ANCHO=1080 ALTO=1920 python motor/animar/$E > log.txt 2>&1 || tail -20 log.txt
+          test $(ls frames | wc -l) -ge $((B - A + 1))
+      - uses: actions/upload-artifact@v4
+        with: {name: 'f${{ matrix.parte }}', path: frames/}
+  junta:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'f*', path: frames/, merge-multiple: true}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null; T=escena-$(cut -d' ' -f1 jobs/escena.txt); ffmpeg -v error -framerate 24 -pattern_type glob -i 'frames/*.jpg' -c:v libx264 -crf 12 -pix_fmt yuv420p mudo.mp4
+          gh release delete $T -y --cleanup-tag || true; gh release create $T mudo.mp4 -t $T -n "Escena suelta"
