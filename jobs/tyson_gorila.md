@@ -29,3 +29,13 @@ Pulines: le gusta el nivel de Tyson, pero pide "más personalidad, más estilo, 
 - Pulines eligió el 1. Se quejó de que la cara parecía "calcomanía pegada". ARREGLADO con `cara_unida.py T.blend dibujo.png salida`: quita la luz gris del dibujo, extiende la piel del rostro hacia los lados sin saltos, pelo continuo y orejas reales (malla CC0 de MakeHuman). Usar siempre después de `personaje_pro.py`.
 - Las medidas de la cabeza (ojos, línea del pelo, orejas) están puestas para Tyson: ajustarlas por personaje.
 - Falta: esqueleto, movimiento y gestos. Siguiente: personajes de Ronaldo y UNA escena terminada para que la apruebe.
+
+## 23-dic, mañana: VIDEO DE RONALDO COMPLETO (v1 en máquinas)
+Pulines aprobó: "Si haz el video entero ya, lo quiero sin errores y que sea un video entretenido". NO publicar sin su sí.
+- **Demanda medida**: la misma historia tiene videos de 24.9 M, 10.7 M (dic-2026) y 3.8 M; ninguno animado con personajes propios.
+- **Guion** `guion_ronaldo.json`: abre con el hijo que no le cree a su mamá (dato real, DN y Record 2019) y cierra con "no era mentira". Voz: Charon con gemini-3.8-flash-tts, toma 4 (ganó 8 de 8 duelos); el modelo 3.1 cortó la grabación con este texto.
+- **Personajes** (10, en `motor/animar/personajes/<nombre>/`). Proceso repetible: `dibujos.py` (Qwen-Image en Kaggle, modo crear) -> `limpia_dibujo.py` -> `conceptos/ronaldo/` -> `armar_hunyuan.py` (3D) y `gestos.py` + `dibujos.py` (modo editar, gestos de la cara) -> ficha de puntos (`fichas_ronaldo.py`) -> `armar_personaje.py` -> `actor.py` (esqueleto, poses, caminata real, gestos).
+- La clave del estilo: pedir "3D animated family movie cartoon character, big oversized head... NOT realistic". Con "instantly recognizable" sale casi foto.
+- **Escenas** `escena_ronaldo.py` + `set_comic.py`. Probar tomas: `FIJAS="0:.3,8:.5" OUT=x TIEMPOS=motor/animar/voz_ronaldo/tiempos.json ANCHO=432 ALTO=768 FINAL=0 python motor/animar/escena_ronaldo.py`.
+- **Música** `musica_ronaldo.py` (original, FluidR3 MIT). Las manos se colocan con `a.m("i", fuera, frente, arriba)` en largos de brazo.
+- Kaggle: no más de 2 corridas a la vez; cada edición de cara ~5 min, cada personaje 3D ~12 min.
