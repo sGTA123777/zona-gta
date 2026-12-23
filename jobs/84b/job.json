@@ -1,0 +1,17 @@
+{
+ "id": "84b",
+ "slug": "vida_real_gta",
+ "motor": "cine",
+ "formato": "risa: la vida real con reglas de GTA, tomas propias con IA (Wan 2.2), sin voz",
+ "texto": "(sin voz, es a propósito) Un hombre vive con las reglas de GTA: se lleva un taxi, lo persigue la policía, pinta el carro y se les olvida, choca con alguien y le sale dinero, cae de un edificio y se cura con un hot dog.",
+ "brutas": {
+  "g1": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-gta-84a/g1_hotdog.mp4",
+  "g2": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-gta-84a/g2_policia.mp4",
+  "g3": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-gta-84a/g3_pintura.mp4",
+  "g4": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-gta-84a/g4_caida.mp4",
+  "g5": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-gta-84a/g5_carro.mp4",
+  "g6": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-gta-84a/g6_dinero.mp4",
+  "g8": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-gta-84a/g8_abuela.mp4"
+ },
+ "clips": "imágenes propias hechas con IA"
+}
