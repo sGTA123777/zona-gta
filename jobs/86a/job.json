@@ -1,0 +1,21 @@
+{
+ "id": "86a",
+ "slug": "vida_npc_2_tostadora",
+ "motor": "caricatura",
+ "episodio": "ep2.js",
+ "duracion": 16.0,
+ "formato": "caricatura propia: la vida de un NPC (cap. 2, GTA 6 en tostadora)",
+ "texto": "¡Salió GTA 6! Me veo guapísimo. / ¿Por qué... me muevo... así? / Ok... ahora soy pixeles. / Ya ni me veo. / Pobre.",
+ "original": "https://youtube.com/shorts/Fgfq66kAGmk",
+ "tiempos": {"s2": 3.3, "s3": 6.7, "s4": 9.9, "s5": 12.7, "fin": 14.7},
+ "lineas": [
+  {"q": "beto", "t": 0.15, "texto": "¡Salió GTA 6! Me veo guapísimo.", "tono": "Overjoyed, vain, admiring himself, very proud.", "vel": 1.05},
+  {"q": "beto", "t": 3.75, "texto": "¿Por qué... me muevo... así?", "tono": "Confused and worried, words come out choppy as if lagging.", "vel": 1.0},
+  {"q": "beto", "t": 7.0, "texto": "Ok... ahora soy pixeles.", "tono": "Resigned, tired sigh, deadpan.", "vel": 1.05},
+  {"q": "beto", "t": 10.3, "texto": "Ya ni me veo.", "tono": "Small, panicked, almost a whimper.", "vel": 1.05},
+  {"q": "beto", "t": 14.85, "texto": "Pobre.", "tono": "Deadpan pity, short, dry.", "vel": 1.0}
+ ],
+ "golpes": [["glitch", 3.3, 0.7], ["pop", 5.92, 0.8], ["glitch", 6.7, 0.7], ["glitch", 9.9, 0.7], ["impact", 9.92, 0.6], ["swoosh", 12.7, 0.6], ["scratch", 13.25, 0.35], ["ding", 15.7, 0.35]],
+ "musica": "funny",
+ "clips": ""
+}
