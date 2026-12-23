@@ -1,259 +1,40 @@
 {
- "modo": "editar",
+ "modo": "crear",
  "pasos": 4,
- "lado_ref": 704,
  "trabajos": [
   {
-   "nombre": "nino_feliz",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
+   "nombre": "cr_kit",
+   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: serious modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC adult human anatomy and proportions, normal sized head, body is seven and a half heads tall. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. Cristiano Ronaldo, instantly recognizable likeness: long face, strong square jaw, defined high cheekbones, straight nose, deep set brown eyes, groomed straight dark eyebrows, short black hair with clean faded sides and short textured top combed up, tanned skin, clean shaven, serious intense look, lean muscular athlete body, broad shoulders, narrow waist, very muscular thighs. Wearing a completely plain dark red football jersey with thin green collar, plain dark red shorts, plain dark red long socks, black football boots.",
    "semillas": [
-    5
+    3,
+    11,
+    21,
+    42
    ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
+   "ancho": 928,
+   "alto": 1328
   },
   {
-   "nombre": "nino_triste",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: sad expression, inner eyebrows raised, eyes looking down, corners of the mouth turned down, closed mouth.",
+   "nombre": "cr_traje",
+   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: serious modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC adult human anatomy and proportions, normal sized head, body is seven and a half heads tall. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. Cristiano Ronaldo, instantly recognizable likeness: long face, strong square jaw, defined high cheekbones, straight nose, deep set brown eyes, groomed straight dark eyebrows, short black hair with clean faded sides and short textured top combed up, tanned skin, clean shaven, serious intense look, lean muscular athlete body, broad shoulders, narrow waist, very muscular thighs. Wearing a fitted charcoal black suit, white shirt with open collar, no tie, black leather shoes.",
    "semillas": [
-    5
+    3,
+    11
    ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
+   "ancho": 928,
+   "alto": 1328
   },
   {
-   "nombre": "nino_hambre",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: suffering from hunger, eyes squeezed shut, inner eyebrows raised, grimacing closed mouth.",
+   "nombre": "nino",
+   "prompt": "Full body character sheet, FRONT VIEW, one single person standing upright in a symmetrical A-pose, arms straight and held away from the body at 45 degrees pointing down, relaxed open hands, legs slightly apart, whole body visible from head to shoes, centered with wide empty margin on both sides. Style: serious modern sports graphic novel, cel-shaded 3D game character, clean FLAT colors, only two or three hard-edged tones per color, thin precise black ink lines, matte skin. REALISTIC anatomy and proportions of a real thin 12 year old boy, normal sized head, body is six and a half heads tall, long thin legs, narrow shoulders. NOT cute, NOT chibi, NOT a caricature, no big head, no big eyes, no blush, no red cheeks, no painterly brush texture. Plain flat light grey background, even frontal light, no floor, no shadow, no text, no logos, no badges, no numbers. Cristiano Ronaldo as a boy in Lisbon in 1997: very skinny poor football academy boy, thin narrow oval face, slim neck, thin jaw, olive tan skin, brown eyes, thick straight dark eyebrows, slightly protruding ears, slightly prominent upper teeth, short dark brown hair with tight small curls on top, serious hungry tired look. Wearing an old plain green football training sweatshirt slightly too big, plain dark shorts, thin bare legs, worn white sneakers.",
    "semillas": [
-    5
+    3,
+    11,
+    21,
+    42
    ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "nino_timido",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: shy nervous expression, eyes looking to the side, biting the lower lip slightly, inner eyebrows raised, blushing cheeks.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "nino_muerde",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: mouth wide open about to take a big bite of food, eyes wide and excited looking slightly down.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "nino_mastica",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: happily chewing with full puffed cheeks, closed mouth smiling, eyes closed in delight.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "nino_parpado",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "nino_asombro",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: astonished expression, jaw dropped, mouth wide open, eyes very wide open, eyebrows raised very high.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "cr_traje_habla",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: the mouth is open in the middle of talking, saying 'ah', eyebrows slightly raised.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/cr_traje_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "cr_futbol_feliz",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/cr_futbol_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "cr_futbol_grito",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: shouting in victory, mouth wide open, intense proud eyes, eyebrows lowered.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/cr_futbol_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "paula_habla",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: the mouth is open in the middle of talking, saying 'ah', eyebrows slightly raised.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/paula_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "paula_emocion",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: moved to tears, tender closed-mouth smile, wet shiny eyes with a small tear on one cheek, inner eyebrows raised.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/paula_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "paula_parpado",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/paula_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "paula_feliz",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/paula_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "cr_traje_triste",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: sad expression, inner eyebrows raised, eyes looking down, corners of the mouth turned down, closed mouth.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/cr_traje_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "cr_traje_parpado",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/cr_traje_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "cr_futbol_parpado",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: both eyes are fully closed, relaxed eyelids, as in the middle of a blink.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/cr_futbol_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "amigo_feliz",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: a big warm happy open smile showing the upper teeth, eyes bright.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/amigo_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "nino_normal",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: much sharper and more detailed eyes, hair and skin, same expression.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/nino_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
-  },
-  {
-   "nombre": "paula_normal",
-   "prompt": "Keep exactly the same character, same hair, same clothes, same camera, same head position, same size and same framing, same plain grey background. Only change: much sharper and more detailed eyes, hair and skin, same expression.",
-   "semillas": [
-    5
-   ],
-   "imagenes": [
-    "motor/animar/conceptos/ronaldo/paula_cara.png"
-   ],
-   "ancho": 704,
-   "alto": 704
+   "ancho": 928,
+   "alto": 1328
   }
  ]
 }

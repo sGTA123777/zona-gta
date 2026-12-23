@@ -1,3 +1,2 @@
-hunyuan.py
-hunyuan-ronaldo-c
-borra:hunyuan-ronaldo-b
+dibujos.py
+dibujos-real
