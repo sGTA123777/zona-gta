@@ -1,0 +1,24 @@
+{
+ "id": "92v",
+ "slug": "orca_voces",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "Esta chica cree que una orca… es su hermana. … Y para que la reconozca, se bañó en carnada de pescado. … Se roban a la orca y se la llevan al mar. … Hasta le regala un collar, para que la proteja siempre. … Bueno… sí la reconoció. … Como cena.",
+   "tono": "IGNORE any sadness: this is COMEDY. A 24-year-old Mexican gamer YouTuber with a slightly raspy, mid-low voice telling a friend an absurd story he can't believe. Brisk natural pace, energetic but relaxed, barely holding back a laugh. Clear pause between sentences. Amused disbelief on 'es su hermana', disgusted laugh on 'carnada de pescado', fake-sweet on the necklace, then totally deadpan and dry on 'Bueno… sí la reconoció. Como cena.'"
+  },
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "Esta chica cree que una orca… es su hermana. … Y para que la reconozca, se bañó en carnada de pescado. … Se roban a la orca y se la llevan al mar. … Hasta le regala un collar, para que la proteja siempre. … Bueno… sí la reconoció. … Como cena.",
+   "tono": "IGNORE any sadness: this is COMEDY. A 24-year-old Mexican gamer YouTuber with a slightly raspy, mid-low voice telling a friend an absurd story he can't believe. Brisk natural pace, energetic but relaxed, barely holding back a laugh. Clear pause between sentences. Faster and more energetic at the start, like gossip. The last two sentences are quiet, flat, resigned, with a long beat before 'Como cena.'"
+  }
+ ]
+}
