@@ -4,7 +4,7 @@
 **% visto** = cuánto del Short ve en promedio quien se queda. >90 % (con loop puede pasar de 100 %) = buena RETENCIÓN.
 
 publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | compartidos | título
-12-22 17:15 | 0 | — | 0 % | 0/22 | 0 | 0 | 0 | CJ te vio crecer 💔
+12-22 19:00 | 0 | — | 0 % | 0/22 | 0 | 0 | 0 | CJ te vio crecer 💔
 12-22 16:40 | 0 | — | 0 % | 0/21 | 0 | 0 | 0 | Chop no sabe que salió GTA 6 💔
 12-21 14:00 | 0 | — | 0 % | 0/16 | 0 | 0 | 0 | Lucia cachetea por unos lentes 👓
 12-21 09:00 | 0 | — | 0 % | 0/17 | 0 | 0 | 0 | GTA 6 tiene un KRAKEN en el mar 🐙

@@ -1,4 +1,4 @@
-# Lecciones con números — 2026-12-22 18:33 (YouTube Analytics; se calcula solo, sin opiniones de IA)
+# Lecciones con números — 2026-12-22 19:04 (YouTube Analytics; se calcula solo, sin opiniones de IA)
 
 Mediana del canal con 48 h o más: 3,914 vistas, 46 % se quedó, 93 % visto (49 Shorts).
 
