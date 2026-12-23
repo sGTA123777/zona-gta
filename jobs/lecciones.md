@@ -1,4 +1,15 @@
-# Lecciones con números — 2026-12-23 00:37 (YouTube Analytics; se calcula solo, sin opiniones de IA)
+## Notas de Claude — semana del 16 al 22 de dic (escrito el 23-dic)
+Guías con dato, no reglas. Manda jobs/receta_tarea.md (22-dic) y el tema más fuerte y reciente.
+1. Lo que más jaló: escenas de Jason/Lucia con humor físico. Tabla 34,040 (132 % visto, 15 subs), lentes/cachetada 25,543 en 35 h (737/h, la más rápida), panza 8,506. Antes: Jason tío 35,094 y risa de Lucia 42,248.
+2. Lo que se hundió: "lo mismo en cada GTA" esta semana (Scooter 2,151 con 36 % se quedó; kraken 3,046), escena sin voz con flamingo (1,465, 40 % se quedó) y NPC que sabe que es juego (1,695, 88 % visto). Si el segundo 0 no muestra la situación, la gente desliza.
+3. Gancho: los de 52-57 % se quedó dicen QUIÉN y QUÉ le pasa con un personaje ("Este señor ES Cal" 53 %, policía 54 %, panza 52 %). Los vagos ("Rockstar no suelta este chiste") caen a 36 %.
+4. Duración: los ganadores duran 15-18 s y pasan de 100 % visto. Con 20 s o más baja (NPC 20 s: 88 %). Chop (21 s) y CJ (22 s) van en 515/h y 212/h: revisar a las 48 h si la duración los frenó.
+5. Suscriptores: la nostalgia trae 24 subs por cada 10 mil vistas contra 5-8 de lo demás (Trevor 275 subs). Chop va bien en 8 h; el 22-dic salieron 2 de nostalgia el mismo día y la receta dice máximo 1 por semana.
+6. 2 pm vs 5 pm: esta semana el de 2 pm ganó (mediana ~14,700 contra ~1,700 en los de 5 pm con 48 h). Pesa más el tema que la hora: deja el tema más fuerte para las 2 pm.
+7. Nicho: pegan "Choose correct / elige" de Jason y Lucia (1.6 M y 1.1 M en un día, canales chicos), despedida de la era GTA 5 (17 M) y comedia de la vida real (abuelo, 220 mil en 4 h). Encaja con la prueba de "elige el correcto" y el 84a.
+Prueba de cierres (11-17 dic): sin "suscríbete" 6.4 subs por 10 mil vistas (5 Shorts, 87,529 vistas); con "suscríbete" 6.7 (4 Shorts, 23,967). Empate: el CTA genérico no trae subs. Ya quedó "sin suscríbete" en la receta del 22-dic.
+
+# Lecciones con números — 2026-12-23 02:05 (YouTube Analytics; se calcula solo, sin opiniones de IA)
 
 Mediana del canal con 48 h o más: 3,914 vistas, 46 % se quedó, 93 % visto (49 Shorts).
 

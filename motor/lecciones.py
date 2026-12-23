@@ -29,4 +29,8 @@ if V:
         d = "todavía no (menos de 48 h)" if x["h"] < 48 else "GANÓ: haz otro así" if x["v"] >= 2 * base else "normal" if x["v"] >= base else "PERDIÓ: gancho (la gente desliza)" if x["q"] < 45 else "PERDIÓ: no lo terminan" if x["r"] < 90 else "PERDIÓ: el tema no jaló"
         L.append(f"- {x['t']} | {x['tipo']} | {x['v']:,} vistas | {x['q']} % se quedó | {x['r']} % visto | {x['subs']} subs | {d}")
     L += ["", "## Reglas que salen de esto", "- Repite el formato que GANÓ; deja el que perdió 3 veces seguidas.", "- % visto de 100 o más es lo que más va con las vistas: que cierre en bucle y dure 20 s o menos.", "- Para probabilidad en otros canales: jobs/estudio.md."]
-open("jobs/lecciones.md", "w", encoding="utf-8").write("\n".join(x for x in L if x != "|---|") + "\n"); print("\n".join(L))
+# Conserva arriba las "Notas de Claude" del reporte semanal (si no, este script las borraba cada día).
+try: _prev = open("jobs/lecciones.md", encoding="utf-8").read()
+except OSError: _prev = ""
+_m = re.match(r"(## Notas de Claude.*?)(?=^# Lecciones)", _prev, re.S | re.M); NOTAS = _m.group(1) if _m else ""
+open("jobs/lecciones.md", "w", encoding="utf-8").write(NOTAS + "\n".join(x for x in L if x != "|---|") + "\n"); print("\n".join(L))
