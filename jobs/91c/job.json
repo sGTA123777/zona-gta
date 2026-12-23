@@ -1,0 +1,17 @@
+{
+ "id": "91c",
+ "slug": "el_final_que_chop_merecia",
+ "motor": "cine",
+ "formato": "cine / emoción: el reencuentro de Franklin y Chop. Juego + tomas propias con IA, sin narrador",
+ "texto": "Un día se fue. Y Chop esperó 13 años. Ya no tiene que esperar.",
+ "brutas": {
+  "a": "https://github.com/sGTA123777/zona-gta/releases/download/fu-82c/a.mp4",
+  "c": "https://github.com/sGTA123777/zona-gta/releases/download/fu-82c/c.mp4",
+  "r1": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r1_espera.mp4",
+  "r3": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r3_viejo.mp4",
+  "r4": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r4_oye.mp4",
+  "r5": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r5_corre.mp4",
+  "r6": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r6_abrazo.mp4"
+ },
+ "clips": "juego: los mismos Shorts que 82b (jobs/82b/job.json); lo demás son imágenes propias hechas con IA (Wan 2.2)"
+}
