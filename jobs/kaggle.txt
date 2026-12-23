@@ -1,2 +1,2 @@
-dibujos.py
-nino-plano
+pixal.py
+pixal-prueba
