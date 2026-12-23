@@ -1,4 +1,2 @@
-# 22-dic: titulo nuevo aprobado por Pulines
-borrar clipping/buffer/borrar_zh1.txt --cuenta2
-programar clipping/buffer/zh_joughin.json --cuenta2
+# 22-dic: solo comprobar si ya salio el panadero
 canal --cuenta2
