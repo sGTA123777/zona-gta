@@ -1,3 +1,2 @@
 dibujos.py
-planos-cr
-#2
+ninos-reales
