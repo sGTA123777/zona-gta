@@ -3,7 +3,7 @@
  "slug": "vida_npc_2_tostadora",
  "motor": "caricatura",
  "episodio": "ep2.js",
- "duracion": 16.0,
+ "duracion": 15.3,
  "formato": "caricatura propia: la vida de un NPC (cap. 2, GTA 6 en tostadora)",
  "texto": "¡Salió GTA 6! Me veo guapísimo. / ¿Por qué... me muevo... así? / Ok... ahora soy pixeles. / Ya ni me veo. / Pobre.",
  "original": "https://youtube.com/shorts/Fgfq66kAGmk",
@@ -12,7 +12,7 @@
   "s3": 6.7,
   "s4": 9.9,
   "s5": 12.7,
-  "fin": 14.7
+  "fin": 13.9
  },
  "lineas": [
   {
@@ -34,7 +34,7 @@
    "t": 6.85,
    "texto": "Ok... ahora soy pixeles.",
    "vel": 1.1,
-   "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/JPyJBDQ4C92CdRvqtoS6/8y0iYN5g7puVZgJ6zsNE/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=qaLopI7i72XNaF5fskpme1IlGLo="
+   "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/Z1KvwfNgCdAYAAMWFHyj/I8FYNVJgKVYYmzSmI8IT/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=dXSckKiwbu8eICPps2wWVzCF2WM="
   },
   {
    "q": "beto",
@@ -45,7 +45,7 @@
   },
   {
    "q": "beto",
-   "t": 14.75,
+   "t": 14.0,
    "texto": "Pobre.",
    "vel": 1.0,
    "wav": "https://elevenlabsusercontent.com/database/workspace/a09d583df785440b9d42605d064a35ea/content_generation/0DPQ8zqzAxi3jCOQJUDk/nmjo3pnHpiVvfnaW77qM/content.mp3?Expires=1798156800&KeyName=assets-cdn-key-1&Signature=ZOQ1-lyh86J99avJ1ftcPIM7RCM="
@@ -89,7 +89,7 @@
   ],
   [
    "ding",
-   15.7,
+   15.0,
    0.35
   ]
  ],
