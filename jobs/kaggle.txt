@@ -1,3 +1,2 @@
-dibujos.py
-dibujos-real
-#ninos
+hunyuan.py
+hunyuan-real

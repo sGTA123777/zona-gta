@@ -2,17 +2,9 @@ import os, sys, subprocess, glob, shutil, urllib.request
 for c in ('/tmp/hy3d', '/tmp/entradas'): os.makedirs(c, exist_ok=True)
 # dibujos de entrada
 
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/nino.png', '/tmp/entradas/nino.png')
+urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/real/cr_kit.png', '/tmp/entradas/cr_kit.png')
 
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/cr_futbol.png', '/tmp/entradas/cr_futbol.png')
-
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/cr_traje.png', '/tmp/entradas/cr_traje.png')
-
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/paula.png', '/tmp/entradas/paula.png')
-
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/amigo.png', '/tmp/entradas/amigo.png')
-
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/amigo2.png', '/tmp/entradas/amigo2.png')
+urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/real/cr_traje.png', '/tmp/entradas/cr_traje.png')
 
 open('/tmp/stage_weights.py', 'w').write(r'''"""Copies the weights dataset to local disk with many parallel reads.
 
