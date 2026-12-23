@@ -54,3 +54,10 @@ Pendiente conocido: en la toma 17 el revisor marca que a las manos les faltan 12
 - `_lisa` quita costillas y músculos de la ropa. NUNCA volver a tallar arrugas: parecían huesos y él lo notó.
 - `barba=True` = barba completa sobre la cara (capitán). ESTILO=2 regresa al look anterior.
 - Revisar el CUERPO a tamaño completo, no sólo la cara ni las hojas de miniaturas.
+
+## Reglas de Pulines (22-dic tarde), OBLIGATORIAS en cada video
+1. **Nada se atraviesa, tampoco las piezas del mismo personaje** (lentes, barba, cuello, gorra, medallas). Antes de renderizar: `prueba_cerca.py <personaje>` (6 posturas de cerca) para CADA personaje y `REVISA=` en cada toma; el revisor ya compara lentes, gorra y medallas contra cara, pelo y ropa.
+2. **El protagonista debe parecerse a la persona real.** Escribir su nombre en `jobs/refs.txt` (una búsqueda por renglón) -> workflow `refs.yml` -> release `refs` con fotos antiguas de Commons. Sólo son guía: no se meten en el video. Copiar lo que lo distingue: pelo, barba o bigote, ropa, forma de cara.
+   - Joughin (panadero): cara delgada, pelo muy corto oscuro, bigote grande. Smith: barba blanca recortada, 2 filas de botones, 4 galones, 2 medallas. Lightoller y Murdoch: afeitados.
+3. Superarse en cada video.
+Piezas nuevas en `Persona`: `galones=n, medallas=True, escudo=1|2, barba=True`; `lentes()` se apoya en la superficie real de la cara.

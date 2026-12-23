@@ -29,6 +29,14 @@ def revisa(personas, otros, permitido=None, minimo=.016):
             for x in t:
                 d, w = hondo(h, Cuerpo(n, *p.solido((x,)))); tol = (permitido or {}).get((n, "mano-" + x), minimo)
                 if d > tol: R.append((round(d * 1000), n + ".mano" + L, n + "." + x, tuple(round(c, 2) for c in w)))
+        hay = {q["t"] for q in p.p if not q["o"].get("no")}   # piezas del mismo personaje entre sí: lentes, audífonos y gorra contra cara, pelo y ropa
+        for a_, contra, tol in (("lentes", ("piel", "mechon", "ceja", "saco", "cuello"), .0035), ("gorro", ("saco", "cuello"), .003), ("medalla", ("galon",), .003)):
+            if a_ in hay:
+                A_ = Cuerpo(n + "." + a_, *p.solido((a_,)))
+                for b_ in contra:
+                    if b_ in hay:
+                        d, w = hondo(A_, Cuerpo(n + "." + b_, *p.solido((b_,))))
+                        if d > tol: R.append((round(d * 1000), n + "." + a_, n + "." + b_, tuple(round(c, 2) for c in w)))
         for f, (c, e) in p.fin.items():
             if e > .035: R.append((round(e * 1000), n + ".alcance-" + f, "no llega", tuple(round(x, 2) for x in c)))
     for n, L in otros.items():

@@ -7,21 +7,36 @@ from humano import tubito, bola, IB, material
 NAR, AZP = ("e98a34", "bd5f26", "6d3022"), ("3a4a72", "28345a", "141b36"); MAR = ("323c5c", "222a45", "121728"); CAB = ("7a4c28", "553319", "2a180d") if humano.ESTILO == 3 else ("c08a4a", "8f6232", "4e3320"); VE, DO = (120, 230, 150), (255, 200, 80); CI = (120, 225, 255)
 
 # ---------- personajes
-LX_, LZ_ = .0270, .0215
+LX_, LZ_ = .0245, .0205
 def lentes(p):
-    m = material(("33262a", "20171c", "0f0a0d") if humano.ESTILO == 3 else ("7a3f22", "542816", "2a130c")); y0 = 0; c = {}
-    for L in "lr": q, r = p.ojo[L]; c[L] = V(q); y0 = min(y0, q[1] - r); r0 = r
-    for L, s_ in (("l", 1), ("r", -1)):
-        o = V((c[L].x * 1.06, y0 - .014, c[L].z - .003)); cu = lambda v: math.copysign(abs(v) ** .45, v); P = [(o.x + cu(math.cos(a)) * LX_, o.y + abs(math.cos(a)) * .004, o.z + cu(math.sin(a)) * LZ_ - .001) for a in np.linspace(0, 2 * math.pi, 40)]; p._pieza("lentes", *tubito(np.array(P), np.full(40, .0026), 6), "head", m, .0006)
-        x = o.x + s_ * LX_; p._pieza("lentes", *tubito(np.array([(x, o.y + .004, o.z + .006), (x + s_ * .012, o.y + .030, o.z + .008), (s_ * .079, o.y + .095, o.z + .006)]), np.full(3, .0021), 6), "head", m, .0006)
-    p._pieza("lentes", *tubito(np.array([(c["r"].x * 1.06 + LX_ - .001, y0 - .014, c["l"].z + .003), (0, y0 - .019, c["l"].z + .007), (c["l"].x * 1.06 - LX_ + .001, y0 - .014, c["l"].z + .003)]), np.full(3, .0021), 6), "head", m, .0006)
+    """Lentes que descansan sobre la nariz y rodean la cabeza por fuera: cada punto se apoya en la superficie real (piel, cejas y pelo), nunca la atraviesa."""
+    from mathutils.bvhtree import BVHTree
+    def junta(*t):
+        P, F, k = [], [], 0
+        for q in p.p:
+            if q["t"] in t: P.append(q["r"]); F += (q["F"] + k).tolist(); k += len(q["r"])
+        return BVHTree.FromPolygons(np.concatenate(P).tolist(), [list(dict.fromkeys(f)) for f in F])
+    m = material(("33262a", "20171c", "0f0a0d") if humano.ESTILO == 3 else ("7a3f22", "542816", "2a130c")); c = p.ojo["l"][0]; fr, la = junta("piel", "ceja", "ojol", "ojor"), junta("piel", "mechon"); cx, cz = abs(c[0]) + .0045, c[2] - .003; R_ = .0026; hol = .0042
+    def y_(x, z): return min([h.y for dx in (-.003, 0, .003) for dz in (-.003, 0, .003) for h in [fr.ray_cast(V((x + dx, -1, z + dz)), V((0, 1, 0)))[0]] if h] + [0.]) - R_ - hol
+    cu = lambda v: math.copysign(abs(v) ** .45, v); A = np.linspace(0, 2 * math.pi, 49); aro = [(cx - cu(math.cos(a)) * LX_, cz + cu(math.sin(a)) * LZ_) for a in A]; Y = np.array([y_(*q) for q in aro]); pl = np.percentile(Y, 12); Y = np.minimum(Y, pl); K_ = np.array([.25, .5, .25])
+    for _ in range(3): q = np.r_[Y[-2], Y, Y[1]]; Y = np.minimum(np.convolve(q, K_, "valid"), Y)
+    for s_ in (1, -1):
+        p._pieza("lentes", *tubito(np.array([(s_ * x, y, z) for (x, z), y in zip(aro, Y)]), np.full(len(A), R_), 8), "head", m, .0006)
+        x0, z0 = cx + LX_, cz + .008; y0 = Y[int(len(A) / 2)]; ye = p.ojo["l"][0][1] + .080; pts = [(x0, y0, z0)]
+        for y in np.linspace(y0 + .012, ye, 14):   # patilla: por fuera del pelo, hasta la oreja
+            h = [q.x for dz in (-.005, 0, .005) for dy in (-.004, 0, .004) for q in [la.ray_cast(V((.3, y + dy, z0 + dz)), V((-1, 0, 0)))[0]] if q]; pts.append((max([x0 + .001] + h) + .0030, y, z0 - .002 * (y - y0) / .1))
+        X = np.array(pts)
+        for _ in range(2): X[1:-1, 0] = np.maximum(X[1:-1, 0], (X[:-2, 0] + X[2:, 0]) / 2)
+        X[:, 0] *= s_; p._pieza("lentes", *tubito(X, np.full(len(X), .0022), 8), "head", m, .0006)
+    xi = cx - LX_; P = [(x, y_(x, cz + .006), cz + .006 + .002 * (1 - (x / xi) ** 2)) for x in np.linspace(-xi, xi, 9)]; P = np.array(P); P[:, 1] = np.minimum(P[:, 1], np.interp(np.abs(P[:, 0]), [0, xi], [P[:, 1].min(), Y[0]])); p._pieza("lentes", *tubito(P, np.full(9, .0024), 8), "head", m, .0006)
 def genio(**k): p = Persona(**{**dict(estilo="camisa", bigote=False, peso=-.3, edad=.10, pelo=CAB, saco=NAR, pan=AZP, rasgos={"d-head-oval": .5, "d-nose-scale-vert-incr": .3, "d-chin-width-decr": .3}), **{a: b for a, b in k.items() if a != "chaleco"}}); lentes(p); return p
 Z.J1 = genio
 def capitan():
-    p = Persona(estilo="traje", bigote="b", gorro="gorra", saco=MAR, pan=MAR, rasgos=RAS[4], edad=.75, peso=.35, pelo=("ece9e2", "c3c2cc", "868699"), corbata=("1c1a22", "141218", "0a090c"), barba=humano.ESTILO == 3); m = material(("ece9e2", "c3c2cc", "868699")); h = p.bvc.ray_cast(V((0, -1, p.zb - .035)), V((0, 1, 0)))[0]
-    if humano.ESTILO != 3: p._pieza("barba", *bola((0, h.y + .024, p.zb - .046), (.056, .040, .046), 16), "head", m, .0014)
-    return p
-def marinero(i=0, **k): return Persona(**{**dict(estilo="traje", bigote=i % 2 == 0, gorro="gorra", saco=MAR, pan=MAR, rasgos=RAS[i % 6], edad=.3, pelo=[PELO, ("8a6a3c", "684c2c", "3a2a1c")][i % 2], corbata=("1c1a22", "141218", "0a090c")), **k})
+    """Edward J. Smith según sus fotos de 1911-1912: barba blanca recortada, saco largo cruzado, cuatro galones, dos medallas, gorra con escudo."""
+    p = Persona(estilo="abrigo", abrigo=True, bigote="b", gorro="gorra", saco=MAR, pan=MAR, rasgos={**RAS[4], "d-head-square": .5}, edad=.72, peso=.35, pelo=("ece9e2", "c3c2cc", "868699"), corbata=("1c1a22", "141218", "0a090c"), barba=True, galones=4, medallas=True, escudo=2); return p
+def marinero(i=0, **k):
+    """0 = Lightoller (babor, izquierda), 1 = Murdoch (estribor, derecha): los dos sin bigote en 1912, con dos o tres galones."""
+    return Persona(**{**dict(estilo="abrigo", bigote=False, gorro="gorra", saco=MAR, pan=MAR, rasgos=[{"d-head-rectangular": .7, "d-chin-height-incr": .4}, {"d-head-square": .9, "d-chin-width-incr": .5}][i % 2], edad=.32, pelo=[("5a4030", "3c2a20", "20150f"), PELO][i % 2], corbata=("1c1a22", "141218", "0a090c"), galones=[2, 3][i % 2], escudo=1), **k})
 def radista(i): 
     p = Persona(estilo="camisa", bigote=False, saco=(("eef0f2", "c4c9d8", "7a82a2"), ("6f8fbf", "4a6592", "263655"))[i], pan=MAR, edad=.05, rasgos=RAS[(1, 3)[i]], pelo=[PELO, ("8f3d22", "662a19", "371610")][i]); m = material(("3a3440", "221e28", "100d14")); e = V(p.ojo["l"][0]); x = .083; P = [(math.sin(a) * (x + .004), e.y + .085, e.z - .01 + math.cos(a) * .118) for a in np.linspace(-1.5, 1.5, 22)]; p.aur = [p._pieza("audif", *tubito(np.array(P), np.full(22, .006), 6), "head", m, .001)]
     for s_ in (-1, 1): p.aur.append(p._pieza("audif", *bola((s_ * (x + .006), e.y + .085, e.z - .015), (.014, .030, .034), 12), "head", m, .001))
@@ -222,7 +237,7 @@ def bote(modo):
     for (x, y), k in zip(PLZ, KS): e = extra(k, chaleco=True, det=0 if modo not in ("salvo", "cuenta") else 1); e.off = (x, y); G.append(e)
     rq = random.Random(11); bpy.context.view_layer.update()
     for i, (x, y) in enumerate(PLZ[len(G):]): e = G[(i * 5 + i // 6 * 2 + 1) % len(G)]; COP.append((e, copia(e, x + rq.uniform(-.05, .05), y + rq.uniform(-.06, .06)), rq.uniform(-14, 14)))
-    of = marinero(0) if modo in ("izq", "der", "llena") else None; dama = extra(2, chaleco=True) if modo in ("izq", "llena") else None; fan = [extra(k, chaleco=False, det=0) for k in ((2, 1, 4, 3, 6) if modo == "vacios" else ())]; C2 = [cuerda(.016), cuerda(.016)]
+    of = marinero(0 if modo == "izq" else 1) if modo in ("izq", "der", "llena") else None; dama = extra(2, chaleco=True) if modo in ("izq", "llena") else None; fan = [extra(k, chaleco=False, det=0) for k in ((2, 1, 4, 3, 6) if modo == "vacios" else ())]; C2 = [cuerda(.016), cuerda(.016)]
     v = dict(izq=((.05, -4.9, 1.85), (.42, 0, 1.12), 28), der=((.05, -4.9, 1.85), (.42, 0, 1.12), 28), primero=((1.05, -5.6, 3.7), (1.86, .9, .98), 30), salvo=((.55, -2.7, 1.75), (1.05, .5, .98), 40), cuenta=((.55, -2.7, 1.75), (1.05, .5, .98), 40), vacios=((1.05, -5.5, 3.9), (1.84, .5, .92), 30), llenos=((1.05, -5.6, 3.9), (1.86, .5, .80), 30), baja=((.0, -4.9, 1.95), (.55, 0, 1.12), 29), llena=((.0, -4.9, 1.95), (.55, 0, 1.12), 29), fin=((1.0, -4.9, 3.5), (1.66, .3, .95), 32))[modo]
     camara(s, *v, -2); hz = horizonte(); fijo = ren(n); base = mar(noche(hz, 4), hz, MA, MB); zt = p.J["foot_l.head"].z
     vigila({"genio": p, **{f"pasajero{i}": e for i, e in enumerate(G)}, **({"oficial": of} if of else {}), **({"dama": dama} if dama else {})}, {"cubierta": n, "bote": L}, {("dama", "oficial"): .03, ("dama", "genio"): .03})
