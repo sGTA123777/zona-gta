@@ -61,3 +61,14 @@ Pendiente conocido: en la toma 17 el revisor marca que a las manos les faltan 12
    - Joughin (panadero): cara delgada, pelo muy corto oscuro, bigote grande. Smith: barba blanca recortada, 2 filas de botones, 4 galones, 2 medallas. Lightoller y Murdoch: afeitados.
 3. Superarse en cada video.
 Piezas nuevas en `Persona`: `galones=n, medallas=True, escudo=1|2, barba=True`; `lentes()` se apoya en la superficie real de la cara.
+
+## 22-dic (noche): Violet Jessop reemplaza al "hombre más listo"
+- Pulines RECHAZÓ el video del genio en el Titanic: el protagonista no era el más listo y el tema no tenía sentido. **Solo historias reales, con una persona real y un dato que se entienda solo.** No programar `zh-genio`.
+- Elegido: **Violet Jessop** (Olympic 1911, Titanic 1912, Britannic 1916). Demanda: un Short en inglés de 42 s tiene 28.9 M y uno en español 3.8 M; canales chicos también pegaron (1,830 subs → 422 mil).
+- Datos comprobados (Wikipedia, NatGeo, Museos de Liverpool). El bebé y el cepillo salen de sus memorias. NO usar "la llamada del bebé" (dudosa).
+- Archivos: `motor/animar/escena_violet.py`, `guion_violet.json`, `voz_violet/`, `refs_zh/violet.jpg` (dominio público, 1916). Pedido: `jobs/zh.txt` → release `zh-violet`.
+- Persona nueva: `peto`, `manguito` (manga abombada), `ceja`, gorro `cofia`, `medias` (piernas bajo la falda), cinturón que manda sobre la falda, cuello fino en mujeres, `cierre` (párpados cierran completo con ojos grandes; revisar SIEMPRE un cuadro con `parp=1`).
+- `fijo_capa` repite unos cuadros a la multitud: baja mucho el tiempo. Holdout (`is_holdout`) para que el barco tape lo que va detrás aunque se dibuje en capa aparte.
+- `revisor`: ahora vigila objetos con padre y se limpia entre tomas.
+- Ideas con demanda para después: Yamaguchi (dos bombas atómicas, 11 M y 4.4 M), huérfanos del Titanic, el hombre que partió una montaña por su esposa, el único mexicano del Titanic.
+- Buffer: apareció un canal nuevo de YouTube "ZonaHistoria" (UCf4mK02rnWHXdNpj0ezpC4A) además de "GTA 6 Moments". `programar()` elige por servicio: con dos YouTube hay que indicarle el canal. El video del panadero NO se publicó (quedó en borrador). Nada se programa sin un "sí" de Pulines.
