@@ -1,0 +1,15 @@
+{
+ "id": "82d",
+ "slug": "chop_real_voz",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "narrador",
+   "t": 0,
+   "max": 30,
+   "texto": "Si Chop fuera real… así te habría esperado. … El primer día. … La primera tormenta. … Y todos los años que no volviste. … Hasta que una tarde… escuchó tu voz. … Nunca te reclamó nada. … Solo te estaba esperando.",
+   "tono": "Slow pace with a clear one-second pause between sentences. Intimate, tender. 'Hasta que una tarde' with held breath and hope. The last two sentences almost whispered, moved, about to cry but smiling."
+  }
+ ]
+}
