@@ -79,9 +79,15 @@ Ad = coo_matrix((np.ones(2 * len(E)), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E
 X = splu((diags(deg) - Ad + diags(np.where(fijo, 1e3, apaga))).tocsc()); lg = np.log((Cp + .015) / (Ca + .015)); Df = np.stack([X.solve(lg[:, i] * np.where(fijo, 1e3, 0)) for i in range(3)], 1); lu_ = Df @ np.array((.3, .59, .11)); gan = np.exp(np.clip(lu_, -.8, .7)[:, None] + np.clip(Df - lu_[:, None], -.30, .30))
 AT = lambda nom, q: me.attributes.new(nom, 'FLOAT_VECTOR', 'POINT').data.foreach_set("vector", np.asarray(q, np.float32).ravel())
 AT("py", np.stack([u, v, Wm], 1)); AT("gan", gan)
+# lados y espalda en color plano por vértice (limpio, sin manchas de la textura de IA): mediana de vecinos y alisado
+q = np.clip(Ca * gan, 0, 1); ve = [[] for _ in range(n)]
+idx = np.argsort(E.ravel(), kind='stable'); vv = E.ravel()[idx]; ot = E[:, ::-1].ravel()[idx]; ini = np.searchsorted(vv, np.arange(n)); K_ = 7; nb = np.arange(n)[:, None].repeat(K_, 1)
+for c_ in range(K_ - 1): p_ = ini + c_; ok = (p_ < len(vv)); ok[ok] = vv[p_[ok]] == np.arange(n)[ok]; nb[ok, c_ + 1] = ot[p_[ok]]
+for _ in range(5): q = np.median(q[nb], 1)
+AT("plano", suaviza(q, 2))
 # ---------- cara: retrato grande puesto justo encima de la cara del dibujo; un archivo por gesto
 fx0, fy0, fx1, fy1 = F["cara"]; TAM = 1024; esc = TAM / (fx1 - fx0); AL = int((fy1 - fy0) * esc); base = cv2.resize(I[fy0:fy1, fx0:fx1], (TAM, AL), interpolation=cv2.INTER_CUBIC); yy, xx = np.mgrid[0:AL, 0:TAM]; ova = np.hypot((xx - TAM / 2) / (TAM * .5), (yy - AL / 2) / (AL * .5)); ova = (1 - ss(ova, .72, .96))[..., None]
-gestos = {f[8:-4]: cv2.imread(f"{D}/{f}")[:, :, :3] for f in sorted(os.listdir(D)) if f.startswith("retrato_")}; Mt = None
+gestos = {f[8:-4]: cv2.imread(f"{D}/{f}")[:, :, :3] for f in sorted(os.listdir(D)) if f.startswith("retrato_")}; Mt = None; M0_ = None
 def alinea(R, ref, M0=None):
     sf = cv2.SIFT_create(6000); k1, d1 = sf.detectAndCompute(cv2.cvtColor(R, cv2.COLOR_BGR2GRAY), None); k2, d2 = sf.detectAndCompute(cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY), None); g = [a for a, b in cv2.BFMatcher().knnMatch(d1, d2, k=2) if a.distance < .82 * b.distance]; T, inl = cv2.estimateAffinePartial2D(np.float32([k1[a.queryIdx].pt for a in g]), np.float32([k2[a.trainIdx].pt for a in g]), ransacReprojThreshold=9); print("  alineación: coincidencias", len(g), "buenas", int(inl.sum()), "escala %.3f" % np.hypot(*T[0, :2])); return T
 if gestos:
@@ -90,15 +96,16 @@ if gestos:
         Mt = np.float64([[TAM / gestos["normal"].shape[1], 0, 0], [0, AL / gestos["normal"].shape[0], 0]])
         try:
             q = alinea(gestos["normal"], base)
-            if abs(np.hypot(*q[0, :2]) / Mt[0, 0] - 1) < .04 and np.abs(q[:, 2]).max() < 40: Mt = q
+            if abs(np.hypot(*q[0, :2]) / Mt[0, 0] - 1) < .45 and abs(q[1, 0]) < .03: Mt = q
             else: print("  se deja directo", q.round(2).tolist())
         except Exception as e: print("  sin afinar", e)
     for g, R in gestos.items():
-        T = Mt
-        if g != "normal" and F.get("realinear", True):   # el editor a veces corre la imagen unos pixeles
+        T = Mt if g == "normal" else np.float64([[TAM / R.shape[1], 0, 0], [0, AL / R.shape[0], 0]])
+        if g != "normal":
             try:
-                q = alinea(R, gestos["normal"])
-                if abs(np.hypot(*q[0, :2]) - 1) < .06 and np.abs(q[:, 2]).max() < 45: T = (np.vstack([Mt, [0, 0, 1]]) @ np.vstack([q, [0, 0, 1]]))[:2]
+                q = alinea(R, base)
+                if abs(np.hypot(*q[0, :2]) / T[0, 0] - 1) < .13 and np.abs(q[:, 2]).max() < 90 and abs(q[1, 0]) < .03: T = q
+                else: print("  directo", g, q.round(2).tolist())
             except Exception as e: print("  sin afinar", g, e)
         Y = cv2.warpAffine(R, T, (TAM, AL), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); a = cv2.cvtColor(Y, cv2.COLOR_BGR2LAB).astype(np.float32); b = cv2.cvtColor(base, cv2.COLOR_BGR2LAB).astype(np.float32); z_ = ova[..., 0] > .3; a += (np.median(b[z_], 0) - np.median(a[z_], 0)) * .8; Y = cv2.cvtColor(np.clip(a, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR); K = comic((Y * ova + base * (1 - ova)).astype(np.uint8), 2.2); cv2.imwrite(f"{D}/cara_{g}.png", K)
 else: cv2.imwrite(f"{D}/cara_normal.png", comic(base, 2.2))
@@ -111,7 +118,7 @@ def mat(nombre):
     def img(f, nm): q = N_('ShaderNodeTexImage'); q.image = bpy.data.images.load(f); q.name = nm; return q
     sx = N_('ShaderNodeSeparateXYZ'); pv = at("py"); K.new(pv, sx.inputs[0]); t1 = img(f"{D}/_ia.jpg", "ia"); uvn = N_('ShaderNodeUVMap'); K.new(uvn.outputs[0], t1.inputs[0]); t2 = img(f"{D}/_cuerpo.jpg", "cuerpo"); K.new(pv, t2.inputs[0])
     mp = N_('ShaderNodeMapping'); K.new(pv, mp.inputs[0]); a_, b_ = fx0 / W_, 1 - fy1 / H_; sx_, sy_ = W_ / (fx1 - fx0), H_ / (fy1 - fy0); mp.inputs['Scale'].default_value = (sx_, sy_, 1); mp.inputs['Location'].default_value = (-a_ * sx_, -b_ * sy_, 0); t3 = img(f"{D}/cara_normal.png", "dibujo"); t3.extension = 'CLIP'; K.new(mp.outputs[0], t3.inputs[0])
-    frente = mez(t3.outputs[1], t2.outputs[0], t3.outputs[0]); lados = mez(1., t1.outputs[0], at("gan"), 'MULTIPLY'); col = mez(sx.outputs[2], lados, frente)
+    frente = mez(t3.outputs[1], t2.outputs[0], t3.outputs[0]); lados = at("plano"); col = mez(sx.outputs[2], lados, frente)
     df = N_('ShaderNodeBsdfDiffuse'); sr = N_('ShaderNodeShaderToRGB'); K.new(df.outputs[0], sr.inputs[0]); lu = N_('ShaderNodeSeparateColor'); lu.mode = 'HSV'; K.new(sr.outputs[0], lu.inputs[0]); r = N_('ShaderNodeValToRGB'); r.name = "sombra"; e = r.color_ramp.elements; e[0].position, e[0].color = .17, (.42, .33, .55, 1); e[1].position, e[1].color = .21, (.98, .95, .92, 1); q = e.new(.80); q.color = (1, .98, .94, 1); q = e.new(.84); q.color = (1.2, 1.15, 1.05, 1); K.new(lu.outputs[2], r.inputs[0])
     # el color de la luz tiñe (noche azul, puerta cálida): color/valor
     dv = N_('ShaderNodeVectorMath'); dv.operation = 'DIVIDE'; K.new(sr.outputs[0], dv.inputs[0]); mxv = mate('MAXIMUM', lu.outputs[2], .001); cb = N_('ShaderNodeCombineXYZ'); [K.new(mxv, cb.inputs[i]) for i in range(3)]; K.new(cb.outputs[0], dv.inputs[1]); tin = mez(.75, (1, 1, 1, 1), dv.outputs[0]); c2 = mez(1., mez(1., col, r.outputs[0], 'MULTIPLY'), tin, 'MULTIPLY')
