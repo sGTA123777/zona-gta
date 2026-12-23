@@ -15,13 +15,21 @@ jobs:
               if not l.strip(): continue
               try: d=json.loads(g('https://commons.wikimedia.org/w/api.php?'+q.urlencode(dict(action='query',generator='search',gsrsearch=l,gsrnamespace=6,gsrlimit=6,prop='imageinfo',iiprop='url|extmetadata|mime',iiurlwidth=500,format='json'))))
               except Exception as e: L.append(f'{l} ERROR {e}'); continue
+              try:
+                  w=json.loads(g('https://en.wikipedia.org/w/api.php?'+q.urlencode(dict(action='query',titles=l,redirects=1,prop='pageimages|images',imlimit=20,piprop='original|name',format='json'))))
+                  for p in w['query']['pages'].values():
+                      N=[x['title'] for x in p.get('images',[]) if x['title'].lower().endswith(('.jpg','.jpeg','.png'))][:6]; L.append(f"{l} wiki: {N}")
+                      for m,t in enumerate(N):
+                          e=json.loads(g('https://en.wikipedia.org/w/api.php?'+q.urlencode(dict(action='query',titles=t,prop='imageinfo',iiprop='url|extmetadata',iiurlwidth=500,format='json'))))
+                          for z in e['query']['pages'].values(): f=z['imageinfo'][0]; open(f'r/{i}_{20+m}.jpg','wb').write(g(f['thumburl'])); L.append(f"{i}_{20+m}.jpg | {t} | {f['extmetadata'].get('LicenseShortName',{}).get('value')}"); time.sleep(1)
+              except Exception as e: L.append(f'{l} wiki {e}')
               for k,p in enumerate(sorted(d.get('query',{}).get('pages',{}).values(),key=lambda p:p['index'])):
                   f=p['imageinfo'][0]
                   if 'image' not in f['mime']: continue
                   n=f'{i}_{k}.jpg'
                   try: open('r/'+n,'wb').write(g(f['thumburl'])); L.append(f"{n} | {l} | {p['title']} | {f['extmetadata'].get('LicenseShortName',{}).get('value')}")
                   except Exception as e: L.append(f'{n} {e}')
-                  time.sleep(.5)
+                  time.sleep(1.5)
           open('r/lista.txt','w').write('\n'.join(L))
           P
           tar czf refs.tgz r; gh release delete refs -y --cleanup-tag || true; gh release create refs refs.tgz --notes refs --prerelease

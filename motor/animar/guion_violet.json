@@ -1,0 +1,65 @@
+{
+ "voz": "Charon",
+ "idioma": "es",
+ "titulo": "Se subió a 3 barcos gemelos… y los 3 chocaron",
+ "estilo": "Mexican Spanish storyteller for a viral animated history Short. Fast, gripping, conversational, like telling an unbelievable true story to a friend; never a movie-trailer voice. Amazed at the start, tender and quiet on lines 5 and 6, playful on the toothbrush line, urgent on lines 12 and 13, amused disbelief on the last two lines. Very short pauses.",
+ "fuentes": [
+  "en.wikipedia.org/wiki/Violet_Jessop",
+  "mentalfloss.com titanic-survivor-violet-jessop-facts (bebé, no sabía nadar, quilla, se retiró en 1950)",
+  "nationalgeographic.com titanic-woman-survivor-nurse (cepillo de dientes, hélices)",
+  "liverpoolmuseums.org.uk remembering-britannic (55 minutos, 30 muertos, casco blanco con franja verde y cruces rojas)",
+  "El bebé y el cepillo de dientes vienen de las memorias de ella"
+ ],
+ "escena": "escena_violet.py",
+ "lineas": [
+  {
+   "voz": "Esta mujer se subió a tres barcos gemelos. Y los tres chocaron."
+  },
+  {
+   "voz": "Se llama Violet Jessop. Es camarera."
+  },
+  {
+   "voz": "Barco uno: el Olympic. Un buque de guerra le abre dos hoyos."
+  },
+  {
+   "voz": "Nadie muere. Y al año siguiente le toca otro barco: el Titanic."
+  },
+  {
+   "voz": "Choca. La suben a un bote. Y ya bajando, un oficial le deja un bebé en los brazos."
+  },
+  {
+   "voz": "No es suyo. Pero lo abraza toda la noche, mientras el Titanic se hunde."
+  },
+  {
+   "voz": "En el rescate, una mujer se lo arrebata, y se va corriendo sin decir nada."
+  },
+  {
+   "voz": "¿Y Violet? Vuelve al mar."
+  },
+  {
+   "voz": "Barco tres: el Britannic. Hay guerra, y ahora es enfermera."
+  },
+  {
+   "voz": "Choca con una mina. Se hunde en menos de una hora."
+  },
+  {
+   "voz": "Pero esta vez no olvida lo que extrañó en el Titanic: ¡su cepillo de dientes!"
+  },
+  {
+   "voz": "Su bote va directo a las hélices, y siguen girando."
+  },
+  {
+   "voz": "No sabe nadar. Y salta."
+  },
+  {
+   "voz": "El barco le golpea la cabeza. Y vuelve a sobrevivir."
+  },
+  {
+   "voz": "¿Y qué hizo después? Volver a trabajar… en barcos."
+  },
+  {
+   "voz": "¿Tú te subirías a un barco con ella?"
+  }
+ ],
+ "sonidos": []
+}
