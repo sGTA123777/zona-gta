@@ -142,6 +142,8 @@ def plan(vid):
         ph, img, mv = sh[:3]; lay = sh[3] if len(sh) > 3 else None
         i = find(words, ph, pos); pos = i + 1; anchors.append((max(0.0, words[i]["t"] - 0.04), img, mv, lay))
     hook_end = anchors[0][0]
+    if v.get("v10") and v["montage"][:1] == [anchors[0][1]]:   # 23-dic: el gancho y la 1a frase son la misma toma: una sola, sin el salto a los 0.2 s (el clip volvía a empezar)
+        anchors[0] = (0.0,) + anchors[0][1:]; v["montage"] = []
     shots = []
     mont = v["montage"][:1] if v.get("v10") else v["montage"]; n = len(mont)
     seg = [0.0] + [hook_end * (0.32 + 0.30 * k) for k in range(n - 1)] + [hook_end]   # cortes rápidos en el gancho
@@ -218,6 +220,7 @@ def plan(vid):
     rnd = random.Random((int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) * 13 + 5)
     sfx = [{"k": "boom", "t": 0.0, "v": rnd.randrange(3)}, {"k": "riser", "t": max(0, hook_end - 0.9), "v": rnd.randrange(3)}]
     mgaps = []
+    if v["job"].get("silencio") and len(anchors) > 1: r = anchors[-1][0]; mgaps.append([round(r - 0.5, 3), round(r, 3)])   # 23-dic: la música se calla medio segundo antes del remate
     LAYS = {"anim": "pop", "split": "swish", "card": "swoosh_up", "shot": "swoosh_up", "focus": "zoom_in", "slam": "bass_drop", "count": "counter", "news": "typing", "cine": "boom_soft", "mono": "scratch"}
     for j, s_ in enumerate(shots[1:], 1):
         L = s_.get("lay")
@@ -248,6 +251,7 @@ def plan(vid):
     if v.get("v9"): sfx = extra.pop("sfx"); hits = extra.pop("hits", hits)
     tl = dict(id=vid, slug=v["slug"], tone=v.get("tone", "#22E3D6"), duration=dur, hook=v["hook"], hookEnd=round(hook_end + 0.25, 3),
               shots=shots, kw=kws, hits=hits, caps=caps, subs=v['job'].get('subs'), sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')), v9=bool(v.get('v9')), v10=bool(v.get('v10')), **extra)
+    tl["titulo"] = (v.get("job") or {}).get("titulo", "")   # 23-dic: la situación en una línea corta, visible desde el cuadro 0
     tl["loop"] = bool((v.get("job") or {}).get("loop"))
     json.dump(tl, open(f"{d}/timeline.json", "w"), ensure_ascii=False, indent=1)
     print(f"{vid}: {dur:.1f}s  tomas={len(shots)} (cada {dur/len(shots):.1f}s)  claves={len(kws)}  golpes={len(hits)}  subtítulos={len(caps)}")

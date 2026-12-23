@@ -43,6 +43,8 @@
    "full"
   ]
  },
+ "titulo": "(la situación en una línea corta, minúsculas, 32 letras o menos)",
+ "silencio": true,
  "gancho": [
   "hook",
   "hook_b"

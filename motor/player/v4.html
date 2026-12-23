@@ -86,6 +86,8 @@ body.subs #capin{gap:0 30px}
 body.subs #capin span{font-size:92px;color:#fff!important;transition:transform .08s}
 body.subs #capin span.on{color:#FFE600!important;transform:scale(1.1)}
 body.subs #capin span.k{color:#FFE600!important;transform:scale(1.18)}
+/* 23-dic: premisa fija (una línea corta, en minúsculas). Se ve completa desde el cuadro 0, como en los virales de GTA */
+#titulo{position:absolute;left:60px;right:60px;top:205px;text-align:center;white-space:nowrap;font-family:Mont;font-weight:800;font-size:76px;line-height:1.15;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 4px 12px rgba(0,0,0,.55)}
 #mk svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
 /* subtítulos */
 #cap{position:absolute;left:60px;right:60px;top:1130px;height:330px;display:flex;align-items:center;justify-content:center}
@@ -139,6 +141,7 @@ svg.defs{position:absolute;width:0;height:0}
 <div id="tag"></div><div id="credit">Imágenes: Rockstar Games</div>
 <div id="prog"></div><div id="banner" style="display:none"></div><div id="hook"></div><div id="kw"></div>
 <div id="grid"></div><div id="blk"></div><div id="leak"></div><div id="tags"></div><div id="cnt"></div><div id="mk"></div><div id="sen"></div><div id="pics"></div><div id="emo"></div>
+<div id="titulo"></div>
 <div id="cap"><div id="capin"></div></div>
 <div id="flash"></div>
 <script>
@@ -157,6 +160,7 @@ function build(tl){
   $('#photos').innerHTML=tl.shots.map((s,i)=>s.clip?`<img class="ph" id="p${i}" data-clip="${s.clip}" src="../clips/${s.clip}/f0001.jpg"><img class="ph" id="r${i}" src="../clips/${s.clip}/f0001.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../clips/${s.clip}/f0001.jpg">`:`<canvas class="ph" id="p${i}" data-img="${s.img}"></canvas><img class="ph" id="r${i}" src="../imgs/${s.img}.jpg" style="mix-blend-mode:screen"><img class="ph" id="g${i}" src="../imgs/${s.img}.jpg">`).join('');
   if(tl.banner){const b=$('#banner');b.style.display='block';b.innerHTML=esc(tl.banner).replace(/\*(.+?)\*/g,'<b>$1</b>');$('#kw').style.top='520px';$('#tag').style.display='none';$('#credit').style.top='1560px'}
   $('#hook').innerHTML=tl.hook.map(([tx,st],i)=>`<div class="hb ${st}" id="hk${i}">${esc(tx)}</div>`).join('');
+  {const ti=$('#titulo');ti.innerHTML=`<span>${esc(tl.titulo||'')}</span>`;const w=ti.firstChild.offsetWidth;if(w>960)ti.style.fontSize=(76*960/w).toFixed(1)+'px'}
   GR=$('#grain').getContext('2d');GD=GR.createImageData(360,640);
   window.ready=prepGL(tl);
   return {duration:tl.duration};

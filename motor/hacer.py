@@ -114,7 +114,7 @@ sh(f'cp "{final}" {OUT}/short.mp4')
 sh(f"cp build4/{vid}/words.json build4/{vid}/timeline.json {OUT}/")
 subprocess.run(f"python revisar.py {OUT}/short.mp4 ../jobs/{vid}/job.json {OUT}/revision.md", shell=True)  # Gemini lo revisa como espectador
 tl = json.load(open(f"build4/{vid}/timeline.json"))
-dur = tl["duration"]; ts = [0.3, 1.2] + [round(s["t0"] + 0.4, 2) for s in tl["shots"]][:10] + [round(dur - 0.5, 2)]
+dur = tl["duration"]; ts = [0.0, 0.3, 1.2] + [round(s["t0"] + 0.4, 2) for s in tl["shots"]][:10] + [round(dur - 0.5, 2)]
 for i, t in enumerate(ts):
     subprocess.run(f"ffmpeg -v error -y -ss {t} -i {OUT}/short.mp4 -frames:v 1 -vf scale=540:-2 -q:v 3 {OUT}/cuadro_{i:02d}_{t:05.2f}.jpg", shell=True)
 json.dump({"id": vid, "duracion": dur, "escuchado": json.load(open(f"build4/{vid}/words.json")).get("heard")}, open(OUT / "info.json", "w"), ensure_ascii=False, indent=1)

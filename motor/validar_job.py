@@ -24,6 +24,9 @@ else:
         if v[0] not in j.get("brutas", {}) and v[0] not in j.get("fuentes_locales", []): E.append(f"la toma '{t}' usa la fuente '{v[0]}', que no está en brutas")
     p = len(txt.split())
     if p > 65: A.append(f"{p} palabras: pasará de 20 s")
+ti = j.get("titulo", "")
+if m in (None, "cine", "escena") and not ti: A.append('sin "titulo": el primer cuadro no dice de qué va (una línea corta en minúsculas)')
+if len(ti) > 32: A.append(f'el titulo tiene {len(ti)} letras y saldrá chico: déjalo en 32 o menos')
 for k, u in {**j.get("brutas", {}), **{f"voz {i}": l["wav"] for i, l in enumerate(j.get("lineas", [])) if l.get("wav")}}.items():
     u = u if isinstance(u, str) else u[0]
     if "github.com" in u and subprocess.run(["curl", "-sfL", "-r", "0-0", "-o", "/dev/null", u]).returncode: E.append(f"no se puede bajar {k}: {u}")

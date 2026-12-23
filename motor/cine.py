@@ -56,6 +56,11 @@ def capa(txt, tam, f="Poppins-Bold.ttf", color=(255, 255, 255), sep=0):
     fo = fuente(tam, f); w = int(sum(fo.getlength(c) + sep for c in txt)) + 60; im = Image.new("RGBA", (w, int(tam * 1.5) + 40)); d = ImageDraw.Draw(im); x = 30
     for c in txt: d.text((x, 20), c, font=fo, fill=color); x += fo.getlength(c) + sep
     return np.array(im)[..., [2, 1, 0, 3]].astype(F32)
+def letrero(txt, tam=76, ancho=960):   # línea blanca con contorno negro, en una sola línea
+    fo = fuente(tam); w = fo.getlength(txt)
+    if w > ancho: fo = fuente(int(tam * ancho / w))
+    im = Image.new("RGBA", (W, 160)); ImageDraw.Draw(im).text((W / 2, 80), txt, font=fo, fill="white", anchor="mm", stroke_width=6, stroke_fill="black")
+    return np.array(im)[..., [2, 1, 0, 3]].astype(F32)
 def pega(x, cp, cx, cy, a=1., z=1., multiplica=False, mascara=None):
     if a <= .01: return x
     if z != 1: cp = cv2.resize(cp, None, fx=z, fy=z, interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_CUBIC)
@@ -115,6 +120,8 @@ def main():
     for i, u in enumerate(job.get("voces", [])):
         if not (T / f"voz{i}.wav").exists(): sh(f'curl -sSfL -o {T}/voz{i}.wav "{u}"')
     sp = importlib.util.spec_from_file_location("edicion", RAIZ / "jobs" / vid / "edicion.py"); ed = importlib.util.module_from_spec(sp); sys.modules["cine"] = sys.modules["__main__"]; ed.T = T; sp.loader.exec_module(ed); ed.preparar(T)
+    ti = job.get("titulo"); TI = letrero(ti) if ti else None   # 23-dic: premisa fija desde el cuadro 0
+    if ti: cu = ed.cuadro; ed.cuadro = lambda t: pega(cu(t).astype(F32), TI, W / 2, 250)
     fin = lambda x, i: np.clip(x * VIN + GR[(i * 7) % 6] * .55, 0, 255).astype(np.uint8)
     if "--cuadros" in sys.argv:
         ts = [float(v) for v in sys.argv[sys.argv.index("--cuadros") + 1].split(",")]; c = [cv2.resize(fin(ed.cuadro(t), i), (270, 480), interpolation=cv2.INTER_AREA) for i, t in enumerate(ts)]
