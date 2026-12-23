@@ -4,15 +4,18 @@ vid = sys.argv[1]; os.environ["ZG_JOB"] = vid
 AQUI = pathlib.Path(__file__).resolve().parent; os.chdir(AQUI)
 job = json.load(open(AQUI.parent / "jobs" / vid / "job.json", encoding="utf-8"))
 OUT = AQUI.parent / "out"; OUT.mkdir(exist_ok=True)
+def salir(r):   # 23-dic: avisos de calidad (motor/calidad.py) para los motores aparte; nunca bloquean
+    if r == 0: subprocess.run([sys.executable, "calidad.py", "../out/short.mp4", "../out/calidad.md"])
+    sys.exit(r)
 if job.get("motor") == "cine":   # 22-dic: edición de cine (motor/cine.py + jobs/<id>/edicion.py)
-    sys.exit(subprocess.run([sys.executable, "cine.py", vid]).returncode)
+    salir(subprocess.run([sys.executable, "cine.py", vid]).returncode)
 if job.get("motor") == "caricatura":   # 22-dic: animación propia (motor/caricatura)
     if not job.get("solo_voces"): subprocess.run("python -m playwright install --with-deps chromium", shell=True, check=True)
-    sys.exit(subprocess.run([sys.executable, "caricatura/hacer.py", vid]).returncode)
+    salir(subprocess.run([sys.executable, "caricatura/hacer.py", vid]).returncode)
 if job.get("motor") == "escena":   # 22-dic: escenas con diálogo, sin narrador (motor/escena.py)
     if job.get("audio") == "doblaje":
         subprocess.run("pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs", shell=True, check=True)
-    sys.exit(subprocess.run([sys.executable, "escena.py", vid]).returncode)
+    salir(subprocess.run([sys.executable, "escena.py", vid]).returncode)
 import re as _re
 def pron(t):  # solo para la voz: se pronuncia en español; subtítulos siguen diciendo "GTA"
     t = _re.sub(r"\bGTA\s*VI\b", "ge te a seis", t)
@@ -118,4 +121,5 @@ dur = tl["duration"]; ts = [0.3, 1.2] + [round(s["t0"] + 0.4, 2) for s in tl["sh
 for i, t in enumerate(ts):
     subprocess.run(f"ffmpeg -v error -y -ss {t} -i {OUT}/short.mp4 -frames:v 1 -vf scale=540:-2 -q:v 3 {OUT}/cuadro_{i:02d}_{t:05.2f}.jpg", shell=True)
 json.dump({"id": vid, "duracion": dur, "escuchado": json.load(open(f"build4/{vid}/words.json")).get("heard")}, open(OUT / "info.json", "w"), ensure_ascii=False, indent=1)
+subprocess.run([sys.executable, "calidad.py", str(OUT / "short.mp4"), str(OUT / "calidad.md")])
 print("LISTO", final, round(final.stat().st_size / 1e6, 1), "MB")
