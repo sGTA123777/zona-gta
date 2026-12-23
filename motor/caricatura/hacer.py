@@ -8,7 +8,8 @@ import numpy as np
 AQUI = pathlib.Path(__file__).resolve().parent; RAIZ = AQUI.parents[1]; sys.path.insert(0, str(AQUI.parent))
 import escena as E
 E.VOCES.update({"beto": ("Puck", "#FFE14D", "Beto, a sweet, unlucky, exhausted Mexican office worker in his 30s, in a cartoon comedy. Expressive cartoon acting, natural Mexican Spanish, never an announcer. "),
-                "jefe": ("Algenib", "#FF9A8A", "A grumpy, loud Mexican office boss in his 50s, in a cartoon comedy. Expressive cartoon acting, natural Mexican Spanish. ")})
+                "jefe": ("Algenib", "#FF9A8A", "A grumpy, loud Mexican office boss in his 50s, in a cartoon comedy. Expressive cartoon acting, natural Mexican Spanish. "),
+                "poli": ("Alnilam", "#8FC7FF", "A bored, deadpan Mexican street cop near retirement, in a cartoon comedy. Low, slow, dry, zero emotion, natural Mexican Spanish. ")})
 vid = sys.argv[1]; job = json.load(open(RAIZ / "jobs" / vid / "job.json", encoding="utf-8")); FPS = 30
 OUT = RAIZ / "out"; OUT.mkdir(exist_ok=True); T = pathlib.Path(f"/tmp/cari_{vid}"); T.mkdir(exist_ok=True); D = job["duracion"]
 boca = np.zeros((2, int(D * FPS) + 2)); subs = []
@@ -21,7 +22,7 @@ for i, l in enumerate(job["lineas"]):
     v = l.get("vel", 1.0); E.sh(f"ffmpeg -v error -y -i {T}/r{i}.wav -af atempo={v},loudnorm=I=-15:TP=-2,aresample=48000 -c:a pcm_s16le {T}/k{i}.wav")
     w = wave.open(str(T / f"k{i}.wav")); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float); n = 48000 // FPS
     r = np.array([np.sqrt((a[k:k + n] ** 2).mean()) for k in range(0, len(a) - n, n)]); r = np.clip(r / (np.percentile(r, 92) + 1), 0, 1)
-    k0 = int(l["t"] * FPS); fila = 1 if l["q"] == "jefe" else 0
+    k0 = int(l["t"] * FPS); fila = 0 if l["q"] == "beto" else 1
     for k, x in enumerate(r):
         if k0 + k < boca.shape[1]: boca[fila, k0 + k] = x if x > 0.13 else 0
     d = len(a) / 48000; subs.append(dict(q=l["q"], a=l["t"], b=l["t"] + max(d, 0.7) + 0.1, txt=l.get("sub", l["texto"]), color=E.VOCES[l["q"]][1])); print(f"- línea {i} {l['q']}: {l['t']:.2f} a {l['t']+d:.2f} s", flush=True)
