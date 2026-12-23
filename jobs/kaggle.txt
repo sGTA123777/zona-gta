@@ -1,3 +1,2 @@
-dibujos.py
-dibujos-qwen
-#3
+hunyuan.py
+hunyuan-ronaldo-a

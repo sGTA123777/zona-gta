@@ -2,9 +2,13 @@ import os, sys, subprocess, glob, shutil, urllib.request
 for c in ('/tmp/hy3d', '/tmp/entradas'): os.makedirs(c, exist_ok=True)
 # dibujos de entrada
 
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/tyson_box.png', '/tmp/entradas/tyson_box.png')
+urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/edna.png', '/tmp/entradas/edna.png')
 
-urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/gorila.png', '/tmp/entradas/gorila.png')
+urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/chica2.png', '/tmp/entradas/chica2.png')
+
+urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/chica3.png', '/tmp/entradas/chica3.png')
+
+urllib.request.urlretrieve('https://raw.githubusercontent.com/sGTA123777/zona-gta/agente/bolts/motor/animar/conceptos/ronaldo/hijo.png', '/tmp/entradas/hijo.png')
 
 open('/tmp/stage_weights.py', 'w').write(r'''"""Copies the weights dataset to local disk with many parallel reads.
 
