@@ -44,7 +44,7 @@ if job.get("brutas"):
 
 # 2) Tomas 9:16 nítidas (motor/tomas.py, sin subir nada)
 if job.get("tomas"):
-    cfg = {"dir": vid, "fuentes": {**locales, **{k: str(SRC / k) for k in job.get("fuentes_locales", [])}}, "tomas": job["tomas"], "luz": job.get("luz", 92)}
+    cfg = {"dir": vid, "fuentes": {**locales, **{k: str(SRC / k) for k in job.get("fuentes_locales", [])}}, "tomas": job["tomas"], "luz": job.get("luz", 88)}
     falta = sorted({t[0] for t in job["tomas"].values()} - set(cfg["fuentes"]))
     if falta: fin("Las tomas usan fuentes que no están en 'brutas': " + ", ".join(falta))
     json.dump(cfg, open(f"/tmp/tomas_{vid}.json", "w"))

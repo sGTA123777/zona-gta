@@ -213,7 +213,7 @@ function seek(t){
       const gg=$('#g'+ci);const a=R()*85,b=a+5+R()*12;place(gg,s,t,{dx:(R()*2-1)*110*k});gg.style.clipPath=`polygon(0 ${a}%,100% ${a}%,100% ${b}%,0 ${b}%)`;gg.style.zIndex=3;
     }
     if(prev&&tr==='flash'&&dt<.16)flash=Math.max(flash,(1-dt/.16)*.85);
-    if(prev&&tr==='cut'&&dt<.08)flash=Math.max(flash,(1-dt/.08)*.25);
+    if(prev&&tr==='cut'&&dt<.08&&!(s.clip&&s.clip===prev.clip))flash=Math.max(flash,(1-dt/.08)*.25);
   }
   {const vis=[...document.querySelectorAll('canvas.ph')].filter(c=>c.style.display==='block');vis.forEach(c=>{const k=+c.id.slice(1);if(T.parallax===false){drawFlat(c,T.shots[k])}else drawPar(c,T.shots[k],t)})}
   const waits=[];document.querySelectorAll('img.ph[data-clip]').forEach(el=>{if(el.style.display!=='block')return;const k=+el.id.slice(1),sh=T.shots[k];

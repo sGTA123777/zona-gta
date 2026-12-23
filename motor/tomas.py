@@ -15,7 +15,7 @@ cfg = json.load(open(sys.argv[1])); solo = sys.argv[2:]
 d = cfg["dir"]; out = f"/tmp/tomas/{d}"; os.makedirs(out, exist_ok=True)
 Q = "hqdn3d=1.5:1.5:4:4,cas=0.65"
 BORR = []
-LUZ = float(cfg.get("luz", 92))   # 23-dic: brillo al que se aclaran solas las tomas oscuras (revisar.py marca OSCURO abajo de 85). "luz": 0 = apagado
+LUZ = float(cfg.get("luz", 88))   # 23-dic: brillo al que se aclaran solas las tomas oscuras (revisar.py marca OSCURO abajo de 85). "luz": 0 = apagado
 def a_mano(b): return f"eq=brightness={b * 0.35:.3f}:contrast={1 + b * 0.5:.3f}:saturation={1 + b * 0.6:.3f}:gamma={1 + b:.3f},"
 def filtro_luz(b): return f"curves=all='0/0 0.07/0.055 0.28/{.28 + .26 * b:.3f} 0.6/{.6 + .2 * b:.3f} 1/1',eq=saturation={1 + b * 0.15:.2f}," if b else ""   # sube los medios y deja el negro negro (sin velo gris)
 def medir_luz(src, t, dur, rec, b=0):   # brillo medio de la parte que se va a ver, en 4 cuadros repartidos

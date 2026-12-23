@@ -252,6 +252,12 @@ def plan(vid):
               shots=shots, kw=kws, hits=hits, caps=caps, subs=v['job'].get('subs'), sfx=sfx, mgaps=mgaps, banner=v.get('banner'), parallax=not v.get('v5'), style=v.get('music', ['phonk','trap','synth'][(int(vid) if str(vid).isdigit() else __import__("zlib").crc32(str(vid).encode()) % 1000) % 3]), song=v.get('song'), song_start=v.get('song_start', 0.0), v6=bool(v.get('v6')), v7=bool(v.get('v7')), v8=bool(v.get('v8')), v9=bool(v.get('v9')), v10=bool(v.get('v10')), **extra)
     tl["titulo"] = (v.get("job") or {}).get("titulo", "")   # 23-dic: la situación en una línea corta, visible desde el cuadro 0
     tl["loop"] = bool((v.get("job") or {}).get("loop"))
+    for s in shots:   # 23-dic: si la frase dura más que la toma, el último cuadro se queda congelado
+        dt = (v["job"].get("tomas") or {}).get(s.get("clip")); falta = s["cs"] + (s["t1"] - s["t0"]) * s.get("speed", 1) - float(dt[5] if len(dt) > 5 else 4) if dt and s.get("clip") else 0
+        if falta > 0.15:
+            av = f"- CONGELADO: la toma {s['clip']} se queda quieta {falta:.1f} s (desde {s['t1'] - falta:.1f} s): alarga su duración en \"tomas\""; print(av)
+            pr = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "out", "preparacion.md")   # lo que enseña hacer_short.sh
+            if os.path.exists(pr): open(pr, "a", encoding="utf-8").write(av + "\n")
     json.dump(tl, open(f"{d}/timeline.json", "w"), ensure_ascii=False, indent=1)
     print(f"{vid}: {dur:.1f}s  tomas={len(shots)} (cada {dur/len(shots):.1f}s)  claves={len(kws)}  golpes={len(hits)}  subtítulos={len(caps)}")
 
