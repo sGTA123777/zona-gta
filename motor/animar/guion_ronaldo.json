@@ -1,0 +1,62 @@
+{
+ "voz": "Charon",
+ "idioma": "es",
+ "titulo": "Le dio de comer a Cristiano Ronaldo… y su hijo no le creyó",
+ "escena": "escena_ronaldo.py",
+ "estilo": "A real person from Mexico City telling a close friend a true story that touched him, off the cuff, close to the microphone. NOT a narrator, NOT an announcer, NOT a trailer. Natural Mexican Spanish with real breaths, small hesitations, words that speed up and slow down, and pitch that moves with the meaning, never the same melody twice. Starts amused, a little gossipy. Softer and tender with the hungry kid. Smiling warmly when they give them the burgers. Amazed at 'el futbolista más famoso del mundo'. A bit sad at 'ya cerró'. Moved, almost with a lump in the throat, at 'No era mentira'. Ends sincerely asking the listener.",
+ "ritmo": "PACE: relaxed but lively, the way friends tell a good story, about 175 words per minute; the whole story takes about 50 seconds. Line breaks are NOT pauses. Only two real pauses: before 'y tocan' and before 'No era mentira'.",
+ "fuentes": [
+  "ITV, Piers Morgan con Cristiano Ronaldo, sep-2019 (puerta de atrás, 10:30-11 pm, Edna y dos más, el McDonald's cerró, quiere invitarlas a cenar)",
+  "dn.pt y record.pt, sep-2019 (Paula Leça: el más tímido, casi todas las noches, su hijo creía que era mentira, vivían bajo las gradas)"
+ ],
+ "lineas": [
+  {
+   "voz": "Una mamá le contó a su hijo que ella le daba de comer a Cristiano Ronaldo."
+  },
+  {
+   "voz": "El niño pensó que era mentira."
+  },
+  {
+   "voz": "Pero escuchen esto."
+  },
+  {
+   "voz": "Cristiano tiene doce años. Vive en el estadio de su equipo, lejos de su mamá, y sin dinero."
+  },
+  {
+   "voz": "Ya casi son las once de la noche, y tiene hambre."
+  },
+  {
+   "voz": "Al lado hay un McDonald's. Él y sus amigos se van a la puerta de atrás... y tocan."
+  },
+  {
+   "voz": "¿Y Cristiano? Hasta atrás, escondido. Es el más tímido de todos."
+  },
+  {
+   "voz": "Abre Edna, con otras dos muchachas. Una de ellas se llama Paula."
+  },
+  {
+   "voz": "Y no los corren. ¡Les regalan las hamburguesas que sobraron!"
+  },
+  {
+   "voz": "Y así, casi todas las noches."
+  },
+  {
+   "voz": "Pasan veinte años. Ese niño ya es el futbolista más famoso del mundo."
+  },
+  {
+   "voz": "Y no se le olvida. Pregunta por ellas, las busca... pero el restaurante ya cerró."
+  },
+  {
+   "voz": "Entonces lo dice en la tele: quiere encontrarlas, para invitarlas a cenar."
+  },
+  {
+   "voz": "Y una radio encuentra a Paula."
+  },
+  {
+   "voz": "La mamá del principio. No era mentira."
+  },
+  {
+   "voz": "¿Y a ti, quién te ayudó cuando no tenías nada?"
+  }
+ ]
+}

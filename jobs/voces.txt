@@ -1,1 +1,1 @@
-violet guion_violet.json ya:Charon,31:Charon#2,31:Charon#3,31:Umbriel,31:Puck,31:Charon#4 v3
+ronaldo guion_ronaldo.json 31:Charon,31:Charon#2,31:Charon#3,31:Charon#4 v1
