@@ -254,12 +254,13 @@ function seek(t){
       el.style.transform=el.classList.contains('mc')?`translateX(${((1-q)*-700+out*-700).toFixed(1)}px)`:`rotate(${i%2?1.5:-2.5}deg) scale(${((2.1-1.1*q)*(1-.15*out)).toFixed(4)})`;})}
   // subtítulos
   let c=-1;for(let i=0;i<T.caps.length;i++){if(t>=T.caps[i].t&&t<T.caps[i].end){c=i;break}}
+  const ya=T.caps.length&&T.caps[0].t<.5;if(c<0&&ya&&t<T.caps[0].t)c=0;   // el primer bloque se ve desde el cuadro 0
   const cb=$('#capin');
   if(c!==curCap){curCap=c;cb.innerHTML=c<0?'':T.caps[c].words.map(w=>`<span class="${w.k?'k':''}">${esc(w.w)}</span>`).join('');
     [...cb.children].forEach(sp=>{const w=sp.offsetWidth;if(w>950)sp.style.fontSize=(96*950/w).toFixed(1)+'px'})}
   const slamNow=T.shots[ci].lay&&(T.shots[ci].lay.k==='slam'||(T.shots[ci].lay.k==='anim'&&T.shots[ci].lay.label));$('#cap').style.display=slamNow?'none':'flex';{const L=T.shots[ci].lay;$('#cap').style.top=(L&&L.k==='focus'&&L.fy>.55)?'330px':(L&&L.k==='shot')?'1300px':'1130px'}
-  if(c>=0){const g=T.caps[c];const pin=E.back(cl((t-g.t)/.13));const R3=rng(c*977+3);const rot=T.v8?0:(R3()*2-1)*1.0;
-    cb.style.transform=`rotate(${rot.toFixed(2)}deg) scale(${(T.v8?(.85+.15*pin):(.55+.45*pin)).toFixed(4)})`;cb.style.opacity=cl((t-g.t)/.05);
+  if(c>=0){const g=T.caps[c];const pin=(ya&&c===0)?1:E.back(cl((t-g.t)/.13));const R3=rng(c*977+3);const rot=T.v8?0:(R3()*2-1)*1.0;
+    cb.style.transform=`rotate(${rot.toFixed(2)}deg) scale(${(T.v8?(.85+.15*pin):(.55+.45*pin)).toFixed(4)})`;cb.style.opacity=(ya&&c===0)?1:cl((t-g.t)/.05);
     [...cb.children].forEach((sp,i)=>{const w=g.words[i];const on=t>=w.t-.02&&t<(g.words[i+1]?g.words[i+1].t-.02:g.end);sp.classList.toggle('on',on&&g.words.length>1);
       const pp=cl((t-w.t+.02)/.12);sp.style.transform=`scale(${on&&g.words.length>1?1+.06*Math.sin(Math.min(1,pp)*Math.PI/2):1})`;})}
   const pw=PW;PW=[];return Promise.all(waits.concat(pw));

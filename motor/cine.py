@@ -66,7 +66,8 @@ def pega(x, cp, cx, cy, a=1., z=1., multiplica=False, mascara=None):
     z_ = x[Y:Y2, X:X2]; x[Y:Y2, X:X2] = z_ * (1 - m) + (z_ * c[..., :3] / 255 if multiplica else c[..., :3]) * m; return x
 def subtitulo(x, t, S, y=1395):
     for a, b, txt in S:
-        if a <= t < b:
+        ya = a <= .35   # la primera frase es el gancho: completa y legible desde el cuadro 0
+        if a <= t < b or (ya and t < a):
             fo = fuente(76); ps = txt.split(); ls = [[]]
             for p in ps:
                 if fo.getlength(" ".join(ls[-1] + [p])) > 860 and ls[-1]: ls.append([])
@@ -75,7 +76,7 @@ def subtitulo(x, t, S, y=1395):
             for i, l in enumerate(ls):
                 X = W / 2 - fo.getlength(" ".join(l)) / 2
                 for p in l:
-                    k = sua(pr(t, a + n * paso, a + n * paso + .16)); d.text((X, 25 + i * 100 + 16 * (1 - k)), p, font=fo, fill=(255, 255, 255, int(255 * k))); X += fo.getlength(p + " "); n += 1
+                    k = 1. if ya else sua(pr(t, a + n * paso, a + n * paso + .16)); d.text((X, 25 + i * 100 + 16 * (1 - k)), p, font=fo, fill=(255, 255, 255, int(255 * k))); X += fo.getlength(p + " "); n += 1
             cp = np.array(im)[..., [2, 1, 0, 3]].astype(F32); so = cp.copy(); so[..., :3] = 0; so[..., 3] = np.clip(cv2.GaussianBlur(cp[..., 3], (0, 0), 13) * 1.9, 0, 255) * .8; f = 1 - pr(t, b - .14, b)
             x = pega(x, so, W / 2, y + 6, f); x = pega(x, cp, W / 2, y, f)
     return x
