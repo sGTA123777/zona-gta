@@ -1,0 +1,17 @@
+{
+ "id": "83b",
+ "slug": "cj_te_vio_crecer",
+ "motor": "cine",
+ "formato": "nostalgia / emoción: CJ y el ciber, edición de cine con escenas propias",
+ "texto": "CJ te vio crecer. Lo conociste en el ciber, a diez pesos la hora. Con los códigos apuntados en una libreta. Nunca pasaste la misión del tren… y te valía. Hasta que un día apagaste la consola… y no supiste que era la última vez. Tú creciste. Él sigue en Grove Street.",
+ "brutas": {
+  "sb": "https://github.com/sGTA123777/zona-gta/releases/download/descargas/SB6qoGOLokA.mp4",
+  "ah": "https://github.com/sGTA123777/zona-gta/releases/download/descargas/AAxxX3nNu1s.mp4",
+  "ch": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/sa_chase.mp4",
+  "tr": "https://github.com/sGTA123777/zona-gta/raw/ref-videos/t51/sa_tren.mp4"
+ },
+ "voces": [
+  "https://github.com/sGTA123777/zona-gta/releases/download/short-83a/linea0.wav"
+ ],
+ "clips": "youtube.com/watch?v=SB6qoGOLokA y youtube.com/watch?v=AAxxX3nNu1s"
+}

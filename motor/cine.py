@@ -79,6 +79,35 @@ def subtitulo(x, t, S, y=1395):
             cp = np.array(im)[..., [2, 1, 0, 3]].astype(F32); so = cp.copy(); so[..., :3] = 0; so[..., 3] = np.clip(cv2.GaussianBlur(cp[..., 3], (0, 0), 13) * 1.9, 0, 255) * .8; f = 1 - pr(t, b - .14, b)
             x = pega(x, so, W / 2, y + 6, f); x = pega(x, cp, W / 2, y, f)
     return x
+class Mezcla:
+    """Piano, cuerdas, voz y efectos en un solo lugar. Uso: m = Mezcla(D); m.voz(f, a, b, t); m.nota(76, t, 1); m.guarda(sal)"""
+    sr = 48000
+    def __init__(s, D): s.D, s.N = D, int(D * s.sr); s.L = np.zeros(s.N + s.sr * 3); s.V = np.zeros_like(s.L); s.X = np.zeros_like(s.L); s.R = np.random.default_rng(2)
+    def lee(s, f, a=0, b=None): return np.frombuffer(subprocess.run(f'ffmpeg -v error -ss {a} {"-t " + str(b - a) if b else ""} -i "{f}" -f f32le -ac 1 -ar {s.sr} -', shell=True, capture_output=True).stdout, F32).astype(float)
+    def pon(s, B, y, t, v=1., f=.02):
+        y = y.copy(); n = min(int(f * s.sr), len(y) // 2); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); i = int(max(0, t) * s.sr); j = min(len(B), i + len(y)); B[i:j] += v * y[:j - i]
+    def nivel(s, y, r=.12): return y * r / (np.sqrt((y[np.abs(y) > .01] ** 2).mean()) + 1e-6) if (np.abs(y) > .01).any() else y
+    def voz(s, f, a, b, t, v=1.25): s.pon(s.V, s.nivel(s.lee(f, a, b)), t, v)
+    def sfx(s, n, t, v=1., a=0, b=None, f=.01): s.pon(s.X, s.lee(AQUI / f"sfx/{n}.mp3", a, b), t, v, f)
+    def nota(s, m, t, v=.6, l=4.):
+        f = 440 * 2 ** ((m - 69) / 12); n = np.arange(int(l * s.sr)) / s.sr; y = sum(a * np.exp(-n * (.7 + .5 * k) * (f / 260) ** .35) * np.sin(2 * np.pi * f * k * (1 + .0004 * k * k) * n) for k, a in ((1, 1), (2, .42), (3, .16), (4, .07))); y *= np.minimum(1, n / .01); s.pon(s.L, y, t + s.R.normal(0, .006), v * .1, .005)
+    def cuerdas(s, ms, t, l, v0, v1):
+        n = np.arange(int(l * s.sr)) / s.sr; y = 0
+        for m in ms:
+            f = 440 * 2 ** ((m - 69) / 12)
+            for d in (-.006, 0, .007): p = f * (1 + d) * n + .004 * np.sin(2 * np.pi * 5 * n); y = y + sum(np.sin(2 * np.pi * p * k + d * 900) / k ** 1.6 for k in range(1, 7))
+        s.pon(s.L, y * np.linspace(v0, v1, len(n)) * .012, t, 1, .25)
+    def ruido(s, a, b, t0, t1, v, f=.05):
+        from scipy.signal import butter, sosfilt
+        s.pon(s.X, sosfilt(butter(2, [a, b], "band", fs=s.sr, output="sos"), s.R.normal(0, 1, int((t1 - t0) * s.sr))), t0, v, f)
+    def tono(s, f, t, l, v, caida=0): n = np.arange(int(l * s.sr)) / s.sr; s.pon(s.X, np.sin(2 * np.pi * f * n) * np.exp(-n * caida), t, v, .004)
+    def guarda(s, sal, corta=()):
+        import wave
+        r = s.L.copy()
+        for d, g in ((.029, .28), (.047, .25), (.083, .2), (.131, .17), (.211, .12), (.337, .08)): k = int(d * s.sr); r[k:] += g * s.L[:-k]
+        for a, b in corta: i, j = int(a * s.sr), int(b * s.sr); r[i:j] *= np.linspace(.15, 0, j - i)
+        e = np.convolve(np.abs(s.V)[::48], np.ones(120) / 120, "same"); e = np.interp(np.arange(len(s.V)), np.arange(len(e)) * 48, e); r *= 1 - .42 * np.clip(e / .05, 0, 1)
+        y = np.tanh((r + s.X + s.V)[:s.N] * 1.1) * .9; n = int(.1 * s.sr); y[-n:] *= np.linspace(1, .2, n); w = wave.open(str(sal), "wb"); w.setparams((1, 2, s.sr, 0, "NONE", "")); w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close()
 def main():
     vid = sys.argv[1]; T = pathlib.Path(f"/tmp/cine_{vid}"); T.mkdir(exist_ok=True); job = json.load(open(RAIZ / "jobs" / vid / "job.json", encoding="utf-8")); OUT = RAIZ / "out"; OUT.mkdir(exist_ok=True)
     for n, u in job["brutas"].items():
