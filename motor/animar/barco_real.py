@@ -9,8 +9,12 @@ def palo(a, b, r, m, padre, g=.008, r2=None):
     L = cap(a, b, r, r2)
     for o in L[1:]: bpy.data.objects.remove(o)
     return solo([L[0]], m, g, padre)[0]
-def titanic(padre, luces=True):
+HEL = []   # aspas de las hélices: (objeto, centro)
+def titanic(padre, luces=True, hospital=False):
+    """hospital=True: Britannic en 1916, casco blanco con franja verde, tres cruces rojas y chimeneas amarillas completas."""
     neg, bla, buf, roj, mad = tono("2f364e", "1d2136", "0f111d"), tono("eee6d6", "b3b7cc", "656c94"), tono("d99a4e", "ad6d33", "643a2c"), tono("99342e", "712530", "3b1724"), tono("b88a5a", "8d6440", "523829")
+    tapa = buf if hospital else neg; HEL.clear()
+    if hospital: neg = tono("f2efe6", "bcc3d6", "707a9c")
     N = 60; X = [-10 + 20 * i / N for i in range(N + 1)]
     def an(x):
         u = (x + 10) / 20; return 1.04 * (min(1, (u / .17)) ** .55 if u < .17 else 1) * (1 if u < .68 else max(.015, 1 - ((u - .68) / .32) ** 1.8))
@@ -42,7 +46,7 @@ def titanic(padre, luces=True):
                 for s in (-1, 1): quad(x, s * an(x), zz + (top(x) - 1.02), .022, .022, s)
     malla(Q, [tuple(range(i, i + 4)) for i in range(0, len(Q), 4)], plano("ffd58a" if luces else "3a4058"), 0, padre)
     for x in (-3.6, -1.2, 1.25, 3.7):
-        o = palo((x, 0, 1.55), (x - .2, 0, 2.72), .27, buf, padre, .014); o.scale = (1.3, .92, 1); o = palo((x - .195, 0, 2.7), (x - .245, 0, 3.02), .272, neg, padre, .014); o.scale = (1.3, .92, 1)
+        o = palo((x, 0, 1.55), (x - .2, 0, 2.72), .27, buf, padre, .014); o.scale = (1.3, .92, 1); o = palo((x - .195, 0, 2.7), (x - .245, 0, 3.02), .272, tapa, padre, .014); o.scale = (1.3, .92, 1)
         for dy in (-.8, .8):
             for dx in (-.55, .45): palo((x - .2, dy * .3, 2.68), (x + dx, dy, 1.6), .006, neg, padre, 0)
     for x, h in ((6.7, 4.7), (-7.0, 4.5)):
@@ -60,4 +64,20 @@ def titanic(padre, luces=True):
     malla([(-8.95, -.03, -.75), (-8.95, .03, -.75), (-9.6, .03, -.6), (-9.6, -.03, -.6), (-9.0, -.03, .42), (-9.0, .03, .42), (-9.75, .03, -.05), (-9.75, -.03, -.05), (-9.35, -.03, .42), (-9.35, .03, .42)], [(0, 3, 7, 8, 4), (1, 5, 9, 6, 2), (0, 1, 2, 3), (3, 2, 6, 7), (7, 6, 9, 8), (8, 9, 5, 4), (4, 5, 1, 0)], neg, .014, padre)
     for y, x, z, r, n in ((0, -8.65, -.42, .3, 4), (-.55, -8.15, -.38, .42, 3), (.55, -8.15, -.38, .42, 3)):
         palo((x + .6, y * .85, z + .04), (x, y, z), .06, neg, padre, .008); solo(eli((x - .05, y, z), (.1, .07, .07)), br, .008, padre)
-        for i in range(n): a = i * 2 * math.pi / n + .4; solo(eli((x, y + math.cos(a) * r * .55, z + math.sin(a) * r * .55), (.022, r * .5, r * .2), (a, 0, 0)), br, .008, padre)
+        for i in range(n): a = i * 2 * math.pi / n + .4; solo(eli((x, y + math.cos(a) * r * .55, z + math.sin(a) * r * .55), (.022, r * .5, r * .2), (a, 0, 0)), br, .008, padre); HEL.append((bpy.data.objects[-1] if 0 else bpy.context.object, (x, y, z)))
+    if hospital:
+        tira(lambda x: .50, lambda x: .67, tono("2f8f5a", "226b45", "123d2b"), 0, .012, x0=-9.0); Q = []
+        for x0 in (-5.9, .2, 5.0):
+            for s in (-1, 1):
+                for a, b in ((.40, .125), (.125, .40)): Q.append([(x0 + i * a, s * (an(x0 + i * a) + .03), .585 + j * b) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        malla([p for q in Q for p in q], [tuple(range(i, i + 4)) for i in range(0, len(Q) * 4, 4)], plano("d2323a"), 0, padre)
+def crucero(padre):
+    """HMS Hawke según su foto: casco bajo gris con espolón, dos chimeneas altas, dos palos y puente (sin armamento)."""
+    gr, gc, osc, mad = tono("8b929e", "636b7c", "343a4c"), tono("a9afb8", "7c8494", "454c60"), tono("3a3f4e", "272b38", "14161f"), tono("b88a5a", "8d6440", "523829"); N = 40; P, F = [], []
+    for i in range(N + 1):
+        x = -4.4 + 8.8 * i / N; u = i / N; a = .66 * min(1, (u / .16)) ** .6 * (1 if u < .62 else max(.02, 1 - ((u - .62) / .38) ** 1.7)); t = .62 + .10 * max(0, (u - .7) / .3)
+        for y, z in ((-1, t), (-1, .1), (-.55, -.55), (.55, -.55), (1, .1), (1, t)): P.append((x + (.16 * (1 if z < .2 else -.6) if i == N else 0), y * a, z))
+    for i in range(N): F += [(i * 6 + j, i * 6 + (j + 1) % 6, i * 6 + 6 + (j + 1) % 6, i * 6 + 6 + j) for j in range(6)]
+    malla(P, F + [tuple(range(6)), tuple(N * 6 + j for j in range(6))], gr, .016, padre); caja((-.1, 0, .78), (1.9, .42, .12), gc, padre); caja((2.15, 0, .92), (.38, .36, .26), gc, padre); caja((2.15, 0, 1.24), (.26, .42, .07), osc, padre); caja((-2.4, 0, .74), (.5, .3, .10), gc, padre)
+    for x in (.95, -.35): palo((x, 0, .8), (x - .06, 0, 2.05), .20, gc, padre, .012); palo((x - .06, 0, 2.0), (x - .07, 0, 2.18), .205, osc, padre, .012)
+    for x, h in ((1.75, 3.5), (-1.9, 3.2)): palo((x, 0, .8), (x - .1, 0, h), .035, mad, padre, .008, .014); palo((x - .08, -.45, h * .74), (x - .08, .45, h * .74), .012, mad, padre, 0)

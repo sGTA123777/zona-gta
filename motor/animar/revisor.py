@@ -40,6 +40,7 @@ def revisa(personas, otros, permitido=None, minimo=.016):
         for f, (c, e) in p.fin.items():
             if e > .035: R.append((round(e * 1000), n + ".alcance-" + f, "no llega", tuple(round(x, 2) for x in c)))
     for n, L in otros.items():
+        if not L: continue
         k = (n, tuple(round(x, 4) for o in L[:1] for r in o.matrix_world for x in r), len(L))
         if k not in CACHE:
             P, F, m = [], [], 0

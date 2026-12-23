@@ -31,7 +31,11 @@ def vigila(personas, otros=None, perm=None):
     """Qué debe vigilar el revisor en esta toma: personas {nombre: P} y cosas {nombre: nodo}. perm = tolerancias en metros."""
     ACT.clear(); ACT.update(personas); OTR.clear(); OTR.update(otros or {}); PERM.clear(); PERM.update(perm or {}); revisor.CACHE.clear()
 def choques():
-    L = lambda n: [o for o in bpy.data.objects if o.type == 'MESH' and raiz(o).name == n.name and 'no' not in o]
+    def bajo(o, n):
+        while o: 
+            if o.name == n.name: return True
+            o = o.parent
+    L = lambda n: [o for o in bpy.data.objects if o.type == 'MESH' and bajo(o, n) and 'no' not in o]
     return revisor.revisa({k: p for k, p in ACT.items() if abs(p.n.location.y) < 40}, {k: L(n) for k, n in OTR.items() if abs(n.location.y) < 40}, PERM)
 def px(p):
     from bpy_extras.object_utils import world_to_camera_view as f; bpy.context.view_layer.update(); q = f(bpy.context.scene, bpy.context.scene.camera, V(p)); return q.x * W, (1 - q.y) * H
@@ -47,6 +51,7 @@ def yz(y): return (y / H - ENC[2]) * ENC[0] * H + H / 2   # altura en píxeles d
 def arma_toma(i, u, esc):
     """Construye la toma i con el encuadre que toca en u. Devuelve (función, clave del encuadre)."""
     global ENC
+    vigila({})
     k = max(j for j, q in enumerate(CORTES.get(i, [(0, 1, .5, .5)])) if q[0] <= u + 1e-6); KC[0] = k; ENC = tuple(CORTES[i][k][1:]) if i in CORTES else (1., .5, .5); escena(W, H, esc); return TOMAS[i]()
 def corte(i, u): return max(j for j, q in enumerate(CORTES.get(i, [(0, 1, .5, .5)])) if q[0] <= u + 1e-6)
 def horizonte(): c = bpy.context.scene.camera; bpy.context.view_layer.update(); d = c.matrix_world.to_quaternion() @ V((0, 0, -1)); return int(px((c.location.x + d.x * 900, c.location.y + d.y * 900, 0))[1])
