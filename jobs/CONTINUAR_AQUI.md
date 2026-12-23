@@ -98,3 +98,8 @@ Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 - Falta su "sí" para programar: 23-dic 6:00 pm Hermosillo (2026-12-24T01:00Z).
 - OJO (18:27): en Buffer (cuenta 2) apareció un canal nuevo de YouTube "ZonaHistoria" (channelId 6b2b17a001be4a856cbdaa31, UCf4mK02rnWHXdNpj0ezpC4A), aparte del viejo "GTA 6 Moments". El panadero NO salió: sus 2 copias están en borrador (6b2b17894ec24f5e5f55f091 sin fecha y 6b2a53e20ae31c9840a05235). Yo no lo cambié. No publicar en ninguno hasta que Pulines diga en cuál canal.
 - **22-dic noche (LO MÁS NUEVO): video 2 = Violet Jessop** (release `zh-violet`). El video "¿el hombre más listo sobreviviría al Titanic?" fue RECHAZADO por tema: solo historias reales y con sentido. En Buffer apareció un canal nuevo "ZonaHistoria" (UCf4mK02rnWHXdNpj0ezpC4A). Falta el "sí" de Pulines para programar y saber en qué canal. Detalles al final de agente/bolts `jobs/zona_historia.md`.
+
+## 23-dic (LO MÁS NUEVO): video 2 = CRISTIANO Y LAS HAMBURGUESAS
+- Violet Jessop quedó RECHAZADA por Pulines: no publicarla.
+- Estilo elegido: cómic, con personajes 3D profesionales hechos por el proceso nuevo. Leer `jobs/tyson_gorila.md` en la rama `agente/bolts` (ahí está todo).
+- Video: release `zh-ronaldo`. NO publicar sin el "sí" de Pulines. Antes de programar en Buffer hay que apuntar al canal ZonaHistoria (id en la memoria de esa rama), porque hay dos canales de YouTube conectados.
