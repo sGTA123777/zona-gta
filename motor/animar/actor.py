@@ -130,6 +130,18 @@ class Actor:
             a = V(q[M + "Foot"]) * k; r["p" + L] = (a.x * .6 + J["foot_" + l].x * .4, J["foot_" + l].y + a.y, zt + max(0, a.z)); kn = V(q[M + "Leg"] - (q[M + "UpLeg"] + q[M + "Foot"]) / 2); r["r" + L] = (kn.x * .3 + sg * .05, kn.y - .05, kn.z * .3)
         pie = [max(-26, min(55, math.degrees(math.atan2(-(q[M + "ToeBase"] - q[M + "Foot"])[2], max(.02, -(q[M + "ToeBase"] - q[M + "Foot"])[1]))) - 17)) for M in ("Right", "Left")]
         return dict(cad=tuple(cad), tr=tr, cab=(-.6 * tr[0], 0, -.5 * tr[2]), pie=tuple(pie), puno=(.5, .5), vivo=.3, **r)
+    def real(s, A, k, giro=0., ancla=None):
+        """Captura completa de una persona real (A = cuadros x 16 puntos de lee(): z arriba, de frente a -y). k = cuadro (puede ser decimal). Devuelve pos, rumbo y parámetros de pose() con el cuerpo del personaje."""
+        n = len(A); i = min(n - 2, max(0, int(k))); f = min(1, max(0, k - i)); Q = A[i] * (1 - f) + A[i + 1] * f; q = {m: V(p) for m, p in zip(MN, Q)}; J = s.J; h0 = (V(A[0][0]) + V(A[0][4])) / 2; pm = np.linalg.norm(A[:, 1] - A[:, 0], axis=1).mean() + np.linalg.norm(A[:, 2] - A[:, 1], axis=1).mean(); e = s.pierna() / pm; zt = min(A[:, 2, 2].min(), A[:, 6, 2].min())
+        cd = (q["LeftUpLeg"] + q["RightUpLeg"]) / 2; lad = q["LeftUpLeg"] - q["RightUpLeg"]; lad.z = 0; ho = q["LeftArm"] - q["RightArm"]; ho2 = V((ho.x, ho.y, 0)); r_ = math.atan2(lad.y, lad.x); Rz = Mx.Rotation(-r_, 3, 'Z'); L = {m: Rz @ (p - cd) for m, p in q.items()}
+        up = L["Neck"].normalized(); xh = Rz @ ho; xh = (xh - up * xh.dot(up)).normalized(); eu = Mx((xh, up.cross(xh), up)).transposed().to_euler('YXZ'); tr = tuple(math.degrees(a) for a in eu); cab_ = L["Head"] - L["Neck"]
+        H0 = (J["thigh_l"] + J["thigh_r"]) / 2; ta = (J["foot_l"].z + J["foot_r"].z) / 2; cad = V((0, 0, ta + (cd.z - zt) * e - H0.z)); P = {}; T = en(Mx.Translation(cad), J["pelvis"], R_(tr, .3)); T3 = T
+        for b, w in (("spine_01", .25), ("spine_02", .25), ("spine_03", .2)): T3 = en(T3, J[b], R_(tr, w))
+        for l, c, M in (("r", "i", "Right"), ("l", "d", "Left")):
+            hp = T @ J["thigh_" + l]; l1, l2 = (J["calf_" + l] - J["thigh_" + l]).length, (J["foot_" + l] - J["calf_" + l]).length; a, b = (L[M + "Leg"] - L[M + "UpLeg"]).normalized(), (L[M + "Foot"] - L[M + "Leg"]).normalized(); kn = hp + a * l1; P["p" + c] = tuple(kn + b * l2); po = kn - (hp + kn + b * l2) / 2; P["r" + c] = tuple(po if po.length > .01 else V((0, -1, 0)))
+            sh = T3 @ J["upperarm_" + l]; l1, l2 = (J["lowerarm_" + l] - J["upperarm_" + l]).length, (J["hand_" + l] - J["lowerarm_" + l]).length; a, b = (L[M + "ForeArm"] - L[M + "Arm"]).normalized(), (L[M + "Hand"] - L[M + "ForeArm"]).normalized(); el = sh + a * l1; w = el + b * l2; P["m" + c] = tuple(w); po = el - (sh + w) / 2; P["c" + c] = tuple(po if po.length > .01 else V((0, 1, 0)))
+        pie = [math.degrees(math.atan2(-(L[M + "ToeBase"] - L[M + "Foot"]).z, max(.001, math.hypot((L[M + "ToeBase"] - L[M + "Foot"]).x, (L[M + "ToeBase"] - L[M + "Foot"]).y)))) - 17 for M in ("Right", "Left")]
+        g = math.radians(giro); an = V(ancla) if ancla else V((0, 0, 0)); d = (cd - h0) * e; d = Mx.Rotation(g, 3, 'Z') @ V((d.x, d.y, 0)); return dict(pos=tuple(an + d), yaw=math.degrees(r_) + giro, cad=tuple(cad), tr=tr, cab=(max(-30, min(30, math.degrees(math.atan2(-cab_.y, cab_.z)) - tr[0] * .6)), 0, -.5 * tr[2]), pie=tuple(max(-35, min(75, x)) for x in pie), puno=(.55, .55), vivo=0., **P)
 def mezcla(a, b, k):
     if k <= 0: return a
     if k >= 1: return {**a, **b}

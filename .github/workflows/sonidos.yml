@@ -1,0 +1,21 @@
+name: sonidos
+# jobs/sonidos.json: {"nombre": ["búsqueda", dur_min, dur_max]} -> release "sonidos" con 3 opciones por nombre (Freesound, solo CC0)
+on: {push: {branches: ['**'], paths: ['jobs/sonidos.json']}}
+permissions: {contents: write}
+jobs:
+  baja:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {FREESOUND_API_KEY: '${{ secrets.FREESOUND_API_KEY }}'}
+        run: |
+          mkdir s; python3 - <<'P'
+          import json, os, urllib.parse as p, urllib.request as r
+          for n, (q, a, b) in json.load(open("jobs/sonidos.json")).items():
+              try:
+                  u = "https://freesound.org/apiv2/search/text/?" + p.urlencode(dict(query=q, filter=f'license:"Creative Commons 0" duration:[{a} TO {b}]', sort="rating_desc", fields="id,name,license,previews,duration", page_size=8, token=os.environ["FREESOUND_API_KEY"]))
+                  for i, s in enumerate([x for x in json.load(r.urlopen(u, timeout=30))["results"] if "zero" in x["license"] or "Commons 0" in x["license"]][:3]): r.urlretrieve(s["previews"]["preview-hq-mp3"], f"s/{n}_{i}.mp3"); print(n, i, s["id"], s["name"], round(s["duration"], 1), flush=True)
+              except Exception as e: print(n, "falló", type(e).__name__)
+          P
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release delete sonidos -y --cleanup-tag || true; gh release create sonidos s/* -t sonidos -n "Freesound CC0"

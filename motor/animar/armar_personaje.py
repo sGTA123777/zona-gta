@@ -10,6 +10,9 @@ lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
 def tinta(a, esc=1., k=26):
     g = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255; g = cv2.GaussianBlur(g, (0, 0), .8 * esc); d = cv2.GaussianBlur(g, (0, 0), 1.1 * esc) - .97 * cv2.GaussianBlur(g, (0, 0), 3.2 * esc); return np.clip(1 + np.tanh(k * (d + .000) * 1.0) * (d < 0), .12, 1)
 def comic(a, esc, kt=1.):
+    if F.get("acabado") == "plano":   # el dibujo ya viene en color plano: solo se limpia el grano
+        for _ in range(3): a = cv2.bilateralFilter(a, 7, 20, 2.2 * max(1, esc / 2))
+        return a
     """colores planos con tinta, sin perder los rasgos"""
     e = a
     for _ in range(3): e = cv2.bilateralFilter(e, 9, 30, 4 * max(1, esc / 2))
@@ -82,9 +85,19 @@ AT = lambda nom, q: me.attributes.new(nom, 'FLOAT_VECTOR', 'POINT').data.foreach
 AT("py", np.stack([u, v, Wm], 1)); AT("gan", gan)
 # lados y espalda en color plano por vértice (limpio, sin manchas de la textura de IA): mediana de vecinos y alisado
 q = np.clip(Ca * gan, 0, 1); ve = [[] for _ in range(n)]
+if F.get("acabado") == "plano":   # tela y piel de lados y espalda con el mismo color liso del dibujo
+    fr = Wm > .9; ro = lambda c: (c[:, 0] > 4 * c[:, 1] + .02) & (c[:, 0] > .06); pi_ = lambda c: (c[:, 0] < 4 * c[:, 1]) & (c[:, 0] > 1.35 * c[:, 1]) & (c[:, 0] > .16)
+    for fn, f_ in ((ro, .92), (pi_, .75)):
+        a, b = fr & fn(Cp), fn(q)
+        if a.sum() > 200: q[b] = q[b] * (1 - f_) + np.median(Cp[a], 0) * f_; print("color liso", np.median(Cp[a], 0).round(3), int(b.sum()))
 idx = np.argsort(E.ravel(), kind='stable'); vv = E.ravel()[idx]; ot = E[:, ::-1].ravel()[idx]; ini = np.searchsorted(vv, np.arange(n)); K_ = 7; nb = np.arange(n)[:, None].repeat(K_, 1)
 for c_ in range(K_ - 1): p_ = ini + c_; ok = (p_ < len(vv)); ok[ok] = vv[p_[ok]] == np.arange(n)[ok]; nb[ok, c_ + 1] = ot[p_[ok]]
 for _ in range(3): q = np.median(q[nb], 1)
+if F.get("acabado") == "plano":   # rayas y manchas oscuras de la textura de IA (cintura, rodillas, codos): se rellenan con el color de alrededor
+    al_ = (P[:, 2] - lo[2]) / h; zona = (al_ > (y1 - F['p']['tobillo_i'][1]) / (y1 - y0) + F.get("calceta", .035)) & ~cab_; pal = [np.median(Cp[(Wm > .9) & zona & fn(Cp)], 0) for fn in (ro, pi_)]
+    zo_ = (y1 - (F['cara'][1] + .52 * (F['cara'][3] - F['cara'][1]))) / (y1 - y0); quij = cab_ & (al_ < zo_) & (P[:, 1] < np.median(P[cab_, 1])); zona |= quij   # quijada: sin barba inventada
+    lej = np.min([np.abs(np.log((q + .02) / (p_ + .02))).max(1) for p_ in pal], 0); malo = zona & (lej > .38); mb = suaviza(malo.astype(float), 2) > .12; malo = zona & mb & ~((lej < .12)); xc = np.median(P[cab_, 0]); malo |= (q[:, 1] > q[:, 0] * .8) & (np.abs(P[:, 0] - xc) > np.abs(P[cab_, 0] - xc).max() * .80) & (al_ > .5); bien = ~malo
+    Xs = splu((diags(deg) - Ad + diags(np.where(bien, 1e3, 1e-6))).tocsc()); q = np.stack([Xs.solve(q[:, i] * np.where(bien, 1e3, 0)) for i in range(3)], 1).clip(0, 1); print("manchas rellenas", int(malo.sum()))
 AT("plano", suaviza(q, 1))
 # ---------- cara: retrato grande puesto justo encima de la cara del dibujo; un archivo por gesto
 fx0, fy0, fx1, fy1 = F["cara"]; TAM = 1024; esc = TAM / (fx1 - fx0); AL = int((fy1 - fy0) * esc); base = cv2.resize(I[fy0:fy1, fx0:fx1], (TAM, AL), interpolation=cv2.INTER_CUBIC); yy, xx = np.mgrid[0:AL, 0:TAM]; ova = np.hypot((xx - TAM / 2) / (TAM * .5), (yy - AL / 2) / (AL * .5)); ova = (1 - ss(ova, .72, .96))[..., None]
