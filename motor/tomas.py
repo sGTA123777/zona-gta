@@ -15,6 +15,21 @@ cfg = json.load(open(sys.argv[1])); solo = sys.argv[2:]
 d = cfg["dir"]; out = f"/tmp/tomas/{d}"; os.makedirs(out, exist_ok=True)
 Q = "hqdn3d=1.5:1.5:4:4,cas=0.65"
 BORR = []
+LUZ = float(cfg.get("luz", 92))   # 23-dic: brillo al que se aclaran solas las tomas oscuras (revisar.py marca OSCURO abajo de 85). "luz": 0 = apagado
+def a_mano(b): return f"eq=brightness={b * 0.35:.3f}:contrast={1 + b * 0.5:.3f}:saturation={1 + b * 0.6:.3f}:gamma={1 + b:.3f},"
+def filtro_luz(b): return f"curves=all='0/0 0.07/0.055 0.28/{.28 + .26 * b:.3f} 0.6/{.6 + .2 * b:.3f} 1/1',eq=saturation={1 + b * 0.15:.2f}," if b else ""   # sube los medios y deja el negro negro (sin velo gris)
+def medir_luz(src, t, dur, rec, b=0):   # brillo medio de la parte que se va a ver, en 4 cuadros repartidos
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t), "-t", str(dur), "-i", src, "-vf", f"fps={4 / dur:.4f},crop={rec},scale=90:90," + filtro_luz(b) + "format=gray",
+                        "-f", "rawvideo", "-"], capture_output=True).stdout
+    return sum(r) / max(1, len(r))
+def aclarar(src, t, dur, rec):
+    """Cuánto subir los medios (0-1). Si ni con 1 llega, la toma no sirve: mejor cambiarla."""
+    y0_ = medir_luz(src, t, dur, rec)
+    if not LUZ or y0_ >= 85: return 0, y0_, y0_
+    for b in (.15, .3, .45, .6, .75, .9, 1):
+        y = medir_luz(src, t, dur, rec, b)
+        if y >= LUZ: break
+    return b, y0_, y
 for n, v in cfg["tomas"].items():
     if solo and n not in solo: continue
     s, t, cx, y0, h = v[:5]; dur = v[5] if len(v) > 5 else 4
@@ -45,9 +60,14 @@ for n, v in cfg["tomas"].items():
                 ex = f"if(lt(t,{k + 0.5:.2f}),{xa}+({xb}-{xa})*(t-{k:.2f})/0.5,{ex})"
             xs = f"'{ex}'"
     Q2 = Q
-    if len(v) > 8 and v[8]: b = float(v[8]); Q2 = f"eq=brightness={b * 0.35:.3f}:contrast={1 + b * 0.5:.3f}:saturation={1 + b * 0.6:.3f}:gamma={1 + b:.3f}," + Q   # 20-dic: 9º valor = aclarar escenas oscuras
-    vf = f"crop={w}:{h}:{xs}:{y0},scale=1080:1920:flags=lanczos,{Q2},setsar=1,fps=30,format=yuv420p"
     modo = v[7] if len(v) > 7 else ("panel" if cfg.get("panel") else "full")
+    vis = {"panel": int(h * 4 / 5), "ancho": min(W, int(h * 16 / 9))}.get(modo, w) // 2 * 2   # ancho que se ve de verdad
+    if len(v) > 8 and v[8] is not None: b = float(v[8]); Q2 = (a_mano(b) if b else "") + Q   # 20-dic: 9º valor = aclarar a mano (0 = déjala oscura a propósito)
+    else:
+        b, ya, yb = aclarar(src, t, dur, f"{vis}:{h}:{max(0, min(W - vis, int(cx - vis / 2)))}:{y0}")
+        if b: print(f"luz {n}: {ya:.0f} -> {yb:.0f}" + ("  SIGUE OSCURA: cambia la toma" if yb < 85 else ""))
+        Q2 = filtro_luz(b) + Q
+    vf = f"crop={w}:{h}:{xs}:{y0},scale=1080:1920:flags=lanczos,{Q2},setsar=1,fps=30,format=yuv420p"
     if modo == "panel":   # menos zoom: panel 4:5 nítido al centro + fondo del mismo clip desenfocado
         pw = int(h * 4 / 5) // 2 * 2; px = max(0, min(W - pw, int(cx - pw / 2)))
         vf = (f"split[a][b];[a]crop={pw}:{h}:{px}:{y0},scale=1080:1350:flags=lanczos,{Q2}[fg];"
@@ -76,7 +96,7 @@ for n, v in cfg["tomas"].items():
     except Exception:
         nit = -1
     if modo == "ancho": malo = W < 1000 or h < 540   # se ve reducido (ancho ≤ fuente): nítido aunque la fuente sea 720p
-    else: malo = H < 1080 or h < 700 or (0 <= nit < 2.4 and not (len(v) > 8 and v[8]))   # aclarado: la medida de detalle baja aunque la fuente sea 1080p
+    else: malo = H < 1080 or h < 700 or (0 <= nit < 2.4 and not b)   # aclarado: la medida de detalle baja aunque la fuente sea 1080p
     print(f"{'BORROSO' if malo else 'ok'} {n}: fuente {W}x{H}, recorte alto {h}, nitidez {nit:.1f} (min 2.4)")
     if malo: BORR.append(n)
 if BORR: print("REEMPLAZAR estas tomas (buscar clip 1080p+ o recortar menos):", " ".join(BORR))

@@ -44,13 +44,13 @@ if job.get("brutas"):
 
 # 2) Tomas 9:16 nítidas (motor/tomas.py, sin subir nada)
 if job.get("tomas"):
-    cfg = {"dir": vid, "fuentes": {**locales, **{k: str(SRC / k) for k in job.get("fuentes_locales", [])}}, "tomas": job["tomas"]}
+    cfg = {"dir": vid, "fuentes": {**locales, **{k: str(SRC / k) for k in job.get("fuentes_locales", [])}}, "tomas": job["tomas"], "luz": job.get("luz", 92)}
     falta = sorted({t[0] for t in job["tomas"].values()} - set(cfg["fuentes"]))
     if falta: fin("Las tomas usan fuentes que no están en 'brutas': " + ", ".join(falta))
     json.dump(cfg, open(f"/tmp/tomas_{vid}.json", "w"))
     r = sh(f"python {AQUI}/tomas.py /tmp/tomas_{vid}.json", capture_output=True, text=True, env={**os.environ, "TOMAS_LOCAL": "1"})
     print(r.stdout[-3000:], r.stderr[-1500:], flush=True)
-    lineas = [l for l in r.stdout.splitlines() if l.startswith(("ok ", "BORROSO"))]
+    lineas = [l for l in r.stdout.splitlines() if l.startswith(("ok ", "BORROSO", "luz "))]
     md += ["## Tomas"] + [f"- {l}" for l in lineas] + [""]
     if r.returncode: fin("tomas.py falló: " + r.stderr[-300:])
     for n in job["tomas"]:
