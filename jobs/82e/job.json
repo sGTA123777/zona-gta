@@ -1,0 +1,20 @@
+{
+ "id": "82e",
+ "slug": "si_chop_fuera_real",
+ "motor": "cine",
+ "formato": "nostalgia / emoción: juego a vida real con tomas de IA propias (Wan 2.2), edición de cine",
+ "texto": "Si Chop fuera real… así te habría esperado. El primer día. La primera tormenta. Y todos los años que no volviste. Hasta que una tarde… escuchó tu voz. Nunca te reclamó nada. Solo te estaba esperando.",
+ "brutas": {
+  "c": "https://github.com/sGTA123777/zona-gta/releases/download/fu-82c/c.mp4",
+  "r1": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r1_espera.mp4",
+  "r2": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r2_lluvia.mp4",
+  "r3": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r3_viejo.mp4",
+  "r4": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r4_oye.mp4",
+  "r5": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r5_corre.mp4",
+  "r6": "https://github.com/sGTA123777/zona-gta/releases/download/kaggle-wan-82c/r6_abrazo.mp4"
+ },
+ "voces": [
+  "https://github.com/sGTA123777/zona-gta/releases/download/short-82d/linea0.wav"
+ ],
+ "clips": "youtube.com/shorts/a3Ar9uA5HfE (primera toma); lo demás son imágenes propias hechas con IA"
+}
