@@ -47,7 +47,7 @@ def golpe(p, s):   # la captura es un pase corto: aquí la pierna sigue hacia ar
     a = V(p["pi"]); p["pi"] = tuple(a + V((.02, -.34, .62)) * s); p["ri"] = (-.25, -1, .5); p["tr"] = (p["tr"][0] - 13 * s, p["tr"][1], p["tr"][2]); e = list(p["pie"]); e[0] = e[0] * (1 - s) - 25 * s; p["pie"] = tuple(e); return p
 ES = {}
 def monta(i):
-    limpia(); a = Actor("cr_kit"); b = balon(); sol((76 if i in (2, 3) else 58, 0, 62 if i == 1 else -30 if i in (0, 4) else -44), 3.1, (1, .97, .92)); q = sol((70, 0, 200 if i == 1 else 150), .9 if i == 1 else 1.2, (.45, .65, 1.)); ambiente((.30, .26, .46), (.50, .26, .85) if i == 1 else (.55, .80, 1.), (.75, .35, .45)); p = a.real(MC, IMP); a.pose(**p); bpy.context.view_layer.update(); pt = a.n.matrix_world @ (a.M["foot_r"] @ a.J["dedopie_r"]); 
+    limpia(); a = Actor("cr_kit"); b = balon(); sol((76 if i in (2, 3) else 58, 0, 62 if i == 1 else -30 if i in (0, 4) else -44), 3.1, (1, .97, .92)); q = sol((70, 0, 200 if i == 1 else 150), .9 if i == 1 else 1.2, (.45, .65, 1.)); ambiente((.30, .26, .46), (.50, .26, .85) if i == 1 else (.06, .03, .08) if i in (2, 3) else (.55, .80, 1.), (.75, .35, .45)); p = a.real(MC, IMP); a.pose(**p); bpy.context.view_layer.update(); pt = a.n.matrix_world @ (a.M["foot_r"] @ a.J["dedopie_r"]); 
     for o in a.n.children:
         for md in o.modifiers:
             if md.type == 'SOLIDIFY': md.thickness *= .34 if i in (0, 4) else .55

@@ -1,1 +1,1 @@
-cr prueba_real.py 120
+cr2 prueba_real.py 120
