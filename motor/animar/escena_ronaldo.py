@@ -7,7 +7,7 @@ DOBLE = os.environ.get("DOBLE"); sen = math.sin
 def A_(n, **k): return Actor(n if os.path.isdir(os.path.join(actor.PER, n)) else DOBLE or n)
 def parp(t, f=0., e="normal", c="parpado"): q = (t * .9 + f) % 3.1; return c if q < .10 else e
 def habla(t, f=0., a="habla", b="normal"): q = sen(t * 13 + f) + sen(t * 7.7 + f * 2) + .3; return a if q > .1 else b
-CORTES = {0: [(0,), (.62,)], 3: [(0,), (.36,), (.72,)], 5: [(0,), (.70,)], 6: [(0,), (.42,)], 8: [(0,), (.42,)], 10: [(0,), (.42,)], 11: [(0,), (.48,)], 14: [(0,), (.45,)]}
+CORTES = {0: [(0,), (.62,)], 3: [(0,), (.36,), (.72,)], 5: [(0,), (.70,)], 6: [(0,), (.42,)], 7: [(0,), (.50,)], 8: [(0,), (.42,)], 10: [(0,), (.42,)], 12: [(0,), (.46,)], 11: [(0,), (.48,)], 14: [(0,), (.45,)]}
 # ---------- utilería
 def hamburguesa(p=(0, 0, 0), r=.085, padre=None, envuelta=True, mordida=False):
     n = nodo(p, padre=padre); t = .005
@@ -41,7 +41,7 @@ def callejon(abre=0., lluv=False):
     caja((-1.75, -.42, .62), (.62, .36, .55), "3b6a8c", n); caja((-1.75, -.44, 1.21), (.66, .40, .05), "2c4f6b", n); [cil((-1.75 + a * .5, -.72, .07), .07, .06, "1f1c28", n, eje='x') for a in (-1, 1)]; [caja((-1.75 + a, -.79, .62), (.015, .015, .5), "2f5672", n, 0) for a in (-.35, 0, .35)]
     caja((1.28, -.32, .22), (.26, .22, .21), "b98350", n); caja((1.36, -.32, .60), (.22, .19, .16), "cf9a62", n); caja((1.30, -.545, .24), (.05, .004, .20), "e8cfa0", n, 0)
     tubo([(1.95, -.09, 3.8), (1.95, -.09, .4), (1.95, -.3, .15)], .055, "6a6378", n); caja((-1.1, -.10, 2.9), (.45, .10, .28), "8b8798", n); [caja((-1.1, -.205, 2.72 + .09 * i), (.38, .004, .015), "55506a", n, 0) for i in range(5)]
-    luz = punto((0, -.75, 2.25), 46, (1, .80, .50), .06); gl = foco((0, .95, 1.75), (0, -2.6, .55), 0, (1, .74, .40), 95, .04); s = sol((42, 0, -38), 1.7, (.60, .72, 1.)); rell = sol((62, 0, 8), .75, (1, .90, .80)); rell.data.use_shadow = False
+    luz = punto((0, -.75, 2.25), 46, (1, .80, .50), .06); gl = foco((0, .95, 1.75), (0, -2.6, .55), 0, (1, .74, .40), 95, .04); s = sol((58, 0, -30), 1.9, (.60, .72, 1.)); rell = sol((62, 0, 8), .75, (1, .90, .80)); rell.data.use_shadow = False
     def puerta(k): p.rotation_euler = (0, 0, math.radians(-104 * k)); gl.data.energy = 620 * k; [setattr(o, "hide_render", k < .02) for o in d.children]
     puerta(abre); return n, puerta
 def cielo_noche(estadio=True, t=0.):
@@ -98,7 +98,7 @@ def confeti(f, t, n=70):
     return f
 # ---------- tomas: cada función arma el escenario y devuelve cuadro(e, t, d, k) -> imagen; e = segundos dentro del corte, d = duración, k = e/d
 def t0a():   # página de cómic: arriba Cristiano comiendo, abajo la mamá contándolo
-    cr = A_("cr_futbol"); b = hamburguesa(r=.10); limp = [cr.n]; ps, hj = A_("paula"), A_("hijo"); sa = sala(); s = sol((52, 0, -34), 3.0); ambiente(); fo = cancha(); T1 = [o for o in bpy.data.objects if o.parent in (cr.n, b)]; T2 = [o for o in bpy.data.objects if o.type == 'MESH' and o not in T1]
+    cr = A_("cr_futbol"); b = hamburguesa(r=.10); limp = [cr.n]; ps, hj = A_("paula"), A_("hijo"); sa = sala(); s = sol((64, 0, 6), 3.0); ambiente(); fo = cancha(); T1 = [o for o in bpy.data.objects if o.parent in (cr.n, b)]; T2 = [o for o in bpy.data.objects if o.type == 'MESH' and o not in T1]
     def cuadro(e, t, d, k):
         q = ss(e, .0, .28)
         for o in T1: o.hide_render = False
@@ -106,40 +106,40 @@ def t0a():   # página de cómic: arriba Cristiano comiendo, abajo la mamá cont
         m = ss(e, .9, 1.25) - ss(e, 1.7, 2.1); cr.pose(yaw=-6 + 3 * sen(t), **sostiene(cr, .80, .02 + .16 * m, .10), tr=(6 + 5 * m, 0, 3), cab=(-3 + 6 * m, 4, 3), expr=parp(t, .6, "feliz")); entre_manos(b, cr, (0, -.02, .02)); z = cr.alto; camara((.05, -1.62 + .10 * k, cr.oj - .10), (.0, 0, cr.oj - .27), 36, -3); f1 = junta(rayos(trama(fo.copy() * .9, "ff7a2a", .3, 1.1, 20), .5, .30, 11, .16, t * .25), render(), int(7 * E_)); f1 = brillo(f1, 235, .25)
         for o in T1: o.hide_render = True
         for o in T2: o.hide_render = False
-        g = .5 + .5 * sen(t * 4.2); ps.pose(pos=(-.40, .02 + .30, 0), yaw=24, cad=(0, 0, 0), mi=ps.m("i", .15, .62, -.50 + .22 * g), md=ps.m("d", .15, .62, -.30 - .20 * g), gi=-50, gd=50, cab=(2 + 2 * sen(t * 5), 0, 6), tr=(5, 0, 4), expr=habla(t)); hj.pose(pos=(.42, .42, .10), yaw=-30, mi=hj.m("i", .10, .45, -.80), md=hj.m("d", .10, .45, -.80), cab=(-6, 6, -4), expr=parp(t, 1.4)); camara((.05, -2.5, 1.34), (.03, .2, 1.12), 38); f2 = junta(np.full((H, W, 3), 60, np.float32), render()); f2 = acaba(f2, .25); f2 = np.roll(f2, int(.245 * H), 0)
+        g = .5 + .5 * sen(t * 4.2); ps.pose(pos=(-.40, .02 + .30, 0), yaw=24, cad=(0, 0, 0), mi=ps.m("i", .15, .62, -.50 + .22 * g), md=ps.m("d", .15, .62, -.30 - .20 * g), gi=-50, gd=50, cab=(2 + 2 * sen(t * 5), 0, 6), tr=(5, 0, 4), expr=habla(t)); hj.pose(pos=(.42, .42, .10), yaw=-30, mi=hj.m("i", .10, .45, -.80), md=hj.m("d", .10, .45, -.80), cab=(-6, 6, -4), expr=parp(t, 1.4)); camara((.05, -2.5, 1.30), (.03, .2, .93), 38); f2 = junta(np.full((H, W, 3), 60, np.float32), render()); f2 = acaba(f2, .25); f2 = np.roll(f2, int(.245 * H), 0)
         dy = (1 - q) * .0; f = np.full((H, W, 3), 250, np.float32); f1 = np.roll(f1, int(-.075 * H), 0); f = vineta_comic(f, f1, ((-.02, -.02), (1.02, -.02), (1.02, .455), (-.02, .545)), 12); f = vineta_comic(f, f2, ((-.02, .565), (1.02, .475), (1.02, 1.02), (-.02, 1.02)), 12); return acaba(f, .12)
     return cuadro
 def t0b():   # acercamiento a la mamá cuando dice el nombre: globo con la hamburguesa
-    ps, hj = A_("paula"), A_("hijo"); sala(); sol((52, 0, -34), 3.0); ambiente()
+    ps, hj = A_("paula"), A_("hijo"); sala(); sol((64, 0, 6), 3.0); ambiente()
     def cuadro(e, t, d, k):
         ps.pose(pos=(-.40, .32, 0), yaw=30, mi=ps.m("i", -.15, .62, -.62), md=ps.m("d", .25, .80, -.12 + .08 * sen(t * 7)), gi=-60, gd=50, tr=(8, 0, 6), cab=(2, 0, 8), expr=habla(t, 1)); hj.pose(pos=(.42, .42, .10), yaw=-34, mi=hj.m("i", .10, .45, -.80), md=hj.m("d", .10, .45, -.80), cab=(-8 * ss(e, .2, .6), -8, -4), expr="asombro"); camara((.02, -1.95 + .22 * k, 1.30), (.0, .2, 1.13), 43, 4 - 5 * k); return acaba(junta(np.full((H, W, 3), 60, np.float32), render()), .3)
     return cuadro
 def t1():   # no le cree: risa
-    ps, hj = A_("paula"), A_("hijo"); sala(); sol((52, 0, 34), 3.0); ambiente()
+    ps, hj = A_("paula"), A_("hijo"); sala(); sol((64, 0, 8), 3.0); ambiente()
     def cuadro(e, t, d, k):
         q = ss(e, .0, .25); r = sen(t * 21) * .5 + .5; hj.pose(pos=(.10, .42, .10 + .012 * r), yaw=6, mi=hj.m("i", -.45, .55, -.72 + .06 * r), md=hj.m("d", -.35, .55, -.78 + .06 * r), tr=(-5 + 9 * r * q, 0, 0), cab=(-10 * q + 5 * r, 5, 0), expr="risa"); ps.pose(pos=(-.52, .66, 0), yaw=26, mi=ps.m("i", .15, .25, -.80), md=ps.m("d", .15, .25, -.80), ci=(-1, .4, -.2), cd=(1, .4, -.2), cab=(0, 8, 14), expr=parp(t, 1.1)); camara((.12, -1.50 + .18 * k, 1.16), (-.05, .4, 1.13), 41, -4); f = junta(np.full((H, W, 3), 60, np.float32), render()); f = lineas_vel(f, .5, .5, 40, .50, int(t * 12), (120, 230, 255), .5 * q); return letrero(acaba(f, .28), "¡SÍ, CLARO!", .5, .17, 150, "ffe14a", giro=-7, k=(e - .15) * 6)
     return cuadro
 def t2():   # guiño: pero escuchen
-    ps = A_("paula"); sol((52, 0, -34), 3.0); ambiente(borde=(1, .55, .2))
+    ps = A_("paula"); sol((64, 0, 6), 3.0); ambiente(borde=(1, .55, .2))
     def cuadro(e, t, d, k):
         q = ss(e, .05, .3); ps.pose(yaw=-6, mi=ps.m("i", .50, .55, -.30 + .62 * q), di=(.05, -.15, 1), ci=(-1, .2, -.7), puno=(.9, .3), tr=(6, 0, -4), cab=(4, -6 * q, 4), expr=habla(t, 2) if e < .75 * d else "parpado"); z = ps.alto; camara((-.03, -1.85 + .28 * k, ps.oj), (-.09, 0, ps.oj - .05), 36, -4 + 6 * k); f = trama(grad("ff9a3c", "e2382e"), "ffd23a", .2, 1.05, 22, inv=True); f = rayos(f, .5, .42, 12, .12, t * .4); f = junta(f, render(), int(8 * E_)); return acaba(f, .3)
     return cuadro
 def t3a():   # el estadio de noche y el niño solo con su balón
-    ni = A_("nino"); b = balon((.36, -.16, .11)); sol((46, 0, -36), 2.4, (.62, .74, 1.)); punto((-.9, -1.1, 1.9), 30, (1, .8, .5)); plano((0, 0, 0), 8, 5, "3c3466", eje='z')
+    ni = A_("nino"); b = balon((.36, -.16, .11)); sol((63, 0, -20), 2.4, (.62, .74, 1.)); punto((-.9, -1.1, 1.9), 30, (1, .8, .5)); plano((0, 0, 0), 8, 5, "3c3466", eje='z')
     for i in range(6): caja((0, 1.3 + .55 * i, .18 + .36 * i), (6, .28, .20), "6d64a4")
     [caja((x, 1.0, .5), (.03, .03, .5), "e8e4f4") for x in (-2.4, -1.6, 1.6, 2.4)]; noche()
     def cuadro(e, t, d, k): ni.pose(yaw=10, mi=ni.m("i", .10, .12, -.93), md=ni.m("d", .10, .18, -.92), cab=(12 - 10 * ss(e, .5, 1.1), 0, 14 * ss(e, .5, 1.1) - 4), tr=(5, 0, 0), expr=parp(t, .4, "triste")); b.rotation_euler = (0, 0, t * .2); camara((.25 - .2 * k, -2.9 + .5 * k, .55), (.05, 0, .86), 34); f = cielo_noche(); f = junta(f, render()); return acaba(f, .35)
     return cuadro
 def t3b():   # lejos de su mamá: foto en las manos
-    ni = A_("nino"); bajo_gradas(); fo = nodo(); caja((0, 0, 0), (.085, .006, .065), "fffaf0", fo, tinta=.004); plano((0, -.008, 0), .072, .052, "f4b25a", fo); bola((-.018, -.010, .008), .020, "f0c8a0", fo, 0); bola((-.018, -.006, .018), .024, "3a2230", fo, 0); bola((.024, -.010, -.012), .016, "f0c8a0", fo, 0); bola((.024, -.006, -.004), .019, "3a2230", fo, 0); caja((-.018, -.0095, -.034), (.022, .002, .016), "d8404a", fo, 0); caja((.024, -.0095, -.038), (.016, .002, .012), "3c8f5f", fo, 0); sol((44, 0, 40), 2.3, (.66, .76, 1.)); punto((.7, -.8, 1.7), 18, (1, .78, .5)); noche()
+    ni = A_("nino"); bajo_gradas(); fo = nodo(); caja((0, 0, 0), (.085, .006, .065), "fffaf0", fo, tinta=.004); plano((0, -.008, 0), .072, .052, "f4b25a", fo); bola((-.018, -.010, .008), .020, "f0c8a0", fo, 0); bola((-.018, -.006, .018), .024, "3a2230", fo, 0); bola((.024, -.010, -.012), .016, "f0c8a0", fo, 0); bola((.024, -.006, -.004), .019, "3a2230", fo, 0); caja((-.018, -.0095, -.034), (.022, .002, .016), "d8404a", fo, 0); caja((.024, -.0095, -.038), (.016, .002, .012), "3c8f5f", fo, 0); sol((63, 0, 20), 2.3, (.66, .76, 1.)); punto((.7, -.8, 1.7), 18, (1, .78, .5)); noche()
     def cuadro(e, t, d, k): ni.pose(yaw=4, **{**sostiene(ni, .72, -.62, .085), **sentado(ni, .52, .16)}, tr=(6, 0, 0), cab=(13, 0, 4), expr=parp(t, .2, "triste")); entre_manos(fo, ni, (0, -.03, .02)); fo.rotation_euler = (math.radians(-28), 0, math.radians(4)); camara((.42 - .15 * k, -1.65 + .20 * k, 1.12), (.10, 0, .92), 34, 3); return acaba(junta(np.full((H, W, 3), 40, np.float32), render()), .4)
     return cuadro
 def t3c():   # bolsillos vacíos
-    ni = A_("nino"); sol((48, 0, -40), 2.6, (.75, .82, 1.)); noche((.92, .92, 1.05)); [caja((sg * .150, -.03, .40), (.030, .012, .050), "f2ead8", ni.n, tinta=.005) for sg in (-1, 1)]
+    ni = A_("nino"); sol((64, 0, -20), 2.6, (.75, .82, 1.)); noche((.92, .92, 1.05)); [caja((sg * .150, -.03, .40), (.030, .012, .050), "f2ead8", ni.n, tinta=.005) for sg in (-1, 1)]
     def cuadro(e, t, d, k): q = ss(e, .0, .22); ni.pose(yaw=0, mi=ni.m("i", .22 + .22 * q, .10, -.85 + .12 * q), md=ni.m("d", .22 + .22 * q, .10, -.85 + .12 * q), gi=-70, gd=70, tr=(-3, 0, 0), cab=(-3, 9 * q, 0), expr="triste"); camara((0, -1.95 + .2 * k, .75), (0, 0, .74), 32, 3 * sen(t)); f = trama(grad("4a3aa8", "8a4ac0"), "2c1f78", .25, 1., 22); f = rayos(f, .5, .5, 12, .10, t * .3); f = junta(f, render(), int(8 * E_)); return letrero(acaba(f, .3), "SIN DINERO", .5, .17, 130, "ffffff", giro=5, k=(e - .12) * 7, sombra="6a3ad0")
     return cuadro
 def t4():   # 10:54 y le gruñe la panza
-    ni = A_("nino"); bajo_gradas(); reloj((.62, 1.40, 1.72), .30); sol((46, 0, 38), 2.3, (.66, .76, 1.)); noche()
+    ni = A_("nino"); bajo_gradas(); reloj((.62, 1.40, 1.72), .30); sol((63, 0, 20), 2.3, (.66, .76, 1.)); noche()
     def cuadro(e, t, d, k):
         q = ss(e, d * .52, d * .52 + .25); v = sen(t * 34) * .006 * q; ni.pose(yaw=6, mi=ni.m("i", -.35, .50, -.72), md=ni.m("d", -.35, .54, -.66), ci=(-1, .3, -.2), cd=(1, .3, -.2), di=(1, -.2, .0), dd=(-1, -.2, .0), **{**sentado(ni, .52, .16), "pos": (.1 + v, .16, .57 - ni.J["thigh_r"].z)}, tr=(6 + 8 * q, 0, 0), cab=(-14 + 26 * q, 0, -18 + 20 * q), expr=parp(t * 1.6, 2, "triste") if q > .5 else parp(t, 2, "timido")); camara((-.20 + .12 * k, -1.95 + .35 * k, 1.12), (.24, .3, 1.14 - .06 * q), 32); f = acaba(junta(np.full((H, W, 3), 40, np.float32), render()), .4); return letrero(f, "¡GRRR!", .27, .60, 140, "ff8a2a", giro=-10 + 3 * sen(t * 30), k=(e - d * .54) * 7)
     return cuadro
@@ -162,11 +162,12 @@ def t6(b=False):   # el tímido, escondido
         am.pose(pos=(.05, -.75, 0), yaw=172, cab=(-5, 0, 0), expr="normal"); a2.pose(pos=(.62, -.95, 0), yaw=196, expr="normal"); q = ss(e, .1, .5); ni.pose(pos=(-1.30, -1.15, 0), yaw=48 - 10 * q, mi=ni.m("i", -.30, .52, -.55), md=ni.m("d", -.25, .52, -.48), ci=(-1, .4, -.4), cd=(1, .4, -.4), tr=(6, 0, 6), cab=(6, 6, 16 * sen(t * 1.6)), expr=parp(t, .5, "timido")); camara((-2.0 + .15 * k, -3.0 + .25 * k, .95), (-.50, -.7, .98), 31, -3); f = junta(cielo_noche(), render()); return acaba(brillo(f, 225, .5), .4)
     def cb(e, t, d, k): am.pose(pos=(.9, -.5, 0), yaw=170); a2.pose(pos=(1.4, -.7, 0), yaw=196); ni.pose(pos=(-.85, -1.2, 0), yaw=14, mi=ni.m("i", -.36, .52, -.52), md=ni.m("d", -.36, .56, -.46), ci=(-1, .3, -.5), cd=(1, .3, -.5), di=(.8, -.3, .5), dd=(-.8, -.3, .5), tr=(4, 0, 0), cab=(10 - 6 * ss(e, d * .5, d * .7), 7, 10 - 22 * ss(e, d * .5, d * .7)), expr=parp(t, 1.2, "timido")); camara((-.72, -2.55 + .22 * k, 1.05), (-.84, -1.2, .98), 38, 2); f = junta(cielo_noche(), render()); return acaba(brillo(f, 225, .5), .42)
     return cb if b else ca
-def t7():   # se abre la puerta: Edna y las otras dos
+def t7(b=False):   # se abre la puerta: Edna y las otras dos
     n, pu = callejon(0); ed, p1, p2, am, ni = A_("edna"), A_("chica2"), A_("chica3"), A_("amigo"), A_("nino"); noche((1.28, 1.24, 1.30))
     def cuadro(e, t, d, k):
-        a = ss(e, .08, .42); pu(a); s = ss(e, d * .62, d * .62 + .25); ed.pose(pos=(-.04, .06 - .36 * a, 0), yaw=2, mi=ed.m("i", .15, .25, -.80), ci=(-1, .4, -.2), md=ed.m("d", .30, .45, .30 + .10 * sen(t * 8)), cd=(1, .2, -.6), dd=(.15, -.2, 1), cab=(8, 0, -3), tr=(4, 0, 0), expr=parp(t, .3, "sorpresa" if e < .9 else "feliz")); q = ss(e, .55, .95); p1.pose(pos=(.30, .22 + .5 * (1 - q), .0), yaw=-8, tr=(0, 0, 0), cab=(4, -8, 0), md=p1.m("d", .22, .45, -.45 + .80 * s), cd=(1, .2, -.6), dd=(.1, -.2, 1), expr=parp(t, .9, "feliz")); p2.pose(pos=(-.34, .25 + .5 * (1 - q), .05), yaw=10, cab=(4, 8, 0), expr=parp(t, 1.7, "feliz")); am.pose(pos=(-.62, -1.55, 0), yaw=160, cab=(-8, 0, 0)); ni.pose(pos=(.82, -1.75, 0), yaw=192, cab=(-6, 0, 0)); camara((.12 - .1 * k, -3.35 + .62 * k, 1.36), (.02, 0, 1.34), 33); f = junta(cielo_noche(), render()); f = brillo(f, 215, .7, 18); f = acaba(f, .35)
-        return letrero(f, "PAULA", .74, .235, 84, "ffffff", giro=-4, k=(e - d * .80) * 7, sombra="e2382e")
+        if b: e += 2.; d = 9.
+        a = ss(e, .08, .42); pu(a); s = 1. if b else 0.; ed.pose(pos=(-.32 if b else -.04, .06 - .36 * a + (.12 if b else 0), 0), yaw=16 if b else 2, mi=ed.m("i", .15, .25, -.80), ci=(-1, .4, -.2), md=ed.m("d", .12, .25, -.85) if b else ed.m("d", .30, .45, .30 + .10 * sen(t * 8)), cd=(1, .2, -.6), dd=None if b else (.15, -.2, 1), cab=(8, 0, -3), tr=(4, 0, 0), expr=parp(t, .3, "sorpresa" if e < .9 else "feliz")); q = ss(e, .55, .95); p1.pose(pos=(.20 if b else .30, (.05 if b else .22) + .5 * (1 - q), .0), yaw=-2 if b else -8, tr=(0, 0, 0), cab=(4, -8, 0), md=p1.m("d", .02 if b else .22, .55, -.45 + (.86 + .10 * sen(t * 9)) * s), cd=(1, .2, -.6), dd=(.1, -.2, 1), expr=parp(t, .9, "feliz")); p2.pose(pos=(-.34, .25 + .5 * (1 - q), .05), yaw=10, cab=(4, 8, 0), expr=parp(t, 1.7, "feliz")); am.pose(pos=(-.62, -1.55, 0), yaw=160, cab=(-8, 0, 0)); ni.pose(pos=(.82, -1.75, 0), yaw=192, cab=(-6, 0, 0)); (camara((.22 - .04 * k, -1.65 + .10 * k, 1.40), (.10, .05, 1.28), 36, -3) if b else camara((.12 - .1 * k, -3.0 + .55 * k, 1.28), (.02, 0, 1.24), 33)); f = junta(cielo_noche(), render()); f = brillo(f, 215, .7, 18); f = acaba(f, .35)
+        return letrero(f, "PAULA", .66, .17, 120, "ffffff", giro=-4, k=(e - 3.15) * 7 if b else 0, sombra="e2382e")
     return cuadro
 def t8a():   # les regala la bolsa
     n, pu = callejon(1.); ed, ni, am = A_("edna"), A_("nino"), A_("amigo"); bo = bolsa(); h1 = hamburguesa((0, 0, .15), .075, bo); h1.location = (-.04, 0, .16); h2 = hamburguesa((0, 0, 0), .07, bo); h2.location = (.05, .01, .17); noche((1.28, 1.22, 1.26))
@@ -174,7 +175,7 @@ def t8a():   # les regala la bolsa
         q = ss(e, .10, .60); ed.pose(pos=(-.26, -.45, 0), yaw=58, tr=(15 * q + 3, 0, 0), cab=(10, 0, 0), **sostiene(ed, .62 + .32 * q, -.42 - .02 * q, .12), expr=parp(t, .3, "feliz")); entre_manos(bo, ed, (0, -.05, .02)); r = ss(e, .45, .85); ni.pose(pos=(.52, -.80, 0), yaw=-100, mi=ni.m("i", -.15, .45 + .45 * r, -.55 + .55 * r), md=ni.m("d", -.15, .45 + .45 * r, -.55 + .55 * r), gi=60, gd=-60, tr=(3, 0, 0), cab=(-12, 0, 0), expr="asombro" if e < 1.1 else "feliz"); am.pose(pos=(.92, -.30, 0), yaw=-88, cab=(-6, 0, 0), expr="feliz"); camara((.30 + .08 * k, -2.75 + .25 * k, .98), (.20, -.55, 1.04), 34); f = junta(cielo_noche(), render()); return acaba(brillo(f, 215, .6, 18), .33)
     return cuadro
 def t8b():   # primera mordida
-    ni = A_("nino"); b = hamburguesa(r=.085); sol((50, 0, -38), 2.7, (1, .93, .80)); noche((1.06, 1., .98))
+    ni = A_("nino"); b = hamburguesa(r=.085); sol((64, 0, -20), 2.7, (1, .93, .80)); noche((1.06, 1., .98))
     def cuadro(e, t, d, k):
         m = ss(e, .25, .50); c = ss(e, .62, .80); ni.pose(yaw=-4, **sostiene(ni, .84 - .02 * m - .10 * c, -.12 + .42 * m - .52 * c, .080), tr=(2 + 6 * m - 5 * c, 0, 0), cab=(-3 + 9 * m - 9 * c + 1.5 * sen(t * 16) * c, 5 * c, 3), expr="normal" if e < .30 else "asombro" if e < .42 else "parpado" if e < .66 else "mastica"); entre_manos(b, ni, (0, -.015, .02)); z = ni.alto; camara((.10 - .1 * k, -1.45 + .12 * k, z * .76), (0, 0, z * .73), 38, -3); f = trama(grad("ffb347", "f0632e"), "ffe27a", .15, 1.1, 22, inv=True); f = rayos(f, .5, .45, 12, .13, t * .35); return acaba(junta(f, render(), int(8 * E_)), .28)
     return cuadro
@@ -184,22 +185,22 @@ def t9():   # casi todas las noches: tres viñetas
     def panel(i, t):
         ed.pose(pos=(-.30, -.50, 0), yaw=(48, 42, 52)[i], tr=(10, 0, 0), cab=(8, 0, 0), **sostiene(ed, .90, -.40, .09), expr="feliz"); entre_manos(b, ed, (0, -.03, .03)); ni.pose(pos=(.38, -.78, 0), yaw=(-66, -58, -70)[i], mi=ni.m("i", -.15, .85, -.05), md=ni.m("d", -.15, .85, -.05), gi=60, gd=-60, cab=(-10, (0, 8, -6)[i], 0), expr=("timido", "normal", "feliz")[i]); camara(((.25, -2.35, 1.15), (-.35, -2.4, 1.05), (.4, -2.2, 1.25))[i], (.05, -.5, 1.08), 36); f = junta(cielo_noche(), render()); f = acaba(f, .2, ("8ab0ff", "ffb08a", "b0ffc8")[i], .35); f = lluvia(f, t, 150, .5) if i == 0 else f; c = ((P[i][0][1] + P[i][2][1]) / 2 - .5); return np.roll(f, int(c * H * .98), 0)
     def cuadro(e, t, d, k):
-        f = np.full((H, W, 3), 22, np.float32)
+        f = trama(grad('ff9a3c', 'e2382e'), 'ffd23a', .1, 1.05, 24, inv=True)
         for i in range(3):
-            e0 = i * d * .24; q = ss(e, e0, e0 + .16)
+            e0 = i * d * .17; q = ss(e, e0, e0 + .16)
             if q <= 0: continue
-            act = min(2, int(e / (d * .24))); 
+            act = min(2, int(e / (d * .17))); 
             if i == act or i not in mem or q < 1: mem[i] = panel(i, t)
-            dx = (1 - q) * (1.05 if i % 2 else -1.05); f = vineta_comic(f, np.roll(mem[i], int(dx * W), 1) if q < 1 else mem[i], [(x + dx, y) for x, y in P[i]], 10); f = letrero(f, ("LUNES", "MARTES", "MIÉRCOLES")[i], (.20, .82, .24)[i], (.055, .40, .745)[i], 62, "ffe14a", giro=-4, k=(e - e0 - .1) * 8)
+            dx = (1 - q) * (1.05 if i % 2 else -1.05); f = vineta_comic(f, np.roll(mem[i], int(dx * W), 1) if q < 1 else mem[i], [(x + dx, y) for x, y in P[i]], 10); f = letrero(f, ("LUNES", "MARTES", "MIÉRCOLES")[i], (.20, .82, .25)[i], (.055, .40, .925)[i], 72, "ffe14a", giro=-4, k=(e - e0 - .1) * 8)
         return f
     return cuadro
 def t10a():   # patea y pasan veinte años
-    ni = A_("nino"); b = balon((0, -.6, .11)); sol((48, 0, -40), 2.9); plano((0, 0, 0), 6, 4, "2f9a4c", eje='z'); ambiente((.36, .33, .60))
+    ni = A_("nino"); b = balon((0, -.6, .11)); sol((64, 0, -20), 2.9); plano((0, 0, 0), 6, 4, "2f9a4c", eje='z'); ambiente((.36, .33, .60))
     def cuadro(e, t, d, k):
-        q = ss(e, .25, .52); a = ss(e, 0, .25) * (1 - q); f_ = ni.J["foot_r"]; ni.pose(yaw=22, pi=(f_.x * .5, .20 * a - .27 * q + .02, f_.z + .07 * a + .12 * q), pie=(30 * a - 25 * q, 0), mi=ni.m("i", .55, .5 * a - .4 * q, -.45), md=ni.m("d", .55, -.5 * a + .6 * q, -.20), tr=(8 * a - 8 * q, 0, 14 * a - 14 * q), cab=(8, 0, 0), expr="normal" if e < .3 else "feliz"); w = max(0, e - .42); b.location = (-.06 + .55 * w, -.40 - 2.2 * w, .11 + 1.25 * w); b.rotation_euler = (-w * 20, 0, 0); s_ = 1 + 0 * w; camara((.35, -2.5, .52), (.03, -.2, .72), 33, -3); f = cancha(); f = trama(f, "1a1250", 0, .5, 18, inv=True); f = junta(f, render(), 0); f = lineas_vel(f, .55, .55, 46, .40, int(t * 14), k=.6 * q); return letrero(acaba(f, .3), "20 AÑOS DESPUÉS", .5, .15, 104, "ffe14a", giro=-4, k=(e - .15) * 7)
+        q = ss(e, .25, .52); a = ss(e, 0, .25) * (1 - q); f_ = ni.J["foot_r"]; ni.pose(yaw=22, pi=(f_.x * .5, .20 * a - .27 * q + .02, f_.z + .07 * a + .12 * q), pie=(30 * a - 25 * q, 0), mi=ni.m("i", .55, .5 * a - .4 * q, -.45), md=ni.m("d", .55, -.5 * a + .6 * q, -.20), tr=(8 * a - 8 * q, 0, 14 * a - 14 * q), cab=(8, 0, 0), expr="normal" if e < .3 else "feliz"); w = max(0, e - .42); b.location = (-.06 + 1.5 * w, -.40 - .5 * w, .11 + 1.35 * w - .4 * w * w); b.rotation_euler = (-w * 20, 0, 0); s_ = 1 + 0 * w; camara((.35, -2.5, .52), (.03, -.2, .72), 33, -3); f = cancha(); f = trama(f, "1a1250", 0, .5, 18, inv=True); f = junta(f, render(), 0); f = lineas_vel(f, .55, .55, 46, .40, int(t * 14), k=.6 * q); return letrero(acaba(f, .3), "20 AÑOS DESPUÉS", .5, .15, 104, "ffe14a", giro=-4, k=(e - .15) * 7)
     return cuadro
 def t10b():   # el más famoso del mundo
-    cr = A_("cr_futbol"); sol((50, 0, -36), 3.1); ambiente((.40, .33, .58), (1., .80, .25)); fo = cancha()
+    cr = A_("cr_futbol"); sol((64, 0, -18), 3.1); ambiente((.40, .33, .58), (1., .80, .25)); fo = cancha()
     def cuadro(e, t, d, k):
         q = ss(e, 0, .20); z = max(0, .42 * sen(math.pi * min(1, e / .62))) if e < .62 else 0; s = ss(e, .55, .80); w = 1.75; f0 = cr.J["foot_r"]; f1 = cr.J["foot_l"]; br = ss(e, .45, .75); mi = V(cr.m("i", .50, .2, .84)).lerp(V(cr.m("i", .62, -.15, -.70)), br); md = V(cr.m("d", .50, .2, .84)).lerp(V(cr.m("d", .62, -.15, -.70)), br); cr.pose(pos=(0, 0, z), yaw=2, mi=tuple(mi), md=tuple(md), ci=(-1, .2, .0), cd=(1, .2, .0), pi=(f0.x * (.55 + .33 * s), f0.y, f0.z), pd=(f1.x * (.55 + .33 * s), f1.y, f1.z), cad=(0, 0, -.05 * s), tr=(-7, 0, 0), cab=(-10, 0, 4 * sen(t * 2)), puno=(.8, .8), expr="grito"); camara((.10, -3.5 + .95 * ss(e, .4, d), .55), (0, 0, 1.05 + .22 * ss(e, .4, d) + z * .6), 31, 2 * sen(t * 1.5)); f = rayos(fo.copy(), .5, .45, 12, .16, t * .3); f = confeti(f, t); f = junta(f, render(), int(8 * E_), (90, 225, 255)); return acaba(confeti(f, t + 5, 24), .28)
     return cuadro
@@ -207,7 +208,7 @@ def local_cerrado():
     n = nodo(); ladrillos((0, 0, 1.9), 3.8, 1.9, "7a7288", "8a8298", "6a6278", "4a4458", n, huecos=((-1.25, 1.25, 0, 2.5),)); plano((0, -3, 0), 4.5, 3.2, "7d7890", n, 'z'); caja((0, -.05, 2.62), (1.45, .10, .20), "8a3038", n); [caja((0, -.03 - .012 * (i % 2), .06 + .118 * i), (1.22, .02, .055), "a9a6b8", n, tinta=.004, bisel=.004) for i in range(21)]; [caja((a * 1.28, -.05, 1.25), (.06, .09, 1.27), "3a3448", n) for a in (-1, 1)]
     caja((0, -.12, 1.62), (.48, .015, .17), "fff6e0", n); cu = bpy.data.curves.new("cer", 'FONT'); cu.body = "CERRADO"; cu.align_x, cu.align_y = 'CENTER', 'CENTER'; cu.size = .235; cu.extrude = .004; cu.font = bpy.data.fonts.load(C.FT); o = bpy.data.objects.new("cer", cu); S().collection.objects.link(o); o.location = (0, -.142, 1.62); o.rotation_euler = (math.pi / 2, 0, 0); cu.materials.append(mat("d3202a")); tubo([(-.3, -.12, 1.78), (0, -.10, 2.02), (.3, -.12, 1.78)], .006, "2c2838", n, 0); caja((1.75, -.35, .3), (.22, .20, .28), "7a5a40", n); return n
 def t11a():   # pregunta por ellas, teléfono en mano
-    cr = A_("cr_traje"); sol((50, 0, -38), 2.9, (1, .94, .85)); ambiente((.38, .33, .58), (1, .6, .25))
+    cr = A_("cr_traje"); sol((64, 0, -20), 2.9, (1, .94, .85)); ambiente((.38, .33, .58), (1, .6, .25))
     def cuadro(e, t, d, k):
         z = cr.alto; w = V((-.145, -.115, z * .905)); cr.pose(yaw=16, mi=cr.m("i", .28, .30, .62), di=(.10, .15, 1), ci=(-1, -.2, -.6), md=cr.m("d", .20, .70, -.25 + .12 * sen(t * 4)), gd=60, tr=(3, 0, 3), cab=(3, -4, -8 + 8 * sen(t * 1.4)), expr=habla(t)); camara((.10, -2.0 + .16 * k, cr.oj - .05), (.0, 0, cr.oj - .16), 36, 3); f = trama(grad("2a7ad0", "1b3a90"), "7ad0ff", .1, 1.1, 22, inv=True); f = rayos(f, .5, .4, 12, .10, t * .3); f = junta(f, render(), int(8 * E_))
         for i, (x, y) in enumerate(((.18, .17), (.82, .22), (.16, .40))): f = letrero(f, "¿?", x, y, 120, "ffffff", giro=(-10, 9, 5)[i], k=(e - .2 - .3 * i) * 7, sombra="1b3a90")
@@ -221,14 +222,24 @@ def t11b():   # el restaurante ya cerró
         camara((-1.05 + .15 * k, -4.0 + .35 * k, 1.25), (.06, 0, 1.38), 33, -2); f = trama(grad("6a7ab8", "b8b0d0"), "4a5698", 0, .5, 18, inv=True); return acaba(junta(f, render()), .4)
     return cuadro
 def t12():   # entrevista en la tele, en 2019
-    cr = A_("cr_traje"); n = nodo(); caja((0, .30, .95), (.42, .14, .72), "c23a44", n, bisel=.10); sol((50, 0, -36), 2.9); ambiente((.40, .30, .56), (.3, .75, 1.))
+    cr = A_("cr_traje"); n = nodo(); caja((0, .30, .95), (.42, .14, .72), "c23a44", n, bisel=.10); sol((64, 0, -18), 2.9); ambiente((.40, .30, .56), (.3, .75, 1.))
     def cuadro(e, t, d, k):
         z = cr.alto; g = sen(t * 3.1); cr.pose(pos=(0, 0, -.02), yaw=-10, mi=cr.m("i", -.05, .68, -.45 + .16 * g), md=cr.m("d", -.05, .68, -.38 - .16 * g), gi=-55, gd=55, ci=(-1, .3, -.6), cd=(1, .3, -.6), tr=(5, 0, 2 * g), cab=(3 + 2 * sen(t * 4.4), 0, 5), expr=habla(t)); camara((.0, -1.95 + .15 * k, cr.oj - .05), (.0, 0, cr.oj - .20), 36); g_ = grad("23306a", "0f1640"); [cv2.circle(g_, (int(x * W), int(y * H)), int(r * W), tuple(map(float, BGR(c))), -1, cv2.LINE_AA) for x, y, r, c in ((.15, .35, .16, "3a55b8"), (.86, .28, .20, "d0486a"), (.80, .60, .12, "f0a040"))]; g_ = trama(g_, "0f1640", .3, 1., 18); f = junta(g_, render(), 0); f = f * (1 - .07 * ((yy // max(2, int(3 * E_))) % 2))[..., None]
         s = .80; M_ = np.float32([[s, 0, W * (.5 - s / 2)], [0, s * .92, H * .085]]); p = cv2.warpAffine(f, M_, (W, H)); B_ = np.ascontiguousarray(trama(grad("e88a3c", "a8482c"), "f8b45a", .0, 1.2, 22, inv=True)); x0, x1, y0, y1 = int(W * .10), int(W * .90), int(H * .085), int(H * .80); cv2.rectangle(B_, (x0 - int(34 * E_), y0 - int(34 * E_)), (x1 + int(34 * E_), y1 + int(60 * E_)), (30, 18, 24), -1, cv2.LINE_AA); cv2.rectangle(B_, (x0 - int(24 * E_), y0 - int(24 * E_)), (x1 + int(24 * E_), y1 + int(50 * E_)), (70, 52, 62), -1, cv2.LINE_AA); B_[y0:y1, x0:x1] = p[y0:y1, x0:x1]; cv2.circle(B_, (x1 - int(6 * E_), y1 + int(26 * E_)), int(9 * E_), (70, 70, 255), -1, cv2.LINE_AA)
         a = max(0, 1 - e / .22); B_ = B_ * (1 - a) + 255 * a; z_ = 1 + .10 * k; B_ = cv2.warpAffine(np.float32(B_), cv2.getRotationMatrix2D((W / 2, H * .42), 0, z_), (W, H), borderMode=cv2.BORDER_REPLICATE); return letrero(acaba(brillo(B_, 238, .2), .25), "2019", .24, .125, 80, "ffffff", giro=0, k=(e - .15) * 7, sombra="e2382e")
     return cuadro
+def t12b():   # la mesa puesta, con tres sillas vacías
+    cr = A_("cr_traje"); n = nodo(); plano((0, 1.9, 1.6), 3.4, 1.9, "7a2f4a", n); plano((0, -.5, 0), 3.4, 2.6, "5a2a3a", n, 'z'); caja((0, 1.86, .45), (3.4, .03, .45), "5c2036", n)
+    [caja((x, 1.84, 1.75), (.30, .02, .38), "c9973f", n) or plano((x, 1.81, 1.75), .25, .33, mat("ffdf9a", .85), n) for x in (-1.05, 1.05)]
+    def silla(x, y, rz): s_ = nodo((x, y, 0), rz, n); caja((0, 0, .46), (.20, .20, .035), "b5472f", s_); caja((0, .20, .90), (.20, .03, .44), "b5472f", s_, bisel=.03); [caja((a * .17, b * .17, .22), (.022, .022, .22), "5d3a28", s_) for a in (-1, 1) for b in (-1, 1)]; return s_
+    silla(-.56, .22, 90); silla(.56, .22, -90); silla(-.56, -.46, 90); me = nodo((0, 0, 0), 0, n); caja((0, -.10, .74), (.36, .72, .03), "f7f0e2", me); caja((0, -.10, .60), (.35, .71, .12), "ece2cf", me, 0); [caja((a * .30, -.10 + b * .6, .30), (.035, .035, .30), "5d3a28", me) for a in (-1, 1) for b in (-1, 1)]
+    for x, y in ((-.19, .22), (.19, .22), (-.19, -.46)): torno([(.001, 0), (.10, 0), (.145, .025), (.001, .02)], (x, y, .775), "ffffff", me, tinta=.004); hamburguesa((x, y, .84), .062, me)
+    for y in (.30, -.22): cil((0, y, .84), .022, .14, "fff6e0", me, tinta=.004); bola((0, y, .945), .020, mat("ffd23a", 1.6), me, 0, 1.6); punto((0, y - .05, 1.05), 7, (1, .75, .42), .05)
+    sol((64, 0, 14), 2.7, (1, .93, .84)); ambiente((.44, .28, .48), (1, .72, .3))
+    def cuadro(e, t, d, k): q = ss(e, .1, .6); cr.pose(pos=(0, .95, 0), yaw=0, mi=cr.m("i", .45 * q + .1, .62, -.45), md=cr.m("d", .45 * q + .1, .62, -.45), gi=70, gd=-70, tr=(5, 0, 0), cab=(6, 4, 5 * sen(t * 1.3)), expr=parp(t, .7, "normal")); camara((.34 - .3 * k, -2.35 + .35 * k, 1.75), (.0, .3, 1.08), 34, 2 - 2 * k); f = junta(np.full((H, W, 3), 40, np.float32), render()); return acaba(brillo(f, 225, .6, 18), .34)
+    return cuadro
 def t13():   # una radio la encuentra
-    ps = A_("paula"); n = nodo((0, 0, 0)); sol((50, 0, 36), 2.9); 
+    ps = A_("paula"); n = nodo((0, 0, 0)); sol((64, 0, 18), 2.9); 
     A = ps.alto; oz = ps.men + .30 * (A - ps.men); rx = .205
     for sg in (-1, 1): cil((sg * rx, .02, oz), .075, .06, "e2382e", n, tinta=.006, eje='x')
     dia_ = [(rx * math.cos(a), .02, oz + (A - oz + .015) * math.sin(a)) for a in [math.pi * i / 16 for i in range(17)]]; tubo(dia_, .016, "2c2838", n, .005); mi = nodo((0, 0, 0)); cil((0, 0, 0), .040, .12, "3a3448", mi, eje='z'); bola((0, 0, .075), .048, "b8b4c8", mi); tubo([(0, 0, -.06), (.05, .03, -.35), (.30, .1, -.55)], .012, "2c2838", mi); ambiente((.40, .30, .56), (1, .75, .3))
@@ -238,7 +249,7 @@ def t13():   # una radio la encuentra
         f = junta(np.float32(f), render(), int(8 * E_)); return letrero(acaba(f, .28), "¡ES ELLA!", .5, .15, 130, "ffe14a", giro=-5, k=(e - d * .45) * 7)
     return cuadro
 def t14(b=False):   # vuelve con su hijo; no era mentira
-    ps, hj = A_("paula"), A_("hijo"); sala(); sol((52, 0, -34), 3.0, (1, .95, .86)); ambiente()
+    ps, hj = A_("paula"), A_("hijo"); sala(); sol((64, 0, 6), 3.0, (1, .95, .86)); ambiente()
     def ca(e, t, d, k): q = ss(e, .1, .4); hj.pose(pos=(.32, .42, .10), yaw=-14, mi=hj.m("i", .45, .25, -.35 + .45 * q), md=hj.m("d", .45, .25, -.35 + .45 * q), di=(-.1, -.2, 1), dd=(.1, -.2, 1), gi=-40, gd=40, tr=(-4 * q, 0, 0), cab=(-8 * q, 0, -14), expr="asombro"); ps.pose(pos=(-.42, .34, 0), yaw=30, mi=ps.m("i", .15, .25, -.80), md=ps.m("d", .10, .60, -.55), ci=(-1, .4, -.2), cab=(4, 6, 8), expr=parp(t, .8, "feliz")); camara((.08, -1.75 + .3 * k, 1.24), (.0, .3, 1.13), 43, 3); return acaba(junta(np.full((H, W, 3), 60, np.float32), render()), .3)
     def cb(e, t, d, k):   # abrazo
         q = ss(e, .0, .40); hj.pose(pos=(.13, .42 + .08 * (1 - q), .10), yaw=-8, mi=hj.m("i", -.45, .55, -.35), md=hj.m("d", -.45, .60, -.30), ci=(-1, .2, -.4), cd=(1, .2, -.4), di=(.8, -.1, .5), dd=(-.8, -.1, .5), tr=(0, 0, 0), cab=(-4, 9 * q, 6), expr="feliz"); ps.pose(pos=(-.16, .72, 0), yaw=14, cad=(0, -.03, -.05), mi=ps.m("i", -.20, .88, -.30), md=ps.m("d", .10, .88, -.30), ci=(-1, .1, -.5), cd=(1, .1, -.5), di=(.8, -.5, -.1), dd=(-.8, -.5, -.1), tr=(9 * q, 0, 0), cab=(8 * q, -9 * q, -4), expr=parp(t, 1.9, "emocion", "emocion")); camara((.10 - .06 * k, -1.35 + .16 * k, 1.28), (-.02, .4, 1.20), 41, -2); f = junta(np.full((H, W, 3), 60, np.float32), render()); return acaba(brillo(f, 230, .35), .3)
@@ -248,7 +259,7 @@ def t15():   # el niño te ofrece media hamburguesa
     def cuadro(e, t, d, k):
         q = ss(e, .25, .75); z = ni.alto; ni.pose(pos=(0, -1.0, 0), yaw=0, mi=ni.m("i", .0, .60, -.40), di=(.6, -.7, .2), ci=(-.9, .5, -.6), md=ni.m("d", -.05 + .10 * q, .60 + .32 * q, -.35 + .28 * q), gd=-70 * q, dd=(-.15, -.8, .35), cd=(.9, .5, -.6), tr=(3 + 3 * q, 0, -5 * q), cab=(-3, 6 * q, 0), expr=parp(t, .3, "feliz")); bpy.context.view_layer.update(); w = ni.n.matrix_world; b.location = w @ (ni.M["hand_l"] @ ni.J["dedos_l"]) + V((-.015, -.03, .075)); b2.location = w @ (ni.M["hand_r"] @ ni.J["dedos_r"]) + V((.05, -.03, .055)); ed.pose(pos=(-.40, -.10, 0), yaw=12, mi=ed.m("i", .1, .3, -.80), cab=(5, 6, 0), expr=parp(t, 1.3, "feliz")); camara((.10 - .1 * k, -2.65 + .20 * k, 1.0), (.0, -1, .92), 34, 2 - 2 * k); f = junta(cielo_noche(), render()); return acaba(brillo(f, 215, .7, 18), .33)
     return cuadro
-TOMAS = {0: (t0a, t0b), 1: (t1,), 2: (t2,), 3: (t3a, t3b, t3c), 4: (t4,), 5: (t5a, t5b), 6: (t6, lambda: t6(True)), 7: (t7,), 8: (t8a, t8b), 9: (t9,), 10: (t10a, t10b), 11: (t11a, t11b), 12: (t12,), 13: (t13,), 14: (t14, lambda: t14(True)), 15: (t15,)}
+TOMAS = {0: (t0a, t0b), 1: (t1,), 2: (t2,), 3: (t3a, t3b, t3c), 4: (t4,), 5: (t5a, t5b), 6: (t6, lambda: t6(True)), 7: (t7, lambda: t7(True)), 8: (t8a, t8b), 9: (t9,), 10: (t10a, t10b), 11: (t11a, t11b), 12: (t12, t12b), 13: (t13,), 14: (t14, lambda: t14(True)), 15: (t15,)}
 T = json.load(open(os.environ.get("TIEMPOS", "out/tiempos.json"))); I = T["inicios"] + [T["total"]]; OUT = os.environ.get("OUT", "frames"); os.makedirs(OUT, exist_ok=True); act = [None, None]
 def dibuja(t, f):
     i = max(j for j in range(len(I) - 1) if t >= I[j] - 1e-6); D = I[i + 1] - I[i]; u = (t - I[i]) / D; q = CORTES.get(i, [(0,)]); c = max(j for j in range(len(q)) if u >= q[j][0] - 1e-6); a, b = q[c][0], q[c + 1][0] if c + 1 < len(q) else 1.

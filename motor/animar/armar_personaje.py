@@ -84,8 +84,8 @@ AT("py", np.stack([u, v, Wm], 1)); AT("gan", gan)
 q = np.clip(Ca * gan, 0, 1); ve = [[] for _ in range(n)]
 idx = np.argsort(E.ravel(), kind='stable'); vv = E.ravel()[idx]; ot = E[:, ::-1].ravel()[idx]; ini = np.searchsorted(vv, np.arange(n)); K_ = 7; nb = np.arange(n)[:, None].repeat(K_, 1)
 for c_ in range(K_ - 1): p_ = ini + c_; ok = (p_ < len(vv)); ok[ok] = vv[p_[ok]] == np.arange(n)[ok]; nb[ok, c_ + 1] = ot[p_[ok]]
-for _ in range(5): q = np.median(q[nb], 1)
-AT("plano", suaviza(q, 2))
+for _ in range(3): q = np.median(q[nb], 1)
+AT("plano", suaviza(q, 1))
 # ---------- cara: retrato grande puesto justo encima de la cara del dibujo; un archivo por gesto
 fx0, fy0, fx1, fy1 = F["cara"]; TAM = 1024; esc = TAM / (fx1 - fx0); AL = int((fy1 - fy0) * esc); base = cv2.resize(I[fy0:fy1, fx0:fx1], (TAM, AL), interpolation=cv2.INTER_CUBIC); yy, xx = np.mgrid[0:AL, 0:TAM]; ova = np.hypot((xx - TAM / 2) / (TAM * .5), (yy - AL / 2) / (AL * .5)); ova = (1 - ss(ova, .72, .96))[..., None]
 gestos = {f[8:-4]: cv2.imread(f"{D}/{f}")[:, :, :3] for f in sorted(os.listdir(D)) if f.startswith("retrato_")}; Mt = None; M0_ = None
