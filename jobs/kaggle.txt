@@ -1,2 +1,2 @@
-hunyuan.py
-hunyuan-personajes
+dibujos.py
+dibujos-qwen
