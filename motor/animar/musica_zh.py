@@ -1,6 +1,8 @@
 # Música propia de suspenso, hecha por código y cortada con la historia. Uso: python musica_zh.py salida.wav   (lee out/tiempos.json)
 import sys, json, wave, numpy as np
-T = json.load(open("out/tiempos.json")); I = T["inicios"]; D = T["total"] + .3; SR = 44100; n = int(D * SR); t = np.arange(n) / SR; m = np.zeros(n); R = np.random.default_rng(1)
+T = json.load(open("out/tiempos.json")); I = T["inicios"]; G_ = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else {}; MU_ = G_.get("musica", {})
+# guion["musica"]["mapa"]: qué toma hace de cada uno de los 20 momentos de la primera historia (8 empieza la tensión, 10 golpe grande, 11-13 persecución, 14 bajo el agua, 16 alivio, 19 final)
+I = [I[k] for k in MU_["mapa"]] if "mapa" in MU_ else I; D = T["total"] + .3; SR = 44100; n = int(D * SR); t = np.arange(n) / SR; m = np.zeros(n); R = np.random.default_rng(1)
 def env(p): return np.interp(t, [a for a, _ in p], [b for _, b in p])
 def fft(x, lo, hi): F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); F *= 1 / (1 + (f / hi) ** 6) * (1 - 1 / (1 + (f / max(lo, 1)) ** 4)); return np.fft.irfft(F, len(x))
 def cuerda(f, v=5.2): w = 1 + .004 * np.sin(2 * np.pi * v * t + f); ph = 2 * np.pi * np.cumsum(f * w) / SR; return sum(np.sin(k * ph) / k for k in range(1, 9))
@@ -23,7 +25,7 @@ for k, i in zip(ks, ps):
     if I[8] <= s < q or I[11] <= s < I[13]: m[i:i + L] += .22 * fft(R.normal(size=L), 80, 420) * np.exp(-16 * tt)
 # golpes graves en los giros + subidas antes
 for j, v in ((0, 1.), (5, .8), (7, .9), (10, 1.3), (13, .8), (15, .8), (17, 1.), (19, .9)):
-    i = int((I[j] + (.36 * (I[11] - I[10]) if j == 10 else 0)) * SR); L = min(int(2.2 * SR), n - i); tt = np.arange(L) / SR; m[i:i + L] += v * (.9 * np.sin(2 * np.pi * (34 + 60 * np.exp(-9 * tt)) * tt) + .25 * fft(R.normal(size=L), 40, 300)) * np.exp(-2.3 * tt)
+    i = int((I[j] + (MU_.get("golpe", .36 * (I[11] - I[10])) if j == 10 else 0)) * SR); L = min(int(2.2 * SR), n - i); tt = np.arange(L) / SR; m[i:i + L] += v * (.9 * np.sin(2 * np.pi * (34 + 60 * np.exp(-9 * tt)) * tt) + .25 * fft(R.normal(size=L), 40, 300)) * np.exp(-2.3 * tt)
     a = max(0, i - int(1.2 * SR))
     if i > a: r = np.linspace(0, 1, i - a); m[a:i] += .16 * v * fft(R.normal(size=i - a), 700, 5000) * r ** 3
 # melodía de cajita (frágil) al inicio, en el agua y al final

@@ -77,7 +77,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: 'f*', path: frames/, merge-multiple: true}
       - env: {FREESOUND_API_KEY: '${{ secrets.FREESOUND_API_KEY }}'}
-        run: G=motor/animar/$(cut -d' ' -f2 jobs/zh.txt); python3 motor/animar/musica_zh.py /tmp/musica.wav && python3 motor/animar/final_zh.py $G video.mp4
+        run: G=motor/animar/$(cut -d' ' -f2 jobs/zh.txt); python3 motor/animar/musica_zh.py /tmp/musica.wav $G && python3 motor/animar/final_zh.py $G video.mp4
       - env: {GEMINI_KEY: '${{ secrets.GEMINI_KEY }}'}
         run: TEMA="$(python3 -c "import json;print(json.load(open('motor/animar/$(cut -d' ' -f2 jobs/zh.txt)'))['titulo'])") (historia real animada, estilo cómic)" timeout 900 python3 motor/animar/revisar_video.py video.mp4 revision.md || true
       - env: {GH_TOKEN: '${{ github.token }}'}
