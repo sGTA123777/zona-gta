@@ -1,78 +1,30 @@
 {
- "modo": "editar",
+ "modo": "crear",
  "pasos": 4,
- "lado_ref": 800,
  "trabajos": [
   {
-   "nombre": "cuerpo",
-   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Clothes as solid flat colors with almost no shading and no folds. Same pose, whole body, closed mouth.",
-   "imagenes": [
-    "motor/animar/conceptos/real/nino.png"
-   ],
-   "ancho": 928,
-   "alto": 1152,
+   "nombre": "busto",
+   "prompt": "Portrait bust of the footballer Cristiano Ronaldo at age 33, head and bare neck and top of the shoulders only, strictly frontal view, perfectly symmetrical, looking straight at the camera, neutral relaxed closed mouth, ears fully visible, short dark hair faded on the sides with the top combed up and back, thick straight eyebrows, strong jaw and chin, clean shaven. Head fills most of the frame, long lens with no perspective distortion. High-end stylized 3D animated feature film character, sculpted with clear planes of the face, faithful likeness, natural human proportions, hand-painted skin with subtle color variation, real eye depth, groomed hair in thick defined strands, clean studio render, soft even frontal lighting with no hard shadows and no rim light, no ink outlines, no text, no logos, plain light grey background.",
+   "ancho": 1328,
+   "alto": 1328,
    "semillas": [
-    5
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
    ]
   },
   {
-   "nombre": "cara_normal",
-   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Determined hopeful look, closed mouth.",
-   "imagenes": [
-    "motor/animar/conceptos/real/nino_cara.png"
-   ],
-   "ancho": 768,
-   "alto": 768,
+   "nombre": "atleta",
+   "prompt": "Full body of an athletic male footballer, lean and muscular, 1.87 m tall, 7.5 heads proportions, standing in a symmetrical A-pose, strictly frontal view, arms straight and 40 degrees away from the body, hands open with five fingers relaxed and separated, legs slightly apart, plain dark red football jersey with short sleeves and green trim, plain dark red shorts with folds, dark red football socks, black football boots, realistic cloth wrinkles, defined forearms and quadriceps, short dark hair, whole body in frame from head to boots. High-end stylized 3D animated feature film character, sculpted with clear planes of the face, faithful likeness, natural human proportions, hand-painted skin with subtle color variation, real eye depth, groomed hair in thick defined strands, clean studio render, soft even frontal lighting with no hard shadows and no rim light, no ink outlines, no text, no logos, plain light grey background.",
+   "ancho": 1104,
+   "alto": 1472,
    "semillas": [
-    5
-   ]
-  },
-  {
-   "nombre": "cara_parpado",
-   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Both eyes fully closed, relaxed, closed mouth.",
-   "imagenes": [
-    "motor/animar/conceptos/real/nino_cara.png"
-   ],
-   "ancho": 768,
-   "alto": 768,
-   "semillas": [
-    5
-   ]
-  },
-  {
-   "nombre": "cara_triste",
-   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Hungry and sad, eyebrows raised in the middle, closed mouth, looking slightly up.",
-   "imagenes": [
-    "motor/animar/conceptos/real/nino_cara.png"
-   ],
-   "ancho": 768,
-   "alto": 768,
-   "semillas": [
-    5
-   ]
-  },
-  {
-   "nombre": "cara_feliz",
-   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Big joyful open smile showing the upper teeth.",
-   "imagenes": [
-    "motor/animar/conceptos/real/nino_cara.png"
-   ],
-   "ancho": 768,
-   "alto": 768,
-   "semillas": [
-    5
-   ]
-  },
-  {
-   "nombre": "cara_habla",
-   "prompt": "Redraw this exact same boy as clean FLAT VECTOR ART for a sports animation: solid flat color fills, exactly three warm skin tones (light, medium, shadow) with smooth clean hard edges, no gradients, no texture, no freckles, no blush, no red cheeks, no red nose, no white rim light, very thin subtle dark lines only on the eyes, nose, mouth and jaw, hair as one dark mass with a few simple lighter curl shapes. Natural human eye size, not oversized. Keep the identical face, hairstyle, framing, head position and size, plain light grey background. Talking, mouth half open, friendly.",
-   "imagenes": [
-    "motor/animar/conceptos/real/nino_cara.png"
-   ],
-   "ancho": 768,
-   "alto": 768,
-   "semillas": [
-    5
+    1,
+    2,
+    3
    ]
   }
  ]
