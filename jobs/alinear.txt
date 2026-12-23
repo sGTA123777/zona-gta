@@ -1,1 +1,1 @@
-guion_violet.json motor/animar/voz_violet/tomas/c4.flac motor/animar/voz_violet/tomas/c3.flac v3
+guion_ronaldo.json motor/animar/voz_ronaldo/tomas/c4.flac motor/animar/voz_ronaldo/tomas/c5.flac v1

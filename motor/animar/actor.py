@@ -12,13 +12,18 @@ def ik(Mb, A, K_, C, obj, polo, pr):
     a = Mb @ A; c = V(obj); l1, l2 = (K_ - A).length, (C - K_).length; d = c - a; L = min(max(d.length, abs(l1 - l2) + .03), (l1 + l2) * .9985); d = d.normalized() if d.length > 1e-6 else V((0, 0, -1)); po = V(polo); po = po - d * po.dot(d); po = po.normalized() if po.length > 1e-5 else d.orthogonal().normalized(); x = (l1 * l1 - l2 * l2 + L * L) / (2 * L); y = max(0, l1 * l1 - x * x) ** .5; k = a + d * x + po * y; c = a + d * L; dr = (C - A).normalized(); n0 = -dr.cross(V(pr)); n1 = -d.cross(po)
     lleva = lambda p0, m0, p1, m1: Mx.Translation(p1) @ (m1 @ m0.transposed()).to_4x4() @ Mx.Translation(-p0); return lleva(A, marco(K_ - A, n0), a, marco(k - a, n1)), lleva(K_, marco(C - K_, n0), k, marco(c - k, n1)), k, c
 B = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "head"] + [f"{b}_{L}" for L in "rl" for b in ("clavicle", "upperarm", "lowerarm", "hand", "dedos", "thigh", "calf", "foot", "ball")]
+MOV = np.load(os.path.join(AQ, "humano_datos", "movs.npz"))   # movimiento real (CMU Mocap, uso libre), ver movreal.py
+MN = "LeftUpLeg LeftLeg LeftFoot LeftToeBase RightUpLeg RightLeg RightFoot RightToeBase Neck LeftArm LeftForeArm LeftHand RightArm RightForeArm RightHand Head".split()
 class Actor:
     def __init__(s, nom, col=None):
         s.nom = nom; d = os.path.join(PER, nom); H = json.load(open(os.path.join(d, "huesos.json"))); s.alto = H["alto"]
         with bpy.data.libraries.load(os.path.join(d, "modelo.blend")) as (a, b): b.objects = [o for o in a.objects if o.startswith(("cuerpo", "oreja"))]
         s.n = bpy.data.objects.new(nom, None); (col or bpy.context.scene.collection).objects.link(s.n); s.p = []
         obs = sorted(b.objects, key=lambda o: -len(o.data.vertices)); me = obs[0].data; P = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", P); P = P.reshape(-1, 3); z0 = P[:, 2].min(); h = P[:, 2].max() - z0; cx = (P[:, 0].min() + P[:, 0].max()) / 2; cy = np.median(P[(P[:, 2] - z0) / h > .4][:, 1]); e = s.alto / h; s.esc = e
-        c0 = np.array((cx, cy, z0), np.float32); P0 = (P - c0) * e; E = np.zeros(len(me.edges) * 2, np.int32); me.edges.foreach_get("vertices", E); E = E.reshape(-1, 2); s.huesos(H, P0, me); W = s.pesos(P0, E); s.W = W
+        c0 = np.array((cx, cy, z0), np.float32); P0 = (P - c0) * e; E = np.zeros(len(me.edges) * 2, np.int32); me.edges.foreach_get("vertices", E); E = E.reshape(-1, 2); s.huesos(H, P0, me); fw = os.path.join(d, "pesos.npz")
+        if os.path.exists(fw) and os.path.getmtime(fw) > os.path.getmtime(os.path.join(d, "huesos.json")) - 1 and len(np.load(fw)["w"]) == len(P0): W = np.load(fw)["w"].astype(np.float32)
+        else: W = s.pesos(P0, E); np.savez_compressed(fw, w=W.astype(np.float16))
+        s.W = W
         for i, o in enumerate(obs):
             (col or bpy.context.scene.collection).objects.link(o); o.parent = s.n; q = np.zeros(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", q); q = (q.reshape(-1, 3) - c0) * e
             if i: w = np.zeros((len(q), len(B)), np.float32); w[:, B.index("head")] = 1
@@ -109,3 +114,24 @@ class Actor:
         L = dict(i="r", d="l")[L]; bpy.context.view_layer.update(); return s.n.matrix_world @ s.M["hand_" + L], s.n.matrix_world @ s.M["hand_" + L] @ s.J["dedos_" + L]
     def borra(s, si=True):
         for o, _, _ in s.p: o.hide_render = si
+    def pierna(s): J = s.J; return (J["calf_l"] - J["thigh_l"]).length + (J["foot_l"] - J["calf_l"]).length
+    def vel(s, c): return float(MOV["v_" + c]) * s.pierna()
+    def paso(s, c, t, fase=0., ritmo=1., brazos=1.):
+        """Parámetros de pose() de una persona real caminando o corriendo (caminar1-3, correr1-6)."""
+        Bz = MOV[c]; n = len(Bz); x = (t * 120 * ritmo + fase * n) % n; i = int(x); f = x - i; Q = Bz[i] * (1 - f) + Bz[(i + 1) % n] * f; q = dict(zip(MN, Q)); J = s.J; k = s.pierna(); zt = (J["foot_l"].z + J["foot_r"].z) / 2
+        cd = (q["LeftUpLeg"] + q["RightUpLeg"]) / 2; H0 = (J["thigh_l"] + J["thigh_r"]) / 2; cad = V((cd[0] * k, 0, zt + cd[2] * k - H0.z)); up = V(q["Neck"] - cd).normalized(); x_ = V(q["LeftArm"] - q["RightArm"]); x_ = (x_ - up * x_.dot(up)).normalized(); e = Mx((x_, up.cross(x_), up)).transposed().to_euler('YXZ'); tr = tuple(math.degrees(a) * .8 for a in e); r = {}
+        for L, l, M in (("i", "r", "Right"), ("d", "l", "Left")):
+            sg = -1 if L == "i" else 1; sh = J["upperarm_" + l]; lb = (J["lowerarm_" + l] - sh).length; la = (J["hand_" + l] - J["lowerarm_" + l]).length; b1 = V(q[M + "ForeArm"] - q[M + "Arm"]).normalized(); b2 = V(q[M + "Hand"] - q[M + "ForeArm"]).normalized(); w = V(cad) + sh + b1 * lb + b2 * la; w.x = sg * max(sg * w.x, abs(sh.x) * 1.15); r["m" + L] = tuple(w); r["c" + L] = (b1.x + sg * .3, b1.y + .6, b1.z)
+            a = V(q[M + "Foot"]) * k; r["p" + L] = (a.x * .6 + J["foot_" + l].x * .4, J["foot_" + l].y + a.y, zt + max(0, a.z)); kn = V(q[M + "Leg"] - (q[M + "UpLeg"] + q[M + "Foot"]) / 2); r["r" + L] = (kn.x * .3 + sg * .05, kn.y - .05, kn.z * .3)
+        pie = [max(-26, min(55, math.degrees(math.atan2(-(q[M + "ToeBase"] - q[M + "Foot"])[2], max(.02, -(q[M + "ToeBase"] - q[M + "Foot"])[1]))) - 17)) for M in ("Right", "Left")]
+        return dict(cad=tuple(cad), tr=tr, cab=(-.6 * tr[0], 0, -.5 * tr[2]), pie=tuple(pie), puno=(.5, .5), vivo=.3, **r)
+def mezcla(a, b, k):
+    if k <= 0: return a
+    if k >= 1: return {**a, **b}
+    r = dict(a)
+    for n, y in b.items():
+        x = a.get(n)
+        try: r[n] = tuple(i + (j - i) * k for i, j in zip(x, y)) if isinstance(y, tuple) else x + (y - x) * k
+        except TypeError: r[n] = y if k > .5 else x
+        if r[n] is None: del r[n]
+    return r
