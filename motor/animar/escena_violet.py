@@ -174,16 +174,22 @@ def entrega():
     def fondo_(t2, dz): acomoda(G, C, LX, LZ - .28 + dz, t2); L.location.z = LZ + dz; liga(C2[0], (LX, 3.4, LZ + dz + .12), (LX - .03, 3.4, 2.37)); return ren(L, C2[0], *[e.n for e in G], *[c for _, c, *_ in C])
     capa = fijo_capa(fondo_, 3)
     def cuadro(u, t, D):
-        e = (u - U0) * D; T_ = (1 - U0) * D; f = base.copy(); brillos(f, hz, 50, 3, t=t); dz = -.16 * ss(e, 0, T_); dz = round(dz / .01) * .01; g1, g2 = ss(e, 1.5, 2.1), ss(e, 2.35, 2.95); zb = LZ - .28 + dz - .13
-        a, da = agarre("d", (.02, -.62, 1.13 - .30 * g1), (0, -1, .10), (1, 0, .2), .0); a2, da2 = agarre("i", (-.26, -.60, 1.13 - .30 * g1), (0, -1, .10), (-1, 0, .2), .0); so = ss(e, 2.95, 3.3); PO = V((.02, .50, 0)); yw = 66; R = Mx.Rotation(math.radians(yw), 3, 'Z')
-        of.pose(pos=tuple(PO), yaw=yw, tr=(8 + 26 * g1 * (1 - .6 * so), 0, 0), cad=(0, .06 * g1, -.04 * g1), cab=(4, 0, 0), cejas=.5, boca=.15 + .25 * abs(math.sin(t * 9)) * (e < 2.2), parp=parpadea(t, 2.8), mi=a2, di=da2, md=a, dd=da, ci=(-.8, .2, -.5), cd=(.8, .2, -.5), puno=(.12, .12))
-        A = PO + R @ V((-.12, -.66, 1.235 - .30 * g1)); BL_ = V((0, -.235, 1.085 - .50)); pv = V((HX, HY, zb)); B = pv + BL_; q = g2; P = A * (1 - q) + B * q + V((-.10, -.22, -.04)) * math.sin(math.pi * q)
-        al = abraza(p, 1.085 - .50) if q > .55 else {}; ab = V((-.34, -.34, 1.12 - .50 + .22 * g1)); ab2 = V((-.06, -.44, 1.08 - .50 + .22 * g1)); s1 = ss(e, 1.1, 1.8)
-        base_ = dict(cab=(-12 * s1 * (1 - q) + 9 * q, 0, -46 * s1 * (1 - q)), cejas=1.25, boca=.10 + .35 * s1 * (1 - .7 * q))
-        if q > .55: base_.update(al)
-        else: base_.update(mi=tuple(V((-.15, -.36, .73)) * (1 - s1) + ab * s1), md=tuple(V((.15, -.36, .73)) * (1 - s1) + ab2 * s1), puno=(.14, .14), ci=(-.8, .2, -.6), cd=(.8, .2, -.6))
-        sienta(p, HX, HY, LZ - .28 + dz, t, **base_); b.parent = None; b.matrix_basis = Mx.Translation(P) @ Mx.Rotation(math.radians(-24 * (1 - q)), 4, 'Z') @ Mx.Rotation(math.radians(-10 * q), 4, 'Y')
-        pegar(f, fijo, 0); pegar(f, capa(t, dz), 4); [setattr(o, 'is_holdout', True) for o in L.children]; w = ren(p.n, of.n, b, L); [setattr(o, 'is_holdout', False) for o in L.children]; pegar(f, w, 4); f = cam2d(f, 1.02 + .10 * ss(e, .8, T_), *temblor(t, 1.5), c=(600, 900)); vineta(f, .4); return letra(letra(f, "¡LE DEJAN", 118, 112, BL, (e - 2.35) * 6), "UN BEBÉ!", 246, 146, AM, (e - 2.6) * 6)
+        e = (u - U0) * D; T_ = (1 - U0) * D; f = base.copy(); brillos(f, hz, 50, 3, t=t); dz = -.16 * ss(e, 0, T_); dz = round(dz / .01) * .01; zb = LZ - .28 + dz - .13
+        q0 = e / T_; s1, g1, g2, so = ss(q0, .22, .44), ss(q0, .30, .52), ss(q0, .60, .80), ss(q0, .68, .86); yw = 66; R = Mx.Rotation(math.radians(yw), 3, 'Z'); PO = V((.20, .46, 0)); pv = V((HX, HY, zb))
+        # de mano a mano: el bebé viaja en las manos del oficial hasta M, ahí ya lo tienen los dos, y luego baja en las manos de ella
+        A0 = PO + R @ V((-.02, -.34, 1.16)); M_ = V((HX - .47, HY - .22, zb + 1.13)); B = pv + V((0, -.235, 1.085 - .50)); P = (A0 * (1 - g1) + M_ * g1) if g2 <= 0 else M_ * (1 - g2) + B * g2 + V((0, -.05, .03)) * math.sin(math.pi * g2)
+        ang = -24 * (1 - g2); eje = Mx.Rotation(math.radians(ang), 3, 'Z') @ V((1, 0, 0)); ho = g1 * (1 - .75 * so); lo = R.transposed() @ (P - PO); eo = R.transposed() @ eje
+        def bajo(L_, c_, ej, lado, dr, k): return agarre(L_, c_ + ej * lado * .13 + V((0, 0, -.095)) + V(dr) * k, dr, tuple(ej * lado * (1 if L_ else 1) + V((0, 0, .2))), .0)
+        if so <= 0: m1, d1 = bajo("i", lo, eo, 1 if eo.x < 0 else -1, (0, -1, .10), -.03); m2, d2 = bajo("d", lo, eo, -1 if eo.x < 0 else 1, (0, -1, .10), -.03); cuadro.fin = (m1, d1, m2, d2)
+        else:
+            if not hasattr(cuadro, "fin"): lo2 = R.transposed() @ (M_ - PO); m1, d1 = bajo("i", lo2, eo, 1 if eo.x < 0 else -1, (0, -1, .10), -.03); m2, d2 = bajo("d", lo2, eo, -1 if eo.x < 0 else 1, (0, -1, .10), -.03); cuadro.fin = (m1, d1, m2, d2)
+            m1, d1, m2, d2 = cuadro.fin; m1 = tuple(V(m1) * (1 - so) + V((-.22, -.48, .98)) * so); m2 = tuple(V(m2) * (1 - so) + V((.22, -.48, .98)) * so)
+        of.pose(pos=tuple(PO), yaw=yw, tr=(6 + 46 * ho, 0, 0), cad=(0, .16 * ho, -.36 * ho), cab=(4 - 14 * ho, 0, 0), cejas=.5, boca=.15 + .25 * abs(math.sin(t * 9)) * (q0 < .5), parp=parpadea(t, 2.8), mi=m1, di=d1 if so < .5 else None, md=m2, dd=d2 if so < .5 else None, ci=(-.8, .3, -.4), cd=(.8, .3, -.4), puno=(.14, .14))
+        cp = (P if g2 > 0 else M_) - pv; k = ss(g2, .55, 1.0); hi, ddi = bajo("i", cp, eje, -.75, (0, -1, .25), -.02); hd, ddd = bajo("d", cp, eje, .75, (0, -1, .25), -.02); ab = abraza(p, 1.085 - .50); r_ = V((-.15, -.36, .73)); r2 = V((.15, -.36, .73))
+        base_ = dict(tr=(10 * s1 * (1 - g2), 0, -14 * s1 * (1 - g2)), cab=(-16 * s1 * (1 - g2) + 9 * g2, 0, -40 * s1 * (1 - g2)), cejas=1.25, boca=.10 + .35 * s1 * (1 - .7 * g2), puno=(.14, .14), ci=(-.8, .2, -.6), cd=(.8, .2, -.6))
+        base_.update(mi=tuple((r_ * (1 - s1) + V(hi) * s1) * (1 - k) + V(ab["mi"]) * k), md=tuple((r2 * (1 - s1) + V(hd) * s1) * (1 - k) + V(ab["md"]) * k), di=(ab["di"] if k > .5 else ddi if s1 > .5 else None), dd=(ab["dd"] if k > .5 else ddd if s1 > .5 else None))
+        sienta(p, HX, HY, LZ - .28 + dz, t, **base_); b.parent = None; b.matrix_basis = Mx.Translation(P) @ Mx.Rotation(math.radians(ang), 4, 'Z') @ Mx.Rotation(math.radians(-10 * g2), 4, 'Y')
+        pegar(f, fijo, 0); pegar(f, capa(t, dz), 4); [setattr(o, 'is_holdout', True) for o in L.children]; w = ren(p.n, of.n, b, L); [setattr(o, 'is_holdout', False) for o in L.children]; pegar(f, w, 4); f = cam2d(f, 1.02 + .10 * ss(e, .8, T_), *temblor(t, 1.5), c=(600, 900)); vineta(f, .4); return letra(letra(f, "¡LE DEJAN", 118, 112, BL, (q0 - .56) * 24), "UN BEBÉ!", 246, 146, AM, (q0 - .62) * 24)
     return cuadro
 def hielo_t():
     fn = G.mundo("choque"); U1 = CORTES[4][1][0]
@@ -199,7 +205,7 @@ def noche_bote():
     def cuadro(u, t, D):
         f = base.copy(); k = min(3, u * 3.999); i = int(k); q = cam2d(B_[i].astype(np.float32), 1.0, 0, 7 * (k - i)); q = np.clip(q, 0, 255).astype(np.uint8); q = cv2.warpAffine(q, np.float32([[.92, 0, 34], [0, .92, wa_ - wa0 * .92]]), (W, H)); mar(f, wa, MA, MB); reflejo(f, q, wa, .4, t); q[wa:, :, 3] = 0; halo(f, (500, wa - 130), 210, (255, 190, 100), .13); pegar(f, q, 2); brillos(f, wa, 90, 6, t=t); f = cv2.GaussianBlur(f, (0, 0), 1.6); g = 6 * math.sin(t * 1.3)
         a = math.sin(t * 2.2); sienta(p, 0, .36, -.28, t, **{**abraza(p, .615), **dict(cab=(11, 0, 9 + 3 * a), tr=(5 + 1.5 * a, 3 * a, 0), ojos=(.1, -.6), cejas=1.15, boca=.03, parp=parpadea(t, 2.7, 1.2), expr={"mouth-corner-puller": .35})}); pende(b, p, p.M["spine_03"] @ V((.045, -.245, 1.115)), (0, 0, 1)); b.matrix_basis = p.M["spine_03"] @ Mx.Translation((.045, -.245, 1.115)) @ Mx.Rotation(math.radians(-10), 4, 'Y') 
-        w = cv2.warpAffine(capa(t), np.float32([[1, 0, 0], [0, 1, g]]), (W, H)); pegar(f, w, 4, tinte=(1.0, .90, .82)); v = cv2.warpAffine(ren(p.n), np.float32([[1, 0, 0], [0, 1, g]]), (W, H)); pegar(f, v, 5); f = cam2d(f, 1.0 + .13 * u, c=(540, 980)); vineta(f, .45); return letra(letra(f, "NO ES SUYO", 118, 122, BL, (u - .02) * 8), "Y NO LO SUELTA", 256, 100, AM, (u - .34) * 7)
+        w = cv2.warpAffine(capa(t), np.float32([[1, 0, 0], [0, 1, g]]), (W, H)); pegar(f, w, 4, tinte=(1.0, .90, .82)); v = cv2.warpAffine(ren(p.n), np.float32([[1, 0, 0], [0, 1, g]]), (W, H)); pegar(f, v, 5); f = cam2d(f, 1.0 + .13 * u, c=(540, 980)); vineta(f, .45); f = letra(f, "LO CUENTA EN SUS MEMORIAS", 392, 46, BL, (u - .55) * 7); return letra(letra(f, "NO ES SUYO", 118, 122, BL, (u - .02) * 8), "Y NO LO SUELTA", 256, 100, AM, (u - .34) * 7)
     return cuadro
 def arrebata():
     """En la cubierta del barco de rescate, al amanecer."""
