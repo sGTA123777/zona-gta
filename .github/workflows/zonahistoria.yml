@@ -56,7 +56,6 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null
           pip install -q bpy==5.3.1 pillow numpy opencv-python-headless
-          E=$(cut -d' ' -f1 jobs/zh.txt); if curl -sfL -o /tmp/p.zip https://github.com/${{ github.repository }}/releases/download/personajes-$E/personajes.zip; then unzip -qo /tmp/p.zip -d motor/animar/personajes; ls motor/animar/personajes; fi
           N=$(python3 -c "print(int(${{ needs.voz.outputs.total }}*24)+1)"); A=$(( N * ${{ matrix.parte }} / 20 )); B=$(( N * (${{ matrix.parte }} + 1) / 20 - 1 )); echo "cuadros $A-$B"
           for intento in 1 2 3 4 5; do
             H=$(ls frames/f_*.jpg 2>/dev/null | sed 's/.*f_0*//;s/.jpg//' | sort -n | tail -1); [ -n "$H" ] && A2=$((H + 1)) || A2=$A

@@ -110,8 +110,8 @@ if gestos:
                 if abs(np.hypot(*q[0, :2]) / T[0, 0] - 1) < .13 and np.abs(q[:, 2]).max() < 90 and abs(q[1, 0]) < .03: T = q
                 else: print("  directo", g, q.round(2).tolist())
             except Exception as e: print("  sin afinar", g, e)
-        Y = cv2.warpAffine(R, T, (TAM, AL), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); a = cv2.cvtColor(Y, cv2.COLOR_BGR2LAB).astype(np.float32); b = cv2.cvtColor(base, cv2.COLOR_BGR2LAB).astype(np.float32); z_ = ova[..., 0] > .3; a += (np.median(b[z_], 0) - np.median(a[z_], 0)) * .8; Y = cv2.cvtColor(np.clip(a, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR); K = comic((Y * ova + base * (1 - ova)).astype(np.uint8), 2.2); cv2.imwrite(f"{D}/cara_{g}.png", K)
-else: cv2.imwrite(f"{D}/cara_normal.png", comic(base, 2.2))
+        Y = cv2.warpAffine(R, T, (TAM, AL), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); a = cv2.cvtColor(Y, cv2.COLOR_BGR2LAB).astype(np.float32); b = cv2.cvtColor(base, cv2.COLOR_BGR2LAB).astype(np.float32); z_ = ova[..., 0] > .3; a += (np.median(b[z_], 0) - np.median(a[z_], 0)) * .8; Y = cv2.cvtColor(np.clip(a, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR); K = comic((Y * ova + base * (1 - ova)).astype(np.uint8), 2.2); cv2.imwrite(f"{D}/cara_{g}.jpg", K, [1, 92])
+else: cv2.imwrite(f"{D}/cara_normal.jpg", comic(base, 2.2), [1, 92])
 # ---------- material
 def mat(nombre):
     m = bpy.data.materials.new(nombre); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); K = t.links; N_ = lambda q: t.nodes.new(q)
@@ -119,8 +119,8 @@ def mat(nombre):
     def mez(f, a, b, tipo='MIX'): q = N_('ShaderNodeMix'); q.data_type = 'RGBA'; q.blend_type = tipo; q.clamp_result = False; [K.new(x, q.inputs[i]) if hasattr(x, 'links') else setattr(q.inputs[i], 'default_value', x) for i, x in ((0, f), (6, a), (7, b))]; return q.outputs[2]
     def mate(op, a, b): q = N_('ShaderNodeMath'); q.operation = op; [K.new(x, q.inputs[i]) if hasattr(x, 'links') else setattr(q.inputs[i], 'default_value', x) for i, x in ((0, a), (1, b))]; return q.outputs[0]
     def img(f, nm): q = N_('ShaderNodeTexImage'); q.image = bpy.data.images.load(f); q.name = nm; return q
-    sx = N_('ShaderNodeSeparateXYZ'); pv = at("py"); K.new(pv, sx.inputs[0]); t1 = img(f"{D}/_ia.jpg", "ia"); uvn = N_('ShaderNodeUVMap'); K.new(uvn.outputs[0], t1.inputs[0]); t2 = img(f"{D}/_cuerpo.jpg", "cuerpo"); K.new(pv, t2.inputs[0])
-    mp = N_('ShaderNodeMapping'); K.new(pv, mp.inputs[0]); a_, b_ = fx0 / W_, 1 - fy1 / H_; sx_, sy_ = W_ / (fx1 - fx0), H_ / (fy1 - fy0); mp.inputs['Scale'].default_value = (sx_, sy_, 1); mp.inputs['Location'].default_value = (-a_ * sx_, -b_ * sy_, 0); t3 = img(f"{D}/cara_normal.png", "dibujo"); t3.extension = 'CLIP'; K.new(mp.outputs[0], t3.inputs[0])
+    sx = N_('ShaderNodeSeparateXYZ'); pv = at("py"); K.new(pv, sx.inputs[0]); t2 = img(f"{D}/_cuerpo.jpg", "cuerpo"); K.new(pv, t2.inputs[0])
+    mp = N_('ShaderNodeMapping'); K.new(pv, mp.inputs[0]); a_, b_ = fx0 / W_, 1 - fy1 / H_; sx_, sy_ = W_ / (fx1 - fx0), H_ / (fy1 - fy0); mp.inputs['Scale'].default_value = (sx_, sy_, 1); mp.inputs['Location'].default_value = (-a_ * sx_, -b_ * sy_, 0); t3 = img(f"{D}/cara_normal.jpg", "dibujo"); t3.extension = 'CLIP'; K.new(mp.outputs[0], t3.inputs[0])
     frente = mez(t3.outputs[1], t2.outputs[0], t3.outputs[0]); lados = at("plano"); col = mez(sx.outputs[2], lados, frente)
     df = N_('ShaderNodeBsdfDiffuse'); sr = N_('ShaderNodeShaderToRGB'); K.new(df.outputs[0], sr.inputs[0]); lu = N_('ShaderNodeSeparateColor'); lu.mode = 'HSV'; K.new(sr.outputs[0], lu.inputs[0]); r = N_('ShaderNodeValToRGB'); r.name = "sombra"; e = r.color_ramp.elements; e[0].position, e[0].color = .17, (.42, .33, .55, 1); e[1].position, e[1].color = .21, (.98, .95, .92, 1); q = e.new(.80); q.color = (1, .98, .94, 1); q = e.new(.84); q.color = (1.2, 1.15, 1.05, 1); K.new(lu.outputs[2], r.inputs[0])
     # el color de la luz tiñe (noche azul, puerta cálida): color/valor
