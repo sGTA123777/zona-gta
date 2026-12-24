@@ -26,4 +26,4 @@ for j in json.load(open("/tmp/w/j.json"))["trabajos"]:
     for i in range(len(o["posed_joints"])): np.savez_compressed(f"/kaggle/working/{j['nombre']}_{i}.npz", pos=o["posed_joints"][i].astype(np.float32), rot=o["global_rot_mats"][i].astype(np.float32), pies=o["foot_contacts"][i], fps=m.fps, huesos=np.array(s.bone_order_names), padres=np.array(s.joint_parents.cpu()), reposo=np.array(getattr(s, "neutral_joints").cpu()))
     print("ok", j["nombre"], tx, nf, round(time.time() - t0), flush=True)
 ''')
-r = subprocess.run(f"HF_HOME=/tmp/hf {PY} g.py 2>&1 | tr '\\r' '\\n' | grep -v 'it/s\\|s/it\\|B/s' | tail -80", shell=True)
+r = subprocess.run(f"CUDA_VISIBLE_DEVICES=0 HF_HOME=/tmp/hf {PY} g.py 2>&1 | tr '\\r' '\\n' | grep -v 'it/s\\|s/it\\|B/s' | tail -80", shell=True)
