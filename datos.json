@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T15:47:02+00:00",
+ "actualizado": "2026-12-24T16:45:55+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -22,10 +22,10 @@
     "titulo": "Chop no sabe que salió GTA 6 💔",
     "url": "https://youtube.com/shorts/70mZFRXK2sE",
     "thumb": "https://i.ytimg.com/vi/70mZFRXK2sE/mqdefault.jpg",
-    "vistas": 57317,
-    "v24": 44241,
-    "ritmo": 44241,
-    "vph": 1429.2,
+    "vistas": 57571,
+    "v24": 40928,
+    "ritmo": 40928,
+    "vph": 1401.2,
     "viral": true,
     "retencion": null
    },
@@ -37,9 +37,9 @@
     "titulo": "Liberó a su hermana… 🐋",
     "url": "https://youtube.com/shorts/Sv-wwp7IcVw",
     "thumb": "https://i.ytimg.com/vi/Sv-wwp7IcVw/mqdefault.jpg",
-    "vistas": 3512,
-    "v24": 3512,
-    "ritmo": 3512,
+    "vistas": 3731,
+    "v24": 3731,
+    "ritmo": 3731,
     "vph": 222.7,
     "viral": true,
     "retencion": null
@@ -52,10 +52,10 @@
     "titulo": "Lucia cachetea por unos lentes 👓",
     "url": "https://youtube.com/shorts/b1IIs06x2TY",
     "thumb": "https://i.ytimg.com/vi/b1IIs06x2TY/mqdefault.jpg",
-    "vistas": 29396,
-    "v24": 3207,
-    "ritmo": 3207,
-    "vph": 440.2,
+    "vistas": 29411,
+    "v24": 3066,
+    "ritmo": 3066,
+    "vph": 434.0,
     "viral": true,
     "retencion": 109.0
    },
@@ -67,10 +67,10 @@
     "titulo": "CJ te vio crecer 💔",
     "url": "https://youtube.com/shorts/KiMN6H4vO_4",
     "thumb": "https://i.ytimg.com/vi/KiMN6H4vO_4/mqdefault.jpg",
-    "vistas": 2437,
-    "v24": 1118,
-    "ritmo": 1118,
-    "vph": 64.5,
+    "vistas": 2447,
+    "v24": 1061,
+    "ritmo": 1061,
+    "vph": 63.1,
     "viral": true,
     "retencion": null
    },
@@ -82,10 +82,10 @@
     "titulo": "GTA 6 tiene un KRAKEN en el mar 🐙",
     "url": "https://youtube.com/shorts/o6GmsvfukIo",
     "thumb": "https://i.ytimg.com/vi/o6GmsvfukIo/mqdefault.jpg",
-    "vistas": 3352,
-    "v24": 251,
-    "ritmo": 251,
-    "vph": 46.7,
+    "vistas": 3361,
+    "v24": 260,
+    "ritmo": 260,
+    "vph": 46.2,
     "viral": false,
     "retencion": 93.9
    },
@@ -97,27 +97,12 @@
     "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
     "url": "https://youtube.com/shorts/o6CLdf9vgwE",
     "thumb": "https://i.ytimg.com/vi/o6CLdf9vgwE/mqdefault.jpg",
-    "vistas": 42697,
-    "v24": 147,
-    "ritmo": 147,
-    "vph": 139.1,
+    "vistas": 42711,
+    "v24": 159,
+    "ritmo": 159,
+    "vph": 138.7,
     "viral": false,
     "retencion": 95.2
-   },
-   {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
-    "plataforma": "youtube",
-    "id": "Q-0t6qQLfrA",
-    "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
-    "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
-    "thumb": "https://i.ytimg.com/vi/Q-0t6qQLfrA/mqdefault.jpg",
-    "vistas": 17108,
-    "v24": 28,
-    "ritmo": 28,
-    "vph": 42.7,
-    "viral": false,
-    "retencion": 102.3
    },
    {
     "cuenta": "es",
@@ -127,18 +112,33 @@
     "titulo": "Jason no puede ni con una tabla 💀 #gta6",
     "url": "https://youtube.com/shorts/bmIzKibJGvE",
     "thumb": "https://i.ytimg.com/vi/bmIzKibJGvE/mqdefault.jpg",
-    "vistas": 34123,
-    "v24": 23,
-    "ritmo": 23,
-    "vph": 299.7,
+    "vistas": 34130,
+    "v24": 30,
+    "ritmo": 30,
+    "vph": 297.2,
     "viral": false,
     "retencion": 132.2
+   },
+   {
+    "cuenta": "es",
+    "cuenta_nombre": "Shorts en español",
+    "plataforma": "youtube",
+    "id": "Q-0t6qQLfrA",
+    "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
+    "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
+    "thumb": "https://i.ytimg.com/vi/Q-0t6qQLfrA/mqdefault.jpg",
+    "vistas": 17109,
+    "v24": 29,
+    "ritmo": 29,
+    "vph": 42.6,
+    "viral": false,
+    "retencion": 102.3
    }
   ],
   "por_hora": [
    [
     9,
-    3352,
+    3361,
     1
    ],
    [
@@ -163,12 +163,12 @@
    ],
    [
     14,
-    17797,
+    17798,
     10
    ],
    [
     15,
-    17108,
+    17109,
     4
    ],
    [
@@ -238,8 +238,8 @@
    "plataforma": "youtube",
    "url": "https://studio.youtube.com/",
    "camp": null,
-   "seguidores": 534,
-   "vistas_total": 614749,
+   "seguidores": 535,
+   "vistas_total": 621023,
    "n_videos": 55,
    "videos": [
     {
@@ -247,15 +247,15 @@
      "titulo": "Liberó a su hermana… 🐋",
      "url": "https://youtube.com/shorts/Sv-wwp7IcVw",
      "pub": "2026-12-24T00:00:40+00:00",
-     "vistas": 3512,
-     "likes": 44,
+     "vistas": 3731,
+     "likes": 45,
      "coms": 2,
      "shares": 0,
      "dur": 25,
      "thumb": "https://i.ytimg.com/vi/Sv-wwp7IcVw/mqdefault.jpg",
-     "inter": 1.31,
-     "v24": 3512,
-     "horas": 15.8,
+     "inter": 1.26,
+     "v24": 3731,
+     "horas": 16.8,
      "vph": 222.7,
      "viral": true
     },
@@ -264,16 +264,16 @@
      "titulo": "CJ te vio crecer 💔",
      "url": "https://youtube.com/shorts/KiMN6H4vO_4",
      "pub": "2026-12-23T02:00:15+00:00",
-     "vistas": 2437,
-     "likes": 28,
+     "vistas": 2447,
+     "likes": 29,
      "coms": 2,
      "shares": 0,
      "dur": 22,
      "thumb": "https://i.ytimg.com/vi/KiMN6H4vO_4/mqdefault.jpg",
-     "inter": 1.23,
-     "v24": 1118,
-     "horas": 37.8,
-     "vph": 64.5,
+     "inter": 1.27,
+     "v24": 1061,
+     "horas": 38.8,
+     "vph": 63.1,
      "viral": true
     },
     {
@@ -281,16 +281,16 @@
      "titulo": "Chop no sabe que salió GTA 6 💔",
      "url": "https://youtube.com/shorts/70mZFRXK2sE",
      "pub": "2026-12-22T23:40:44+00:00",
-     "vistas": 57317,
-     "likes": 518,
+     "vistas": 57571,
+     "likes": 520,
      "coms": 11,
      "shares": 0,
      "dur": 21,
      "thumb": "https://i.ytimg.com/vi/70mZFRXK2sE/mqdefault.jpg",
      "inter": 0.92,
-     "v24": 44241,
-     "horas": 40.1,
-     "vph": 1429.2,
+     "v24": 40928,
+     "horas": 41.1,
+     "vph": 1401.2,
      "viral": true
     },
     {
@@ -298,7 +298,7 @@
      "titulo": "Lucia cachetea por unos lentes 👓",
      "url": "https://youtube.com/shorts/b1IIs06x2TY",
      "pub": "2026-12-21T21:00:13+00:00",
-     "vistas": 29396,
+     "vistas": 29411,
      "likes": 270,
      "coms": 1,
      "shares": 0,
@@ -308,9 +308,9 @@
      "se_quedo": 48.3,
      "subs": 4,
      "inter": 0.92,
-     "v24": 3207,
-     "horas": 66.8,
-     "vph": 440.2,
+     "v24": 3066,
+     "horas": 67.8,
+     "vph": 434.0,
      "viral": true
     },
     {
@@ -318,7 +318,7 @@
      "titulo": "GTA 6 tiene un KRAKEN en el mar 🐙",
      "url": "https://youtube.com/shorts/o6GmsvfukIo",
      "pub": "2026-12-21T16:00:33+00:00",
-     "vistas": 3352,
+     "vistas": 3361,
      "likes": 17,
      "coms": 2,
      "shares": 0,
@@ -328,9 +328,9 @@
      "se_quedo": 45.7,
      "subs": 0,
      "inter": 0.57,
-     "v24": 251,
-     "horas": 71.8,
-     "vph": 46.7,
+     "v24": 260,
+     "horas": 72.8,
+     "vph": 46.2,
      "viral": false
     },
     {
@@ -338,7 +338,7 @@
      "titulo": "Jason no puede ni con una tabla 💀 #gta6",
      "url": "https://youtube.com/shorts/bmIzKibJGvE",
      "pub": "2026-12-19T21:55:10+00:00",
-     "vistas": 34123,
+     "vistas": 34130,
      "likes": 130,
      "coms": 5,
      "shares": 0,
@@ -348,9 +348,9 @@
      "se_quedo": 45.0,
      "subs": 15,
      "inter": 0.4,
-     "v24": 23,
-     "horas": 113.9,
-     "vph": 299.7,
+     "v24": 30,
+     "horas": 114.8,
+     "vph": 297.2,
      "viral": false
     },
     {
@@ -369,8 +369,8 @@
      "subs": 1,
      "inter": 0.15,
      "v24": 5,
-     "horas": 138.8,
-     "vph": 28.9,
+     "horas": 139.8,
+     "vph": 28.7,
      "viral": false
     },
     {
@@ -389,8 +389,8 @@
      "subs": 0,
      "inter": 1.0,
      "v24": 3,
-     "horas": 158.1,
-     "vph": 10.8,
+     "horas": 159.1,
+     "vph": 10.7,
      "viral": false
     },
     {
@@ -409,7 +409,7 @@
      "subs": 1,
      "inter": 0.65,
      "v24": 4,
-     "horas": 162.8,
+     "horas": 163.8,
      "vph": 13.2,
      "viral": false
     },
@@ -429,8 +429,8 @@
      "subs": 6,
      "inter": 1.36,
      "v24": 7,
-     "horas": 180.9,
-     "vph": 47.1,
+     "horas": 181.9,
+     "vph": 46.8,
      "viral": false
     },
     {
@@ -449,7 +449,7 @@
      "subs": 1,
      "inter": 0.75,
      "v24": 3,
-     "horas": 183.3,
+     "horas": 184.3,
      "vph": 8.0,
      "viral": false
     },
@@ -469,8 +469,8 @@
      "subs": 2,
      "inter": 0.73,
      "v24": 2,
-     "horas": 255.0,
-     "vph": 25.8,
+     "horas": 256.0,
+     "vph": 25.7,
      "viral": false
     },
     {
@@ -489,8 +489,8 @@
      "subs": 8,
      "inter": 1.49,
      "v24": 4,
-     "horas": 279.3,
-     "vph": 32.2,
+     "horas": 280.2,
+     "vph": 32.0,
      "viral": false
     },
     {
@@ -509,8 +509,8 @@
      "subs": 31,
      "inter": 1.03,
      "v24": 13,
-     "horas": 282.6,
-     "vph": 124.3,
+     "horas": 283.6,
+     "vph": 123.8,
      "viral": false
     },
     {
@@ -529,7 +529,7 @@
      "subs": 2,
      "inter": 0.52,
      "v24": 5,
-     "horas": 303.2,
+     "horas": 304.2,
      "vph": 15.8,
      "viral": false
     },
@@ -538,8 +538,8 @@
      "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
      "url": "https://youtube.com/shorts/o6CLdf9vgwE",
      "pub": "2026-12-11T20:55:35+00:00",
-     "vistas": 42697,
-     "likes": 932,
+     "vistas": 42711,
+     "likes": 933,
      "coms": 16,
      "shares": 19,
      "dur": 18,
@@ -547,10 +547,10 @@
      "retencion": 95.2,
      "se_quedo": 43.8,
      "subs": 21,
-     "inter": 2.26,
-     "v24": 147,
-     "horas": 306.9,
-     "vph": 139.1,
+     "inter": 2.27,
+     "v24": 159,
+     "horas": 307.8,
+     "vph": 138.7,
      "viral": false
     },
     {
@@ -568,9 +568,9 @@
      "se_quedo": 47.2,
      "subs": 275,
      "inter": 1.13,
-     "v24": 22,
-     "horas": 329.6,
-     "vph": 255.5,
+     "v24": 19,
+     "horas": 330.6,
+     "vph": 254.7,
      "viral": false
     },
     {
@@ -589,8 +589,8 @@
      "subs": 1,
      "inter": 0.55,
      "v24": 2,
-     "horas": 352.7,
-     "vph": 17.9,
+     "horas": 353.7,
+     "vph": 17.8,
      "viral": false
     },
     {
@@ -609,7 +609,7 @@
      "subs": 4,
      "inter": 0.88,
      "v24": 2,
-     "horas": 378.8,
+     "horas": 379.8,
      "vph": 9.0,
      "viral": false
     },
@@ -629,7 +629,7 @@
      "subs": 2,
      "inter": 0.83,
      "v24": 6,
-     "horas": 397.6,
+     "horas": 398.5,
      "vph": 24.5,
      "viral": false
     },
@@ -638,7 +638,7 @@
      "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
      "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
      "pub": "2026-12-07T22:44:20+00:00",
-     "vistas": 17108,
+     "vistas": 17109,
      "likes": 148,
      "coms": 1,
      "shares": 0,
@@ -648,9 +648,9 @@
      "se_quedo": 56.5,
      "subs": 5,
      "inter": 0.87,
-     "v24": 28,
-     "horas": 401.0,
-     "vph": 42.7,
+     "v24": 29,
+     "horas": 402.0,
+     "vph": 42.6,
      "viral": false
     },
     {
@@ -669,8 +669,8 @@
      "subs": 2,
      "inter": 1.77,
      "v24": 1,
-     "horas": 421.8,
-     "vph": 3.8,
+     "horas": 422.8,
+     "vph": 3.7,
      "viral": false
     },
     {
@@ -689,7 +689,7 @@
      "subs": 6,
      "inter": 2.02,
      "v24": 5,
-     "horas": 426.8,
+     "horas": 427.8,
      "vph": 15.3,
      "viral": false
     },
@@ -709,8 +709,8 @@
      "subs": 2,
      "inter": 0.71,
      "v24": 5,
-     "horas": 430.8,
-     "vph": 47.6,
+     "horas": 431.8,
+     "vph": 47.5,
      "viral": false
     },
     {
@@ -729,8 +729,8 @@
      "subs": 25,
      "inter": 0.61,
      "v24": 3,
-     "horas": 451.0,
-     "vph": 46.2,
+     "horas": 452.0,
+     "vph": 46.1,
      "viral": false
     },
     {
@@ -746,7 +746,7 @@
      "thumb": "https://i.ytimg.com/vi/KqvvL6QFJkg/mqdefault.jpg",
      "inter": 0.0,
      "v24": 0,
-     "horas": 451.0,
+     "horas": 452.0,
      "vph": 0.0,
      "viral": false
     },
@@ -766,7 +766,7 @@
      "subs": 0,
      "inter": 3.04,
      "v24": 2,
-     "horas": 544.9,
+     "horas": 545.9,
      "vph": 4.2,
      "viral": false
     },
@@ -786,7 +786,7 @@
      "subs": 0,
      "inter": 1.3,
      "v24": 3,
-     "horas": 564.5,
+     "horas": 565.5,
      "vph": 5.6,
      "viral": false
     },
@@ -806,7 +806,7 @@
      "subs": 3,
      "inter": 0.74,
      "v24": 3,
-     "horas": 589.8,
+     "horas": 590.8,
      "vph": 15.7,
      "viral": false
     },
@@ -815,7 +815,7 @@
      "titulo": "El túnel del Coyote está en GTA 6 😂🧱 #gta6",
      "url": "https://youtube.com/shorts/Dpwv6ImwXY8",
      "pub": "2026-11-29T21:26:48+00:00",
-     "vistas": 17797,
+     "vistas": 17798,
      "likes": 180,
      "coms": 5,
      "shares": 4,
@@ -825,8 +825,8 @@
      "se_quedo": 49.8,
      "subs": 11,
      "inter": 1.06,
-     "v24": 5,
-     "horas": 594.3,
+     "v24": 6,
+     "horas": 595.3,
      "vph": 29.9,
      "viral": false
     },
@@ -846,7 +846,7 @@
      "subs": 1,
      "inter": 1.46,
      "v24": 1,
-     "horas": 613.8,
+     "horas": 614.8,
      "vph": 2.2,
      "viral": false
     },
@@ -866,8 +866,8 @@
      "subs": 19,
      "inter": 1.6,
      "v24": 3,
-     "horas": 618.8,
-     "vph": 51.4,
+     "horas": 619.8,
+     "vph": 51.3,
      "viral": false
     },
     {
@@ -886,7 +886,7 @@
      "subs": 14,
      "inter": 0.8,
      "v24": 2,
-     "horas": 637.8,
+     "horas": 638.8,
      "vph": 27.7,
      "viral": false
     },
@@ -906,7 +906,7 @@
      "subs": 6,
      "inter": 0.51,
      "v24": 1,
-     "horas": 638.5,
+     "horas": 639.5,
      "vph": 16.5,
      "viral": false
     },
@@ -926,7 +926,7 @@
      "subs": 1,
      "inter": 0.99,
      "v24": 1,
-     "horas": 659.7,
+     "horas": 660.6,
      "vph": 2.6,
      "viral": false
     },
@@ -946,7 +946,7 @@
      "subs": 2,
      "inter": 0.68,
      "v24": 1,
-     "horas": 666.8,
+     "horas": 667.8,
      "vph": 6.4,
      "viral": false
     },
@@ -966,7 +966,7 @@
      "subs": 0,
      "inter": 0.71,
      "v24": 1,
-     "horas": 759.8,
+     "horas": 760.8,
      "vph": 1.8,
      "viral": false
     },
@@ -986,7 +986,7 @@
      "subs": 3,
      "inter": 1.6,
      "v24": 1,
-     "horas": 762.8,
+     "horas": 763.8,
      "vph": 1.6,
      "viral": false
     },
@@ -1006,7 +1006,7 @@
      "subs": 1,
      "inter": 2.27,
      "v24": 1,
-     "horas": 765.8,
+     "horas": 766.8,
      "vph": 2.2,
      "viral": false
     },
@@ -1026,7 +1026,7 @@
      "subs": 0,
      "inter": 1.17,
      "v24": 1,
-     "horas": 781.3,
+     "horas": 782.3,
      "vph": 1.8,
      "viral": false
     },
@@ -1046,7 +1046,7 @@
      "subs": 14,
      "inter": 0.88,
      "v24": 2,
-     "horas": 784.8,
+     "horas": 785.8,
      "vph": 31.2,
      "viral": false
     },
@@ -1066,7 +1066,7 @@
      "subs": 1,
      "inter": 0.44,
      "v24": 2,
-     "horas": 788.8,
+     "horas": 789.8,
      "vph": 2.0,
      "viral": false
     },
@@ -1086,7 +1086,7 @@
      "subs": 14,
      "inter": 1.32,
      "v24": 1,
-     "horas": 804.8,
+     "horas": 805.8,
      "vph": 25.6,
      "viral": false
     },
@@ -1106,7 +1106,7 @@
      "subs": 4,
      "inter": 1.78,
      "v24": 3,
-     "horas": 807.3,
+     "horas": 808.3,
      "vph": 10.7,
      "viral": false
     },
@@ -1126,8 +1126,8 @@
      "subs": 0,
      "inter": 1.2,
      "v24": 1,
-     "horas": 809.8,
-     "vph": 1.7,
+     "horas": 810.8,
+     "vph": 1.6,
      "viral": false
     },
     {
@@ -1146,8 +1146,8 @@
      "subs": 56,
      "inter": 2.05,
      "v24": 4,
-     "horas": 812.8,
-     "vph": 38.6,
+     "horas": 813.8,
+     "vph": 38.5,
      "viral": false
     },
     {
@@ -1166,7 +1166,7 @@
      "subs": 1,
      "inter": 1.45,
      "v24": 0,
-     "horas": 827.3,
+     "horas": 828.3,
      "vph": 1.4,
      "viral": false
     },
@@ -1186,7 +1186,7 @@
      "subs": 1,
      "inter": 1.24,
      "v24": 0,
-     "horas": 829.8,
+     "horas": 830.8,
      "vph": 1.3,
      "viral": false
     },
@@ -1195,7 +1195,7 @@
      "titulo": "¿GTA 6 viene doblado al español? 🗣️ #GTA6",
      "url": "https://youtube.com/shorts/tqu6QIb6q8s",
      "pub": "2026-11-19T23:00:02+00:00",
-     "vistas": 1279,
+     "vistas": 1278,
      "likes": 17,
      "coms": 4,
      "shares": 0,
@@ -1205,8 +1205,8 @@
      "se_quedo": 42.3,
      "subs": 0,
      "inter": 1.64,
-     "v24": 1,
-     "horas": 832.8,
+     "v24": 0,
+     "horas": 833.8,
      "vph": 1.5,
      "viral": false
     },
@@ -1226,14 +1226,14 @@
      "subs": 2,
      "inter": 1.42,
      "v24": 0,
-     "horas": 836.8,
+     "horas": 837.8,
      "vph": 1.4,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-24T15:47:02+00:00",
-   "v24": 50900,
-   "s24": 24,
+   "actualizado": "2026-12-24T16:45:55+00:00",
+   "v24": 53622,
+   "s24": 15,
    "serie": [
     [
      "2026-12-12T06:49:09+00:00",
@@ -2769,9 +2769,14 @@
      "2026-12-24T15:47:02+00:00",
      614749,
      534
+    ],
+    [
+     "2026-12-24T16:45:55+00:00",
+     621023,
+     535
     ]
    ],
-   "v24_prev": 24530,
+   "v24_prev": 28082,
    "dias": [
     [
      "2026-12-12",
@@ -2823,7 +2828,7 @@
     ],
     [
      "2026-12-24",
-     3072
+     9346
     ]
    ]
   },
@@ -2837,7 +2842,7 @@
    "vistas_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-24T15:47:02+00:00",
+   "actualizado": "2026-12-24T16:45:55+00:00",
    "v24": 0,
    "s24": 0,
    "serie": [
@@ -4375,6 +4380,11 @@
      "2026-12-24T15:47:02+00:00",
      0,
      30
+    ],
+    [
+     "2026-12-24T16:45:55+00:00",
+     0,
+     30
     ]
    ],
    "v24_prev": -2,
@@ -4443,8 +4453,8 @@
    "vistas_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-24T15:47:02+00:00",
-   "v24": 0,
+   "actualizado": "2026-12-24T16:45:55+00:00",
+   "v24": -112,
    "s24": 0,
    "serie": [
     [
@@ -5921,9 +5931,14 @@
      "2026-12-24T15:47:02+00:00",
      0,
      3
+    ],
+    [
+     "2026-12-24T16:45:55+00:00",
+     0,
+     3
     ]
    ],
-   "v24_prev": -109,
+   "v24_prev": 3,
    "dias": [
     [
      "2026-12-13",
@@ -5995,11 +6010,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 26,
-     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/ocfIBAYYegNfqQgex7e0Qt8f4faCIPSmVX0S0wu~tplv-tiktokx-origin.image?dr=9636&x-expires=1798297200&x-signature=Pp3sdxD1rWFFNMQYTyZi9q4VQiE%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/ocfIBAYYegNfqQgex7e0Qt8f4faCIPSmVX0S0wu~tplv-tiktokx-origin.image?dr=9636&x-expires=1798300800&x-signature=qf4oBI9%2BOTd%2FdrSUwkGRBPyLN9g%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 253.3,
+     "horas": 254.3,
      "vph": 0.0,
      "viral": false
     },
@@ -6013,11 +6028,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 22,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/oYbf5l5EpU9CAQNQ3BFrEDYDgqUF5BSofwHvhg~tplv-tiktokx-origin.image?dr=9636&x-expires=1798297200&x-signature=DNKmCk54xO87LdlDmszvrKwg%2FPI%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/oYbf5l5EpU9CAQNQ3BFrEDYDgqUF5BSofwHvhg~tplv-tiktokx-origin.image?dr=9636&x-expires=1798300800&x-signature=TdIZCTyOk7RtSgyP%2FFmuQOq1x9s%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 258.3,
+     "horas": 259.3,
      "vph": 0.0,
      "viral": false
     },
@@ -6031,11 +6046,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 33,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/osdeBLbjS2876GEeQOCGJ195IJIfPWXwABFeQn~tplv-tiktokx-origin.image?dr=9636&x-expires=1798297200&x-signature=EQrT7c1DpU2H%2BW7CaB1sshrmbfk%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/osdeBLbjS2876GEeQOCGJ195IJIfPWXwABFeQn~tplv-tiktokx-origin.image?dr=9636&x-expires=1798300800&x-signature=9A2l4XQiXdox3iFSZyHnnuka6kk%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 276.7,
+     "horas": 277.7,
      "vph": 0.0,
      "viral": false
     },
@@ -6049,11 +6064,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 24,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o0fHfb3I2IveDiBM8ACfDgbdgl7sdbGOeBSMLN~tplv-tiktokx-origin.image?dr=9636&x-expires=1798297200&x-signature=MuPQ4F4HunlvjCRyioq4bYDyAEM%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o0fHfb3I2IveDiBM8ACfDgbdgl7sdbGOeBSMLN~tplv-tiktokx-origin.image?dr=9636&x-expires=1798300800&x-signature=WPq2jWoKmrFIYmlmCM9FpMpzUPQ%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 277.8,
+     "horas": 278.8,
      "vph": 0.0,
      "viral": false
     },
@@ -6067,16 +6082,16 @@
      "coms": 0,
      "shares": 0,
      "dur": 31,
-     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o4Q7QBGz7ySOSmDW8Fw8fw3E4XhfhEqAkgeeGb~tplv-tiktokx-origin.image?dr=9636&x-expires=1798297200&x-signature=9WwB6sY5nq3Mjn3vHv%2Bv8Iw6Dgg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o4Q7QBGz7ySOSmDW8Fw8fw3E4XhfhEqAkgeeGb~tplv-tiktokx-origin.image?dr=9636&x-expires=1798300800&x-signature=LDtPegdlXbPhZERaAwP%2BuMCoiLQ%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 279.4,
+     "horas": 280.3,
      "vph": 0.0,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-24T15:47:02+00:00",
+   "actualizado": "2026-12-24T16:45:55+00:00",
    "vistas_total": 0,
    "v24": 0,
    "s24": 0,
@@ -7620,6 +7635,11 @@
      "2026-12-24T15:47:02+00:00",
      0,
      0
+    ],
+    [
+     "2026-12-24T16:45:55+00:00",
+     0,
+     0
     ]
    ],
    "v24_prev": 0,
@@ -7699,7 +7719,7 @@
      "inter": 0.0,
      "v24": null,
      "meta": false,
-     "horas": 276.7,
+     "horas": 277.7,
      "vph": 0.0,
      "viral": false
     },
@@ -7716,7 +7736,7 @@
      "inter": 20.0,
      "v24": null,
      "meta": false,
-     "horas": 277.8,
+     "horas": 278.7,
      "vph": 0.0,
      "viral": false
     }
