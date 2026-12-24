@@ -1,1 +1,0 @@
-guion_ronaldo.json motor/animar/voz_ronaldo/tomas/c4.flac motor/animar/voz_ronaldo/tomas/c5.flac v1

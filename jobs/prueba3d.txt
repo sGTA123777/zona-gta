@@ -1,1 +1,0 @@
-telegrafo prueba_puente.py v2
