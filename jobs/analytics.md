@@ -60,11 +60,11 @@ publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | c
 11-18 14:49 | 438 | 30 % | 80 % | 31/39 | 1 | 4 | 0 | ¿A qué hora sale GTA 6 en México? ⏰ #GTA6
 
 ## De dónde vienen las vistas (todo el canal, 90 días)
-- SHORTS: 509,681 (95 %)
-- YT_SEARCH: 25,687 (5 %)
+- SHORTS: 509,669 (95 %)
+- YT_SEARCH: 25,689 (5 %)
 - YT_OTHER_PAGE: 2,210 (0 %)
 - YT_CHANNEL: 596 (0 %)
-- SUBSCRIBER: 504 (0 %)
+- SUBSCRIBER: 502 (0 %)
 - EXT_URL: 96 (0 %)
 - PLAYLIST: 56 (0 %)
 - NO_LINK_OTHER: 43 (0 %)
