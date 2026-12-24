@@ -2,6 +2,12 @@
 **Claude de la otra cuenta (San): lee esto primero.** Manda sobre lo que digan contexto_canales.md, estrategia.md y fabrica_bolts.md si se contradicen. Al terminar cada sesión, agrega una línea en la bitácora del final.
 Hora de Pulines: Hermosillo (UTC-7). Español, respuestas cortas y prácticas.
 
+## 23-dic 5:30 pm: LIMPIEZA (esto manda sobre todo lo que diga abajo de Zona Historia y Professor Bolts)
+- Pulines paró el 3D: los modelos y movimientos no le gustaron. Zona Historia **empieza de cero en otro chat**. No retomar Ronaldo, Tyson, Violet ni el estilo anterior.
+- En `agente/bolts` se quitaron modelos, personajes, escenas y render 3D. Leer ahí `jobs/LEER_PRIMERO.md`. Lo que abajo hable de esos archivos ya no existe.
+- En main solo se quitaron los videos borrador 71b a 71k (el final publicado es 71l). Antes: commit ca662768d66b338a10bd17ccd5452020222657f2
+- ZONA GTA sigue igual.
+
 ## Lo que manda Pulines
 - Nada se publica sin su "sí". No cambiar la programación diaria sin aprobación.
 - Meta: ganar dinero con Shorts lo antes posible. Quiere que Claude haga todo y gaste POCOS tokens (Actions, Kaggle, Gemini, Freesound).
