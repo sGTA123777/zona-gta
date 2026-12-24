@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T01:59:05+00:00",
+ "actualizado": "2026-12-24T02:50:03+00:00",
  "campanas": {
   "foltyn": {
    "nombre": "Foltyn",
@@ -22,10 +22,10 @@
     "titulo": "Chop no sabe que salió GTA 6 💔",
     "url": "https://youtube.com/shorts/70mZFRXK2sE",
     "thumb": "https://i.ytimg.com/vi/70mZFRXK2sE/mqdefault.jpg",
-    "vistas": 50400,
-    "v24": 49144,
-    "ritmo": 49144,
-    "vph": 1915.9,
+    "vistas": 51975,
+    "v24": 50168,
+    "ritmo": 50168,
+    "vph": 1914.0,
     "viral": true,
     "retencion": null
    },
@@ -37,10 +37,10 @@
     "titulo": "Lucia cachetea por unos lentes 👓",
     "url": "https://youtube.com/shorts/b1IIs06x2TY",
     "thumb": "https://i.ytimg.com/vi/b1IIs06x2TY/mqdefault.jpg",
-    "vistas": 29104,
-    "v24": 4698,
-    "ritmo": 4698,
-    "vph": 549.3,
+    "vistas": 29173,
+    "v24": 4526,
+    "ritmo": 4526,
+    "vph": 541.9,
     "viral": true,
     "retencion": 109.0
    },
@@ -53,9 +53,9 @@
     "url": "https://youtube.com/shorts/KiMN6H4vO_4",
     "thumb": "https://i.ytimg.com/vi/KiMN6H4vO_4/mqdefault.jpg",
     "vistas": 2041,
-    "v24": 2041,
-    "ritmo": 2041,
-    "vph": 85.1,
+    "v24": 1956,
+    "ritmo": 1956,
+    "vph": 82.2,
     "viral": true,
     "retencion": null
    },
@@ -67,11 +67,11 @@
     "titulo": "Liberó a su hermana… 🐋",
     "url": "https://youtube.com/shorts/Sv-wwp7IcVw",
     "thumb": "https://i.ytimg.com/vi/Sv-wwp7IcVw/mqdefault.jpg",
-    "vistas": 991,
-    "v24": 991,
-    "ritmo": 991,
-    "vph": 502.1,
-    "viral": false,
+    "vistas": 1150,
+    "v24": 1150,
+    "ritmo": 1150,
+    "vph": 407.3,
+    "viral": true,
     "retencion": null
    },
    {
@@ -82,10 +82,10 @@
     "titulo": "GTA 6 tiene un KRAKEN en el mar 🐙",
     "url": "https://youtube.com/shorts/o6GmsvfukIo",
     "thumb": "https://i.ytimg.com/vi/o6GmsvfukIo/mqdefault.jpg",
-    "vistas": 3258,
-    "v24": 288,
-    "ritmo": 288,
-    "vph": 56.2,
+    "vistas": 3248,
+    "v24": 289,
+    "ritmo": 289,
+    "vph": 55.2,
     "viral": false,
     "retencion": 93.9
    },
@@ -97,27 +97,12 @@
     "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
     "url": "https://youtube.com/shorts/o6CLdf9vgwE",
     "thumb": "https://i.ytimg.com/vi/o6CLdf9vgwE/mqdefault.jpg",
-    "vistas": 42639,
-    "v24": 147,
-    "ritmo": 147,
-    "vph": 145.5,
+    "vistas": 42631,
+    "v24": 106,
+    "ritmo": 106,
+    "vph": 145.0,
     "viral": false,
     "retencion": 95.2
-   },
-   {
-    "cuenta": "es",
-    "cuenta_nombre": "Shorts en español",
-    "plataforma": "youtube",
-    "id": "bmIzKibJGvE",
-    "titulo": "Jason no puede ni con una tabla 💀 #gta6",
-    "url": "https://youtube.com/shorts/bmIzKibJGvE",
-    "thumb": "https://i.ytimg.com/vi/bmIzKibJGvE/mqdefault.jpg",
-    "vistas": 34117,
-    "v24": 37,
-    "ritmo": 37,
-    "vph": 340.9,
-    "viral": false,
-    "retencion": 132.2
    },
    {
     "cuenta": "es",
@@ -127,18 +112,33 @@
     "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
     "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
     "thumb": "https://i.ytimg.com/vi/Q-0t6qQLfrA/mqdefault.jpg",
-    "vistas": 17100,
-    "v24": 37,
-    "ritmo": 37,
-    "vph": 44.2,
+    "vistas": 17103,
+    "v24": 30,
+    "ritmo": 30,
+    "vph": 44.1,
     "viral": false,
     "retencion": 102.3
+   },
+   {
+    "cuenta": "es",
+    "cuenta_nombre": "Shorts en español",
+    "plataforma": "youtube",
+    "id": "bmIzKibJGvE",
+    "titulo": "Jason no puede ni con una tabla 💀 #gta6",
+    "url": "https://youtube.com/shorts/bmIzKibJGvE",
+    "thumb": "https://i.ytimg.com/vi/bmIzKibJGvE/mqdefault.jpg",
+    "vistas": 34119,
+    "v24": 28,
+    "ritmo": 28,
+    "vph": 338.1,
+    "viral": false,
+    "retencion": 132.2
    }
   ],
   "por_hora": [
    [
     9,
-    3258,
+    3248,
     1
    ],
    [
@@ -168,7 +168,7 @@
    ],
    [
     15,
-    17100,
+    17103,
     4
    ],
    [
@@ -239,7 +239,7 @@
    "url": "https://studio.youtube.com/",
    "camp": null,
    "seguidores": 535,
-   "vistas_total": 604433,
+   "vistas_total": 606223,
    "n_videos": 55,
    "videos": [
     {
@@ -247,17 +247,17 @@
      "titulo": "Liberó a su hermana… 🐋",
      "url": "https://youtube.com/shorts/Sv-wwp7IcVw",
      "pub": "2026-12-24T00:00:40+00:00",
-     "vistas": 991,
+     "vistas": 1150,
      "likes": 24,
      "coms": 2,
      "shares": 0,
      "dur": 25,
      "thumb": "https://i.ytimg.com/vi/Sv-wwp7IcVw/mqdefault.jpg",
-     "inter": 2.62,
-     "v24": 991,
-     "horas": 2.0,
-     "vph": 502.1,
-     "viral": false
+     "inter": 2.26,
+     "v24": 1150,
+     "horas": 2.8,
+     "vph": 407.3,
+     "viral": true
     },
     {
      "id": "KiMN6H4vO_4",
@@ -271,9 +271,9 @@
      "dur": 22,
      "thumb": "https://i.ytimg.com/vi/KiMN6H4vO_4/mqdefault.jpg",
      "inter": 1.37,
-     "v24": 2041,
-     "horas": 24.0,
-     "vph": 85.1,
+     "v24": 1956,
+     "horas": 24.8,
+     "vph": 82.2,
      "viral": true
     },
     {
@@ -281,16 +281,16 @@
      "titulo": "Chop no sabe que salió GTA 6 💔",
      "url": "https://youtube.com/shorts/70mZFRXK2sE",
      "pub": "2026-12-22T23:40:44+00:00",
-     "vistas": 50400,
-     "likes": 498,
+     "vistas": 51975,
+     "likes": 500,
      "coms": 11,
      "shares": 0,
      "dur": 21,
      "thumb": "https://i.ytimg.com/vi/70mZFRXK2sE/mqdefault.jpg",
-     "inter": 1.01,
-     "v24": 49144,
-     "horas": 26.3,
-     "vph": 1915.9,
+     "inter": 0.98,
+     "v24": 50168,
+     "horas": 27.2,
+     "vph": 1914.0,
      "viral": true
     },
     {
@@ -298,7 +298,7 @@
      "titulo": "Lucia cachetea por unos lentes 👓",
      "url": "https://youtube.com/shorts/b1IIs06x2TY",
      "pub": "2026-12-21T21:00:13+00:00",
-     "vistas": 29104,
+     "vistas": 29173,
      "likes": 269,
      "coms": 1,
      "shares": 0,
@@ -308,9 +308,9 @@
      "se_quedo": 48.3,
      "subs": 4,
      "inter": 0.93,
-     "v24": 4698,
-     "horas": 53.0,
-     "vph": 549.3,
+     "v24": 4526,
+     "horas": 53.8,
+     "vph": 541.9,
      "viral": true
     },
     {
@@ -318,7 +318,7 @@
      "titulo": "GTA 6 tiene un KRAKEN en el mar 🐙",
      "url": "https://youtube.com/shorts/o6GmsvfukIo",
      "pub": "2026-12-21T16:00:33+00:00",
-     "vistas": 3258,
+     "vistas": 3248,
      "likes": 17,
      "coms": 2,
      "shares": 0,
@@ -328,9 +328,9 @@
      "se_quedo": 45.7,
      "subs": 0,
      "inter": 0.58,
-     "v24": 288,
-     "horas": 58.0,
-     "vph": 56.2,
+     "v24": 289,
+     "horas": 58.8,
+     "vph": 55.2,
      "viral": false
     },
     {
@@ -338,7 +338,7 @@
      "titulo": "Jason no puede ni con una tabla 💀 #gta6",
      "url": "https://youtube.com/shorts/bmIzKibJGvE",
      "pub": "2026-12-19T21:55:10+00:00",
-     "vistas": 34117,
+     "vistas": 34119,
      "likes": 130,
      "coms": 5,
      "shares": 0,
@@ -348,9 +348,9 @@
      "se_quedo": 45.0,
      "subs": 15,
      "inter": 0.4,
-     "v24": 37,
-     "horas": 100.1,
-     "vph": 340.9,
+     "v24": 28,
+     "horas": 100.9,
+     "vph": 338.1,
      "viral": false
     },
     {
@@ -369,8 +369,8 @@
      "subs": 1,
      "inter": 0.15,
      "v24": 5,
-     "horas": 125.0,
-     "vph": 32.1,
+     "horas": 125.8,
+     "vph": 31.8,
      "viral": false
     },
     {
@@ -389,8 +389,8 @@
      "subs": 0,
      "inter": 1.0,
      "v24": 2,
-     "horas": 144.3,
-     "vph": 11.8,
+     "horas": 145.2,
+     "vph": 11.7,
      "viral": false
     },
     {
@@ -409,8 +409,8 @@
      "subs": 1,
      "inter": 0.65,
      "v24": 4,
-     "horas": 149.0,
-     "vph": 14.5,
+     "horas": 149.8,
+     "vph": 14.4,
      "viral": false
     },
     {
@@ -429,8 +429,8 @@
      "subs": 6,
      "inter": 1.36,
      "v24": 9,
-     "horas": 167.1,
-     "vph": 51.0,
+     "horas": 168.0,
+     "vph": 50.7,
      "viral": false
     },
     {
@@ -449,8 +449,8 @@
      "subs": 1,
      "inter": 0.75,
      "v24": 3,
-     "horas": 169.5,
-     "vph": 8.7,
+     "horas": 170.3,
+     "vph": 8.6,
      "viral": false
     },
     {
@@ -469,8 +469,8 @@
      "subs": 2,
      "inter": 0.73,
      "v24": 2,
-     "horas": 241.2,
-     "vph": 27.3,
+     "horas": 242.0,
+     "vph": 27.2,
      "viral": false
     },
     {
@@ -489,8 +489,8 @@
      "subs": 8,
      "inter": 1.49,
      "v24": 4,
-     "horas": 265.5,
-     "vph": 33.8,
+     "horas": 266.3,
+     "vph": 33.7,
      "viral": false
     },
     {
@@ -509,8 +509,8 @@
      "subs": 31,
      "inter": 1.03,
      "v24": 12,
-     "horas": 268.8,
-     "vph": 130.6,
+     "horas": 269.7,
+     "vph": 130.2,
      "viral": false
     },
     {
@@ -529,8 +529,8 @@
      "subs": 2,
      "inter": 0.52,
      "v24": 5,
-     "horas": 289.4,
-     "vph": 16.6,
+     "horas": 290.3,
+     "vph": 16.5,
      "viral": false
     },
     {
@@ -538,7 +538,7 @@
      "titulo": "La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)",
      "url": "https://youtube.com/shorts/o6CLdf9vgwE",
      "pub": "2026-12-11T20:55:35+00:00",
-     "vistas": 42639,
+     "vistas": 42631,
      "likes": 930,
      "coms": 16,
      "shares": 19,
@@ -548,9 +548,9 @@
      "se_quedo": 43.8,
      "subs": 21,
      "inter": 2.26,
-     "v24": 147,
-     "horas": 293.1,
-     "vph": 145.5,
+     "v24": 106,
+     "horas": 293.9,
+     "vph": 145.0,
      "viral": false
     },
     {
@@ -568,9 +568,9 @@
      "se_quedo": 47.2,
      "subs": 275,
      "inter": 1.13,
-     "v24": 14,
-     "horas": 315.8,
-     "vph": 266.6,
+     "v24": 12,
+     "horas": 316.6,
+     "vph": 265.9,
      "viral": false
     },
     {
@@ -589,7 +589,7 @@
      "subs": 1,
      "inter": 0.55,
      "v24": 2,
-     "horas": 338.9,
+     "horas": 339.7,
      "vph": 18.6,
      "viral": false
     },
@@ -609,8 +609,8 @@
      "subs": 4,
      "inter": 0.88,
      "v24": 2,
-     "horas": 365.0,
-     "vph": 9.4,
+     "horas": 365.8,
+     "vph": 9.3,
      "viral": false
     },
     {
@@ -629,7 +629,7 @@
      "subs": 2,
      "inter": 0.83,
      "v24": 3,
-     "horas": 383.8,
+     "horas": 384.6,
      "vph": 25.4,
      "viral": false
     },
@@ -638,7 +638,7 @@
      "titulo": "Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts",
      "url": "https://youtube.com/shorts/Q-0t6qQLfrA",
      "pub": "2026-12-07T22:44:20+00:00",
-     "vistas": 17100,
+     "vistas": 17103,
      "likes": 148,
      "coms": 1,
      "shares": 0,
@@ -648,9 +648,9 @@
      "se_quedo": 56.5,
      "subs": 5,
      "inter": 0.87,
-     "v24": 37,
-     "horas": 387.2,
-     "vph": 44.2,
+     "v24": 30,
+     "horas": 388.1,
+     "vph": 44.1,
      "viral": false
     },
     {
@@ -669,7 +669,7 @@
      "subs": 2,
      "inter": 1.77,
      "v24": 1,
-     "horas": 408.0,
+     "horas": 408.8,
      "vph": 3.9,
      "viral": false
     },
@@ -689,7 +689,7 @@
      "subs": 6,
      "inter": 2.02,
      "v24": 8,
-     "horas": 413.0,
+     "horas": 413.8,
      "vph": 15.8,
      "viral": false
     },
@@ -709,8 +709,8 @@
      "subs": 2,
      "inter": 0.71,
      "v24": 3,
-     "horas": 417.0,
-     "vph": 49.1,
+     "horas": 417.8,
+     "vph": 49.0,
      "viral": false
     },
     {
@@ -729,8 +729,8 @@
      "subs": 25,
      "inter": 0.61,
      "v24": 3,
-     "horas": 437.2,
-     "vph": 47.6,
+     "horas": 438.1,
+     "vph": 47.5,
      "viral": false
     },
     {
@@ -746,7 +746,7 @@
      "thumb": "https://i.ytimg.com/vi/KqvvL6QFJkg/mqdefault.jpg",
      "inter": 0.0,
      "v24": 0,
-     "horas": 437.2,
+     "horas": 438.1,
      "vph": 0.0,
      "viral": false
     },
@@ -766,7 +766,7 @@
      "subs": 0,
      "inter": 3.04,
      "v24": 2,
-     "horas": 531.1,
+     "horas": 531.9,
      "vph": 4.3,
      "viral": false
     },
@@ -786,7 +786,7 @@
      "subs": 0,
      "inter": 1.3,
      "v24": 3,
-     "horas": 550.7,
+     "horas": 551.5,
      "vph": 5.7,
      "viral": false
     },
@@ -806,7 +806,7 @@
      "subs": 3,
      "inter": 0.74,
      "v24": 3,
-     "horas": 576.0,
+     "horas": 576.8,
      "vph": 16.1,
      "viral": false
     },
@@ -826,8 +826,8 @@
      "subs": 11,
      "inter": 1.06,
      "v24": 7,
-     "horas": 580.5,
-     "vph": 30.7,
+     "horas": 581.4,
+     "vph": 30.6,
      "viral": false
     },
     {
@@ -846,7 +846,7 @@
      "subs": 1,
      "inter": 1.46,
      "v24": 1,
-     "horas": 600.0,
+     "horas": 600.8,
      "vph": 2.3,
      "viral": false
     },
@@ -866,8 +866,8 @@
      "subs": 19,
      "inter": 1.6,
      "v24": 5,
-     "horas": 605.0,
-     "vph": 52.6,
+     "horas": 605.8,
+     "vph": 52.5,
      "viral": false
     },
     {
@@ -886,7 +886,7 @@
      "subs": 14,
      "inter": 0.8,
      "v24": 3,
-     "horas": 624.0,
+     "horas": 624.8,
      "vph": 28.3,
      "viral": false
     },
@@ -906,7 +906,7 @@
      "subs": 6,
      "inter": 0.51,
      "v24": 1,
-     "horas": 624.7,
+     "horas": 625.6,
      "vph": 16.9,
      "viral": false
     },
@@ -926,7 +926,7 @@
      "subs": 1,
      "inter": 0.99,
      "v24": 1,
-     "horas": 645.9,
+     "horas": 646.7,
      "vph": 2.6,
      "viral": false
     },
@@ -946,8 +946,8 @@
      "subs": 2,
      "inter": 0.68,
      "v24": 1,
-     "horas": 653.0,
-     "vph": 6.6,
+     "horas": 653.9,
+     "vph": 6.5,
      "viral": false
     },
     {
@@ -966,7 +966,7 @@
      "subs": 0,
      "inter": 0.71,
      "v24": 1,
-     "horas": 746.0,
+     "horas": 746.8,
      "vph": 1.9,
      "viral": false
     },
@@ -986,7 +986,7 @@
      "subs": 3,
      "inter": 1.6,
      "v24": 1,
-     "horas": 749.0,
+     "horas": 749.8,
      "vph": 1.7,
      "viral": false
     },
@@ -1006,7 +1006,7 @@
      "subs": 1,
      "inter": 2.27,
      "v24": 1,
-     "horas": 752.0,
+     "horas": 752.8,
      "vph": 2.2,
      "viral": false
     },
@@ -1026,7 +1026,7 @@
      "subs": 0,
      "inter": 1.17,
      "v24": 1,
-     "horas": 767.5,
+     "horas": 768.3,
      "vph": 1.8,
      "viral": false
     },
@@ -1046,8 +1046,8 @@
      "subs": 14,
      "inter": 0.88,
      "v24": 2,
-     "horas": 771.0,
-     "vph": 31.8,
+     "horas": 771.8,
+     "vph": 31.7,
      "viral": false
     },
     {
@@ -1066,7 +1066,7 @@
      "subs": 1,
      "inter": 0.44,
      "v24": 2,
-     "horas": 775.0,
+     "horas": 775.8,
      "vph": 2.1,
      "viral": false
     },
@@ -1086,8 +1086,8 @@
      "subs": 14,
      "inter": 1.32,
      "v24": 1,
-     "horas": 791.0,
-     "vph": 26.1,
+     "horas": 791.8,
+     "vph": 26.0,
      "viral": false
     },
     {
@@ -1106,7 +1106,7 @@
      "subs": 4,
      "inter": 1.78,
      "v24": 5,
-     "horas": 793.5,
+     "horas": 794.3,
      "vph": 10.9,
      "viral": false
     },
@@ -1126,7 +1126,7 @@
      "subs": 0,
      "inter": 1.2,
      "v24": 1,
-     "horas": 796.0,
+     "horas": 796.8,
      "vph": 1.7,
      "viral": false
     },
@@ -1146,7 +1146,7 @@
      "subs": 56,
      "inter": 2.05,
      "v24": 8,
-     "horas": 799.0,
+     "horas": 799.8,
      "vph": 39.2,
      "viral": false
     },
@@ -1166,7 +1166,7 @@
      "subs": 1,
      "inter": 1.45,
      "v24": 0,
-     "horas": 813.5,
+     "horas": 814.3,
      "vph": 1.4,
      "viral": false
     },
@@ -1186,7 +1186,7 @@
      "subs": 1,
      "inter": 1.24,
      "v24": 0,
-     "horas": 816.0,
+     "horas": 816.8,
      "vph": 1.3,
      "viral": false
     },
@@ -1206,7 +1206,7 @@
      "subs": 0,
      "inter": 1.64,
      "v24": 1,
-     "horas": 819.0,
+     "horas": 819.8,
      "vph": 1.6,
      "viral": false
     },
@@ -1226,14 +1226,14 @@
      "subs": 2,
      "inter": 1.42,
      "v24": 0,
-     "horas": 823.0,
-     "vph": 1.5,
+     "horas": 823.8,
+     "vph": 1.4,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-24T01:59:05+00:00",
-   "v24": 56000,
-   "s24": 79,
+   "actualizado": "2026-12-24T02:50:03+00:00",
+   "v24": 55490,
+   "s24": 78,
    "serie": [
     [
      "2026-12-12T06:49:09+00:00",
@@ -2699,9 +2699,14 @@
      "2026-12-24T01:59:05+00:00",
      604433,
      535
+    ],
+    [
+     "2026-12-24T02:50:03+00:00",
+     606223,
+     535
     ]
    ],
-   "v24_prev": 22579,
+   "v24_prev": 24228,
    "dias": [
     [
      "2026-12-12",
@@ -2749,7 +2754,7 @@
     ],
     [
      "2026-12-23",
-     51251
+     53041
     ]
    ]
   },
@@ -2763,7 +2768,7 @@
    "vistas_total": 0,
    "n_videos": 0,
    "videos": [],
-   "actualizado": "2026-12-24T01:59:05+00:00",
+   "actualizado": "2026-12-24T02:50:03+00:00",
    "v24": 0,
    "s24": 0,
    "serie": [
@@ -4231,6 +4236,11 @@
      "2026-12-24T01:59:05+00:00",
      0,
      30
+    ],
+    [
+     "2026-12-24T02:50:03+00:00",
+     0,
+     30
     ]
    ],
    "v24_prev": -2,
@@ -4295,8 +4305,8 @@
    "vistas_total": 0,
    "n_videos": 1,
    "videos": [],
-   "actualizado": "2026-12-24T01:59:05+00:00",
-   "v24": -109,
+   "actualizado": "2026-12-24T02:50:03+00:00",
+   "v24": -112,
    "s24": 0,
    "serie": [
     [
@@ -5703,9 +5713,14 @@
      "2026-12-24T01:59:05+00:00",
      0,
      3
+    ],
+    [
+     "2026-12-24T02:50:03+00:00",
+     0,
+     3
     ]
    ],
-   "v24_prev": 6,
+   "v24_prev": 9,
    "dias": [
     [
      "2026-12-13",
@@ -5773,11 +5788,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 26,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/ocfIBAYYegNfqQgex7e0Qt8f4faCIPSmVX0S0wu~tplv-tiktokx-origin.image?dr=9636&x-expires=1798246800&x-signature=aw1t38hiYUlnJS1Gte29ND4nIu8%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/ocfIBAYYegNfqQgex7e0Qt8f4faCIPSmVX0S0wu~tplv-tiktokx-origin.image?dr=9636&x-expires=1798250400&x-signature=Q2RLkZddKw1irMhVZyvfVP%2BZSJ4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 239.5,
+     "horas": 240.3,
      "vph": 0.0,
      "viral": false
     },
@@ -5791,11 +5806,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 22,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/oYbf5l5EpU9CAQNQ3BFrEDYDgqUF5BSofwHvhg~tplv-tiktokx-origin.image?dr=9636&x-expires=1798246800&x-signature=W4WW%2FwbNClDd22WJX3v5VZsOumM%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/oYbf5l5EpU9CAQNQ3BFrEDYDgqUF5BSofwHvhg~tplv-tiktokx-origin.image?dr=9636&x-expires=1798250400&x-signature=ZLilTRdhNK9wo%2FW5r0%2FxtNUNf6Q%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 244.5,
+     "horas": 245.3,
      "vph": 0.0,
      "viral": false
     },
@@ -5809,11 +5824,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 33,
-     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/osdeBLbjS2876GEeQOCGJ195IJIfPWXwABFeQn~tplv-tiktokx-origin.image?dr=9636&x-expires=1798246800&x-signature=dCJoOaiThq2PAxV6xaft0mZY4aY%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/osdeBLbjS2876GEeQOCGJ195IJIfPWXwABFeQn~tplv-tiktokx-origin.image?dr=9636&x-expires=1798250400&x-signature=%2F97yuULYdPx7GJ9C4bMEXqL0pb8%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 262.9,
+     "horas": 263.7,
      "vph": 0.0,
      "viral": false
     },
@@ -5827,11 +5842,11 @@
      "coms": 0,
      "shares": 0,
      "dur": 24,
-     "thumb": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o0fHfb3I2IveDiBM8ACfDgbdgl7sdbGOeBSMLN~tplv-tiktokx-origin.image?dr=9636&x-expires=1798246800&x-signature=iVepe3IiN1wHrHniX5jkuNX8QB0%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o0fHfb3I2IveDiBM8ACfDgbdgl7sdbGOeBSMLN~tplv-tiktokx-origin.image?dr=9636&x-expires=1798250400&x-signature=elctPIS2AlivJo66d%2FJW0ZMKfow%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 264.0,
+     "horas": 264.8,
      "vph": 0.0,
      "viral": false
     },
@@ -5845,16 +5860,16 @@
      "coms": 0,
      "shares": 0,
      "dur": 31,
-     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o4Q7QBGz7ySOSmDW8Fw8fw3E4XhfhEqAkgeeGb~tplv-tiktokx-origin.image?dr=9636&x-expires=1798246800&x-signature=nXtNOvR4f%2B777D1pfosRmUJtHrM%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+     "thumb": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-4863-sg/o4Q7QBGz7ySOSmDW8Fw8fw3E4XhfhEqAkgeeGb~tplv-tiktokx-origin.image?dr=9636&x-expires=1798250400&x-signature=osvpZEhwKqIDa9qcPNfwPXtcydc%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
      "inter": 0.0,
      "v24": 0,
      "meta": false,
-     "horas": 265.6,
+     "horas": 266.4,
      "vph": 0.0,
      "viral": false
     }
    ],
-   "actualizado": "2026-12-24T01:59:05+00:00",
+   "actualizado": "2026-12-24T02:50:03+00:00",
    "vistas_total": 0,
    "v24": 0,
    "s24": 0,
@@ -7328,6 +7343,11 @@
      "2026-12-24T01:59:05+00:00",
      0,
      0
+    ],
+    [
+     "2026-12-24T02:50:03+00:00",
+     0,
+     0
     ]
    ],
    "v24_prev": 0,
@@ -7403,7 +7423,7 @@
      "inter": 0.0,
      "v24": null,
      "meta": false,
-     "horas": 262.9,
+     "horas": 263.7,
      "vph": 0.0,
      "viral": false
     },
@@ -7420,7 +7440,7 @@
      "inter": 20.0,
      "v24": null,
      "meta": false,
-     "horas": 264.0,
+     "horas": 264.8,
      "vph": 0.0,
      "viral": false
     }
