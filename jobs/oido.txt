@@ -1,2 +1,2 @@
-final77b
-https://github.com/sGTA123777/zona-gta/releases/download/short-77b/short.mp4
+93a-v1
+https://raw.githubusercontent.com/sGTA123777/zona-gta/35038f0ff27c0e332f7616b59390b3822568a0e8/short.mp4
