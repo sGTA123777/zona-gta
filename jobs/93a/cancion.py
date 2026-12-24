@@ -32,7 +32,7 @@ for i,c in enumerate(COM):
     for n,d in c: N.append(dict(t=round(u,4),d=round(d*b,4),n=n,comp=i)); u+=d*b
     for k in range(4): BAT.append((T+k*b,"K" if k%2==0 else "S",i)); 
     T+=4*b
-FIN=T; D=FIN+2.88   # caída larga y WASTED
+FIN=T; D=FIN+2.70   # caída larga y WASTED
 def mezcla():
     L=int((D+.5)*SR); V=np.zeros(L); G=np.zeros(L); H=np.zeros(L); B=np.zeros(L)
     def pon(X,y,t,v):
@@ -50,7 +50,7 @@ def mezcla():
     x=lee(Q,805.30,1.5,"highpass=f=120"); f0,tt=pw.harvest(x,SR,f0_floor=110,f0_ceil=900); f0=pw.stonemask(x,f0,tt,SR); sp=pw.cheaptrick(x,f0,tt,SR); ap=pw.d4c(x,f0,tt,SR); q=tt/tt[-1]
     g=np.where(q<.22,HZ["C5"],HZ["C5"]*2**(-(np.clip((q-.22)/.78,0,1)**1.3)*14/12)); y=pw.synthesize(g,sp,ap*.8,SR); y/=np.abs(y).max(); pon(V,y[:int(1.5*SR)],FIN,1.); 
     w=lee(Q,809.02,.5); w/=np.abs(w).max(); w[-4800:]*=np.linspace(1,0,4800); pon(G,w,FIN+1.40,1.0)
-    w=lee(Q,811.12,1.2); w/=np.abs(w).max(); pon(G,w,FIN+1.82,1.25)
+    w=lee(Q,811.12,1.2); w/=np.abs(w).max(); pon(G,w,FIN+1.70,1.25)
     return V,H,G,B
 if __name__=="__main__":
     V,H,G,B=mezcla(); M=V*.62+H*.8+G*.55+B*.7; M=np.tanh(M*1.15); M=M[:int(D*SR)]; k=int(.05*SR); M[-k:]*=np.linspace(1,0,k)
