@@ -1,36 +1,36 @@
-# ZONA GTA — 2026-12-24 08:54 (Hermosillo) — 534 subs, 621,023 vistas totales, 54 videos
+# ZONA GTA — 2026-12-24 12:33 (Hermosillo) — 536 subs, 621,023 vistas totales, 54 videos
 
 publicado (Hermosillo) | vistas | vistas por hora | likes | comentarios | likes por 1000 vistas | 18+ | título | link
-12-23 17:00 | 3,528 | 221/h | 44 | 2 | 12 | no | Liberó a su hermana… 🐋 | https://youtube.com/shorts/Sv-wwp7IcVw
-12-22 19:00 | 2,439 | 64/h | 28 | 2 | 11 | no | CJ te vio crecer 💔 | https://youtube.com/shorts/KiMN6H4vO_4
-12-22 16:40 | 57,353 | 1,425/h | 520 | 11 | 9 | no | Chop no sabe que salió GTA 6 💔 | https://youtube.com/shorts/70mZFRXK2sE
-12-21 14:00 | 29,399 | 439/h | 270 | 1 | 9 | no | Lucia cachetea por unos lentes 👓 | https://youtube.com/shorts/b1IIs06x2TY
-12-21 09:00 | 3,347 | 46/h | 17 | 2 | 5 | no | GTA 6 tiene un KRAKEN en el mar 🐙 | https://youtube.com/shorts/o6GmsvfukIo
-12-19 14:55 | 34,124 | 299/h | 130 | 5 | 4 | no | Jason no puede ni con una tabla 💀 #gta6 | https://youtube.com/shorts/bmIzKibJGvE
+12-23 17:00 | 4,608 | 235/h | 46 | 2 | 10 | no | Liberó a su hermana… 🐋 | https://youtube.com/shorts/Sv-wwp7IcVw
+12-22 19:00 | 2,509 | 60/h | 29 | 2 | 12 | no | CJ te vio crecer 💔 | https://youtube.com/shorts/KiMN6H4vO_4
+12-22 16:40 | 59,223 | 1,349/h | 524 | 11 | 9 | no | Chop no sabe que salió GTA 6 💔 | https://youtube.com/shorts/70mZFRXK2sE
+12-21 14:00 | 29,438 | 417/h | 271 | 1 | 9 | no | Lucia cachetea por unos lentes 👓 | https://youtube.com/shorts/b1IIs06x2TY
+12-21 09:00 | 3,382 | 44/h | 18 | 2 | 5 | no | GTA 6 tiene un KRAKEN en el mar 🐙 | https://youtube.com/shorts/o6GmsvfukIo
+12-19 14:55 | 34,140 | 290/h | 130 | 5 | 4 | no | Jason no puede ni con una tabla 💀 #gta6 | https://youtube.com/shorts/bmIzKibJGvE
 12-18 14:00 | 4,007 | 28/h | 5 | 1 | 1 | no | Este señor ES Cal de GTA 6 😳 | https://youtube.com/shorts/zrNz0ra0Asw
 12-17 18:40 | 1,703 | 10/h | 16 | 1 | 9 | no | Este NPC de GTA 6 sabe que vive en un videojuego 👀 #gta6 | https://youtube.com/shorts/MygUHnLVhBo
-12-17 14:00 | 2,156 | 13/h | 13 | 1 | 6 | no | Rockstar no suelta este chiste 🛵 | https://youtube.com/shorts/xmyJkOyg4lM
-12-16 19:51 | 8,519 | 47/h | 115 | 1 | 13 | no | Jason no paró de comer… y le salió panza 🍔 | https://youtube.com/shorts/vM7fPwGo3bs
-12-16 17:29 | 1,472 | 8/h | 9 | 2 | 6 | no | Pasando por Lucia en flamingo 🦩 | https://youtube.com/shorts/Sb9fAqHV240
+12-17 14:00 | 2,156 | 12/h | 13 | 1 | 6 | no | Rockstar no suelta este chiste 🛵 | https://youtube.com/shorts/xmyJkOyg4lM
+12-16 19:51 | 8,519 | 46/h | 115 | 1 | 13 | no | Jason no paró de comer… y le salió panza 🍔 | https://youtube.com/shorts/vM7fPwGo3bs
+12-16 17:29 | 1,472 | 7/h | 9 | 2 | 6 | no | Pasando por Lucia en flamingo 🦩 | https://youtube.com/shorts/Sb9fAqHV240
 12-13 17:47 | 6,578 | 25/h | 46 | 2 | 7 | no | El regalo de Navidad para la policía en GTA 6 🎁💥 | https://youtube.com/shorts/FhFD5b3XeWg
-12-12 17:31 | 8,979 | 32/h | 132 | 2 | 15 | no | La policía de GTA 6 te describe sin piedad 😂 #gta6 | https://youtube.com/shorts/E6xtsrydjiA
-12-12 14:08 | 35,123 | 124/h | 358 | 2 | 10 | no | Jason se cansa más rápido que tu tío 😮‍💨 #gta6 | https://youtube.com/shorts/gPCTdbBjcRQ
+12-12 17:31 | 8,979 | 31/h | 132 | 2 | 15 | no | La policía de GTA 6 te describe sin piedad 😂 #gta6 | https://youtube.com/shorts/E6xtsrydjiA
+12-12 14:08 | 35,123 | 122/h | 358 | 2 | 10 | no | Jason se cansa más rápido que tu tío 😮‍💨 #gta6 | https://youtube.com/shorts/gPCTdbBjcRQ
 12-11 17:33 | 4,801 | 15/h | 23 | 2 | 5 | no | Los Game Awards le arruinaron el final de GTA 6 😡 #gta6 | https://youtube.com/shorts/VUy6oIj-baA
-12-11 13:55 | 42,702 | 139/h | 932 | 16 | 22 | no | La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año) | https://youtube.com/shorts/o6CLdf9vgwE
-12-10 15:12 | 84,203 | 255/h | 934 | 15 | 11 | no | Trevor se quedó solo por culpa de GTA 6 💔 #gta6 | https://youtube.com/shorts/hQDzNiIuHqE
+12-11 13:55 | 42,711 | 137/h | 933 | 16 | 22 | no | La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año) | https://youtube.com/shorts/o6CLdf9vgwE
+12-10 15:12 | 84,203 | 252/h | 934 | 15 | 11 | no | Trevor se quedó solo por culpa de GTA 6 💔 #gta6 | https://youtube.com/shorts/hQDzNiIuHqE
 12-09 16:05 | 6,313 | 17/h | 31 | 3 | 5 | no | Saltar desde lo más alto en cada GTA 😳 #gta6 | https://youtube.com/shorts/JdDqO3t318w
-12-08 14:00 | 3,417 | 9/h | 27 | 3 | 8 | no | Rockstar quitó el glitch de dinero de GTA 6… y no avisó 💸 #gta6 | https://youtube.com/shorts/gTzWNIuGOYE
+12-08 14:00 | 3,417 | 8/h | 27 | 3 | 8 | no | Rockstar quitó el glitch de dinero de GTA 6… y no avisó 💸 #gta6 | https://youtube.com/shorts/gTzWNIuGOYE
 12-07 19:13 | 9,757 | 24/h | 73 | 3 | 7 | no | La mansión de Tommy Vercetti SIGUE en GTA 6 😱 #gta6 | https://youtube.com/shorts/ltDYk5E2Fgk
-12-07 15:44 | 17,108 | 42/h | 148 | 1 | 9 | no | Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts | https://youtube.com/shorts/Q-0t6qQLfrA
+12-07 15:44 | 17,109 | 42/h | 149 | 1 | 9 | no | Las chicas del tráiler de GTA 6 SI ESTÁN en el juego 😳 #gta6 #shorts | https://youtube.com/shorts/Q-0t6qQLfrA
 12-06 19:00 | 1,583 | 3/h | 26 | 1 | 16 | no | La Llorona está en GTA 6… y se sube a tu carro 😱 #gta6 | https://youtube.com/shorts/UK_dT1IETYU
 12-06 14:00 | 6,535 | 15/h | 130 | 1 | 20 | no | El tren de Big Smoke volvió en GTA 6 🚂 #gta6 | https://youtube.com/shorts/KdxQwpdpmms
 12-06 10:00 | 20,495 | 47/h | 145 | 1 | 7 | no | Nunca te burles de un asaltante en GTA 6 😂 #gta6 | https://youtube.com/shorts/JrrDLPDWKPc
-12-05 13:45 | 20,821 | 46/h | 121 | 6 | 6 | no | En GTA 6 el perro se queda con su dueño… 💔 #gta6 #shorts | https://youtube.com/shorts/6DeGruVtTh4
+12-05 13:45 | 20,821 | 45/h | 121 | 6 | 6 | no | En GTA 6 el perro se queda con su dueño… 💔 #gta6 #shorts | https://youtube.com/shorts/6DeGruVtTh4
 12-05 13:44 | 0 | 0/h | 0 | 0 | 0 | no | El código secreto del yate en GTA 6 🔐 #gta6 #shorts | https://youtube.com/shorts/KqvvL6QFJkg
 12-01 15:54 | 2,306 | 4/h | 63 | 7 | 27 | no | Los STREAMERS no saben jugar GTA 6 😂 #gta6 #shorts | https://youtube.com/shorts/YxqPJavN8ho
 11-30 20:17 | 3,147 | 5/h | 35 | 4 | 11 | no | Jason es el más mandilón de GTA 6 😂 #gta6 | https://youtube.com/shorts/XAD6tM_iKYo
 11-29 19:00 | 9,262 | 15/h | 64 | 3 | 7 | no | Mario Bros está escondido en GTA 6 🍄 #gta6 | https://youtube.com/shorts/y4I7ZqtlilY
-11-29 14:26 | 17,797 | 29/h | 180 | 5 | 10 | no | El túnel del Coyote está en GTA 6 😂🧱 #gta6 | https://youtube.com/shorts/Dpwv6ImwXY8
+11-29 14:26 | 17,798 | 29/h | 180 | 5 | 10 | no | El túnel del Coyote está en GTA 6 😂🧱 #gta6 | https://youtube.com/shorts/Dpwv6ImwXY8
 11-28 19:00 | 1,372 | 2/h | 17 | 1 | 12 | no | Este hotel de GTA 6 te manda a Silent Hill 😨 #gta6 | https://youtube.com/shorts/ge2rwSCZVag
 11-28 14:00 | 31,804 | 51/h | 485 | 9 | 15 | no | GTA 6 escondió a las Tortugas Ninja 🐢🍕 #gta6 | https://youtube.com/shorts/91cDiIBxQW0
 11-27 19:00 | 17,673 | 27/h | 134 | 3 | 8 | no | GTA 6 tiene un huevo de pascua… literal 🥚 | https://youtube.com/shorts/j6YE60rwkGQ
@@ -49,7 +49,7 @@ publicado (Hermosillo) | vistas | vistas por hora | likes | comentarios | likes 
 11-20 12:00 | 31,344 | 38/h | 634 | 2 | 20 | no | GTA 6 tiene un huevo de Pascua… LITERAL 🥚😂 #gta6 | https://youtube.com/shorts/fxM1n57ooxk
 11-19 21:30 | 1,176 | 1/h | 14 | 3 | 12 | no | ¿GTA 6 sale en PC? 🖥️ Esto es lo que se sabe #GTA6 | https://youtube.com/shorts/p0Mkg6KsAww
 11-19 19:00 | 1,049 | 1/h | 12 | 1 | 11 | no | ¿GTA 6 tiene ONLINE el primer día? ❌ #GTA6 | https://youtube.com/shorts/FIRdqdVNcZo
-11-19 16:00 | 1,279 | 1/h | 17 | 4 | 13 | no | ¿GTA 6 viene doblado al español? 🗣️ #GTA6 | https://youtube.com/shorts/tqu6QIb6q8s
+11-19 16:00 | 1,278 | 1/h | 17 | 4 | 13 | no | ¿GTA 6 viene doblado al español? 🗣️ #GTA6 | https://youtube.com/shorts/tqu6QIb6q8s
 11-19 12:00 | 1,194 | 1/h | 16 | 1 | 13 | no | El MAPA de GTA 6: las 6 regiones en 1 minuto 🗺️ #GTA6 | https://youtube.com/shorts/I1n8cE1iVG4
 11-18 21:00 | 553 | 0/h | 3 | 1 | 5 | no | GTA 6: precio en México 💵 Estándar vs Ultimate #GTA6 | https://youtube.com/shorts/SLtBfy9bAIc
 11-18 17:30 | 1,362 | 1/h | 17 | 1 | 12 | no | Si compras GTA 6 en caja… NO trae disco 💿 #GTA6 | https://youtube.com/shorts/Cnf8rDHpNv0
