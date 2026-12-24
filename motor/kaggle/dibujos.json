@@ -1,30 +1,71 @@
 {
- "modo": "crear",
+ "modo": "editar",
  "pasos": 4,
+ "lado_ref": 1024,
  "trabajos": [
   {
-   "nombre": "busto",
-   "prompt": "Portrait bust of the footballer Cristiano Ronaldo at age 33, head and bare neck and top of the shoulders only, strictly frontal view, perfectly symmetrical, looking straight at the camera, neutral relaxed closed mouth, ears fully visible, short dark hair faded on the sides with the top combed up and back, thick straight eyebrows, strong jaw and chin, clean shaven. Head fills most of the frame, long lens with no perspective distortion. High-end stylized 3D animated feature film character, sculpted with clear planes of the face, faithful likeness, natural human proportions, hand-painted skin with subtle color variation, real eye depth, groomed hair in thick defined strands, clean studio render, soft even frontal lighting with no hard shadows and no rim light, no ink outlines, no text, no logos, plain light grey background.",
+   "nombre": "cara3d",
+   "prompt": "Redraw this man as a sculpted stylized 3D character from a high-end animated feature film: clearly stylized and non-photographic, simplified sculpted planes of the face, smooth hand-painted skin with visible soft brush color variation, no pores, slightly larger expressive eyes, thick clean eyebrows, hair sculpted in thick defined clumps, matte materials, completely even flat studio lighting with no shadows on the face and no white rim light, no ink outlines, plain light grey background. Keep his exact facial likeness, proportions, hairstyle, head position and framing, strictly frontal, neutral closed mouth, bare neck without any shirt.",
+   "imagenes": [
+    "motor/animar/conceptos/real/cr_kit_cara.png"
+   ],
    "ancho": 1328,
    "alto": 1328,
    "semillas": [
-    1,
-    2,
-    3,
-    4,
     5,
-    6
+    6,
+    7
    ]
   },
   {
-   "nombre": "atleta",
-   "prompt": "Full body of an athletic male footballer, lean and muscular, 1.87 m tall, 7.5 heads proportions, standing in a symmetrical A-pose, strictly frontal view, arms straight and 40 degrees away from the body, hands open with five fingers relaxed and separated, legs slightly apart, plain dark red football jersey with short sleeves and green trim, plain dark red shorts with folds, dark red football socks, black football boots, realistic cloth wrinkles, defined forearms and quadriceps, short dark hair, whole body in frame from head to boots. High-end stylized 3D animated feature film character, sculpted with clear planes of the face, faithful likeness, natural human proportions, hand-painted skin with subtle color variation, real eye depth, groomed hair in thick defined strands, clean studio render, soft even frontal lighting with no hard shadows and no rim light, no ink outlines, no text, no logos, plain light grey background.",
+   "nombre": "cuartos",
+   "de": "cara3d",
+   "prompt": "Rotate the camera 45 degrees to the right: the same character head seen in three-quarter view, same face, same hairstyle, same size, same stylized 3D animated film look, same even lighting, plain light grey background.",
+   "imagenes": [
+    "motor/animar/conceptos/real/cr_kit_cara.png"
+   ],
+   "ancho": 1328,
+   "alto": 1328,
+   "semillas": [
+    5
+   ]
+  },
+  {
+   "nombre": "perfil",
+   "de": "cara3d",
+   "prompt": "Rotate the camera 90 degrees: the same character head seen in exact side profile view facing right, one ear fully visible, same face, same hairstyle, same size, same stylized 3D animated film look, same even lighting, plain light grey background.",
+   "imagenes": [
+    "motor/animar/conceptos/real/cr_kit_cara.png"
+   ],
+   "ancho": 1328,
+   "alto": 1328,
+   "semillas": [
+    5
+   ]
+  },
+  {
+   "nombre": "cuerpo3d",
+   "prompt": "Redraw this footballer as a sculpted stylized 3D character from a high-end animated feature film: clearly stylized and non-photographic, simplified sculpted planes of the face, smooth hand-painted skin with visible soft brush color variation, no pores, slightly larger expressive eyes, thick clean eyebrows, hair sculpted in thick defined clumps, matte materials, completely even flat studio lighting with no shadows on the face and no white rim light, no ink outlines, plain light grey background. Keep exactly the same pose, body proportions, framing, jersey, shorts, socks and boots, with sculpted cloth folds. No logos and no labels on the clothes.",
+   "imagenes": [
+    "motor/animar/conceptos/real/atleta.png"
+   ],
    "ancho": 1104,
    "alto": 1472,
    "semillas": [
-    1,
-    2,
-    3
+    5
+   ]
+  },
+  {
+   "nombre": "espalda",
+   "de": "cuerpo3d",
+   "prompt": "The same character with the same clothes and the same pose seen exactly from behind, back view, same framing, same style, same even lighting, plain light grey background, no text.",
+   "imagenes": [
+    "motor/animar/conceptos/real/atleta.png"
+   ],
+   "ancho": 1104,
+   "alto": 1472,
+   "semillas": [
+    5
    ]
   }
  ]

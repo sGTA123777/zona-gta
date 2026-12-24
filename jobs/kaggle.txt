@@ -1,2 +1,3 @@
-movimientos.py
-movimientos
+dibujos.py
+busto-cr
+# edita
