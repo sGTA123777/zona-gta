@@ -9,25 +9,25 @@ Guías con dato, no reglas. Manda jobs/receta_tarea.md (22-dic) y el tema más f
 7. Nicho: pegan "Choose correct / elige" de Jason y Lucia (1.6 M y 1.1 M en un día, canales chicos), despedida de la era GTA 5 (17 M) y comedia de la vida real (abuelo, 220 mil en 4 h). Encaja con la prueba de "elige el correcto" y el 84a.
 Prueba de cierres (11-17 dic): sin "suscríbete" 6.4 subs por 10 mil vistas (5 Shorts, 87,529 vistas); con "suscríbete" 6.7 (4 Shorts, 23,967). Empate: el CTA genérico no trae subs. Ya quedó "sin suscríbete" en la receta del 22-dic.
 
-# Lecciones con números — 2026-12-24 17:13 (YouTube Analytics; se calcula solo, sin opiniones de IA)
+# Lecciones con números — 2026-12-25 08:49 (YouTube Analytics; se calcula solo, sin opiniones de IA)
 
-Mediana del canal con 48 h o más: 4,142 vistas, 46 % se quedó, 94 % visto (52 Shorts).
+Mediana del canal con 48 h o más: 4,004 vistas, 46 % se quedó, 93 % visto (53 Shorts).
 
 ## Por formato
 formato | videos | mediana de vistas | máximo | % se quedó | % visto | subs por cada 10 mil vistas
-nostalgia / emoción | 4 | 22,658 | 84,181 | 46 | 106 | 23.8
+nostalgia / emoción | 5 | 20,818 | 84,181 | 46 | 103 | 23.6
 easter egg / dato | 13 | 9,751 | 31,801 | 48 | 97 | 8.2
 otro | 13 | 6,576 | 42,552 | 52 | 102 | 4.1
 comparación entre juegos | 7 | 6,530 | 35,110 | 45 | 94 | 5.2
 noticia / precio / plataforma | 15 | 1,336 | 3,415 | 39 | 73 | 10.1
 
 ## Últimos 8: ¿ya se puede decidir?
-- CJ te vio crecer 💔 | nostalgia / emoción | 1,267 vistas | 42 % se quedó | 77 % visto | 1 subs | todavía no (menos de 48 h)
+- CJ te vio crecer 💔 | nostalgia / emoción | 1,267 vistas | 42 % se quedó | 77 % visto | 1 subs | PERDIÓ: gancho (la gente desliza)
 - Chop no sabe que salió GTA 6 💔 | nostalgia / emoción | 6,315 vistas | 45 % se quedó | 103 % visto | 9 subs | normal
 - Lucia cachetea por unos lentes 👓 | otro | 25,969 vistas | 49 % se quedó | 109 % visto | 5 subs | GANÓ: haz otro así
 - GTA 6 tiene un KRAKEN en el mar 🐙 | comparación entre juegos | 3,093 vistas | 46 % se quedó | 94 % visto | 0 subs | PERDIÓ: el tema no jaló
 - Jason no puede ni con una tabla 💀 #gta6 | comparación entre juegos | 34,102 vistas | 45 % se quedó | 132 % visto | 15 subs | GANÓ: haz otro así
-- Este señor ES Cal de GTA 6 😳 | otro | 4,004 vistas | 53 % se quedó | 108 % visto | 1 subs | PERDIÓ: el tema no jaló
+- Este señor ES Cal de GTA 6 😳 | otro | 4,004 vistas | 53 % se quedó | 108 % visto | 1 subs | normal
 - Este NPC de GTA 6 sabe que vive en un videojuego 👀 #gta6 | otro | 1,701 vistas | 45 % se quedó | 88 % visto | 0 subs | PERDIÓ: no lo terminan
 - Rockstar no suelta este chiste 🛵 | comparación entre juegos | 2,152 vistas | 36 % se quedó | 114 % visto | 1 subs | PERDIÓ: gancho (la gente desliza)
 
