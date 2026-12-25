@@ -1,142 +1,156 @@
-# Temas preparados — 2026-12-24 14:16 (Hermosillo)
+# Temas preparados — 2026-12-25 10:16 (Hermosillo)
 
-Radar de las 2026-12-24 14:16. Gemini vio y escuchó los 12 Shorts de GTA 6 con más vistas por hora (24-48 h).
+Radar de las 2026-12-25 10:16. Gemini vio y escuchó los 12 Shorts de GTA 6 con más vistas por hora (24-48 h).
 Orden: primero los que SÍ son de GTA 6, luego fuerza (1-5) y vistas por hora. Si te sirve uno, NO investigues más:
 usa el link "Video ya bajado" en "brutas" del job (revisa con curl -sfL -r 0-0 que exista); si no está, bájalo con vidiq_video_upload. Si ninguno sirve, usa jobs/competencia.md.
 
 ## Veredicto de Gemini (ya buscó en la web y calificó con la regla de Pulines: tú decides)
 | candidato | rec | exp | ent | hacer | total | por qué |
 |---|---|---|---|---|---|---|
-| [1] https://youtube.com/shorts/UzDzW9UrukE | 5 | 5 | 5 | 4 | 19 | Tiene casi 10M de vistas, es muy reciente, altamente entretenido y encaja perfecto con el formato 1. |
-| [4] https://youtube.com/shorts/eblxrgHtrnU | 5 | 4 | 4 | 4 | 17 | Broma absurda muy viral y reciente, ideal para adaptar el humor callejero mexicano. |
-| [3] https://youtube.com/shorts/ua9e5mwjOZk | 5 | 3 | 3 | 3 | 14 | Buena tracción rápida, pero es unboxing y se sale un poco de los formatos ideales. |
+| [1] https://youtube.com/shorts/yd46SLE7Atg | 5 | 5 | 5 | 5 | 20 | Tiene 3.6M de vistas en 23 horas y el clip es 100 por ciento GTA 6 nítido. |
+| [4] https://youtube.com/shorts/yJ0Umn7xCWs | 5 | 4 | 5 | 5 | 19 | Situación perfecta sin sonido, comedia pura con Lucia y gran viralidad. |
+| [2] https://youtube.com/shorts/UzDzW9UrukE | 4 | 5 | 4 | 4 | 17 | Millones de vistas pero requiere doblaje y mezcla con video real. |
+| [3] https://youtube.com/shorts/ua9e5mwjOZk | 5 | 4 | 3 | 3 | 15 | Buen rendimiento pero habla de mystery boxes y no de juego real. |
+| [5] https://youtube.com/shorts/qC8-7fxblm4 | 4 | 5 | 3 | 2 | 14 | Muchas vistas pero es una entrevista estática en tienda. |
 
-### Borrador 1: [1] https://youtube.com/shorts/UzDzW9UrukE — doblaje
-- Título: Chocando por un Hot Wheels 🏎️
-- Guion: JASON: Ándale carnal, choca otra vez para que me den mi carrito.
-LUCIA: ¡Ya bájate, me mareaste idiota!
-- Tomas: 0:28-0:35 carro chocando repetidamente contra un poste · 0:36-0:40 Jason y Lucia discutiendo en el auto
-- Original: https://youtube.com/shorts/UzDzW9UrukE
+### Borrador 1: [1] — doblaje
+- Título: Abrir regalos a escondidas 🎁
+- Guion: MAMÁ: ¿Por qué abriste los regalos antes de Navidad?
+JASON: Es que ya sabía que venía GTA 6.
+MAMÁ: ¡Te vas a quedar sin posada!
+JASON: ¿Y la preventa jefe?
+- Tomas: 0:03-0:05 chico abriendo caja de regalo con desesperación (gancho) · 0:01-0:03 Jason sorprendido viendo la pantalla (remate)
+- Original: https://youtube.com/shorts/yd46SLE7Atg
 
-### Borrador 2: [4] https://youtube.com/shorts/eblxrgHtrnU — doblaje
-- Título: GTA 6 en la basura 🗑️
-- Guion: JASON: ¿Seguro que aquí lo dejaron tirado?
-LUCIA: Calla y busca bien, antes de que llegue mi jefa.
-- Tomas: 0:01-0:04 jóvenes buscando en el bote de basura · 0:11-0:14 sacando el supuesto disco con orgullo
-- Original: https://youtube.com/shorts/eblxrgHtrnU
+### Borrador 2: [4] — escena real
+- Título: Choque con mucho estilo 🏍️
+- Guion: (sin voz) Yo saliendo de la fiesta sin un peso pero bien peinado
+- Tomas: 0:04-0:06 Lucia saliendo volando de la moto y posando en el suelo (gancho y remate)
+- Original: https://youtube.com/shorts/yJ0Umn7xCWs
 
-## 1. Every Time This Kid Crashes My Car in GTA 6, He Gets a Hot Wheels
-- 9,197,328 vistas, 106,009/h, hace 87 h, zx, Scalpo — https://youtube.com/shorts/UzDzW9UrukE
-- GTA 6: True · fuerza 5/5 · risa · momento fuerte 0:50-1:01 · nítido 1080p
-- Qué pasa: Un creador regala Hot Wheels según los choques de un niño jugando GTA 6.
-- Se oye: Hoy le doy un mando de PS5 a este niño para regalar Hot Wheels según sus choques en GTA 6. · marca de agua: no
-- Motor: reto · situación: Regalar Hot Wheels por choques en GTA 6. · sin sonido: False · oscuro: False
+## 1. STOP Snooping on Christmas #gaming #gta6
+- 3,659,890 vistas, 157,303/h, hace 23 h, en, Rickster2344 — https://youtube.com/shorts/yd46SLE7Atg
+- GTA 6: True · fuerza 5/5 · sorpresa · momento fuerte 0:03-0:05 · nítido 1080p
+- Qué pasa: Un chico descubre GTA VI antes de tiempo abriendo los regalos de navidad a escondidas.
+- Se oye: So it's Christmas, you run downstairs excited to open your gift... GTA VI! · marca de agua: sí, arriba y abajo
+- Motor: sorpresa · situación: Abriendo regalos de Navidad a escondidas · sin sonido: True · oscuro: False
+- Escena para doblar: -
+- Idea: Nadie se resiste a abrir los regalos antes de tiempo, y menos si es GTA 6.
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/yd46SLE7Atg.mp4
+
+## 2. Every Time This Kid Crashes My Car in GTA 6, He Gets a Hot Wheels
+- 10,205,569 vistas, 95,593/h, hace 107 h, zx, Scalpo — https://youtube.com/shorts/UzDzW9UrukE
+- GTA 6: True · fuerza 5/5 · reto · momento fuerte 0:47-1:01 · nítido 1080p
+- Qué pasa: Un creador regala cochecitos Hot Wheels a cambio de los choques en GTA 6.
+- Se oye: Hoy voy a darle a este niño un mando de PS5 y por cada choque en GTA 6 le regalo Hot Wheels. · marca de agua: no
+- Motor: reto · situación: Regalar Hot Wheels según los choques en GTA 6. · sin sonido: False · oscuro: False
 - Escena para doblar: 0:28-0:40 y el creador y el niño
-- Idea: Reté a mi primito a jugar GTA 6: por cada choque le regalaba un Hot Wheels y me arrepentí.
+- Idea: Retamos a este niño a conducir en GTA 6: cada choque le cuesta un Hot Wheel.
 - Problema: -
 - Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/UzDzW9UrukE.mp4
 
-## 2. Bro played GTA 6 on WHAT? 😭
-- 3,993,584 vistas, 93,396/h, hace 43 h, en, John Casterline — https://youtube.com/shorts/Fgfq66kAGmk
-- GTA 6: True · fuerza 5/5 · asombro · momento fuerte 0:16-0:18 · grabado de pantalla
-- Qué pasa: Un creador muestra videos de gente jugando GTA 6 en tostadas y pruebas de embarazo.
-- Se oye: I really thought that when I saw the video of someone playing a GTA 6 on a piece of toast... · marca de agua: sí en la esquina superior derecha
-- Motor: sorpresa · situación: Alguien juega GTA 6 en una prueba de embarazo. · sin sonido: False · oscuro: False
-- Escena para doblar: -
-- Idea: Jugaron GTA 6 en una prueba de embarazo y tardaron dos días en lograrlo.
-- Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/Fgfq66kAGmk.mp4
-
 ## 3. I Bought ₹7000 GTA 6 Mystery Box 📦
-- 1,727,085 vistas, 188,743/h, hace 9 h, hi, Crazy Saaquib — https://youtube.com/shorts/ua9e5mwjOZk
-- GTA 6: True · fuerza 4/5 · curiosidad · momento fuerte 0:01-0:03 · nítido 1080p
-- Qué pasa: Un creador abre una caja misteriosa gigante de GTA 6 de 7000 rupias y revisa cada objeto calculando su precio.
-- Se oye: Hoy he comprado una caja misteriosa de GTA 6 por 7000 rupias, veamos si vale la pena o es una estafa. · marca de agua: no
-- Motor: sorpresa · situación: Abriendo una caja misteriosa de GTA 6 carísima. · sin sonido: False · oscuro: False
-- Escena para doblar: 0:01-0:03 y el creador
-- Idea: Gasté una locura en la caja misteriosa oficial de GTA 6 y esto es lo único que vale la pena.
+- 3,404,568 vistas, 116,793/h, hace 29 h, hi, Crazy Saaquib — https://youtube.com/shorts/ua9e5mwjOZk
+- GTA 6: True · fuerza 4/5 · curiosidad · momento fuerte 0:01-0:05 · nítido 1080p
+- Qué pasa: Un creador abre una caja misteriosa gigante no oficial de GTA 6 de 7000 rupias y valora cada artículo encontrado frente a Amazon.
+- Se oye: Aaj maine mangaya hai GTA 6 ka mystery box aur ye mystery box pure 7,000 rupye ka hai. (Hindi) · marca de agua: no
+- Motor: sorpresa · situación: Abriendo una caja misteriosa de GTA 6. · sin sonido: False · oscuro: False
+- Escena para doblar: -
+- Idea: Compramos la caja misteriosa pirata más cara de GTA 6 para ver si nos robaron o nos dieron un tesoro.
 - Problema: -
 - Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/ua9e5mwjOZk.mp4
 
-## 4. Free GTA6 TrashCan Method😭✌🏽#ytshorts #funny #prank #gta6 #ps5 #trashcans
-- 2,104,673 vistas, 100,700/h, hace 21 h, fi, ZiRare — https://youtube.com/shorts/eblxrgHtrnU
-- GTA 6: True · fuerza 4/5 · risa · momento fuerte 0:02-0:04 · grabado de pantalla
-- Qué pasa: Unos jóvenes fingen robar supuestos discos de GTA 6 ocultándolos en un bote de basura en un supermercado.
-- Se oye: Free GTA6 TrashCan Method · marca de agua: sí, arriba y en la parte inferior
-- Motor: chiste · situación: Broma absurda sobre conseguir GTA 6 gratis. · sin sonido: True · oscuro: False
-- Escena para doblar: 0:01-0:04 y 0:11-0:14
-- Idea: Demostramos el supuesto truco del bote de basura para conseguir GTA 6 gratis en el supermercado.
-- Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/eblxrgHtrnU.mp4
-
-## 5. Flower In A Hurricane – GTA 6 | lyrics | aesthetic | WhatsApp Status | English songs | slowed
-- 19,477,874 vistas, 300,742/h, hace 65 h, en, OnActress — https://youtube.com/shorts/vNJUiIC49Mw
-- GTA 6: True · fuerza 3/5 · risa · momento fuerte 0:02-0:05 · grabado de pantalla
-- Qué pasa: Un perro con brazos musculosos falsos camina por la calle con su dueño.
-- Se oye: Babe, stop buying stupid stuff you're 42 · marca de agua: sí, @on.actress en medio
-- Motor: chiste · situación: Perro musculoso paseando por la calle · sin sonido: True · oscuro: False
+## 4. Lucia Serving after a Crash in GTA 6 be Like : 😭🙏🏼 | #gta6 #jasonduval #luciacaminos
+- 1,795,184 vistas, 90,937/h, hace 20 h, en, JonnyVC — https://youtube.com/shorts/yJ0Umn7xCWs
+- GTA 6: True · fuerza 4/5 · risa · momento fuerte 0:04-0:06 · grabado de pantalla
+- Qué pasa: Una jugadora con el personaje Lucia en moto choca contra un muro y queda posando en el suelo.
+- Se oye: Even after THAT Crash Lucia was still serving 😭🙏 · marca de agua: sí/no y dónde
+- Motor: sorpresa · situación: Accidente en moto con pose final · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: Mi perro ya se cree el protagonista de GTA 6 en la vida real, míralo.
-- Problema: Contenido reciclado con marca de agua
+- Idea: Lucia sufre el peor accidente de su vida en moto, pero se levanta con estilo propio.
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/yJ0Umn7xCWs.mp4
+
+## 5. I tried buying a PS5 PRO and GTA6 🥺❤️
+- 15,218,448 vistas, 235,764/h, hace 65 h, en, Keenan Bank — https://youtube.com/shorts/qC8-7fxblm4
+- GTA 6: True · fuerza 3/5 · curiosidad · momento fuerte 0:28-0:31 · grabado de pantalla
+- Qué pasa: Un empleado de tienda de videojuegos opina sobre la PS5 Pro y GTA 6.
+- Se oye: At this time $1,400.. · marca de agua: no
+- Motor: sorpresa · situación: Vendedor geek opina sin filtro sobre GTA 6 · sin sonido: False · oscuro: False
+- Escena para doblar: 0:28-0:31 cliente y dependiente
+- Idea: El empleado odia GTA 6 porque dice que prefiere escapar de la realidad y no volver a ella.
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/qC8-7fxblm4.mp4
+
+## 6. real
+- 9,023,970 vistas, 64,462/h, hace 140 h, en, Miilato — https://youtube.com/shorts/9_1uAOSgUg0
+- GTA 6: False · fuerza 4/5 · risa · momento fuerte 0:01-0:06 · grabado de pantalla
+- Qué pasa: Un asaltante enmascarado ensaya de forma absurda un saludo matutino con los empleados de un local.
+- Se oye: Good morning team. Good morning. No no don't be scared. · marca de agua: sí, arriba a la izquierda y centro
+- Motor: chiste · situación: Asaltar educadamente un local en GTA 6 · sin sonido: False · oscuro: False
+- Escena para doblar: 0:00-0:06 ladrón y empleados
+- Idea: Así se siente mantener un perfil bajo al robar una tienda en GTA 6.
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/9_1uAOSgUg0.mp4
+
+## 7. si nos agachamos durante un mes en todos los #gta6
+- 3,984,743 vistas, 173,650/h, hace 23 h, en, gta2025 — https://youtube.com/shorts/p04v5bIG0-U
+- GTA 6: False · fuerza 3/5 · curiosidad · momento fuerte 0:02-0:18 · grabado de pantalla
+- Qué pasa: Se comprueba qué pasa al dejar agachados a los personajes en diferentes entregas de GTA.
+- Se oye: Esto pasa si nos quedamos agachados por un mes en todos los GTA. · marca de agua: no
+- Motor: sorpresa · situación: Consecuencias de dejar a personajes agachados. · sin sonido: False · oscuro: False
+- Escena para doblar: -
+- Idea: Descubre lo que ocurre al dejar a tu personaje agachado durante un mes en la saga GTA.
+- Problema: Contiene múltiples juegos anteriores y no se centra exclusivamente en GTA 6.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/p04v5bIG0-U.mp4
+
+## 8. Flower In A Hurricane – GTA 6 | lyrics | aesthetic | WhatsApp Status | English songs | slowed
+- 21,774,448 vistas, 256,877/h, hace 85 h, en, OnActress — https://youtube.com/shorts/vNJUiIC49Mw
+- GTA 6: False · fuerza 2/5 · risa · momento fuerte 0:01-0:06 · grabado de pantalla
+- Qué pasa: Un perro con brazos falsos tatuados camina por la calle y el metro haciendo gestos divertidos.
+- Se oye: "Babe, stop buying stupid stuff you're 42" Feeling Like GTA 6 Vice City · marca de agua: sí, @on.actress abajo
+- Motor: chiste · situación: Perro musculoso estilo GTA 6 · sin sonido: True · oscuro: False
+- Escena para doblar: -
+- Idea: Mi perro ya se cree el protagonista de GTA 6 y salió a ligar en Vice City.
+- Problema: No es GTA 6 real, es clickbait con el meme.
 - Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/vNJUiIC49Mw.mp4
 
-## 6. GTA 6 Christmas Gift Challenge! 🎄🎁 💙 Blue Heart vs ❤️ Red Heart | Lucia & Jason Duval 🔥 #gta6 #short
-- 4,564,051 vistas, 418,384/h, hace 11 h, en, ZynTalk — https://youtube.com/shorts/o_TrZx5JQwg
-- GTA 6: False · fuerza 2/5 · curiosidad · momento fuerte 0:01-0:06 · nítido 1080p
-- Qué pasa: Una lupa revela radiografías y disfraces navideños de unos personajes.
-- Se oye: Only love never hesitates, only trust has a possibility, like · marca de agua: no
-- Motor: sorpresa · situación: Usar una lupa para ver radiografías navideñas · sin sonido: True · oscuro: False
+## 9. GTA 6 Developers Didn't Expect Players to Be This Creative
+- 11,776,957 vistas, 98,736/h, hace 119 h, en, TiHOME — https://youtube.com/shorts/NyiIVTjqJEE
+- GTA 6: False · fuerza 2/5 · asombro · momento fuerte 0:09-0:12 · grabado de pantalla
+- Qué pasa: Un jugador modifica un vehículo militar dentro de un taller en un juego de mundo abierto.
+- Se oye: Respray your new personal vehicle. Register your new personal vehicle. · marca de agua: sí, arriba y en el centro
+- Motor: sorpresa · situación: Modificando un tanque militar en el garaje · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: En GTA 6 descubrirás secretos absurdos usando este truco con lupa, vas a alucinar.
-- Problema: No es de GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/o_TrZx5JQwg.mp4
-
-## 7. Green 💚 Pink 🩷 or Red ♥️?  GTA 6 Jason and Lucia #gta6 #gaming #lucia #jason
-- 5,294,048 vistas, 162,676/h, hace 33 h, es, noxi tiktok baila — https://youtube.com/shorts/vYxyDhm2g24
-- GTA 6: False · fuerza 2/5 · curiosidad · momento fuerte 0:01-0:05 · grabado de pantalla
-- Qué pasa: Un dibujante transforma paso a paso una escena de luto familiar en una versión de esqueletos.
-- Se oye: Only love never hesitates, only trust... · marca de agua: sí, parte superior
-- Motor: sorpresa · situación: dibujo paso a paso con transformación macabra · sin sonido: True · oscuro: False
-- Escena para doblar: -
-- Idea: Este truco de dibujo revela cómo cambiar el final de una historia triste por esqueletos en segundos.
+- Idea: Pintar tanques de guerra en GTA 6 va a ser la mayor locura multijugador de la historia.
 - Problema: no es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/vYxyDhm2g24.mp4
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/NyiIVTjqJEE.mp4
 
-## 8. 好厉害的狗狗！#GTA #GTA6 #shorts
-- 8,982,001 vistas, 72,572/h, hace 124 h, zh, GTA6 — https://youtube.com/shorts/RtmDvYPutHY
-- GTA 6: False · fuerza 2/5 · risa · momento fuerte 0:36-0:38 · nítido 1080p
-- Qué pasa: Un hombre finge patadas de artes marciales en un pasillo y termina asustado por un perro grande.
-- Se oye: Música y efectos de pelea. · marca de agua: no
-- Motor: chiste · situación: Pelea falsa en pasillo · sin sonido: False · oscuro: False
-- Escena para doblar: -
-- Idea: Cuando el NPC de GTA 6 te sale respondón y terminas corriendo del perro.
+## 10. 好厉害的狗狗！#GTA #GTA6 #shorts
+- 9,058,514 vistas, 63,009/h, hace 144 h, zh, GTA6 — https://youtube.com/shorts/RtmDvYPutHY
+- GTA 6: False · fuerza 2/5 · risa · momento fuerte 0:02-0:09 · nítido 1080p
+- Qué pasa: Un hombre finge pelear y echar a patadas a varias personas de un vagón, hasta que se enfrenta a un perro.
+- Se oye: Sonidos de golpes, risas y efectos de audio de pelea. · marca de agua: sí, abajo y arriba con subtítulos
+- Motor: chiste · situación: Pelea de broma en el metro contra un perro. · sin sonido: True · oscuro: False
+- Escena para doblar: 0:01-0:05 hombre y chica pateándose
+- Idea: Cuando en GTA 6 intentas limpiar el metro a patadas pero te sale el jefe final en forma de perro.
 - Problema: no es GTA 6
 - Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/RtmDvYPutHY.mp4
 
-## 9. Big Play Ground 🥰😅 #gullibulli #cartoon #short #gta V #gta VI #new #reel
-- 1,906,306 vistas, 101,614/h, hace 19 h, en, AWDHESH KI MASTI — https://youtube.com/shorts/sWpinZWPiLI
-- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:01-0:05 · nítido 1080p
-- Qué pasa: Unos personajes animados en fila india juegan a atraparse en la playa.
-- Se oye: Mama mujhe pakad lena (en hindi) · marca de agua: no
-- Motor: chiste · situación: Animación infantil en la playa · sin sonido: True · oscuro: False
+## 11. WAIT FOR IT!🤣#gta6 #funny #dance #behindthescenes
+- 224,352 vistas, 62,912/h, hace 4 h, en, TripleY222 & Tarran D — https://youtube.com/shorts/stpOACqfZf0
+- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:01-0:04 · nítido 1080p
+- Qué pasa: Dos personas bailan con temática navideña imitando coreografías.
+- Se oye: Música navideña movida y efectos de sonido de baile · marca de agua: no
+- Motor: chiste · situación: Baile navideño en casa · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: No es contenido de GTA 6.
-- Problema: no es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/sWpinZWPiLI.mp4
-
-## 10. Grand Theft Auto VI Paper Art! 🥳😍🎨 | Amazing GTA 6 DIY Creation! #gta6 #PaperArt #diy #ShortsFeed
-- 9,798,394 vistas, 78,226/h, hace 125 h, id, TN pixel art — https://youtube.com/shorts/k2zYQdp668w
-- GTA 6: False · fuerza 1/5 · ternura · momento fuerte 0:01-0:04 · nítido 1080p
-- Qué pasa: Unas manos abren un papel doblado revelando una ilustración romántica de una pareja.
-- Se oye: Una canción pop romántica de fondo. · marca de agua: no
-- Motor: emoción · situación: manualidad romántica de papel · sin sonido: True · oscuro: False
-- Escena para doblar: -
-- Idea: No tiene nada que ver con GTA 6, pasamos totalmente.
+- Idea: Esto es lo que pasa cuando esperas GTA 6 bailando en el salón.
 - Problema: No es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/k2zYQdp668w.mp4
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/stpOACqfZf0.mp4
 
-## 11. It was boring until this shot #gta  #gta6  #shorts
-- 9,784,363 vistas, 90,381/h, hace 108 h, zh, GTA6-猎魔都市 — https://youtube.com/shorts/IT6-c8I0Lig
+## 12. Flower In A Hurricane – GTA 6 | lyrics | aesthetic | WhatsApp Status | English songs | slowed
+- 638,106 vistas, 60,661/h, hace 11 h, en, Kaishorts — https://youtube.com/shorts/i5dd-NsDACU
 - GTA 6: ? · fuerza ?/5 · ? · momento fuerte ? · ?
 - Qué pasa: (Gemini no lo analizó)
 - Se oye: ? · marca de agua: ?
@@ -144,16 +158,5 @@ LUCIA: Calla y busca bien, antes de que llegue mi jefa.
 - Escena para doblar: -
 - Idea: ?
 - Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/IT6-c8I0Lig.mp4
-
-## 12. GTA 6 Developers Didn't Expect Players to Be This Creative
-- 11,479,175 vistas, 115,627/h, hace 99 h, en, TiHOME — https://youtube.com/shorts/NyiIVTjqJEE
-- GTA 6: False · fuerza 3/5 · asombro · momento fuerte 0:06-0:11 · grabado de pantalla
-- Qué pasa: Un tanque militar entra a un taller de autos y lo pintan de rojo.
-- Se oye: Moses: Ah, so this whatchu settled on. Respray your new personal vehicle. · marca de agua: sí, arriba y en medio
-- Motor: sorpresa · situación: Pintan un tanque militar en el taller · sin sonido: True · oscuro: True
-- Escena para doblar: -
-- Idea: Metimos un tanque militar al taller de pintura para tunearlo y nadie se lo esperaba.
-- Problema: No es GTA 6 real (es GTA Online u otro juego).
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/NyiIVTjqJEE.mp4
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/i5dd-NsDACU.mp4
 
