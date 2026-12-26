@@ -1,6 +1,6 @@
 import cv2,numpy as np,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-W,H,FPS,D=1080,1920,30,18.7; FU="/home/claude/zona-gta/motor/fonts/"; S="t.mp4"; SW,SH=2560,1440
+W,H,FPS,D=1080,1920,30,19.9; FU="/home/claude/zona-gta/motor/fonts/"; S="t.mp4"; SW,SH=2560,1440
 ROS,AZU=(255,178,222),(158,214,255)
 def carga(a,d,x0,x1,g):
     x0=max(0,int(x0))//2*2; x1=min(SW,int(x1))//2*2
@@ -19,11 +19,11 @@ class T:  # toma con camara por claves (u,cx,cy,ancho)
         z=cv2.cvtColor(x,cv2.COLOR_BGR2HSV); z[...,1]=cv2.multiply(z[...,1],1.25); return cv2.cvtColor(z,cv2.COLOR_HSV2BGR)
 P=[(0,T(247.25,1.72,[(0,1140,690,760),(1,1215,690,650)],.58)),
    (1.72,T(225.35,1.28,[(0,905,600,680),(1,890,570,560)],.85)),
-   (3.0,T(296.2,1.5,[(0,1045,700,760),(1,1070,690,620)],.58)),
+   (3.0,T(296.5,1.5,[(0,1045,700,760),(1,1070,690,620)],.58)),
    (4.45,None),
    (13.42,T(342.8,1.18,[(0,1080,730,640),(1,1070,700,540)],.72)),
    (14.6,T(351.35,1.35,[(0,1100,720,470),(.12,1100,720,470),(.32,1470,760,470),(.72,1475,760,450),(1,1290,800,790)],.58)),
-   (15.95,T(357.2,2.75,[(0,1160,760,780),(.4,1200,760,790),(1,1330,790,800)],.64))]
+   (15.95,T(355.95,3.98,[(0,1230,760,780),(.3,1230,760,780),(.5,1150,760,780),(.68,1200,760,790),(1,1330,790,800)],.64))]
 CAT=T(243.4,9.2,[(0,1450,690,600),(.45,1435,650,520),(1,1430,640,470)],.55); JAS=T(298.0,9.2,[(0,1080,690,640),(1,1040,680,560)],.58); NO=T(225.6,.8,[(0,880,560,520),(1,870,540,440)],.82)
 def capa(fn,w,h):
     im=Image.new("RGBA",(w,h),(0,0,0,0)); fn(ImageDraw.Draw(im)); return im
@@ -39,13 +39,14 @@ def pega(x,p,cx,cy,op=1.,e=1.):
     r=x[y0:y1,x0:x1]; aa=a[y0-Y:y1-Y,x0-X:x1-X]; bb=b[y0-Y:y1-Y,x0-X:x1-X]; x[y0:y1,x0:x1]=np.clip(r*(1-op*(1-bb))+aa*op,0,255).astype(np.uint8)
 def tarjeta(ini,tit,sub,col,w=640):   # tarjeta de telefono: contacto o buzon
     h=150; im=Image.new("RGBA",(w+60,h+60),(0,0,0,0)); s=capa(lambda d:d.rounded_rectangle((30,36,30+w,36+h),40,fill=(0,0,0,150)),w+60,h+60).filter(ImageFilter.GaussianBlur(12)); d=ImageDraw.Draw(im)
-    d.rounded_rectangle((30,30,30+w,30+h),40,fill=(250,250,252,245)); d.ellipse((56,53,160,157),fill=col+(255,)); d.text((108,105),ini,font=F("Poppins-Bold",56),fill=(255,255,255,255),anchor="mm"); d.text((186,82),tit,font=F("Poppins-Bold",42),fill=(22,22,28,255),anchor="lm"); d.text((186,130),sub,font=F("Poppins-Bold",31),fill=(105,105,115,255),anchor="lm"); return pre(Image.alpha_composite(s,im))
+    d.rounded_rectangle((30,30,30+w,30+h),40,fill=(250,250,252,245)); d.ellipse((56,53,160,157),fill=col+(255,)); d.text((108,105),ini,font=F("Poppins-Bold",56),fill=(255,255,255,255),anchor="mm"); d.text((186,82),tit,font=F("Poppins-Bold",42),fill=(22,22,28,255),anchor="lm"); d.text((186,130),sub,font=F("Poppins-Bold",31),fill=(105,105,115,255),anchor="lm"); im.paste(CARA,(56,53),MASC); d.ellipse((54,51,162,159),outline=(230,92,160,255),width=6); return pre(Image.alpha_composite(s,im))
+r=subprocess.run(["ffmpeg","-v","error","-ss","243.5","-i",S,"-frames:v","1","-vf","crop=196:196:1440:518,scale=104:104:flags=lanczos,eq=gamma=1.75:contrast=1.35:brightness=0.08:saturation=1.7","-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True).stdout; CARA=Image.frombytes("RGB",(104,104),r); MASC=Image.new("L",(416,416),0); ImageDraw.Draw(MASC).ellipse((0,0,415,415),fill=255); MASC=MASC.resize((104,104),Image.LANCZOS)
 TC=tarjeta("C","Catalina","Nuevo contacto guardado",(230,92,160)); TL=tarjeta("C","Catalina","Llamando…",(230,92,160)); TB=tarjeta("C","BUZÓN DE VOZ","Catalina no contestó",(230,92,160),700)
 def pill(s,col):
     ft=F("Poppins-Bold",38); w=int(ft.getlength(s))+56; return pre(capa(lambda d:(d.rounded_rectangle((0,0,w-1,65),32,fill=(18,18,24,205)),d.text((w/2,34),s,font=ft,fill=col+(255,),anchor="mm")),w,66))
 PC,PJ=pill("Catalina",ROS),pill("Jason",AZU)
 B=(255,255,255)
-SUBS=[(0,1.0,"A Jason por fin",B),(1.0,1.72,"una chica",B),(1.72,2.97,"le dio su número.",B),(3.0,4.05,"Y en cuanto le marca…",B),(4.48,5.5,"—¿Quién habla?",ROS),(5.53,6.88,"—Soy Jason…",AZU),(6.88,7.79,"el del gimnasio.",AZU),(7.85,8.75,"—¿Cuál de todos?",ROS),(8.96,10.35,"—¿Eres el dominicano guapo?",ROS),(10.5,11.05,"—No.",AZU),(11.1,13.02,"—Ay, ya volvió mi cita del baño.",ROS),(13.02,13.4,"¡Bye!",ROS),(13.6,14.57,"Le vuelve a marcar…",B),(14.6,15.9,"con Lucia al lado.",B),(16.17,17.6,"—Si me vas a mandar un regalo,",ROS),(17.62,18.8,"mi número de cuenta es…",ROS)]
+SUBS=[(0,1.0,"A Jason por fin",B),(1.0,1.72,"una chica",B),(1.72,2.97,"le dio su número.",B),(3.0,4.05,"Y en cuanto le marca…",B),(4.48,5.5,"—¿Quién habla?",ROS),(5.53,6.88,"—Soy Jason…",AZU),(6.88,7.79,"el del gimnasio.",AZU),(7.85,8.75,"—¿Cuál de todos?",ROS),(8.96,10.35,"—¿Eres el dominicano guapo?",ROS),(10.5,11.05,"—No.",AZU),(11.1,13.02,"—Ay, ya volvió mi cita del baño.",ROS),(13.02,13.4,"¡Bye!",ROS),(13.6,14.57,"Le vuelve a marcar…",B),(14.6,15.9,"con Lucia al lado.",B),(16.13,17.42,"—Hola, habla Catalina.",ROS),(17.44,18.83,"Si me vas a mandar un regalo,",ROS),(18.85,20,"mi número de cuenta es…",ROS)]
 ST=[texto(s[2],66,s[3]) for s in SUBS]
 def quien(t): return "C" if 4.45<=t<5.5 or 7.8<=t<10.42 or t>=11.08 else "J"
 # corte de la pantalla: el que habla crece

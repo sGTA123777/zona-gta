@@ -1,7 +1,7 @@
 # 95a: la llamada a Catalina. Voces short-95v (0/1 narrador, 3/5 Catalina, 7 Jason), música propia y tonos de teléfono hechos aquí
 import mido,random,subprocess,numpy as np,soundfile as sf,glob
 from scipy.signal import butter,sosfilt
-sr=48000; D=18.7; N=int(D*sr); SFX="/home/claude/zona-gta/motor/sfx/"
+sr=48000; D=19.9; N=int(D*sr); SFX="/home/claude/zona-gta/motor/sfx/"
 def lee(f,a=0,l=None,fx="anull"):
     r=subprocess.run(["ffmpeg","-v","error","-ss",str(a)]+(["-t",str(l)] if l else [])+["-i",f,"-af",fx,"-f","f32le","-ac","2","-ar",str(sr),"-"],capture_output=True).stdout; return np.frombuffer(r,np.float32).reshape(-1,2).copy()
 def pon(B,y,t,v=1.,f=.008,g=.03):
@@ -13,7 +13,7 @@ L=[("0",0,3.14,0,1.07,0),("0",3.70,4.82,3.0,1.06,0),
    ("3",.94,2.05,4.5,1.06,1),("7",0,.9,5.55,1.05,0),("7",1.04,1.65,6.33,1.05,0),("7",2.06,2.97,6.92,1.03,0),
    ("3",2.84,3.64,7.87,1.03,1),("3",5.86,7.16,9.0,1.04,1),("7",9.2,9.7,10.55,1.0,0),
    ("3",7.66,7.99,11.12,1.0,1),("3",8.48,10.14,11.45,1.06,1),("3",10.49,10.77,13.05,1.0,1),
-   ("1",7.82,8.8,13.6,1.05,0),("1",9.34,10.68,14.62,1.05,0),("5",1.52,3.14,16.14,1.08,2),("5",3.22,4.36,17.6,1.06,2)]
+   ("1",7.82,8.8,13.6,1.05,0),("1",9.34,10.68,14.62,1.05,0),("5",0,1.5,16.12,1.12,2),("5",1.52,3.14,17.43,1.12,2),("5",3.22,4.36,18.85,1.1,2)]
 V=np.zeros((N+sr,2)); X=np.zeros_like(V); M=np.zeros_like(V)
 for f,a,b,t,vel,tel in L:
     y=lee(f"voz/{f}.wav",a,b-a,f"atempo={vel}"+(TEL if tel==1 else BUZ if tel else C)); y*=(.15 if tel else .16)/np.sqrt((y[np.abs(y[:,0])>.012]**2).mean()); pon(V,y,t)
@@ -43,6 +43,6 @@ u=0
 for t,o,c,m,v in sorted(EV): x=int(round(t/B*TB)); tr.append(mido.Message("note_on" if o else "note_off",channel=c,note=m,velocity=v,time=max(0,x-u))); u=max(u,x)
 mid.save("m.mid"); SFn=[f for f in glob.glob("/usr/share/sounds/sf2/*.sf2")+glob.glob("/usr/share/soundfonts/*")][0]
 subprocess.run(["fluidsynth","-ni","-q","-g","0.6","-r",str(sr),"-F","musica.wav",SFn,"m.mid"],check=True)
-m=lee("musica.wav")[:N]; z=np.arange(len(m))/sr; m*=np.interp(z,[0,10.4,10.45,11.05,11.12,14.55,14.62,18.7],[1,1,0,0,1,1,0,0])[:,None]; M[:len(m)]=m; M*=.052/np.sqrt((M[:int(10*sr)]**2).mean())
+m=lee("musica.wav")[:N]; z=np.arange(len(m))/sr; m*=np.interp(z,[0,10.4,10.45,11.05,11.12,14.55,14.62,19.9],[1,1,0,0,1,1,0,0])[:,None]; M[:len(m)]=m; M*=.052/np.sqrt((M[:int(10*sr)]**2).mean())
 e=np.convolve(np.abs(V[::48,0]),np.ones(150)/150,"same"); e=np.interp(np.arange(len(V)),np.arange(len(e))*48,e); M*=(1-.45*np.clip(e/.05,0,1))[:,None]
 Z=(V+X+M)[:N]; Z*=.89/max(.89,np.abs(Z).max()); Z[-int(.02*sr):]*=np.linspace(1,0,int(.02*sr))[:,None]; sf.write("mezcla.wav",Z,sr); print("ok")
