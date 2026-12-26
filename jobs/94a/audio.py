@@ -33,9 +33,9 @@ EQ="highpass=f=120,acompressor=threshold=-24dB:ratio=3:attack=5:release=100:make
 def voz(a,l,t,r):
     y=lee("m.mp4" if r[0]=="m" else "y.mp4",a,l,EQ); y*=r[1]/np.sqrt((y**2).mean()); pon(G,y,t,1,.02,.05)
 voz(11.55,.88,7.55,("m",.155)); voz(30.32,1.28,16.37,("y",.14))
-k=lee("m.mp4",90.12,.75); pon(G,k/np.abs(k).max(),10.57,.55,.01,.3)
+k=lee("m.mp4",90.12,.75); pon(G,k/np.abs(k).max(),10.50,.55,.01,.3)
 s=lambda x,t,v,l=None: pon(X,lee(SFX+x+".mp3",0,l),t,v,.003,.15)
-s("pop",1.98,.35); s("whoosh",4.42,.22); s("camera",8.88,.6); s("impact",10.72,.4,1.0); s("pop",10.97,.35); s("whoosh",11.85,.22); s("pop",15.44,.35); s("scratch",16.1,.35,.5)
+s("pop",1.98,.35); s("whoosh",4.42,.22); s("camera",8.88,.6); s("impact",10.65,.4,1.0); s("pop",10.97,.35); s("whoosh",11.85,.22); s("pop",15.44,.35); s("scratch",16.1,.35,.5)
 m=lee("musica.wav")[:N]; q=np.arange(len(m))/sr; m*=np.interp(q,[0,16.1,16.16,17.65],[1,1,0,0])[:,None]; M[:len(m)]=m; M*=.055/np.sqrt((M[:int(15*sr)]**2).mean())
 e=np.convolve(np.abs(V[::48,0])+np.abs(G[::48,0]),np.ones(150)/150,"same"); e=np.interp(np.arange(len(V)),np.arange(len(e))*48,e); M*=(1-.45*np.clip(e/.05,0,1))[:,None]
 Z=(V+G+X+M)[:N]; Z*=.89/max(.89,np.abs(Z).max()); Z[-int(.02*sr):]*=np.linspace(1,0,int(.02*sr))[:,None]

@@ -11,7 +11,7 @@ P=[(0,"b",22.05,[(0,1395,740,460),(1,1410,800,385)],.62),
    (8.32,"m",19.3,[(0,985,560,430),(1,1020,600,330)],.72),
    (8.92,"m",26.95,[(0,670,500,470),(1,660,490,450)],.85),
    (9.55,"m",82.95,[(0,840,460,515),(1,870,455,505)],.85),
-   (10.55,"m",90.1,[(0,875,470,525),(1,900,480,500)],.85),
+   (10.55,"m",90.17,[(0,875,470,525),(1,900,480,500)],.85),
    (11.35,"m",160.25,[(0,930,450,500),(1,930,400,400)],.8),
    (11.95,"y",2.6,[(0,690,440,490),(1,700,430,460)],.78),
    (13.45,"y",9.0,[(0,900,420,430),(1,900,420,400)],.78),
@@ -51,7 +51,7 @@ def cuadro(t):
     i=max(j for j,p in enumerate(P) if p[0]<=t+1e-6); 
     if i not in Q: Q.clear(); Q[i]=carga(i)
     fr,x0,lut=Q[i]; t0,f,_,K,g=P[i]; t1=P[i+1][0] if i+1<len(P) else D; u=(t-t0)/(t1-t0); cx,cy,an=cl(K,u); cx+=np.sin(t*2.1)*an*.004; cy+=np.sin(t*1.7+2)*an*.004
-    if i==9 and 0<=t-10.73<.25: k=(1-(t-10.73)/.25)*an*.02; cx+=np.sin(t*90)*k; cy+=np.cos(t*77)*k
+    if i==9 and 0<=t-10.66<.25: k=(1-(t-10.66)/.25)*an*.02; cx+=np.sin(t*90)*k; cy+=np.cos(t*77)*k
     im=fr[min(len(fr)-1,int(round((t-t0)*30)))]; h=SR[f][1]
     if f!="b" and 60<960-x0<im.shape[1]-60:
         im=im.copy(); X=960-x0; r=im[500:580,X-40:X+40]; M=np.zeros((80,80),np.uint8); cv2.circle(M,(40,40),7 if f=="m" else 20,255,-1); r[:]=cv2.inpaint(r,M,4,cv2.INPAINT_TELEA)
@@ -61,7 +61,7 @@ def cuadro(t):
     if 8.92<=t<9.55:   # la selfie: marco de foto
         q=cv2.resize(x[300:1500],(900,1000)); x=cv2.convertScaleAbs(cv2.GaussianBlur(x,(0,0),18),alpha=.45); cv2.rectangle(x,(66,476),(1014,1540),(245,245,245),-1); x[500:1500,90:990]=q
         fl=max(0,1-(t-8.92)/.2); x=cv2.addWeighted(x,1-fl,np.full_like(x,255),fl,0) if fl else x
-    x=cv2.multiply(x,GR,scale=1/255); pega(x,TIT,W/2,215)
+    x=cv2.multiply(x,GR,scale=1/255); x=cv2.multiply(x,GR,scale=1/255) if 4.6<=t<6.1 else x; pega(x,TIT,W/2,215)
     for k,c,ta,_ in LIS:
         y=345+(k-1)*92; on=any(a<=t<b and k==r for a,b,r in ACT); pega(x,NUM[k],92,y,1 if on or t>=ta else .8,1.18 if on else 1)
         if t>=ta: v=min(1,(t-ta)/.12); w=ETI[k][0].shape[1]; pega(x,ETI[k],100+w/2+22,y+2,v,.8+.2*v)
