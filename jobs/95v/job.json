@@ -1,0 +1,72 @@
+{
+ "id": "95v",
+ "slug": "catalina_voces",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "v0",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "A Jason por fin… ¡una chica le dio su número! … Y en cuanto le marca… … Le vuelve a marcar… con Lucia al lado.",
+   "tono": "COMEDY. A 24-year-old Mexican gamer YouTuber with a slightly raspy, mid-low voice gossiping to a friend about how his buddy embarrassed himself. Brisk, energetic, barely holding back a laugh. Mock-proud on the first line, sly teasing suspense on 'en cuanto le marca', shocked disbelief on 'con Lucia al lado'. Clear pause between sentences. Mexican Spanish accent."
+  },
+  {
+   "q": "v1",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "A Jason por fin… ¡una chica le dio su número! … Y en cuanto le marca… … Le vuelve a marcar… con Lucia al lado.",
+   "tono": "COMEDY. A 24-year-old Mexican gamer YouTuber with a slightly raspy, mid-low voice gossiping to a friend about how his buddy embarrassed himself. Brisk, energetic, barely holding back a laugh. Mock-proud on the first line, sly teasing suspense on 'en cuanto le marca', shocked disbelief on 'con Lucia al lado'. Clear pause between sentences. Mexican Spanish accent."
+  },
+  {
+   "q": "v2",
+   "voz": "Leda",
+   "t": 0,
+   "max": 30,
+   "texto": "¿Bueno? … ¿Quién habla? … … ¿Cuál de todos? … … Ajá… ¿eres el dominicano guapo? … … Ay, ya volvió mi cita del baño. ¡Bye!",
+   "tono": "COMEDY DUB of a video game character on a phone call. A shallow, flirty, rich-girl influencer from Mexico City, 25 years old, sing-song 'fresa' accent with vocal fry. Distracted and bored, clearly has many guys. Bored on '¿Quién habla?', genuinely confused on '¿Cuál de todos?', suddenly excited and flirty on '¿eres el dominicano guapo?', then hurried and carefree goodbye. Fast natural phone pace. Long pause between lines."
+  },
+  {
+   "q": "v3",
+   "voz": "Aoede",
+   "t": 0,
+   "max": 30,
+   "texto": "¿Bueno? … ¿Quién habla? … … ¿Cuál de todos? … … Ajá… ¿eres el dominicano guapo? … … Ay, ya volvió mi cita del baño. ¡Bye!",
+   "tono": "COMEDY DUB of a video game character on a phone call. A shallow, flirty, rich-girl influencer from Mexico City, 25 years old, sing-song 'fresa' accent with vocal fry. Distracted and bored, clearly has many guys. Bored on '¿Quién habla?', genuinely confused on '¿Cuál de todos?', suddenly excited and flirty on '¿eres el dominicano guapo?', then hurried and carefree goodbye. Fast natural phone pace. Long pause between lines."
+  },
+  {
+   "q": "v4",
+   "voz": "Leda",
+   "t": 0,
+   "max": 30,
+   "texto": "Hola, habla Catalina. Si me vas a mandar un regalo, mi número de cuenta es cero, uno, nueve…",
+   "tono": "COMEDY DUB: a voicemail greeting recorded by a shallow, flirty Mexico City rich-girl influencer, 25, 'fresa' accent with vocal fry. Sweet, cheerful and shameless, as if asking for money were totally normal. Brisk pace."
+  },
+  {
+   "q": "v5",
+   "voz": "Aoede",
+   "t": 0,
+   "max": 30,
+   "texto": "Hola, habla Catalina. Si me vas a mandar un regalo, mi número de cuenta es cero, uno, nueve…",
+   "tono": "COMEDY DUB: a voicemail greeting recorded by a shallow, flirty Mexico City rich-girl influencer, 25, 'fresa' accent with vocal fry. Sweet, cheerful and shameless, as if asking for money were totally normal. Brisk pace."
+  },
+  {
+   "q": "v6",
+   "voz": "Algenib",
+   "t": 0,
+   "max": 30,
+   "texto": "Soy Jason… el del gimnasio. … … El que te ayudó con las sentadillas. … … No.",
+   "tono": "COMEDY DUB of a video game character on a phone call. A tough, deep-voiced man in his thirties, gravelly, trying to sound cool and seductive, but his confidence sinks line by line. Smooth on 'el del gimnasio', a bit insecure on 'las sentadillas', completely defeated and dry on the last 'No.' Mexican Spanish accent. Long pause between lines."
+  },
+  {
+   "q": "v7",
+   "voz": "Charon",
+   "t": 0,
+   "max": 30,
+   "texto": "Soy Jason… el del gimnasio. … … El que te ayudó con las sentadillas. … … No.",
+   "tono": "COMEDY DUB of a video game character on a phone call. A tough, deep-voiced man in his thirties, gravelly, trying to sound cool and seductive, but his confidence sinks line by line. Smooth on 'el del gimnasio', a bit insecure on 'las sentadillas', completely defeated and dry on the last 'No.' Mexican Spanish accent. Long pause between lines."
+  }
+ ]
+}
