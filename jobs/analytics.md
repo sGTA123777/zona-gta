@@ -1,18 +1,19 @@
-# Retención por Short — ZONA GTA — 2026-12-25 (YouTube Analytics, últimos 90 días)
+# Retención por Short — ZONA GTA — 2026-12-26 (YouTube Analytics, últimos 90 días)
 
 **% se quedó** = vistas con interacción ÷ vistas (≈ visto vs. deslizado). <60 % = el GANCHO falló.
 **% visto** = cuánto del Short ve en promedio quien se queda. >90 % (con loop puede pasar de 100 %) = buena RETENCIÓN.
 
 publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | compartidos | título
+12-25 18:18 | 0 | — | 0 % | 0/18 | 0 | 0 | 0 | Los 3 asaltos más tontos de GTA 6 🍌
 12-24 17:00 | 0 | — | 0 % | 0/19 | 0 | 0 | 0 | Jingle Bells, pero a golpes en GTA 6 🎄
 12-23 17:00 | 2,834 | 48 % | 86 % | 21/25 | 1 | 37 | 0 | Liberó a su hermana… 🐋
 12-22 19:00 | 2,409 | 45 % | 80 % | 17/22 | 1 | 26 | 0 | CJ te vio crecer 💔
 12-22 16:40 | 57,023 | 46 % | 109 % | 22/21 | 100 | 514 | 8 | Chop no sabe que salió GTA 6 💔
-12-21 14:00 | 29,401 | 49 % | 112 % | 17/16 | 5 | 269 | 2 | Lucia cachetea por unos lentes 👓
-12-21 09:00 | 3,338 | 46 % | 94 % | 16/17 | 0 | 17 | 0 | GTA 6 tiene un KRAKEN en el mar 🐙
-12-19 14:55 | 34,126 | 45 % | 132 % | 22/17 | 15 | 130 | 0 | Jason no puede ni con una tabla 💀 #gta6
-12-18 14:00 | 4,009 | 53 % | 108 % | 17/16 | 1 | 5 | 0 | Este señor ES Cal de GTA 6 😳
-12-17 18:40 | 1,704 | 45 % | 88 % | 17/20 | 0 | 16 | 0 | Este NPC de GTA 6 sabe que vive en un videojuego 👀 #gta6
+12-21 14:00 | 29,346 | 49 % | 112 % | 17/16 | 5 | 269 | 2 | Lucia cachetea por unos lentes 👓
+12-21 09:00 | 3,333 | 46 % | 94 % | 16/17 | 0 | 17 | 0 | GTA 6 tiene un KRAKEN en el mar 🐙
+12-19 14:55 | 34,123 | 45 % | 132 % | 22/17 | 15 | 130 | 0 | Jason no puede ni con una tabla 💀 #gta6
+12-18 14:00 | 4,007 | 53 % | 108 % | 17/16 | 1 | 5 | 0 | Este señor ES Cal de GTA 6 😳
+12-17 18:40 | 1,703 | 45 % | 88 % | 17/20 | 0 | 16 | 0 | Este NPC de GTA 6 sabe que vive en un videojuego 👀 #gta6
 12-17 14:00 | 2,156 | 36 % | 114 % | 18/16 | 1 | 13 | 0 | Rockstar no suelta este chiste 🛵
 12-16 19:51 | 8,519 | 52 % | 122 % | 20/17 | 6 | 115 | 0 | Jason no paró de comer… y le salió panza 🍔
 12-16 17:29 | 1,472 | 40 % | 95 % | 14/15 | 1 | 9 | 0 | Pasando por Lucia en flamingo 🦩
@@ -20,7 +21,7 @@ publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | c
 12-12 17:31 | 8,979 | 54 % | 103 % | 15/15 | 8 | 132 | 0 | La policía de GTA 6 te describe sin piedad 😂 #gta6
 12-12 14:08 | 35,123 | 43 % | 108 % | 19/18 | 31 | 358 | 1 | Jason se cansa más rápido que tu tío 😮‍💨 #gta6
 12-11 17:33 | 4,801 | 40 % | 146 % | 20/14 | 2 | 23 | 0 | Los Game Awards le arruinaron el final de GTA 6 😡 #gta6
-12-11 13:55 | 42,682 | 44 % | 95 % | 17/18 | 21 | 930 | 19 | La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)
+12-11 13:55 | 42,679 | 44 % | 95 % | 17/18 | 21 | 930 | 19 | La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)
 12-10 15:12 | 84,201 | 47 % | 128 % | 19/15 | 275 | 934 | 2 | Trevor se quedó solo por culpa de GTA 6 💔 #gta6
 12-09 16:05 | 6,313 | 47 % | 94 % | 25/27 | 1 | 31 | 1 | Saltar desde lo más alto en cada GTA 😳 #gta6
 12-08 14:00 | 3,417 | 51 % | 85 % | 14/17 | 4 | 27 | 0 | Rockstar quitó el glitch de dinero de GTA 6… y no avisó 💸 #gta6
@@ -57,6 +58,7 @@ publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | c
 11-19 12:00 | 1,194 | 39 % | 64 % | 23/37 | 2 | 16 | 0 | El MAPA de GTA 6: las 6 regiones en 1 minuto 🗺️ #GTA6
 11-19 10:00 | 1,516 | 48 % | 81 % | 24/31 | 1 | 27 | 1 | ¿GTA 6 a 60 FPS? Rockstar ya respondió 🎮 #GTA6
 11-18 21:00 | 553 | 31 % | 68 % | 24/36 | 1 | 3 | 0 | GTA 6: precio en México 💵 Estándar vs Ultimate #GTA6
+11-18 18:30 | 1,515 | 39 % | 71 % | 22/32 | 0 | 16 | 0 | Xbox One SÍ puede jugar GTA 6… PS4 NO 😳 #GTA6
 11-18 17:30 | 1,362 | 37 % | 63 % | 20/33 | 1 | 17 | 0 | Si compras GTA 6 en caja… NO trae disco 💿 #GTA6
 11-18 15:30 | 1,461 | 39 % | 78 % | 28/37 | 4 | 29 | 1 | GTA 6 pesa 212 GB… ¿te cabe? 😳 #GTA6
 11-18 14:49 | 438 | 30 % | 80 % | 31/39 | 1 | 4 | 0 | ¿A qué hora sale GTA 6 en México? ⏰ #GTA6
