@@ -1,12 +1,12 @@
 import cv2,numpy as np,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-W,H,FPS,D=1080,1920,30,17.2; Y0=340; VH=H-Y0; FU="/home/claude/zona-gta/motor/fonts/"
+W,H,FPS,D=1080,1920,30,15.4; Y0=340; VH=H-Y0; FU="/home/claude/zona-gta/motor/fonts/"
 A,B,M,K="Iy6I9G2WoBo.mp4","cp24LsISZWc.mp4","OUxxIQjLTt0.mp4","o4680kakDL4.mp4"; Q="HOlRTu5Jy9o.mp4"
 AM=(255,196,64)
 # (entra, archivo, desde, x0, y0, alto recorte, gamma, golpe en, zoom hacia (x,y) 0..1)
-T=[(0,A,308.07,446,0,1440,.72,.63,(.72,.45)),(1.36,B,627.72,730,0,1440,.95,None,(.45,.45)),(3.3,A,186.60,560,0,1440,.70,5.15,(.62,.42)),(5.75,A,18.78,640,0,1440,.70,7.32,(.6,.4)),
-   (7.85,B,504.85,500,0,1440,.92,8.78,(.7,.42)),(9.15,B,508.78,640,0,1440,.92,10.32,(.72,.45)),(10.85,M,15.15,226,322,712,.86,11.55,(.6,.5)),(12.0,Q,623.5,808,84,1356,.85,None,(.45,.35)),(12.95,Q,634.05,816,84,1356,.85,None,(.5,.5)),(15.86,K,383.55,585,50,985,.97,None,(.45,.42))]
-FIN=[t[0] for t in T[1:]]+[D]; ROTA=[5.15,7.32,8.78,10.32,11.55]; CARGA={}
+T=[(0,A,308.07,446,0,1440,.72,.6,(.72,.45)),(1.32,B,627.72,730,0,1440,.95,None,(.45,.45)),(3.1,A,186.66,560,0,1440,.70,4.8,(.62,.42)),(5.3,A,18.90,640,0,1440,.70,6.75,(.6,.4)),
+   (7.2,B,504.83,500,0,1440,.92,8.0,(.7,.42)),(8.35,B,508.75,640,0,1440,.92,9.4,(.72,.45)),(9.8,M,15.15,226,322,712,.86,10.42,(.6,.5)),(10.87,Q,623.6,808,84,1356,.85,None,(.45,.35)),(11.6,Q,634.5,816,84,1356,.85,None,(.5,.5)),(14.0,K,383.62,585,50,960,.97,None,(.45,.42))]
+FIN=[t[0] for t in T[1:]]+[D]; ROTA=[4.8,6.75,8.0,9.4,10.42]; CARGA={}
 def clip(i):
     if i not in CARGA:
         CARGA.clear(); t,f,a,x,y,h,g,_,_=T[i]; w=int(h*W/VH)//2*2
@@ -50,7 +50,7 @@ def texto(s,tam=74,mx=940):
     pa=s.split("*"); ft=F(tam); tam=int(tam*min(1,mx/ft.getlength("".join(pa)))); ft=F(tam); tw=ft.getlength("".join(pa)); w=int(tw)+90; h=int(tam*1.9); so=Image.new("RGBA",(w,h),(0,0,0,0)); ImageDraw.Draw(so).text((w/2,h/2+5),"".join(pa),font=ft,fill=(0,0,0,210),anchor="mm",stroke_width=7,stroke_fill=(0,0,0,210)); im=so.filter(ImageFilter.GaussianBlur(5)); d=ImageDraw.Draw(im); x=(w-tw)/2
     for i,p in enumerate(pa): d.text((x,h/2),p,font=ft,fill=(AM if i%2 else (255,255,255))+(255,),anchor="lm",stroke_width=6,stroke_fill=(0,0,0,255)); x+=ft.getlength(p)
     return pre(im)
-SUBS=[(0,1.36,"Jason no trae pistola…"),(1.4,3.25,"trae un *six de cervezas*"),(3.36,4.17,"Con la primera"),(4.17,5.7,"cayó *la tienda*"),(5.8,6.5,"Con la segunda"),(6.5,7.8,"*la joyería*"),(7.9,8.95,"Con otras dos"),(9.15,10.8,"*el banco* completo"),(10.9,11.95,"Y con la *quinta*"),(12.02,12.95,"¡se robó"),(12.95,14.3,"un *jet militar!*"),(15.02,15.88,"¿Y la última?"),(15.95,17.2,"Esa era *pa' él*")]
+SUBS=[(0,1.3,"Jason no trae pistola…"),(1.34,3.08,"trae un *six de cervezas*"),(3.12,3.88,"Con la primera"),(3.88,5.28,"cayó *la tienda*"),(5.32,5.98,"Con la segunda"),(5.98,7.18,"*la joyería*"),(7.22,8.33,"Con otras dos"),(8.37,9.78,"*el banco* completo"),(9.82,10.85,"Y con la *quinta*"),(10.88,11.6,"¡se robó"),(11.6,12.8,"un *jet militar!*"),(13.08,13.97,"¿Y la última?"),(14.03,15.4,"Esa era *pa' él*")]
 ST=[texto(s[2]) for s in SUBS]; BX=[W/2+(i-2.5)*142 for i in range(6)]; BY=214
 rg=np.random.default_rng(7); TR=[[(rg.uniform(-1,1),rg.uniform(-1.3,.3),rg.uniform(6,17),rg.uniform(0,6.3),i) for i in range(16)] for _ in range(6)]
 FO=np.zeros((Y0,W,3),np.uint8); FO[:]=(np.linspace(0,1,Y0)[:,None,None]*np.array([10,20,34])+np.array([10,12,18])); BASE=np.zeros((H,W,3),np.uint8); BASE[:Y0]=FO
@@ -58,15 +58,15 @@ def cuadro(t):
     i=max(j for j,p in enumerate(T) if p[0]<=t+1e-6); f,lut=clip(i); q=t-T[i][0]; g=T[i][7]; fx,fy=T[i][8]; im=f[min(len(f)-1,int(round(q*30)))]
     z=1+.05*q/(FIN[i]-T[i][0]); dx=dy=0
     if g is not None and t>=g: u=t-g; z+=.16*np.exp(-u*5)+.05; k=26*np.exp(-u*9); dx,dy=k*np.sin(u*90),k*np.cos(u*75)
-    x=cv2.warpAffine(im,np.float32([[z,0,W*fx*(1-z)+dx],[0,z,VH*fy*(1-z)+dy]]),(W,VH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); am,s1=(.25,2.0) if T[i][1]==M else (.35,1.8)
+    x=cv2.warpAffine(im,np.float32([[z,0,W*fx*(1-z)+dx],[0,z,VH*fy*(1-z)+dy]]),(W,VH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); am,s1=(0,1.0) if T[i][1]==M else (.35,1.8)
     x=cv2.addWeighted(x,1+am,cv2.GaussianBlur(x,(0,0),s1),-am,0); x=cv2.LUT(x,lut); h=cv2.cvtColor(x,cv2.COLOR_BGR2HSV); h[...,1]=cv2.multiply(h[...,1],1.18); x=cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
     if g is not None and 0<=t-g<.05: x=cv2.addWeighted(x,.8,np.full_like(x,255),.2,0)
     o=BASE.copy(); o[Y0:]=x; o[Y0-5:Y0]=(64,196,255)
-    if 12.95<=t<13.3: o[Y0:]=np.roll(o[Y0:],(int(9*np.sin(t*95)),int(9*np.cos(t*80))),(0,1))
-    if t<1.36: pega(o,PI,W/2,BY-6,1,1+.1*np.exp(-t*8)*np.cos(t*30))
+    if 11.6<=t<11.95: o[Y0:]=np.roll(o[Y0:],(int(9*np.sin(t*95)),int(9*np.cos(t*80))),(0,1))
+    if t<1.32: pega(o,PI,W/2,BY-6,1,1+.1*np.exp(-t*8)*np.cos(t*30))
     else:
         for b in range(6):
-            t0=1.72+b*.17
+            t0=1.55+b*.15
             if t<t0: continue
             u=t-t0; e=1+.35*np.exp(-u*11)*np.cos(u*28) if u<.6 else 1
             if b<5 and t>=ROTA[b]:
@@ -74,12 +74,12 @@ def cuadro(t):
                 if v<.55:
                     for a,c,r,an,n in TR[b]:
                         px,py=BX[b]+a*520*v,BY+c*430*v+900*v*v; pt=np.array([[np.cos(an+v*9+2.1*k)*r,np.sin(an+v*9+2.1*k)*r] for k in range(3)])+(px,py); cv2.fillPoly(o,[pt.astype(np.int32)],[(40,140,235),(200,235,255),(24,90,180)][n%3],cv2.LINE_AA)
-            elif b==5 and t>=14.95:
-                if t<15.85: pega(o,LL,BX[b],BY,1,1.06+.07*np.sin((t-14.95)*13),6*np.sin((t-14.95)*20))
-                else: pega(o,NI[min(11,int((t-15.85)/1.2*11.9))],BX[b],BY,1,1.06,-10)
+            elif b==5 and t>=12.95:
+                if t<14.0: pega(o,LL,BX[b],BY,1,1.06+.07*np.sin((t-12.95)*13),6*np.sin((t-12.95)*20))
+                else: pega(o,NI[min(11,int((t-14.0)/1.2*11.9))],BX[b],BY,1,1.06,-10)
             else: pega(o,LL,BX[b],BY,1,e)
     for (a,b,_),p in zip(SUBS,ST):
-        if a<=t<b: v=min(1,(t-a)/.08); pega(o,p,W/2,760 if 12.95<=a<15.9 else 1405,1,.88+.12*v if v<1 else 1)
+        if a<=t<b: v=min(1,(t-a)/.08); pega(o,p,W/2,760 if 11.4<=a<14 else 1405,1,.88+.12*v if v<1 else 1)
     return o
 if __name__=="__main__":
     ar=[a for a in sys.argv[1:] if not a.startswith("mg=")]
@@ -88,6 +88,6 @@ if __name__=="__main__":
         while len(G)%8: G.append(G[0]*0)
         cv2.imwrite(ar[1],np.vstack([np.hstack(G[i:i+8]) for i in range(0,len(G),8)]))
     else:
-        p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i","mezcla.wav","-map","0:v","-map","1:a","-c:v","libx264","-preset","veryfast","-crf","17","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",ar[0]],stdin=subprocess.PIPE)
+        p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i","mezcla.wav","-map","0:v","-map","1:a","-c:v","libx264","-preset","veryfast","-crf","17","-pix_fmt","yuv420p","-c:a","aac","-b:a","256k","-shortest","-movflags","+faststart",ar[0]],stdin=subprocess.PIPE)
         for i in range(int(D*FPS)): p.stdin.write(cv2.cvtColor(cuadro(i/FPS),cv2.COLOR_BGR2RGB).tobytes())
         p.stdin.close(); p.wait(); print("ok")
