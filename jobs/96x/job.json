@@ -1,0 +1,22 @@
+{
+ "id": "96x",
+ "slug": "six_voces2",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "cuentista",
+   "t": 0,
+   "max": 30,
+   "texto": "Jason no trae pistola… ¡trae un six de cervezas! Con la primera, cayó la tienda. Con la segunda, la joyería. Con otras dos, ¡el banco completo! Y con la quinta… ¡se robó un jet militar! ¿Y la última? Esa era pa' él.",
+   "voz": "Puck"
+  },
+  {
+   "q": "cuentista",
+   "t": 0,
+   "max": 30,
+   "texto": "Jason no trae pistola… ¡trae un six de cervezas! Con la primera, cayó la tienda. Con la segunda, la joyería. Con otras dos, ¡el banco completo! Y con la quinta… ¡se robó un jet militar! ¿Y la última? Esa era pa' él.",
+   "voz": "Puck"
+  }
+ ]
+}
