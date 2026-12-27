@@ -1,0 +1,22 @@
+{
+ "id": "98w",
+ "slug": "mama_voces",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "t": 0,
+   "max": 30,
+   "q": "chavo",
+   "voz": "Puck",
+   "texto": "Aterricé solito. Calladito. Me peinó con saliva enfrente de todos… ¡y me apagó la consola!"
+  },
+  {
+   "t": 0,
+   "max": 30,
+   "q": "chavo",
+   "voz": "Puck",
+   "texto": "¡Aterricé yo solito! Me peinó con saliva, ¡enfrente de todos!, y me apagó la consola."
+  }
+ ]
+}
