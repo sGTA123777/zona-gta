@@ -1,4 +1,4 @@
-voz98mama
-Voz de la MAMÁ mexicana en un Short de comedia animada: se metió al videojuego en bata a sacar a su hijo. Primero les pregunta a 20 policías si ya comieron (cariñosa), luego cuenta uno, dos, dos y medio (calma que da miedo) y al final ella dice «cinco minutos más» como niña viciada al juego. ¿Cuál suena más a mamá mexicana real, más chistosa y más humana?
-https://github.com/sGTA123777/zona-gta/releases/download/short-98v/linea2.wav
-https://github.com/sGTA123777/zona-gta/releases/download/short-98v/linea3.wav
+corto98a
+Short animado en español (canal de GTA 6) para México. Meta: que la gente NO deslice en el segundo 1, lo vea completo y se lo mande a su mamá o a un amigo. Compáralo con los Shorts de historias animadas de familia y videojuegos que pasan del millón. Di segundo exacto donde aburre, donde no se entiende algo, donde la voz suena robótica o la música/efectos tapan la voz, y qué chiste no cae. La opción 2 es otro Short del mismo canal, solo como referencia.
+https://github.com/sGTA123777/zona-gta/raw/eab87195910f0ed8f255fceb26db28aabf230faf/v1.mp4
+https://github.com/sGTA123777/zona-gta/raw/fd377a278d72c8c670c4ebf94e93a6c815682119/short.mp4
