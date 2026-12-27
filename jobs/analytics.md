@@ -1,16 +1,17 @@
-# Retención por Short — ZONA GTA — 2026-12-26 (YouTube Analytics, últimos 90 días)
+# Retención por Short — ZONA GTA — 2026-12-27 (YouTube Analytics, últimos 90 días)
 
 **% se quedó** = vistas con interacción ÷ vistas (≈ visto vs. deslizado). <60 % = el GANCHO falló.
 **% visto** = cuánto del Short ve en promedio quien se queda. >90 % (con loop puede pasar de 100 %) = buena RETENCIÓN.
 
 publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | compartidos | título
+12-27 08:00 | 0 | — | 0 % | 0/16 | 0 | 0 | 0 | Jason se robó un JET con un six de cervezas 🍺💀
 12-25 18:18 | 0 | — | 0 % | 0/18 | 0 | 0 | 0 | Los 3 asaltos más tontos de GTA 6 🍌
 12-24 17:00 | 1,008 | 48 % | 64 % | 12/19 | 1 | 6 | 0 | Jingle Bells, pero a golpes en GTA 6 🎄
 12-23 17:00 | 6,462 | 50 % | 89 % | 22/25 | 5 | 50 | 0 | Liberó a su hermana… 🐋
-12-22 19:00 | 2,712 | 45 % | 79 % | 17/22 | 1 | 31 | 0 | CJ te vio crecer 💔
-12-22 16:40 | 62,471 | 46 % | 107 % | 22/21 | 104 | 548 | 9 | Chop no sabe que salió GTA 6 💔
-12-21 14:00 | 30,041 | 49 % | 113 % | 18/16 | 5 | 273 | 2 | Lucia cachetea por unos lentes 👓
-12-21 09:00 | 3,505 | 46 % | 94 % | 15/17 | 0 | 19 | 0 | GTA 6 tiene un KRAKEN en el mar 🐙
+12-22 19:00 | 2,702 | 46 % | 80 % | 17/22 | 1 | 31 | 0 | CJ te vio crecer 💔
+12-22 16:40 | 62,429 | 46 % | 107 % | 22/21 | 104 | 548 | 9 | Chop no sabe que salió GTA 6 💔
+12-21 14:00 | 30,013 | 49 % | 113 % | 18/16 | 5 | 273 | 2 | Lucia cachetea por unos lentes 👓
+12-21 09:00 | 3,506 | 46 % | 94 % | 15/17 | 0 | 19 | 0 | GTA 6 tiene un KRAKEN en el mar 🐙
 12-19 14:55 | 34,144 | 45 % | 132 % | 22/17 | 15 | 130 | 0 | Jason no puede ni con una tabla 💀 #gta6
 12-18 14:00 | 4,009 | 53 % | 108 % | 17/16 | 1 | 5 | 0 | Este señor ES Cal de GTA 6 😳
 12-17 18:40 | 1,706 | 45 % | 88 % | 17/20 | 0 | 16 | 0 | Este NPC de GTA 6 sabe que vive en un videojuego 👀 #gta6
@@ -53,7 +54,6 @@ publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | c
 11-20 15:00 | 1,337 | 48 % | 78 % | 15/20 | 0 | 15 | 0 | 2 millones fingieron vivir en Nueva Zelanda por GTA 6 😳 #gta6
 11-20 12:00 | 31,348 | 46 % | 110 % | 20/19 | 56 | 634 | 5 | GTA 6 tiene un huevo de Pascua… LITERAL 🥚😂 #gta6
 11-19 21:30 | 1,176 | 43 % | 69 % | 23/34 | 1 | 14 | 0 | ¿GTA 6 sale en PC? 🖥️ Esto es lo que se sabe #GTA6
-11-19 19:00 | 1,049 | 33 % | 59 % | 19/33 | 1 | 12 | 0 | ¿GTA 6 tiene ONLINE el primer día? ❌ #GTA6
 11-19 16:00 | 1,279 | 42 % | 72 % | 21/30 | 0 | 17 | 0 | ¿GTA 6 viene doblado al español? 🗣️ #GTA6
 11-19 12:00 | 1,194 | 39 % | 64 % | 23/37 | 2 | 16 | 0 | El MAPA de GTA 6: las 6 regiones en 1 minuto 🗺️ #GTA6
 11-19 10:00 | 1,516 | 48 % | 81 % | 24/31 | 1 | 27 | 1 | ¿GTA 6 a 60 FPS? Rockstar ya respondió 🎮 #GTA6
@@ -64,12 +64,12 @@ publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | c
 11-18 14:49 | 438 | 30 % | 80 % | 31/39 | 1 | 4 | 0 | ¿A qué hora sale GTA 6 en México? ⏰ #GTA6
 
 ## De dónde vienen las vistas (todo el canal, 90 días)
-- SHORTS: 599,028 (95 %)
-- YT_SEARCH: 28,914 (5 %)
-- YT_OTHER_PAGE: 2,386 (0 %)
-- YT_CHANNEL: 740 (0 %)
-- SUBSCRIBER: 666 (0 %)
-- EXT_URL: 103 (0 %)
+- SHORTS: 598,744 (95 %)
+- YT_SEARCH: 29,033 (5 %)
+- YT_OTHER_PAGE: 2,374 (0 %)
+- YT_CHANNEL: 727 (0 %)
+- SUBSCRIBER: 665 (0 %)
+- EXT_URL: 102 (0 %)
 - PLAYLIST: 61 (0 %)
 - NO_LINK_OTHER: 56 (0 %)
 - NOTIFICATION: 27 (0 %)
