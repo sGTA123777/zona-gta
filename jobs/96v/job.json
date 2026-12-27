@@ -1,0 +1,56 @@
+{
+ "id": "96v",
+ "slug": "catalina_voces",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "Jason no trae pistola… trae un six de cervezas.",
+   "tono": "español mexicano natural, divertido y con complicidad, como contándole un chisme a un amigo; pausa breve antes de 'trae un six'"
+  },
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "Con la primera… cayó la tienda.",
+   "tono": "español mexicano natural, ritmo rápido y divertido"
+  },
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "Con la segunda, la joyería.",
+   "tono": "español mexicano natural, ritmo rápido, cada vez más sorprendido"
+  },
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "Con otras dos… ¡el banco completo!",
+   "tono": "español mexicano natural, sube la emoción, sorprendido"
+  },
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "Y con la quinta… ¡se metió a la base militar!",
+   "tono": "español mexicano natural, no lo puede creer, casi riéndose"
+  },
+  {
+   "q": "narrador",
+   "voz": "Orus",
+   "t": 0,
+   "max": 30,
+   "texto": "¿Y la última? Esa era pa' él.",
+   "tono": "español mexicano natural, relajado, satisfecho, con una sonrisa; pausa después de la pregunta"
+  }
+ ]
+}
