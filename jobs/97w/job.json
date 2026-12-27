@@ -1,0 +1,22 @@
+{
+ "id": "97w",
+ "slug": "inmortal_voces2",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "leyenda",
+   "t": 0,
+   "max": 30,
+   "texto": "Nunca le apuntes a este señor en GTA seis. Te voltea a ver… y te hace así. Le disparas… y nada. Y si lo pierdes de vista… ya lo tienes encima. ¿El truco? ¡A puro trancazo sí cae! Y te deja dos mil dólares.",
+   "voz": "Orus"
+  },
+  {
+   "q": "leyenda",
+   "t": 0,
+   "max": 30,
+   "texto": "Nunca le apuntes a este señor en GTA seis. Te voltea a ver… y te hace así. Le disparas… y nada. Y si lo pierdes de vista… ya lo tienes encima. ¿El truco? ¡A puro trancazo sí cae! Y te deja dos mil dólares.",
+   "voz": "Charon"
+  }
+ ]
+}
