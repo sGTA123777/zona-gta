@@ -5,7 +5,7 @@ A,B,M,K="Iy6I9G2WoBo.mp4","cp24LsISZWc.mp4","OUxxIQjLTt0.mp4","o4680kakDL4.mp4";
 AM=(255,196,64)
 # (entra, archivo, desde, x0, y0, alto recorte, gamma, golpe en, zoom hacia (x,y) 0..1)
 T=[(0,A,308.07,446,0,1440,.72,.6,(.72,.45)),(1.32,B,627.72,730,0,1440,.95,None,(.45,.45)),(3.1,A,186.66,560,0,1440,.70,4.8,(.62,.42)),(5.3,A,18.90,640,0,1440,.70,6.75,(.6,.4)),
-   (7.2,B,504.83,500,0,1440,.92,8.0,(.7,.42)),(8.35,B,508.75,640,0,1440,.92,9.4,(.72,.45)),(9.8,M,15.15,226,322,712,.86,10.42,(.6,.5)),(10.87,Q,623.6,808,84,1356,.85,None,(.45,.35)),(11.6,Q,634.5,816,84,1356,.85,None,(.5,.5)),(14.0,K,383.62,585,50,960,.97,None,(.45,.42))]
+   (7.2,B,504.94,500,0,1440,.92,8.0,(.7,.42)),(8.35,B,508.75,640,0,1440,.92,9.4,(.72,.45)),(9.8,M,15.15,226,322,712,.86,10.42,(.6,.5)),(10.87,Q,623.6,808,84,1356,.85,None,(.45,.35)),(11.6,Q,634.5,816,84,1356,.85,None,(.5,.5)),(14.0,K,383.62,585,50,960,.97,None,(.45,.42))]
 FIN=[t[0] for t in T[1:]]+[D]; ROTA=[4.8,6.75,8.0,9.4,10.42]; CARGA={}
 def clip(i):
     if i not in CARGA:
@@ -62,7 +62,7 @@ def cuadro(t):
     x=cv2.addWeighted(x,1+am,cv2.GaussianBlur(x,(0,0),s1),-am,0); x=cv2.LUT(x,lut); h=cv2.cvtColor(x,cv2.COLOR_BGR2HSV); h[...,1]=cv2.multiply(h[...,1],1.18); x=cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
     if g is not None and 0<=t-g<.05: x=cv2.addWeighted(x,.8,np.full_like(x,255),.2,0)
     o=BASE.copy(); o[Y0:]=x; o[Y0-5:Y0]=(64,196,255)
-    if 11.6<=t<11.95: o[Y0:]=np.roll(o[Y0:],(int(9*np.sin(t*95)),int(9*np.cos(t*80))),(0,1))
+    if 11.6<=t<11.95: o[Y0:]=cv2.warpAffine(o[Y0:].copy(),np.float32([[1.03,0,-W*.015+9*np.sin(t*95)],[0,1.03,-VH*.015+9*np.cos(t*80)]]),(W,VH),borderMode=cv2.BORDER_REPLICATE)
     if t<1.32: pega(o,PI,W/2,BY-6,1,1+.1*np.exp(-t*8)*np.cos(t*30))
     else:
         for b in range(6):
