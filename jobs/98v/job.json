@@ -1,0 +1,36 @@
+{
+ "id": "98v",
+ "slug": "mama_voces",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "t": 0,
+   "max": 90,
+   "q": "chavo",
+   "voz": "Puck",
+   "texto": "Le dije a mi mamá: «cinco minutos más»… ¡y se metió al GTA seis por mí! Yo iba manejando bien tranquilo, cuando la vi por el retrovisor. En bata. Corriendo. A ciento ochenta. Le pisé con todo… y ella se quitó la chancla. Adiós, coche. Así que hice algo de lo que no estoy orgulloso: le eché a la policía. Cinco estrellas. Veinte patrullas. Un helicóptero. Y mi mamá nomás los vio, y les dijo: … Nadie había comido. Dos minutos después, los policías estaban con ella… ¡y las cinco estrellas las tenía yo! Me robé un jet. A diez mil metros ya nadie me podía alcanzar. Y entonces escuché la cuenta más peligrosa del mundo. … Se congeló la ciudad entera. … Hasta el cocodrilo soltó al turista. … Aterricé solito. Me peinó con saliva enfrente de todos… y me apagó la consola. Perdí el jet, el dinero y el respeto. Pero en la madrugada me levanté por agua… y la tele seguía prendida. ¿Mamá?"
+  },
+  {
+   "t": 0,
+   "max": 90,
+   "q": "chavo",
+   "voz": "Fenrir",
+   "texto": "Le dije a mi mamá: «cinco minutos más»… ¡y se metió al GTA seis por mí! Yo iba manejando bien tranquilo, cuando la vi por el retrovisor. En bata. Corriendo. A ciento ochenta. Le pisé con todo… y ella se quitó la chancla. Adiós, coche. Así que hice algo de lo que no estoy orgulloso: le eché a la policía. Cinco estrellas. Veinte patrullas. Un helicóptero. Y mi mamá nomás los vio, y les dijo: … Nadie había comido. Dos minutos después, los policías estaban con ella… ¡y las cinco estrellas las tenía yo! Me robé un jet. A diez mil metros ya nadie me podía alcanzar. Y entonces escuché la cuenta más peligrosa del mundo. … Se congeló la ciudad entera. … Hasta el cocodrilo soltó al turista. … Aterricé solito. Me peinó con saliva enfrente de todos… y me apagó la consola. Perdí el jet, el dinero y el respeto. Pero en la madrugada me levanté por agua… y la tele seguía prendida. ¿Mamá?"
+  },
+  {
+   "t": 0,
+   "max": 90,
+   "q": "mama",
+   "voz": "Gacrux",
+   "texto": "¿Y ustedes… ya comieron? … Uno. … Dos. … Dos y medio. … ¡Cinco minutos más!"
+  },
+  {
+   "t": 0,
+   "max": 90,
+   "q": "mama",
+   "voz": "Sulafat",
+   "texto": "¿Y ustedes… ya comieron? … Uno. … Dos. … Dos y medio. … ¡Cinco minutos más!"
+  }
+ ]
+}
