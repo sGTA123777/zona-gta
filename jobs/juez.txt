@@ -1,4 +1,4 @@
-voz98chavo
-Voz del narrador (un chavo mexicano de 17 años) de un Short de comedia animada: su mamá se mete al GTA 6 a sacarlo. Las líneas de la mamá van aparte, por eso hay huecos en la historia. ¿Cuál suena más humana, más chistosa y con más ganas de seguir escuchando? Di si alguna suena triste, plana, de locutor o si dice mal una palabra (con el segundo exacto).
-https://github.com/sGTA123777/zona-gta/releases/download/short-98v/linea0.wav
-https://github.com/sGTA123777/zona-gta/releases/download/short-98v/linea1.wav
+voz98mama
+Voz de la MAMÁ mexicana en un Short de comedia animada: se metió al videojuego en bata a sacar a su hijo. Primero les pregunta a 20 policías si ya comieron (cariñosa), luego cuenta uno, dos, dos y medio (calma que da miedo) y al final ella dice «cinco minutos más» como niña viciada al juego. ¿Cuál suena más a mamá mexicana real, más chistosa y más humana?
+https://github.com/sGTA123777/zona-gta/releases/download/short-98v/linea2.wav
+https://github.com/sGTA123777/zona-gta/releases/download/short-98v/linea3.wav
