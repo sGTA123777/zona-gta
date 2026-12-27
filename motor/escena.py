@@ -18,6 +18,7 @@ AQUI = pathlib.Path(__file__).resolve().parent; RAIZ = AQUI.parent; W, H, FPS = 
 VOCES = {"narrador": ("Orus", "#FFFFFF", "A 24-year-old Mexican man quietly telling a friend something that hurt him. Warm, slightly raspy, intimate, close to the mic, restrained sadness, natural pauses. Not an announcer, not dramatic. "),
          "lucia": ("Kore", "#FF8AD0", "A Mexican woman in her late 20s, sharp, theatrical, funny when angry. Real couple argument, natural Mexican Spanish, not an announcer. "),
          "jason": ("Puck", "#8FD3FF", "A laid-back Mexican man in his late 20s, dry deadpan, caught red-handed by his girlfriend. Natural Mexican Spanish, not an announcer. "),
+         "leyenda": ("Orus", "#FFFFFF", "A young Mexican guy telling his friends a creepy urban legend at night: low, tense, unhurried but never slow, then relieved and amused at the end. Not an announcer. "),
          "cuentista": ("Orus", "#FFFFFF", "A 24-year-old Mexican guy telling his friends a hilarious true story, amused, energetic, quick, trying not to laugh. Not an announcer. "),
          "otro": ("Fenrir", "#FFFFFF", "A Mexican man, natural comedic acting, not an announcer. ")}
 

@@ -1,0 +1,29 @@
+{
+ "id": "97v",
+ "slug": "inmortal_voces",
+ "motor": "escena",
+ "solo_voces": true,
+ "lineas": [
+  {
+   "q": "leyenda",
+   "t": 0,
+   "max": 30,
+   "texto": "Nunca le apuntes a este señor en GTA seis. Te voltea a ver… y te hace así. Le disparas… y nada. Y si lo pierdes de vista… ya está atrás de ti. ¿El truco? Las balas no le hacen nada… ¡pero a puro trancazo sí cae! Y te deja dos mil dólares.",
+   "voz": "Orus"
+  },
+  {
+   "q": "leyenda",
+   "t": 0,
+   "max": 30,
+   "texto": "Nunca le apuntes a este señor en GTA seis. Te voltea a ver… y te hace así. Le disparas… y nada. Y si lo pierdes de vista… ya está atrás de ti. ¿El truco? Las balas no le hacen nada… ¡pero a puro trancazo sí cae! Y te deja dos mil dólares.",
+   "voz": "Puck"
+  },
+  {
+   "q": "leyenda",
+   "t": 0,
+   "max": 30,
+   "texto": "Nunca le apuntes a este señor en GTA seis. Te voltea a ver… y te hace así. Le disparas… y nada. Y si lo pierdes de vista… ya está atrás de ti. ¿El truco? Las balas no le hacen nada… ¡pero a puro trancazo sí cae! Y te deja dos mil dólares.",
+   "voz": "Charon"
+  }
+ ]
+}
