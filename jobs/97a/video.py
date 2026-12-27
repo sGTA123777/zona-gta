@@ -21,13 +21,13 @@ def texto(s,tam=76,mx=960,col=AM,bor=6):
     pa=s.split("*"); ft=F(tam); tam=int(tam*min(1,mx/ft.getlength("".join(pa)))); ft=F(tam); tw=ft.getlength("".join(pa)); w=int(tw)+90; h=int(tam*1.9); so=Image.new("RGBA",(w,h),(0,0,0,0)); ImageDraw.Draw(so).text((w/2,h/2+5),"".join(pa),font=ft,fill=(0,0,0,210),anchor="mm",stroke_width=bor+1,stroke_fill=(0,0,0,210)); im=so.filter(ImageFilter.GaussianBlur(5)); d=ImageDraw.Draw(im); x=(w-tw)/2
     for i,p in enumerate(pa): d.text((x,h/2),p,font=ft,fill=(col if i%2 else (255,255,255))+(255,),anchor="lm",stroke_width=bor,stroke_fill=(0,0,0,255)); x+=ft.getlength(p)
     return pre(im)
-SUBS=[(0,1.45,"Nunca *le apuntes*"),(1.45,2.9,"a *este señor*"),(2.95,4.12,"Te voltea a ver…"),(4.15,5.3,"y te hace *así*"),(5.52,6.4,"Le *disparas*"),(6.55,7.35,"y *nada*"),(7.45,8.98,"Si lo *pierdes de vista*"),(9.02,10.3,"ya lo tienes *encima*"),(10.42,11.22,"¿El truco?"),(11.28,12.33,"A puro *trancazo*"),(12.35,13.4,"¡*sí cae!*"),(13.42,14.9,"y te deja *$2,000*")]
-ST=[texto(s[2]) for s in SUBS]; NOM=texto("EL INMORTAL",62,900,bor=0); CERO=texto("*0 DAÑO*",70,700,(255,255,255)); PLATA=texto("*+ $2,000*",120,900,(96,224,120))
-TIROS=[5.38,6.2]; HP=[(0,1.),(10.6,.86),(10.82,.72),(11.5,.56),(11.85,.42),(12.2,.3),(13.35,.12),(13.95,0.)]
+SUBS=[(0,1.45,"Nunca *le apuntes*"),(1.45,2.9,"a *este señor*"),(2.95,4.12,"Te voltea a ver…"),(4.15,5.3,"y te hace *así*"),(5.52,6.4,"Le *disparas*"),(6.55,7.35,"y *nada*"),(7.45,8.98,"Si lo *pierdes de vista*"),(9.02,10.3,"ya lo tienes *encima*"),(10.35,11.12,"¿El truco?"),(11.2,12.2,"A puro *trancazo*"),(12.2,13.4,"¡*sí cae!*"),(13.42,14.8,"y te deja *$2,000*")]
+ST=[texto(s[2]) for s in SUBS]; NOM=texto("EL INMORTAL",62,900,bor=0); CERO=texto("*0 DAÑO*",70,700,(255,255,255)); PLATA=tuple(cv2.copyMakeBorder(q,60,60,160,160,cv2.BORDER_CONSTANT,value=0.) if j==0 else cv2.copyMakeBorder(q,60,60,160,160,cv2.BORDER_CONSTANT,value=1.)[...,None] for j,q in enumerate(texto("*+ $2,000*",120,900,(96,224,120))))
+TIROS=[5.38,6.2]; HP=[(0,1.),(10.37,.74),(11.07,.48),(11.63,.24),(13.6,0.)]
 BASE=np.zeros((H,W,3),np.uint8); BASE[:Y0]=(np.linspace(0,1,Y0)[:,None,None]*np.array([22,14,34])+np.array([12,8,14]))
 def vida(t): return [v for a,v in HP if a<=t+1e-6][-1]
 def barra(o,t):
-    if t>=13.95: pega(o,PLATA,W/2,205,1,1+.35*np.exp(-(t-13.95)*9)); return
+    if t>=14.0: pega(o,PLATA,W/2,205,1,1+.35*np.exp(-(t-14.0)*9)); return
     dx=0; fl=0
     for g in TIROS+[a for a,_ in HP[1:]]:
         if 0<=t-g<.4: dx=int(16*np.exp(-(t-g)*9)*np.sin((t-g)*80)); fl=max(fl,np.exp(-(t-g)*12))
@@ -41,11 +41,11 @@ def barra(o,t):
     for g in TIROS:
         if .08<=t-g<.8 and not any(g<h<=t-.08 for h in TIROS): pega(o,CERO,W/2,(y0+y1)//2,1,1+.3*np.exp(-(t-g-.08)*12))
 def cuadro(t):
-    i=max(j for j,c in enumerate(C) if c[0]<=t+1e-6); t0,s,a,b,g=C[i]; q=(t-t0)/(FIN[i]-t0); q=q*q*(3-2*q) if i in (1,10) else q
-    im=TODO[min(len(TODO)-1,int(round((s+t-t0)*30)))]; cx,cy,h=[u+(v-u)*q for u,v in zip(a,b)]; cy-=190
-    if i==10: cx=np.interp(t,[12.35,13.2,13.6,14.0],[385,320,330,414])
+    i=max(j for j,c in enumerate(C) if c[0]<=t+1e-6); t0,s,a,b,g=C[i]; q=(t-t0)/(FIN[i]-t0); q=q*q*(3-2*q) if i==1 else q
+    im=TODO[min(len(TODO)-1,int(s*30+.01)+int((t-t0)*30+.01))]; cx,cy,h=[u+(v-u)*q for u,v in zip(a,b)]; cy-=190
+    if i==10: cx=np.interp(t,[11.9,12.9,13.35,13.8,14.15],[385,370,320,330,414])
     dx=dy=0
-    for k in TIROS+[9.0,10.6,10.82,11.5,11.85,12.2,13.95]:
+    for k in TIROS+[9.0,10.37,11.07,11.63,13.6]:
         if 0<=t-k<.35: e=np.exp(-(t-k)*10); h*=1-.07*e; dx+=7*e*np.sin((t-k)*85); dy+=7*e*np.cos((t-k)*70)
     w=h*W/VH; cx=min(max(cx+dx,w/2+1),720-w/2-1); cy=min(max(cy+dy,h/2+1),898-h/2-1); z=VH/h
     x=cv2.warpAffine(im,np.float32([[z,0,W/2-z*cx],[0,z,VH/2-z*cy]]),(W,VH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)

@@ -7,7 +7,7 @@ def lee(f,a=0,l=None,fx="anull"):
 def pon(B,y,t,v=1.,f=.008,g=.03):
     k=min(int(f*sr),len(y)//2); q=min(int(g*sr),len(y)//2); y=y.copy(); y[:k]*=np.linspace(0,1,k)[:,None]; y[-q:]*=np.linspace(1,0,q)[:,None]; i=int(t*sr); n=min(len(y),len(B)-i); B[i:i+n]+=y[:n]*v
 V=np.zeros((N+sr,2)); X=np.zeros_like(V); G=np.zeros_like(V); M=np.zeros_like(V); F="highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,atempo="
-for src,a,b,t,s in [("voz/0.wav",0,3.36,.05,1.2),("voz2/0.wav",3.8,5.16,2.95,1.15),("voz2/0.wav",5.17,6.95,4.15,1.15),("voz2/0.wav",7.5,8.5,5.52,1.1),("voz2/0.wav",8.7,9.7,6.55,1.12),("voz2/0.wav",10.2,11.98,7.45,1.15),("voz2/0.wav",12.12,13.7,9.02,1.15),("voz2/0.wav",13.88,14.8,10.42,1.1),("voz2/0.wav",15.06,16.75,11.28,1.12),("voz2/0.wav",16.76,18.4,13.42,1.12)]:
+for src,a,b,t,s in [("voz/0.wav",0,3.36,.05,1.2),("voz2/0.wav",3.8,5.16,2.95,1.15),("voz2/0.wav",5.17,6.95,4.15,1.15),("voz2/0.wav",7.5,8.5,5.52,1.1),("voz2/0.wav",8.7,9.7,6.55,1.12),("voz2/0.wav",10.2,11.98,7.45,1.15),("voz2/0.wav",12.12,13.7,9.02,1.15),("voz2/0.wav",13.88,14.8,10.35,1.1),("voz2/0.wav",15.06,16.75,11.2,1.12),("voz2/0.wav",16.76,18.4,13.42,1.12)]:
     y=lee(src,a,b-a,F+str(s)); y*=.16/np.sqrt((y[np.abs(y[:,0])>.012]**2).mean()); pon(V,y,t)
 for i,c in enumerate(C):
     l=(C[i+1][0] if i+1<len(C) else D)-c[0]; pon(G,lee("I.mp4",c[1],l+.03),c[0],1,.01,.03)
@@ -16,8 +16,8 @@ s=lambda x,t,v,l=None: pon(X,lee(SFX+x+".mp3",0,l),t,v,.003,.15)
 for t in (0.,.6,4.2): s("whoosh",max(0,t-.05),.16)
 for t in (5.38,6.2): s("impact",t,.34,.7)
 s("impact",9.0,.55,1.0); s("whoosh",8.9,.3)
-for t in (10.6,10.82,11.5,11.85,12.2): s("impact",t,.3,.4)
-s("whoosh",13.3,.35); s("impact",13.95,.5,1.0); s("pop",13.95,.4); 
+for t in (10.37,11.07,11.63): s("impact",t,.42,.5)
+s("whoosh",13.45,.4); s("impact",13.6,.35,.6); s("pop",14.0,.45); 
 z=np.arange(N+sr)/sr; lat=np.zeros(N+sr)        # latido y zumbido hasta que lo tienes encima
 bt=[];t=.65;p=.78
 while t<8.9: bt+=[t,t+.17]; t+=p; p=max(.42,p*.955)
@@ -25,7 +25,7 @@ for b in bt:
     i=int(b*sr); q=np.arange(int(.16*sr))/sr; lat[i:i+len(q)]+=np.sin(2*np.pi*(52+40*np.exp(-q*40))*q)*np.exp(-q*22)*.5
 dr=(np.sin(2*np.pi*55*z)+.6*np.sin(2*np.pi*58.3*z)+.35*np.sin(2*np.pi*110.5*z))*.05*np.interp(z,[0,4,8.9,9.0],[.5,.8,1.6,0])
 g=np.zeros(N+sr); r=np.random.default_rng(2); B=60/132; k=0                     # percusion de pelea
-while 10.3+k*B/2<13.35:
+while 10.3+k*B/2<13.6:
     i=int((10.3+k*B/2)*sr); q=np.arange(int(.2*sr))/sr
     if k%2==0: g[i:i+len(q)]+=np.sin(2*np.pi*(55+90*np.exp(-q*45))*q)*np.exp(-q*16)*.42
     if k%4==2: g[i:i+len(q)]+=r.normal(0,1,len(q))*np.exp(-q*26)*.13
