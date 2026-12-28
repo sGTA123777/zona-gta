@@ -1,5 +1,4 @@
-voz99
-Voz para un Short de GTA 6 en español de México que cuenta, como chisme entre amigos, lo que pasa si Jason intenta engañar a Lucía. ¿Cuál suena más humana, más chismosa y divertida, y te deja escuchando hasta el final? Di si alguna suena a locutor, a IA, plana o si pronuncia mal algo (segundo exacto). Donde hay una pausa larga va audio del juego.
-https://github.com/sGTA123777/zona-gta/releases/download/short-99v/linea0.wav
-https://github.com/sGTA123777/zona-gta/releases/download/short-99v/linea1.wav
-https://github.com/sGTA123777/zona-gta/releases/download/short-99v/linea2.wav
+corto99a
+Dos Shorts de GTA 6 sobre el mismo tema (Jason intenta engañar a Lucía). El público es México: jóvenes que juegan GTA. ¿Cuál retiene más desde el segundo 1 y cuál se comparte más? Uno está en inglés: júzgalo por ritmo, historia y gancho, no por el idioma. Di el segundo exacto donde aburre, donde no se entiende, donde la voz suena a IA o donde música y efectos estorban.
+https://github.com/sGTA123777/zona-gta/raw/94eb32387df9d5dbdcc3c4a4711253378635170e/v1.mp4
+https://github.com/sGTA123777/zona-gta/releases/download/descargas/j4IdiUxm37Q.mp4
