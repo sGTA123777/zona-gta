@@ -9,27 +9,27 @@ Guías con dato, no reglas. Manda jobs/receta_tarea.md (22-dic) y el tema más f
 7. Nicho: pegan "Choose correct / elige" de Jason y Lucia (1.6 M y 1.1 M en un día, canales chicos), despedida de la era GTA 5 (17 M) y comedia de la vida real (abuelo, 220 mil en 4 h). Encaja con la prueba de "elige el correcto" y el 84a.
 Prueba de cierres (11-17 dic): sin "suscríbete" 6.4 subs por 10 mil vistas (5 Shorts, 87,529 vistas); con "suscríbete" 6.7 (4 Shorts, 23,967). Empate: el CTA genérico no trae subs. Ya quedó "sin suscríbete" en la receta del 22-dic.
 
-# Lecciones con números — 2026-12-27 12:42 (YouTube Analytics; se calcula solo, sin opiniones de IA)
+# Lecciones con números — 2026-12-28 09:24 (YouTube Analytics; se calcula solo, sin opiniones de IA)
 
-Mediana del canal con 48 h o más: 4,009 vistas, 46 % se quedó, 93 % visto (55 Shorts).
+Mediana del canal con 48 h o más: 3,764 vistas, 46 % se quedó, 93 % visto (56 Shorts).
 
 ## Por formato
 formato | videos | mediana de vistas | máximo | % se quedó | % visto | subs por cada 10 mil vistas
-nostalgia / emoción | 5 | 24,501 | 84,209 | 46 | 107 | 21.5
-easter egg / dato | 13 | 9,759 | 31,804 | 48 | 97 | 8.2
-comparación entre juegos | 7 | 6,537 | 35,130 | 45 | 94 | 5.2
-otro | 15 | 6,462 | 42,802 | 50 | 95 | 4.1
+nostalgia / emoción | 5 | 24,501 | 84,215 | 46 | 107 | 21.5
+easter egg / dato | 13 | 9,761 | 31,804 | 48 | 97 | 8.3
+comparación entre juegos | 7 | 6,539 | 35,140 | 45 | 94 | 5.2
+otro | 16 | 5,692 | 42,869 | 50 | 98 | 4.1
 noticia / precio / plataforma | 15 | 1,362 | 3,417 | 39 | 73 | 9.4
 
 ## Últimos 8: ¿ya se puede decidir?
-- Jingle Bells, pero a golpes en GTA 6 🎄 | otro | 1,008 vistas | 48 % se quedó | 64 % visto | 1 subs | PERDIÓ: no lo terminan
-- Liberó a su hermana… 🐋 | otro | 6,462 vistas | 50 % se quedó | 89 % visto | 5 subs | normal
-- CJ te vio crecer 💔 | nostalgia / emoción | 2,702 vistas | 46 % se quedó | 80 % visto | 1 subs | PERDIÓ: no lo terminan
-- Chop no sabe que salió GTA 6 💔 | nostalgia / emoción | 62,429 vistas | 46 % se quedó | 107 % visto | 104 subs | GANÓ: haz otro así
-- Lucia cachetea por unos lentes 👓 | otro | 30,013 vistas | 49 % se quedó | 113 % visto | 5 subs | GANÓ: haz otro así
-- GTA 6 tiene un KRAKEN en el mar 🐙 | comparación entre juegos | 3,506 vistas | 46 % se quedó | 94 % visto | 0 subs | PERDIÓ: el tema no jaló
-- Jason no puede ni con una tabla 💀 #gta6 | comparación entre juegos | 34,144 vistas | 45 % se quedó | 132 % visto | 15 subs | GANÓ: haz otro así
-- Este señor ES Cal de GTA 6 😳 | otro | 4,009 vistas | 53 % se quedó | 108 % visto | 1 subs | normal
+- Los 3 asaltos más tontos de GTA 6 🍌 | otro | 2,108 vistas | 45 % se quedó | 102 % visto | 0 subs | PERDIÓ: el tema no jaló
+- Jingle Bells, pero a golpes en GTA 6 🎄 | otro | 1,016 vistas | 48 % se quedó | 64 % visto | 1 subs | PERDIÓ: no lo terminan
+- Liberó a su hermana… 🐋 | otro | 6,695 vistas | 50 % se quedó | 89 % visto | 6 subs | normal
+- CJ te vio crecer 💔 | nostalgia / emoción | 2,819 vistas | 46 % se quedó | 80 % visto | 1 subs | PERDIÓ: no lo terminan
+- Chop no sabe que salió GTA 6 💔 | nostalgia / emoción | 62,816 vistas | 46 % se quedó | 107 % visto | 104 subs | GANÓ: haz otro así
+- Lucia cachetea por unos lentes 👓 | otro | 30,103 vistas | 49 % se quedó | 113 % visto | 5 subs | GANÓ: haz otro así
+- GTA 6 tiene un KRAKEN en el mar 🐙 | comparación entre juegos | 3,518 vistas | 46 % se quedó | 94 % visto | 0 subs | PERDIÓ: el tema no jaló
+- Jason no puede ni con una tabla 💀 #gta6 | comparación entre juegos | 34,149 vistas | 45 % se quedó | 132 % visto | 15 subs | GANÓ: haz otro así
 
 ## Reglas que salen de esto
 - Repite el formato que GANÓ; deja el que perdió 3 veces seguidas.
