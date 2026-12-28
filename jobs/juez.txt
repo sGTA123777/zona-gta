@@ -1,4 +1,5 @@
-corto98c
-Dos versiones del mismo Short animado en español (canal de GTA 6, México). ¿Cuál retiene más, sobre todo en los primeros 3 segundos, y cuál se comparte más? Di el segundo exacto de cualquier error de dibujo, voz rara, palabra tapada por la música o momento aburrido en cada una.
-https://github.com/sGTA123777/zona-gta/raw/c21c23a6bd438c2944458f6acbfa3dd6ac461331/v1.mp4
-https://github.com/sGTA123777/zona-gta/raw/c21c23a6bd438c2944458f6acbfa3dd6ac461331/v2.mp4
+voz99
+Voz para un Short de GTA 6 en español de México que cuenta, como chisme entre amigos, lo que pasa si Jason intenta engañar a Lucía. ¿Cuál suena más humana, más chismosa y divertida, y te deja escuchando hasta el final? Di si alguna suena a locutor, a IA, plana o si pronuncia mal algo (segundo exacto). Donde hay una pausa larga va audio del juego.
+https://github.com/sGTA123777/zona-gta/releases/download/short-99v/linea0.wav
+https://github.com/sGTA123777/zona-gta/releases/download/short-99v/linea1.wav
+https://github.com/sGTA123777/zona-gta/releases/download/short-99v/linea2.wav
