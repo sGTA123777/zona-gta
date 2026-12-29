@@ -44,7 +44,7 @@ for n,x,cc in(("1",XX[0]+ops[0].shape[1]/2,(1,.42,.05)),("2",XX[1]+ops[1].shape[
 su.flush(); q=np.frombuffer(su.get_data(),np.uint8).reshape(H,W,4); fondo=np.clip(fondo*(1-q[...,3:]/255.)+q[...,:3],0,255).astype(np.uint8)
 # mano
 h=cv2.imread("hand_raw.png")[2:1114].astype(np.float32); v=h[...,1]-np.maximum(h[...,0],h[...,2]); ha=np.clip(1-(v-12)/70,0,1); ha=cv2.GaussianBlur(cv2.erode(ha,np.ones((5,5))),(0,0),.9); h[...,1]=np.minimum(h[...,1],h[...,0]*.35+h[...,2]*.62)
-hb,ab=h[-70:],ha[-70:]; h=np.vstack([h[:-70],cv2.resize(hb,(h.shape[1],450),interpolation=cv2.INTER_CUBIC)]); ha=np.vstack([ha[:-70],cv2.resize(ab,(ha.shape[1],450))])
+hb,ab=h[-70:],ha[-70:]; e=cv2.resize(hb,(h.shape[1],450),interpolation=cv2.INTER_CUBIC); e2=cv2.GaussianBlur(e,(0,0),13)+cv2.GaussianBlur(rng.normal(0,1,e.shape[:2]).astype(np.float32),(0,0),1.1)[...,None]*9; u=np.clip(np.arange(450)/60,0,1)[:,None,None]**.7; h=np.vstack([h[:-70],(e*(1-u)+e2*u).astype(np.float32)]); ha=np.vstack([ha[:-70],cv2.resize(ab,(ha.shape[1],450))])
 h=np.clip(h,0,255); HS=1.12; h=cv2.resize(h.astype(np.uint8),None,fx=HS,fy=HS,interpolation=cv2.INTER_CUBIC); ha=cv2.resize(ha,None,fx=HS,fy=HS); PX,PY=156*HS,150*HS
 R=126; K=[(0,236,1262),(.45,222,1225),(.8,225,820),(1.05,190,330),(1.27,300,70),(1.5,575,-6),(1.85,615,-8),(2.2,850,-14),(2.42,1035,60),(2.65,1125,300),(3.05,1225,700),(3.35,1235,740),(4.0,1370,1150),(4.7,1700,1370),(5.3,1900,880),(5.65,1905,420),(5.85,1780,205),(6.05,1560,225),(6.17,1545,225),(6.5,1612,640),(6.62,1605,650),(7.05,630,440),(7.25,640,425),(8.0,236,1262)]
 T=np.array([k[0] for k in K])*D/8; fx=PchipInterpolator(T,[k[1] for k in K]); fy=PchipInterpolator(T,[k[2] for k in K])
