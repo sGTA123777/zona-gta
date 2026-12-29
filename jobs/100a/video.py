@@ -1,7 +1,7 @@
 import cv2,numpy as np,subprocess,sys,cairocffi as C
 from scipy.interpolate import PchipInterpolator
 W,H=1080,1920; FPS=60; D=float(open("dur.txt").read()); N=round(D*FPS)
-z=np.load("figs.npz"); A,B,a=z["A"],z["B"],z["a"]; base=cv2.imread("base.png")
+z=np.load("figs.npz"); FS=[z[f"F{i}"] for i in(1,2,3,4)]; A,B=FS[0],FS[1]; a=z["a"]; base=cv2.imread("base.png")
 rs=lambda x,s:cv2.resize(x,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
 rng=np.random.default_rng(3)
 def comp(bg,img,al,x,y):
@@ -18,13 +18,16 @@ fondo=np.dstack([luz*236,luz*232,luz*231])+cv2.GaussianBlur(rng.normal(0,1,(H,W)
 def carta(fig,s,bgcol,b):
     f=rs(fig,s); al=rs(a,s); h,w=al.shape; c=np.full((h+2*b,w+2*b,3),250,np.uint8); g=np.linspace(0,1,h)[:,None,None]
     c[b:b+h,b:b+w]=(np.array(bgcol[0])*(1-g)+np.array(bgcol[1])*g).astype(np.uint8); comp(c,f,al,b,b); return c
-S1=.243; b1=9; ops=[carta(v,S1,((255,247,250),(247,232,244)),b1) for v in(A,B)]
-Y1=168; XX=[22,W-22-ops[1].shape[1]]
-for c,x in zip(ops,XX):
-    sombra(fondo,x,Y1,c.shape[1],c.shape[0],16,.30,5,9); fondo[Y1:Y1+c.shape[0],x:x+c.shape[1]]=c
+S1=.197; b1=9; CW=510; ops=[]
+for q in FS:
+    c=carta(q,S1,((255,247,250),(250,240,247)),0); h_,w_=c.shape[:2]; K_=np.full((h_+2*b1,CW,3),250,np.uint8); K_[b1:-b1,b1:-b1]=(255,246,250); x_=(CW-w_)//2+22; g=np.linspace(0,1,h_)[:,None,None]
+    K_[b1:-b1,b1:-b1]=(np.array((255,247,250))*(1-g)+np.array((250,240,247))*g).astype(np.uint8); K_[b1:-b1,x_:x_+w_]=c; ops.append(K_)
+OH=ops[0].shape[0]; POS=[(22,118),(W-22-CW,118),(22,118+OH+14),(W-22-CW,118+OH+14)]
+for c,(x,y) in zip(ops,POS):
+    sombra(fondo,x,y,CW,OH,16,.28,5,8); fondo[y:y+OH,x:x+CW]=c
 # hoja grande en un solo color
-S=.499; X0,YB=25,690
-g=cv2.cvtColor(base,cv2.COLOR_BGR2GRAY); ga,gb=[cv2.cvtColor(q,cv2.COLOR_BGR2GRAY) for q in(A,B)]; g=np.where(cv2.absdiff(ga,gb)>6,cv2.addWeighted(ga,.5,gb,.5,0),g); inv=cv2.GaussianBlur(255-g,(0,0),9); dod=cv2.divide(g,255-inv,scale=256); 
+S=.452; X0,YB=74,852
+g=cv2.cvtColor(base,cv2.COLOR_BGR2GRAY); ga,gb=[cv2.cvtColor(q,cv2.COLOR_BGR2GRAY) for q in(FS[2],FS[3])]; g=np.where(cv2.absdiff(ga,gb)>6,cv2.addWeighted(ga,.5,gb,.5,0),g); inv=cv2.GaussianBlur(255-g,(0,0),9); dod=cv2.divide(g,255-inv,scale=256); 
 L=np.clip((g/255.)**.62*1.25,0,1)*.62+(dod/255.)*.38; ed=cv2.dilate(cv2.Canny(cv2.GaussianBlur(g,(0,0),1.6),28,70),np.ones((2,2),np.uint8)); L=np.clip(L-cv2.GaussianBlur(ed,(0,0),.8)/255.*.35,0,1)
 c0,c1,c2=np.array([88,22,46.]),np.array([205,86,132.]),np.array([255,226,240.]); L=L[...,None]
 mono=np.where(L<.5,c0+(c1-c0)*L*2,c1+(c2-c1)*(L*2-1)).astype(np.uint8)
@@ -33,20 +36,20 @@ sol=np.zeros((gh,gw),np.float32); cv2.circle(sol,(int(gw*.60),int(gh*.42)),285,1
 for i in range(7): y=int(gh*.42)+40+i*36; cv2.rectangle(sol,(0,y),(gw,y+6+i*3),0,-1)
 fa=np.zeros((gh,gw),np.float32); fa[b:-b,b:-b]=al/255.; k=(sol*(1-fa)*.55)[...,None]; G=(G*(1-k)+np.array([255,238,248])*k).astype(np.uint8)
 sombra(fondo,X0-b,YB-b,gw,gh,26,.34,8,14); fondo[YB-b:YB-b+gh,max(X0-b,0):X0-b+gw]=G
-col=carta(A,S,((255,253,254),(250,244,249)),0)
+col=carta(FS[2],S,((255,253,254),(250,244,249)),0)
 # numeros
 su=C.ImageSurface(C.FORMAT_ARGB32,W,H); cx=C.Context(su); cx.select_font_face("Poppins",0,1)
-for n,x,cc in(("1",XX[0]+ops[0].shape[1]/2,(1,.42,.05)),("2",XX[1]+ops[1].shape[1]/2,(.45,.16,.95))):
-    y=Y1+ops[0].shape[0]+6
+for n,(x,y),cc in zip("1234",POS,((1,.42,.05),(.45,.16,.95),(.0,.62,.42),(.93,.12,.42))):
+    x+=52; y+=OH-50
     cx.new_path()
-    for r,f in((56,(0,0,0,.18)),(54,(1,1,1,1)),(45,cc+(1,))): cx.arc(x+(3 if r==56 else 0),y+(6 if r==56 else 0),r,0,7); cx.set_source_rgba(*f); cx.fill()
-    cx.set_font_size(64); e=cx.text_extents(n); cx.move_to(x-e[2]/2-e[0],y-e[3]/2-e[1]); cx.set_source_rgb(1,1,1); cx.show_text(n); cx.new_path()
+    for r,f in((45,(0,0,0,.18)),(43,(1,1,1,1)),(37,cc+(1,))): cx.arc(x+(3 if r==45 else 0),y+(6 if r==45 else 0),r,0,7); cx.set_source_rgba(*f); cx.fill()
+    cx.set_font_size(52); e=cx.text_extents(n); cx.move_to(x-e[2]/2-e[0],y-e[3]/2-e[1]); cx.set_source_rgb(1,1,1); cx.show_text(n); cx.new_path()
 su.flush(); q=np.frombuffer(su.get_data(),np.uint8).reshape(H,W,4); fondo=np.clip(fondo*(1-q[...,3:]/255.)+q[...,:3],0,255).astype(np.uint8)
 # mano
 h=cv2.imread("hand_raw.png")[2:1114].astype(np.float32); v=h[...,1]-np.maximum(h[...,0],h[...,2]); ha=np.clip(1-(v-12)/70,0,1); ha=cv2.GaussianBlur(cv2.erode(ha,np.ones((5,5))),(0,0),.9); h[...,1]=np.minimum(h[...,1],h[...,0]*.35+h[...,2]*.62)
 hb,ab=h[-70:],ha[-70:]; e=cv2.resize(hb,(h.shape[1],450),interpolation=cv2.INTER_CUBIC); e2=cv2.GaussianBlur(e,(0,0),13)+cv2.GaussianBlur(rng.normal(0,1,e.shape[:2]).astype(np.float32),(0,0),1.1)[...,None]*9; u=np.clip(np.arange(450)/60,0,1)[:,None,None]**.7; h=np.vstack([h[:-70],(e*(1-u)+e2*u).astype(np.float32)]); ha=np.vstack([ha[:-70],cv2.resize(ab,(ha.shape[1],450))])
-h=np.clip(h,0,255); HS=1.12; h=cv2.resize(h.astype(np.uint8),None,fx=HS,fy=HS,interpolation=cv2.INTER_CUBIC); ha=cv2.resize(ha,None,fx=HS,fy=HS); PX,PY=156*HS,150*HS
-R=126; K=[(0,640,420),(.45,665,405),(1.0,1010,150),(1.35,1090,120),(1.95,1590,600),(2.45,1625,640),(3.1,1840,900),(3.75,1720,1370),(4.35,1400,1240),(4.55,1330,1130),(5.0,1180,540),(5.35,930,300),(6.0,760,900),(6.45,560,1330),(6.62,440,1430),(6.95,60,1180),(7.25,110,860),(7.7,480,520),(8.0,640,420)]
+ha[:200]=0; h=np.clip(h,0,255); HS=1.12; h=cv2.resize(h.astype(np.uint8),None,fx=HS,fy=HS,interpolation=cv2.INTER_CUBIC); ha=cv2.resize(ha,None,fx=HS,fy=HS); PX,PY=156*HS,235*HS
+R=115; K=[(0,640,420),(.5,665,405),(1.05,1010,150),(1.4,1090,110),(2.0,1590,600),(2.55,1625,640),(3.2,1840,900),(3.85,1720,1370),(4.45,1400,1270),(4.62,1290,1080),(4.95,1040,500),(5.3,900,250),(6.0,800,900),(6.5,620,1340),(6.68,480,1440),(6.95,20,1140),(7.25,60,800),(7.7,470,510),(8.0,640,420)]
 T=np.array([k[0] for k in K])*D/8; fx=PchipInterpolator(T,[k[1] for k in K]); fy=PchipInterpolator(T,[k[2] for k in K])
 w0=2*np.pi/D
 def cuadro(n):

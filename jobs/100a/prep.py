@@ -30,15 +30,11 @@ def tinte(o,M,col,g,k):
     n=np.where(L<.5,c*L*2,c+(255-c)*(L-.5)*2); return (o*(1-M)+n*M).astype(np.uint8)
 AZ=(205,95,20); RO=(38,28,205)
 def var(j,l): o=tinte(im,MJ,j,.62,1.0); return tinte(o,ML,l,.8,1.05)
-B=var(AZ,RO); A=B.copy()
-# tercera diferencia: sin reloj en la falsa
+Z=var(AZ,RO)
 wm=poly([[(1166,722),(1180,716),(1262,690),(1286,682),(1296,700),(1296,740),(1250,775),(1200,782),(1166,755)]])
 hsv=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY); d=cv2.GaussianBlur(((hsv<78)*255).astype(np.uint8),(0,0),1.5).astype(np.float32)[...,None]/255
-A=tinte(A,wm*d,(38,160,215),.6,1.6)
 BM=poly([[(155,1252),(275,1272),(303,1245),(322,1289),(299,1317),(172,1283)]])
-B=tinte(B,BM,(48,44,190),1.05,.92)
-np.savez_compressed("figs.npz",A=A,B=B,a=a)
-o=[]
-for v in(A,B):
-    k=a[...,None]/255.; o.append(cv2.resize((v*k+np.array([255,0,255])*(1-k)).astype(np.uint8),None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA))
-cv2.imwrite("ab.jpg",np.hstack(o))
+oro=lambda v:tinte(v,wm*d,(38,160,215),.6,1.6); roja=lambda v:tinte(v,BM,(48,44,190),1.05,.92)
+# 1 oro+blanca  2 negro+roja  3 oro+roja (correcta)  4 negro+blanca
+F1,F2,F3,F4=oro(Z),roja(Z),roja(oro(Z)),Z
+np.savez_compressed("figs.npz",F1=F1,F2=F2,F3=F3,F4=F4,a=a)
