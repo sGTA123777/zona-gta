@@ -1,6 +1,4 @@
 # Una URL de YouTube por línea. La PC de Pulines las baja cada 10 min al release 'descargas' (<id>.mp4).
-https://www.youtube.com/shorts/Av7qC9Zz2SU
-https://www.youtube.com/shorts/N89BBXvDFEY
 https://www.youtube.com/shorts/ostlCL_hKWw
 https://www.youtube.com/shorts/RFC9toCrDvw
 https://www.youtube.com/shorts/4nn8jnNfitw
@@ -79,3 +77,5 @@ https://www.youtube.com/shorts/iFmID58pKno
 https://www.youtube.com/shorts/djEg6Bgd4gg
 https://www.youtube.com/shorts/uYIU0rZ0P_I
 https://www.youtube.com/shorts/2HHtKvHgDWs
+https://www.youtube.com/shorts/QiA4hnRczC0
+https://www.youtube.com/shorts/ZutkYexO-Ck
