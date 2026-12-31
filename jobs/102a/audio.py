@@ -13,7 +13,7 @@ def niv(x,db):
     w=int(.3*SR);r=max([np.sqrt((x[i:i+w]**2).mean()) for i in range(0,max(1,len(x)-w),w//3)] or [1e-3]);return x*(10**(db/20)/max(r,1e-4))
 for (c,a,b,v,_),i in zip(S,ini): put(o,niv(rd(c+".mov",a,b-a,"highpass=f=50" if v==1 else f"highpass=f=50,atempo={v}"),-17),i/FPS,1,.012,.35 if i==ini[-1] else .04)
 hy=rd(M+"musica_lib/hype.mp3")
-m0=niv(hy[int(13*SR):int(13*SR)+N],-19).copy();g=np.sqrt((hy[int(13*SR):int(13*SR)+N]**2).mean())
+m0=niv(hy[int(13*SR):int(13*SR)+N],-23.5).copy();g=np.sqrt((hy[int(13*SR):int(13*SR)+N]**2).mean())
 k=int(.6*SR);pre=hy[int(13*SR)-k:int(13*SR)]*(np.sqrt((m0**2).mean())/g);r=np.linspace(0,1,k)[:,None];m0[-k:]=m0[-k:]*np.sqrt(1-r)+pre*np.sqrt(r)   # la musica empalma con su propio inicio
 mu[:len(m0)]=m0
 # la musica baja un momento con cada golpe
