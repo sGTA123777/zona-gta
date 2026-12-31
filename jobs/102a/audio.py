@@ -28,7 +28,7 @@ for (i,g),db in zip(E.imp,(-16,-19,-17,-18,-17)): put(o,niv(x("boom" if g>=30 el
 def buzz():
     t=np.arange(int(.42*SR))/SR;s=np.sign(np.sin(2*np.pi*155*t))*.5+np.sign(np.sin(2*np.pi*207*t))*.3
     k=np.ones(240)/240;s=np.convolve(s,np.hanning(25)/np.hanning(25).sum(),"same");s[int(.16*SR):int(.22*SR)]*=.05;return np.stack([s,s],1).astype(np.float32)
-for i in(E.x1,E.x2): put(o,niv(buzz(),-11),i/FPS)
+for i in(E.x1,E.x2): put(o,niv(buzz(),-17),i/FPS)
 for i in(E.g2,E.g3): put(o,niv(x("whoosh"),-19),i/FPS-.12)
 put(o,niv(x("pop"),-18),30/FPS);put(o,niv(x("pop"),-17),(E.N-34)/FPS)
 open("a.raw","wb").write((o*.75).astype(np.float32).tobytes())
