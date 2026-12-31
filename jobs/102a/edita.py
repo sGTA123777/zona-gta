@@ -4,8 +4,8 @@ from cortes import L,S,ini,FPS
 W,H=1080,1920;NF=len(L);FIN=0;N=NF
 I="/usr/share/fonts/opentype/inter/InterDisplay-%s.otf";FT=lambda n,s:ImageFont.truetype(I%n,s)
 g1,g2,g3=0,ini[1],ini[4]           # inicio de cada intento
-imp=[(int((5.28-4.10)*FPS),40),(ini[1]+int((2.75-1.25)/1.35*FPS),26),(ini[3]+int((13.3-12.75)/1.25*FPS),30),(ini[5],24),(ini[7]+4,18)]
-x1,x2=ini[1]-24,ini[4]-26          # sale la X
+imp=[(int((5.28-4.30)*FPS),40),(ini[1]+int((2.75-1.25)/1.35*FPS),26),(ini[3]+int((13.3-12.75)/1.25*FPS),30),(ini[5],24),(ini[7]+4,18)]
+x1,x2=ini[1]-17,ini[4]-20          # sale la X
 def back(p):
     p=min(max(p,0),1);c=1.6;return 1+(c+1)*(p-1)**3+c*(p-1)**2
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);VIG=1-.32*np.clip(((xx/W-.5)**2*1.6+(yy/H-.5)**2*2.0),0,1)[...,None]
@@ -42,10 +42,10 @@ def equis(cv,q,ok=False):
 def comp(n):
     cv=Image.fromarray((base(n)*255).astype(np.uint8)[:,:,::-1]).convert("RGBA")
     f=FT("Black",92)
-    if n<34: txt(cv,"¿Se puede parar",FT("Black",96),W/2,300);txt(cv,"el tren?",FT("Black",96),W/2,408)
+    if n<30: txt(cv,"¿Se puede parar",FT("Black",96),W/2,300);txt(cv,"el tren?",FT("Black",96),W/2,408)
     else:
-        for a,b,t in((34,g2,"1. Tráiler"),(g2,g3,"2. Grúa"),(g3,N-34,"3. Abrir el puente")):
-            if a<=n<min(b,a+50): txt(cv,t,FT("Black",88),W/2,330,z=.6+.4*back((n-a+1)/7),al=1-min(max((n-a-42)/8,0),1))
+        for a,b,t in((30,g2,"1. Tráiler"),(g2,g3,"2. Grúa"),(g3,N-34,"3. Puente abierto")):
+            if a<=n<min(b,a+42): txt(cv,t,FT("Black",88),W/2,330,z=.6+.4*back((n-a+1)/7),al=1-min(max((n-a-34)/8,0),1))
     if n>=N-34: txt(cv,"¿Eso cuenta?",FT("Black",100),W/2,340,z=.6+.4*back((n-N+35)/7))
     for a,b in((x1,g2),(x2,g3)):
         if a<=n<b: equis(cv,n-a+1)

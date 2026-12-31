@@ -26,7 +26,7 @@ def buzz():
     k=np.ones(240)/240;s=np.convolve(s,np.hanning(25)/np.hanning(25).sum(),"same");s[int(.16*SR):int(.22*SR)]*=.05;return np.stack([s,s],1).astype(np.float32)
 for i in(E.x1,E.x2): put(o,niv(buzz(),-13),i/FPS)
 for i in(E.g2,E.g3): put(o,niv(x("whoosh"),-19),i/FPS-.12)
-put(o,niv(x("pop"),-18),34/FPS);put(o,niv(x("pop"),-17),(E.N-34)/FPS)
+put(o,niv(x("pop"),-18),30/FPS);put(o,niv(x("pop"),-17),(E.N-34)/FPS)
 open("a.raw","wb").write((o*.75).astype(np.float32).tobytes())
 subprocess.run(f"ffmpeg -nostdin -v error -y -f f32le -ar {SR} -ac 2 -i a.raw -af alimiter=limit=0.88:level=0,loudnorm=I=-14:TP=-1.2:LRA=9 -ar {SR} final.wav",shell=True)
 s=SR//2;print([round(float(20*np.log10(np.sqrt((o[i:i+s]**2).mean())+1e-9))) for i in range(0,N-s,s)])
