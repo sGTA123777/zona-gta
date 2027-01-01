@@ -10,7 +10,7 @@ else:
 TXT = TXT.replace("GTA", "ge te a").replace("NPC", "ene pe ce")
 key = os.environ["GEMINI_KEY"].strip(); os.makedirs("out", exist_ok=True); os.makedirs("raw", exist_ok=True)
 EST = {
- "gamer": "A 24-year-old Mexican gamer YouTuber with a slightly raspy, mid-low voice, telling his viewers something wild he just found in GTA 6. Energetic but relaxed, fast natural pace, real excitement in the voice, small laugh-like breath on the surprising part, short suspense pause before the reveal. Real person talking into his mic, not an announcer, not a narrator, not reading.",
+ "crimen": "A true-crime documentary narrator, man in his thirties, speaking neutral Latin American Spanish with no regional accent and no slang. Low, close to the microphone, calm and serious, quietly intense, as if revealing something the listener will not believe. Brisk natural pace, never shouting, never selling. A short breath before each reveal, and the very last sentence slower, with weight.",
 }
 VOCES = ["Puck", "Achird", "Umbriel", "Iapetus"]
 def buscar(o):
@@ -22,7 +22,7 @@ def buscar(o):
         for x in o:
             v = buscar(x)
             if v: return v
-pares = [("gamer","Orus")]
+pares = [("crimen","Orus"),("crimen","Iapetus"),("crimen","Charon")]
 for e, v in pares:
     body = {"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": TXT, "annotations": [{"type": "speech_metadata", "style": (EST[e] + " " + EXTRA).strip()}]}]}],
             "response_format": {"type": "audio"}, "generation_config": {"temperature": 1.5, "speech_config": [{"voice": v}]}}
