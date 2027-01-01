@@ -30,9 +30,9 @@ m(0,p,1,.01,.05);m(tv,C["se"]-.05,.85,.35,.05);m(C["se"]-.05,lo,1.15,.01,.03);pu
 V,_=sf.read(ed.V+".wav");v=np.zeros(N);v[:min(N,len(V))]=V[:N]
 e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,"same"));du=1-.52*np.clip(e/.05,0,1);du=np.convolve(du,np.ones(7200)/7200,"same");MU*=du[:,None]
 FX=np.zeros((N,2));put(FX,golpe(),0,.55)
-put(FX,barrido(.3),CUT[1]-.15,.35,-.3);put(FX,golpe(.7,60),CUT[2],.35);put(FX,apaga(),C["quito"]+.2,.8);put(FX,golpe(.6,48),C["quito"]+.2,.35);put(FX,barrido(.3),CUT[4]-.15,.25,.3)
-put(FX,aire(C["le"]-CUT[5]),CUT[5],.055);h=T(CUT[6]-CUT[5]);put(FX,(np.sin(2*np.pi*120*h)+.5*np.sin(2*np.pi*240*h))*np.minimum(1,(h[-1]-h)/.1),CUT[5],.022)
-put(FX,prende(),C["tv"],.75);put(FX,barrido(.8),C["tv"]+.25,.3)
+put(FX,barrido(.3),CUT[2]-.15,.35,-.3);put(FX,golpe(.7,60),CUT[3],.35);put(FX,apaga(),C["quito"]+.2,.8);put(FX,golpe(.6,48),C["quito"]+.2,.35);put(FX,barrido(.3),CUT[5]-.15,.25,.3)
+put(FX,aire(C["le"]-CUT[6]),CUT[6],.055);h=T(CUT[7]-CUT[6]);put(FX,(np.sin(2*np.pi*120*h)+.5*np.sin(2*np.pi*240*h))*np.minimum(1,(h[-1]-h)/.1),CUT[6],.022)
+nz=C["fire"]-.12-CUT[7];put(FX,noise(nz,1200,7500)*np.minimum(1,T(nz)*40),CUT[7],.085);put(FX,prende(),C["fire"]-.12,.7);put(FX,barrido(.5),C["entro"],.45)
 for k,f in(("fire",660),("tecl",784),("raton",988)):put(FX,blip(f),C[k],.55)
 put(FX,golpe(1.2,46),C["rock"]-.02,.75);put(FX,sube(max(.3,C["se"]-C["rock"]-.15)),C["rock"]+.1,.35)
 put(FX,barrido(.9),C["se"]-.1,.6)
@@ -41,7 +41,7 @@ t=C["h24"]-.02;put(FX,golpe(.9,50),t,.6);k=0
 while t<lo-.05:put(FX,tic(2300 if k%2 else 1700),t,.75,.15*(-1)**k);u=(t-C["h24"])/(lo-C["h24"]);t+=.30*(1-.68*u);k+=1
 put(FX,sube(lo-C["para"]+.1),C["para"]-.1,.5)
 put(FX,golpe(.9,58),lo+.02,.9);put(FX,puerta(),lo+.03,.9);put(FX,noise(.6,200,3000)*np.exp(-T(.6)*6),lo+.12,.22)
-put(FX,golpe(.6,54),CUT[9],.4);put(FX,puerta(),C["ylo"]+.55,.75);put(FX,aire(CUT[12]-CUT[10],200,1200),CUT[10],.05)
-put(FX,golpe(1,50),CUT[12],.5);put(FX,golpe(1.4,44),CUT[14],.65);put(FX,aire(CUT[16]-CUT[15]-.1,150,900),CUT[15],.07);put(FX,puerta(),C["salio"]-.30,.45);put(FX,golpe(1.3,42),C["salio"]-.04,.8)
+put(FX,golpe(.6,54),CUT[10],.4);put(FX,puerta(),C["ylo"]+.55,.75);put(FX,aire(CUT[13]-CUT[11],200,1200),CUT[11],.05)
+put(FX,golpe(1,50),CUT[13],.5);put(FX,golpe(1.4,44),CUT[15],.65);put(FX,aire(CUT[17]-CUT[16]-.1,150,900),CUT[16],.07);put(FX,puerta(),C["salio"]-.30,.45);put(FX,golpe(1.3,42),C["salio"]-.04,.8)
 X=v[:,None]*1.0+MU*.62+FX*.34;sf.write("mix.wav",X,s);sf.write("mus.wav",MU*.62,s);sf.write("fx.wav",FX*.34,s)
 print("LUFS voz/mus",[round(20*np.log10(np.sqrt((a[a!=0]**2).mean())+1e-9),1) for a in(v,MU*.62,FX*.34)])
