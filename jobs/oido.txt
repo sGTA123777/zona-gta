@@ -1,2 +1,4 @@
-101c
-https://raw.githubusercontent.com/sGTA123777/zona-gta/44bb5dc031639f9c6ce4bfaff531581cf5b9da48/short.mp4
+107a voces
+jobs/107a/voz_Orus_0.mp4
+jobs/107a/voz_Iapetus_1.mp4
+jobs/107a/voz_Charon_2.mp4
