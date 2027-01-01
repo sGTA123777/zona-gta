@@ -1,159 +1,162 @@
-# Temas preparados — 2026-12-31 18:40 (Hermosillo)
+# Temas preparados — 2027-01-01 15:26 (Hermosillo)
 
-Radar de las 2026-12-31 18:40. Gemini vio y escuchó los 12 Shorts de GTA 6 con más vistas por hora (24-48 h).
+Radar de las 2027-01-01 15:26. Gemini vio y escuchó los 12 Shorts de GTA 6 con más vistas por hora (24-48 h).
 Orden: primero los que SÍ son de GTA 6, luego fuerza (1-5) y vistas por hora. Si te sirve uno, NO investigues más:
 usa el link "Video ya bajado" en "brutas" del job (revisa con curl -sfL -r 0-0 que exista); si no está, bájalo con vidiq_video_upload. Si ninguno sirve, usa jobs/competencia.md.
 
 ## Veredicto de Gemini (ya buscó en la web y calificó con la regla de Pulines: tú decides)
 | candidato | rec | exp | ent | hacer | total | por qué |
 |---|---|---|---|---|---|---|
-| [2] Beer is All You Need to Rob a Store in GTA 6 #5 | 5 | 5 | 5 | 5 | 20 | Millones de vistas recientes, humor puro y gameplay real de GTA 6 sin marca de agua. |
-| [4] Jason and Lucia 💕 | 5 | 5 | 4 | 5 | 19 | Contraste perfecto entre ternura y violencia que cumple con la prueba de etiquetar a alguien. |
-| [5] It’s either this or walk, Lu 🛶 | 5 | 4 | 4 | 4 | 17 | Muy divertido pero requiere un poco de contexto que encaja bien con la lógica de Vice City. |
-| [1] Забудьте про GTA 6 на ПК | 4 | 5 | 3 | 2 | 14 | Trata sobre mods y PC, temas prohibidos en las reglas editoriales del canal. |
-| [3] Bro used a cheat code for GTA 6 | 5 | 4 | 3 | 2 | 14 | Es un sketch con personas reales, formato rechazado por el estudio. |
+| [1] Beer is All You Need to Rob a Store in GTA 6 #5 | 5 | 5 | 5 | 5 | 20 | Tiene 14M de vistas, es hiperrealista, puro gameplay de GTA 6 y perfecto para doblaje cómico mexicano. |
+| [2] Jason and Lucia 💕 #gta6 #animation #gaming | 5 | 5 | 4 | 4 | 18 | Más de 9M de reproducciones y una animación perfecta para meter un diálogo de pareja tóxica mexicana. |
+| [4] Rockstar Didn't Think Players Would Get This Creative - GTA6 | 5 | 4 | 4 | 4 | 17 | Gran tracción rápida, muestra cómo asaltar el banco cerrado con camioneta, muy útil para México. |
+| [6] GTA 6 vs GTA 5 Enhanced | 5 | 4 | 4 | 4 | 17 | Comparación visual excelente que atrae por el contraste brutal de gráficos entre ambos juegos. |
+| [5] Забудьте про GTA 6 на ПК | 4 | 4 | 3 | 3 | 14 | Buen rendimiento pero requiere mucha edición y no es una escena jugable directa de humor. |
 
-### Borrador 1: [2] Beer is All You Need to Rob a Store in GTA 6 #5 — doblaje
-- Título: Robo con estilo 🍻
-- Guion: JASON: ¿Y la identificación pal crédito, jefe? / CAJERO: Aquí está señor / JASON: No, tráete unas caguamas para el depósito
-- Tomas: 0:00-0:03 Jason entrando a la joyería con una caguama en la mano (gancho) · 0:04-0:08 El cajero entregando las joyas mientras brindan (remate)
+### Borrador 1: [1] Beer is All You Need to Rob a Store in GTA 6 #5 — doblaje
+- Título: Para la sed y el asalto 🍺
+- Guion: JASON: Amor, acuérdate que hay que pasar por la ofrenda a la tía.
+LUCIA: ¿Trajiste las caguamas?
+JASON: Obvio, con esto abrimos la joyería y nos sobra para los tacos.
+- Tomas: 0:00-0:03 Jason entra bebiendo cerveza a la joyería con total impunidad.
 - Original: https://youtube.com/shorts/3G8ASCgxsRo
 
-### Borrador 2: [4] Jason and Lucia 💕 — doblaje
-- Título: Amor tóxico en Vice City 💀
-- Guion: LUCIA: ¿Me amas mi amor? / JASON: Como a nadie preciosa / LUCIA: ¿Entonces por qué le diste like a la de la moto? (saca el rifle)
-- Tomas: 0:00-0:03 Lucia y Jason comiendo muy tiernos en la banca (gancho) · 0:04-0:07 Lucia saca el cuerno de chivo de la nada (remate)
+### Borrador 2: [2] Jason and Lucia 💕 #gta6 #animation #gaming — doblaje
+- Título: Cita romántica en Vice City 💀
+- Guion: JASON: ¿Y si mejor pedimos unos tacos de suadero, mi amor?
+LUCIA: Cierra el hocico y saca el cuerno de chivo que ya nos vio el ministerial.
+- Tomas: 0:05-0:07 Lucia saca de la nada un rifle de asalto gigante en plena cita.
 - Original: https://youtube.com/shorts/Gdo3xvItcbw
 
-## 1. Забудьте про GTA 6 на ПК
-- 7,618,774 vistas, 57,430/h, hace 133 h, ru, Новостной Гусь — https://youtube.com/shorts/2HHtKvHgDWs
-- GTA 6: True · fuerza 5/5 · polemica · momento fuerte 0:43-0:50 · grabado de pantalla
-- Qué pasa: Se cuenta cómo un desarrollador creó un port no oficial de GTA 6 para PC llamado VODKA, logrando 60 FPS, hasta que Rockstar lo cazó y lo obligó a cerrar.
-- Se oye: Из всех пиратских переносов в GTA 6 на ПК особо выделялся проект под названием VODKA... · marca de agua: sí, i11ush abajo central
-- Motor: historia · situación: Rockstar cazó al creador del port de GTA 6. · sin sonido: False · oscuro: False
+## 1. Beer is All You Need to Rob a Store in GTA 6 #5
+- 14,463,175 vistas, 139,160/h, hace 104 h, en, Kai Inc — https://youtube.com/shorts/3G8ASCgxsRo
+- GTA 6: True · fuerza 5/5 · risa · momento fuerte 0:00-0:03 · grabado de pantalla
+- Qué pasa: Un jugador en un entorno hiperrealista bebe cerveza dentro de una joyería y roba el local.
+- Se oye: POV: You realise beer is the only thing you need to rob a jewelry store · marca de agua: no
+- Motor: chiste · situación: Robar una joyería tomando cerveza. · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: Creó un port de GTA 6 para PC que corría a 60 FPS y Rockstar le mandó a los mejores detectives para arruinarle la vida.
-- Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/2HHtKvHgDWs.mp4
-
-## 2. Beer is All You Need to Rob a Store in GTA 6 #5
-- 13,693,200 vistas, 164,651/h, hace 83 h, en, Kai Inc — https://youtube.com/shorts/3G8ASCgxsRo
-- GTA 6: True · fuerza 4/5 · risa · momento fuerte 0:05-0:08 · grabado de pantalla
-- Qué pasa: Un jugador parodia Grand Theft Auto tomando cerveza para todo en una joyería.
-- Se oye: POV: You realise beer is the only thing you need to rob a jewelry store. · marca de agua: no
-- Motor: chiste · situación: Robar la joyería borracho en el GTA 6. · sin sonido: True · oscuro: False
-- Escena para doblar: -
-- Idea: El GTA 6 se ve tan real que los NPCs ya no asustan a nadie y puro cotorreo.
+- Idea: Demuestra que la cerveza es el único requisito para asaltar la mejor joyería del juego.
 - Problema: -
 - Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/3G8ASCgxsRo.mp4
 
-## 3. Bro used a cheat code for GTA 6
-- 1,075,697 vistas, 123,497/h, hace 9 h, en, Zyflux — https://youtube.com/shorts/a9rFyRJiTHM
-- GTA 6: True · fuerza 4/5 · risa · momento fuerte 0:02-0:05 · grabado de pantalla
-- Qué pasa: Un chico bromea con su novia apuntándole con un láser rojo en la frente para que le compre GTA 6.
-- Se oye: I'm the best boyfriend, right? Yeah... You're gonna buy me GTA 6? · marca de agua: sí, abajo a la derecha
-- Motor: chiste · situación: chantajear a tu pareja con un láser · sin sonido: False · oscuro: False
-- Escena para doblar: 0:00-0:07 él y ella
-- Idea: Usé el mejor truco para obligar a mi novia a comprarme GTA 6 y funcionó al instante.
-- Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/a9rFyRJiTHM.mp4
-
-## 4. Jason and Lucia 💕 #gta6 #animation #gaming
-- 8,319,074 vistas, 112,854/h, hace 74 h, en, Keith Garces — https://youtube.com/shorts/Gdo3xvItcbw
-- GTA 6: True · fuerza 4/5 · ternura · momento fuerte 0:04-0:06 · grabado de pantalla
-- Qué pasa: Lucia y Jason disfrutan de un momento romántico comiendo un panecillo, y de pronto Lucia saca un rifle de asalto.
-- Se oye: Música alegre de fondo estilo caricatura con efectos de sonido. · marca de agua: sí, abajo a la derecha
-- Motor: sorpresa · situación: Pareja tierna que saca un rifle · sin sonido: True · oscuro: False
-- Escena para doblar: 0:00-0:08 Lucia y Jason
-- Idea: Lucia y Jason se ven muy tiernos juntos, pero en GTA 6 el amor dura hasta que sacan el cuerno de chivo.
+## 2. Jason and Lucia 💕 #gta6 #animation #gaming
+- 9,141,672 vistas, 96,755/h, hace 94 h, en, Keith Garces — https://youtube.com/shorts/Gdo3xvItcbw
+- GTA 6: True · fuerza 4/5 · ternura · momento fuerte 0:05-0:07 · grabado de pantalla
+- Qué pasa: Animación estilo GTA 6 de una pareja paseando y ella saca un rifle de asalto.
+- Se oye: Efectos musicales alegres y alegres risas de dibujos animados. · marca de agua: sí, abajo a la derecha
+- Motor: sorpresa · situación: Animación tierna que se vuelve caótica en segundos. · sin sonido: True · oscuro: False
+- Escena para doblar: 0:05-0:07 y ella
+- Idea: Lucia y Jason en GTA 6 van a ser la pareja más peligrosa del mundo abierto.
 - Problema: -
 - Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/Gdo3xvItcbw.mp4
 
-## 5. It’s either this or walk, Lu 🛶 #gta6 #gaming #shorts
-- 3,785,197 vistas, 109,064/h, hace 35 h, en, Marvel Rivals - The Deeds — https://youtube.com/shorts/Lo959AAdje0
-- GTA 6: True · fuerza 4/5 · risa · momento fuerte 0:05-0:08 · grabado de pantalla
-- Qué pasa: Un hombre se sube a un kayak en pleno estacionamiento pavimentado para 'ahorrarse gasolina'.
-- Se oye: God forbid a man saves on gas / Oh, not that new... · marca de agua: no
-- Motor: chiste · situación: Kayak en pavimento para ahorrar gasolina. · sin sonido: True · oscuro: False
-- Escena para doblar: 0:05-0:09 y el hombre en el kayak
-- Idea: En GTA 6 la gente ya no gasta en gasolina porque usan kayaks en el pavimento, pura lógica de Vice City.
+## 3. Your Like's Last Digit = Your GTA 6 Setup 🎮😂 Bro Wanted 4 or 8 #shorts
+- 6,787,139 vistas, 61,989/h, hace 109 h, en, MemeGoblin — https://youtube.com/shorts/EL8-wHQkXPc
+- GTA 6: True · fuerza 4/5 · curiosidad · momento fuerte 0:03-0:05 · grabado de pantalla
+- Qué pasa: Muestran un juego de ruleta con la última cifra de tu like para ganar objetos de GTA 6.
+- Se oye: Purple is the color of many pretty things, from a lilac... · marca de agua: sí, arriba a la izquierda
+- Motor: sorpresa · situación: Ruleta de GTA 6 según tu like · sin sonido: True · oscuro: False
+- Escena para doblar: -
+- Idea: Apunta con tu like a la consola de GTA 6 que te tocará y descubre si te llevas la peor broma.
 - Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/Lo959AAdje0.mp4
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/EL8-wHQkXPc.mp4
 
-## 6. Nadie se dio cuenta de que Franklin está oculto en GTA 6 y que su moto estaba desde el inicio.
-- 1,368,048 vistas, 72,403/h, hace 19 h, es, Ben Bigggggggg — https://youtube.com/shorts/NJIdwK6lvqw
-- GTA 6: True · fuerza 4/5 · curiosidad · momento fuerte 1:03-1:07 · grabado de pantalla
-- Qué pasa: Se revela un supuesto secreto sobre Franklin y su moto ocultos en GTA 6.
-- Se oye: Nadie se ha dado cuenta de que Franklin está escondido en GTA 6... · marca de agua: sí
-- Motor: sorpresa · situación: Encontrar a Franklin escondido en GTA 6. · sin sonido: False · oscuro: False
-- Escena para doblar: 0:48-0:51
-- Idea: Demostrar que Franklin está escondido en GTA 6 siguiendo una moto fantasma.
+## 4. Rockstar Didn't Think Players Would Get This Creative - GTA6
+- 832,288 vistas, 56,528/h, hace 15 h, en, Paytaha — https://youtube.com/shorts/lhnBjabQIjo
+- GTA 6: True · fuerza 4/5 · curiosidad · momento fuerte 0:01-0:07 · grabado de pantalla
+- Qué pasa: Un jugador asalta un banco principal cerrado en GTA 6 usando un camión para entrar.
+- Se oye: Yes.. You Can Break Into The Main Closed Bank And Rob It This Way · marca de agua: sí, centrado arriba y en medio
+- Motor: sorpresa · situación: Robando un banco cerrado con una camioneta · sin sonido: True · oscuro: False
+- Escena para doblar: -
+- Idea: Rompes la puerta de este banco en GTA 6 con una camioneta y te llevas toda la plata sin que te atrapen.
 - Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/NJIdwK6lvqw.mp4
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/lhnBjabQIjo.mp4
 
-## 7. Flower In A Hurricane – GTA 6 | lyrics | aesthetic | WhatsApp Status | English songs | slowed #bts
-- 3,485,701 vistas, 85,869/h, hace 41 h, en, Shortsviral — https://youtube.com/shorts/Z0QYZTH6o2k
-- GTA 6: False · fuerza 3/5 · risa · momento fuerte 0:01-0:04 · grabado de pantalla
-- Qué pasa: Un chico se corta el pelo en la calle imitando poses y gráficos de videojuego.
-- Se oye: Bro thinks he's in GTA 6 (Inglés) · marca de agua: sí, abajo y subtítulos
-- Motor: chiste · situación: NPC de la vida real con corte callejero · sin sonido: True · oscuro: False
+## 5. Забудьте про GTA 6 на ПК
+- 7,715,118 vistas, 50,285/h, hace 153 h, ru, Новостной Гусь — https://youtube.com/shorts/2HHtKvHgDWs
+- GTA 6: True · fuerza 4/5 · curiosidad · momento fuerte 0:43-0:50 · grabado de pantalla
+- Qué pasa: Se explica cómo la desarrolladora persiguió al creador de un port de GTA 6 tras alcanzar millones de descargas.
+- Se oye: Из всех пиратских переливов в GTA 6 на ПК особо выделялся проект под названием VODKA. · marca de agua: sí, parte inferior
+- Motor: historia · situación: La persecución legal al creador del port VODKA. · sin sonido: False · oscuro: False
 - Escena para doblar: -
-- Idea: Mi compa el que cree que vive en el GTA 6 y se hace el corte más NPC de la cuadra.
-- Problema: no es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/Z0QYZTH6o2k.mp4
+- Idea: Creadores rusos lograron portar GTA 6 a PC con gran optimización, pero la empresa los cazó hasta en África.
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/2HHtKvHgDWs.mp4
 
-## 8. Boom Club Trend | VICE CITY | GTA 6 GAMEPLAY #shorts #viral #relatable #bts
-- 11,419,513 vistas, 171,006/h, hace 67 h, en, Kaishorts — https://youtube.com/shorts/djEg6Bgd4gg
-- GTA 6: False · fuerza 2/5 · curiosidad · momento fuerte 0:04-0:07 · grabado de pantalla
-- Qué pasa: Un joven es afeitado con navaja por una estilista en un salón al aire libre.
-- Se oye: This must be love... boom clap, sound of my heart, the beat goes on... · marca de agua: no
-- Motor: sorpresa · situación: Afeitado con navaja en la calle · sin sonido: True · oscuro: False
+## 6. GTA 6 vs GTA 5 Enhanced – Details You Won't Believe! 😱🔥#shorts #games #gta6
+- 404,315 vistas, 45,288/h, hace 9 h, en, Hidden Sphere — https://youtube.com/shorts/oSyu2TwFA1g
+- GTA 6: True · fuerza 4/5 · curiosidad · momento fuerte 0:00-0:03 · nítido 1080p
+- Qué pasa: Comparación de gráficos entre GTA 6 y GTA 5 de distintos objetos en el mapa.
+- Se oye: Get about the bell and go on my own · marca de agua: sí, arriba a la derecha
+- Motor: comparación · situación: Comparar detalles gráficos entre GTA 5 y 6. · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: Hasta el protagonista de GTA VI necesita una buena rasurada antes de salir a robar bancos.
-- Problema: no es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/djEg6Bgd4gg.mp4
+- Idea: Demostrar cómo la diferencia de presupuesto de GTA 6 destruye los gráficos de GTA 5 en cada pequeño detalle que nadie ve.
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/oSyu2TwFA1g.mp4
 
-## 9. I Played Draw Bridge Game in GTA 6 Gameplay 😱 | Draw BridgeChallenge #crazygameplay #gta6
-- 907,260 vistas, 82,229/h, hace 11 h, en, gaming Maxthe — https://youtube.com/shorts/JG7DG77I4X8
-- GTA 6: False · fuerza 2/5 · curiosidad · momento fuerte 0:02-0:03 · nítido 1080p
-- Qué pasa: Una mano dibuja un puente para que un coche cruce al otro lado.
-- Se oye: Old MacDonald had a farm · marca de agua: no
-- Motor: reto · situación: Dibujar un puente para salvar el vehículo · sin sonido: True · oscuro: False
-- Escena para doblar: -
-- Idea: Demuestra si eres un experto en GTA 6 pasando este nivel imposible sin romper el coche.
-- Problema: No es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/JG7DG77I4X8.mp4
+## 7. 100% Speedruns Are NOT Happening #gta6 #gtavi #gtaonline
+- 859,005 vistas, 36,661/h, hace 23 h, en, DarkViperAU — https://youtube.com/shorts/UOh8dpa3qIA
+- GTA 6: True · fuerza 3/5 · asombro · momento fuerte 0:07-0:21 · grabado de pantalla
+- Qué pasa: Un streamer comenta sobre la locura que sería speedrunnear GTA 6 al 100%.
+- Se oye: You will probably try to speedrun GTA 6 + 100% and that would mean you would need to do all the side missions and Friends & Freaks things · marca de agua: sí, un gato animado y texto central
+- Motor: sorpresa · situación: Streamer reacciona al reto imposible de GTA 6. · sin sonido: False · oscuro: False
+- Escena para doblar: 0:08-0:14 y streamer hablando
+- Idea: Speedrunnear GTA 6 al 100% será la mayor locura de la historia gamer y nadie sobrevivirá para contarlo.
+- Problema: -
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/UOh8dpa3qIA.mp4
 
-## 10. The Real and Fake Jason#cosplay  #entertainment #gta6
-- 9,796,284 vistas, 62,531/h, hace 157 h, zh, GTA6-Brave Jason — https://youtube.com/shorts/iixBv5fS7pw
-- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:55-0:58 · grabado de pantalla
-- Qué pasa: Un grupo de personas realiza una escena dramática y cómica con efectos especiales caseros en un parque infantil.
-- Se oye: No se entiende claramente, efectos de gritos y música dramática de fondo. · marca de agua: sí, abajo y subtítulos incrustados
-- Motor: chiste · situación: Gente haciendo sketches raros de videojuegos. · sin sonido: False · oscuro: False
+## 8. GTA 6 Choose the Correct! 💙 Jason Duval vs 🖤 Lucia Caminos | GTA VI #shorts #gta6
+- 6,561,894 vistas, 108,727/h, hace 60 h, en, ZynTalk — https://youtube.com/shorts/QbaLtYXzlRY
+- GTA 6: False · fuerza 2/5 · curiosidad · momento fuerte 0:02-0:05 · nítido 1080p
+- Qué pasa: Un usuario mueve una lupa sobre esqueletos y personajes para revelar detalles ocultos.
+- Se oye: Only true never hesitates, only trusts as possible... · marca de agua: no
+- Motor: sorpresa · situación: Buscando misterios con lupa en personajes. · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: Las locuras de los fans esperando GTA 6 superan cualquier misión del juego en la vida real.
-- Problema: No es GTA 6
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/iixBv5fS7pw.mp4
+- Idea: Usar la lupa de GTA 6 para encontrar los secretos más locos del mapa.
+- Problema: No es de GTA 6, es contenido genérico de adivinanzas.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/QbaLtYXzlRY.mp4
 
-## 11. Travel together, share bitter and sweet #gta  #gta6  #shorts
-- 8,711,388 vistas, 52,903/h, hace 165 h, zh, 魔猎都市 — https://youtube.com/shorts/2ex3Cn6dcD4
-- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:05-0:07 · nítido 1080p
-- Qué pasa: Una chica con peluca rubia huye de un monstruo y entra a una sala donde unos jóvenes hacen bromas de terror.
-- Se oye: Please help me! · marca de agua: no
-- Motor: chiste · situación: Broma de terror estilo sketch infantil. · sin sonido: True · oscuro: False
+## 9. #gta6
+- 1,962,304 vistas, 104,488/h, hace 19 h, en, Facto Willdo  — https://youtube.com/shorts/URu4tBdsT9k
+- GTA 6: False · fuerza 2/5 · curiosidad · momento fuerte 1:24-1:31 · nítido 1080p
+- Qué pasa: Un personaje en un mundo de bloques corta pelo a un gigante para conseguir dinero.
+- Se oye: Este شہر میں ایک بہت بڑا دانو گہری نیند میں سو رہا ہے... · marca de agua: no
+- Motor: historia · situación: Cortar pelo a un gigante gigante. · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: El mapa de GTA 6 es tan gigante que te pierdes buscando la misión secundaria más absurda del juego.
+- Idea: En GTA 6 hay un gigante dormido y recortarle los pelos te vuelve millonario al instante.
 - Problema: No es GTA 6.
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/2ex3Cn6dcD4.mp4
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/URu4tBdsT9k.mp4
 
-## 12. ⏰ TRAPPED IN A WHITE ROOM FOR 72 HOURS ⏰
-- 3,212,245 vistas, 140,603/h, hace 23 h, en, Stable Ronaldo Live — https://youtube.com/shorts/QfdeGhuPvaY
-- GTA 6: ? · fuerza ?/5 · ? · momento fuerte ? · ?
-- Qué pasa: (Gemini no lo analizó)
-- Se oye: ? · marca de agua: ?
-- Motor: ? · situación: ? · sin sonido: ? · oscuro: ?
+## 10. GTA 6: Tiny Lucia Hides From a Vice City Cop by Becoming the Sidewalk 😳 #Shorts
+- 6,399,530 vistas, 47,784/h, hace 134 h, en, Tiny Vice City — https://youtube.com/shorts/z1l4j1BUnMA
+- GTA 6: False · fuerza 2/5 · asombro · momento fuerte 0:11-0:14 · nítido 1080p
+- Qué pasa: Unos muñecos en un callejón interactúan con sombras pintadas en el suelo que los convierten en estatuas.
+- Se oye: "I'm coming back!" (inglés) · marca de agua: no
+- Motor: sorpresa · situación: Pintan sombras de piedra en la calle. · sin sonido: True · oscuro: False
 - Escena para doblar: -
-- Idea: ?
-- Problema: -
-- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/QfdeGhuPvaY.mp4
+- Idea: En GTA 6 los policías te arrestan pintándote de piedra en la calle para que no respires más.
+- Problema: No es GTA 6.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/z1l4j1BUnMA.mp4
+
+## 11. #shorts #gta #gta6
+- 822,159 vistas, 66,475/h, hace 12 h, en, GTA6 StoryMultiverse — https://youtube.com/shorts/ZE52fvTPxao
+- GTA 6: False · fuerza 1/5 · risa · momento fuerte 0:05-0:07 · nítido 1080p
+- Qué pasa: Un policía recibe comida sospechosa de tres prisioneras disfrazadas en un juego cómico de cajas.
+- Se oye: Música de fondo con la letra 'Only you can set my heart on fire'. · marca de agua: no
+- Motor: chiste · situación: Bromas absurdas con prisioneras y policía · sin sonido: True · oscuro: False
+- Escena para doblar: -
+- Idea: En GTA 6 la policía hace esto cuando arrestas a alguien sin motivo y el juego se rompe por completo.
+- Problema: No es GTA 6, es un sketch de humor totalmente ajeno al videojuego.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/ZE52fvTPxao.mp4
+
+## 12. Jingle Bell x Brazilian | VICE CITY | GTA 6 GAMEPLAY #shorts #viral
+- 421,719 vistas, 42,929/h, hace 10 h, en, Eka — https://youtube.com/shorts/7KkjM_radm8
+- GTA 6: False · fuerza 1/5 · reto · momento fuerte 0:03-0:06 · nítido 1080p
+- Qué pasa: Dos videos simultáneos de una chica imitando un baile viral con sincronización de manos.
+- Se oye: Jingle bell, jingle bell... · marca de agua: no
+- Motor: sorpresa · situación: Reto de baile viral imitado. · sin sonido: True · oscuro: False
+- Escena para doblar: -
+- Idea: Imitar un reto viral relacionado con GTA 6 para atraer a la comunidad hispanohablante.
+- Problema: No es GTA 6.
+- Video ya bajado por la PC de Pulines (si está prendida, ~10 min después del radar): https://github.com/sGTA123777/zona-gta/releases/download/descargas/7KkjM_radm8.mp4
 
