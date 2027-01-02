@@ -1,4 +1,4 @@
-# Retención por Short — ZONA GTA — 2027-01-01 (YouTube Analytics, últimos 90 días)
+# Retención por Short — ZONA GTA — 2027-01-02 (YouTube Analytics, últimos 90 días)
 
 **% se quedó** = vistas con interacción ÷ vistas (≈ visto vs. deslizado). <60 % = el GANCHO falló.
 **% visto** = cuánto del Short ve en promedio quien se queda. >90 % (con loop puede pasar de 100 %) = buena RETENCIÓN.
@@ -6,8 +6,8 @@
 publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | compartidos | título
 01-01 12:43 | 0 | — | 0 % | 0/30 | 0 | 0 | 0 | Robó GTA 6 desde un hotel
 12-29 14:00 | 5,071 | 34 % | 162 % | 14/9 | 0 | 9 | 0 | GTA 6: solo UNO es el correcto 👀 ¿1, 2, 3 o 4?
-12-28 14:00 | 322 | 44 % | 72 % | 36/51 | 0 | 5 | 0 | Si Jason intenta engañar a Lucía en GTA 6 💔
-12-27 08:00 | 32,297 | 47 % | 113 % | 18/16 | 6 | 60 | 0 | Jason se robó un JET con un six de cervezas 🍺💀
+12-28 14:00 | 321 | 44 % | 72 % | 36/51 | 0 | 5 | 0 | Si Jason intenta engañar a Lucía en GTA 6 💔
+12-27 08:00 | 32,295 | 47 % | 113 % | 18/16 | 6 | 60 | 0 | Jason se robó un JET con un six de cervezas 🍺💀
 12-25 18:18 | 17,611 | 46 % | 99 % | 17/18 | 1 | 39 | 0 | Los 3 asaltos más tontos de GTA 6 🍌
 12-24 17:00 | 1,021 | 48 % | 64 % | 12/19 | 1 | 7 | 0 | Jingle Bells, pero a golpes en GTA 6 🎄
 12-23 17:00 | 6,876 | 50 % | 89 % | 22/25 | 6 | 53 | 0 | Liberó a su hermana… 🐋
@@ -25,7 +25,7 @@ publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | c
 12-12 17:31 | 8,983 | 54 % | 103 % | 15/15 | 8 | 132 | 0 | La policía de GTA 6 te describe sin piedad 😂 #gta6
 12-12 14:08 | 35,174 | 43 % | 108 % | 19/18 | 31 | 357 | 1 | Jason se cansa más rápido que tu tío 😮‍💨 #gta6
 12-11 17:33 | 4,802 | 40 % | 146 % | 20/14 | 2 | 23 | 0 | Los Game Awards le arruinaron el final de GTA 6 😡 #gta6
-12-11 13:55 | 43,322 | 44 % | 95 % | 17/18 | 22 | 940 | 19 | La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)
+12-11 13:55 | 43,321 | 44 % | 95 % | 17/18 | 22 | 940 | 19 | La risa de Lucia es REAL 😂 (GTA 6 ganó Juego del Año)
 12-10 15:12 | 84,297 | 47 % | 128 % | 19/15 | 275 | 932 | 2 | Trevor se quedó solo por culpa de GTA 6 💔 #gta6
 12-09 16:05 | 6,315 | 47 % | 94 % | 25/27 | 1 | 32 | 1 | Saltar desde lo más alto en cada GTA 😳 #gta6
 12-08 14:00 | 3,417 | 51 % | 85 % | 14/17 | 4 | 27 | 0 | Rockstar quitó el glitch de dinero de GTA 6… y no avisó 💸 #gta6
@@ -66,10 +66,10 @@ publicado | vistas | % se quedó | % visto | seg vistos / dur | subs | likes | c
 11-18 14:49 | 438 | 30 % | 80 % | 31/39 | 1 | 4 | 0 | ¿A qué hora sale GTA 6 en México? ⏰ #GTA6
 
 ## De dónde vienen las vistas (todo el canal, 90 días)
-- SHORTS: 654,056 (95 %)
-- YT_SEARCH: 31,527 (5 %)
+- SHORTS: 654,047 (95 %)
+- YT_SEARCH: 31,535 (5 %)
 - YT_OTHER_PAGE: 2,455 (0 %)
-- YT_CHANNEL: 761 (0 %)
+- YT_CHANNEL: 757 (0 %)
 - SUBSCRIBER: 711 (0 %)
 - EXT_URL: 107 (0 %)
 - PLAYLIST: 79 (0 %)
